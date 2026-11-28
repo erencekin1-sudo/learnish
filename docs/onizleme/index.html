@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Learnish — Önce / Sonra</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;800;900&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0}
+body{background:#171e19;color:#eeebe3;font-family:Nunito,system-ui,sans-serif;padding:20px}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:16px}
+h1{font-size:20px;font-weight:900}
+.seg{display:flex;background:#202923;border-radius:999px;padding:4px}
+.seg button{font:inherit;font-weight:800;font-size:13px;color:#b7c6c2;background:none;border:0;padding:8px 16px;border-radius:999px;cursor:pointer}
+.seg button[aria-pressed=true]{background:#eeebe3;color:#171e19}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+figure{background:#202923;border-radius:20px;padding:12px;display:flex;flex-direction:column;gap:10px}
+figcaption{font-size:12px;font-weight:900;letter-spacing:.08em;text-transform:uppercase;color:#b7c6c2}
+figcaption b{color:#eeebe3}
+.frame{border-radius:12px;overflow:auto;background:#eeebe3;height:calc(100vh - 120px)}
+.frame img{display:block;width:100%}
+iframe{border:0;width:100%;height:100%;display:block}
+@media (max-width:1100px){.grid{grid-template-columns:1fr}.frame{height:80vh}}
+body.mob .frame{width:390px;margin:0 auto;height:844px;max-height:calc(100vh - 120px)}
+</style>
+</head>
+<body>
+<div class="bar">
+  <h1>Learnish · Önce / Sonra</h1>
+  <div class="seg" role="group" aria-label="Görünüm">
+    <button aria-pressed="true" data-v="desk">Masaüstü</button>
+    <button aria-pressed="false" data-v="mob">Mobil</button>
+  </div>
+</div>
+<div class="grid">
+  <figure><figcaption>Önce · şu anki site</figcaption><div class="frame"><img id="before" src="once-masaustu.png" alt="Şu anki Learnish ana sayfası"></div></figure>
+  <figure><figcaption><b>Sonra</b> · önerilen (etkileşimli, üzerine gelin)</figcaption><div class="frame"><iframe src="sonra.html" title="Önerilen tasarım"></iframe></div></figure>
+</div>
+<script>
+document.querySelectorAll('.seg button').forEach(b=>b.onclick=()=>{
+  document.querySelectorAll('.seg button').forEach(x=>x.setAttribute('aria-pressed',x===b));
+  const mob=b.dataset.v==='mob';document.body.classList.toggle('mob',mob);
+  document.getElementById('before').src=mob?'once-mobil.png':'once-masaustu.png';
+});
+</script>
+</body>
+</html>

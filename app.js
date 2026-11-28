@@ -4669,6 +4669,21 @@
     switchView('daily');
   }
 
+  // Masaüstü sekme çubuğunda aktif sekmenin koyu hapı sekmeler arasında kayar
+  function moveNavPill() {
+    const bar = document.querySelector('.desktop-nav-bar');
+    const pill = bar && bar.querySelector('.dnav-pill');
+    const btn = bar && bar.querySelector('.desktop-nav-btn.active');
+    if (!pill) return;
+    if (!btn || !btn.offsetWidth) { pill.style.opacity = '0'; return; }
+    pill.style.opacity = '1';
+    pill.style.width = btn.offsetWidth + 'px';
+    pill.style.height = btn.offsetHeight + 'px';
+    pill.style.transform = `translate(${btn.offsetLeft}px, ${btn.offsetTop}px)`;
+  }
+  window.addEventListener('resize', moveNavPill);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(moveNavPill);
+
   function renderHomeView() {
     const container = document.getElementById('view-home');
     if (!container) return;
@@ -4689,50 +4704,91 @@
     const activeMistakes = getActiveMistakeWords();
     const srsStats = getSRSStats();
 
+    // Günün destesi: renderDailyView ile aynı havuz ve paket boyutu
+    const dayPool = module === 'yds' ? WORDS_DATA.filter(isYDSWord)
+      : module === 'oxford' ? WORDS_DATA.filter(isOxfordWord)
+      : module === 'all' ? WORDS_DATA : getActiveGradePool();
+    const daySize = module === 'yds' ? 20 : (module === 'oxford' || module === 'all') ? 25 : 10;
+    const dayNum = STATE.currentDay > Math.ceil(dayPool.length / daySize) ? 1 : (STATE.currentDay || 1);
+    const dayWords = dayPool.slice((dayNum - 1) * daySize, dayNum * daySize);
+    const dayLearned = dayWords.filter(w => STATE.userData.learned.has(w.id)).length;
+    const deckWord = dayWords.find(w => !STATE.userData.learned.has(w.id)) || dayWords[0];
+    const deckIdx = deckWord ? dayWords.indexOf(deckWord) + 1 : 0;
+    let unitChip = `Gün ${dayNum} · ${dayWords.length} kelime`;
+    if (module === 'maarif' && dayWords[0]) {
+      const meta = gradeWordMeta(dayWords[0].id);
+      if (meta && meta.unitNum) unitChip = `Tema ${meta.unitNum} · ${meta.unitTitleTr || meta.unitTitle} · Gün ${dayNum}`;
+    }
+
+    // Haftalık şerit: etkinlik kaydındaki günler dolu gösterilir.
+    // shortcut: activityLog son 8 kaydı tutuyor, yoğun haftada eski günler boş görünebilir; gerçek gün geçmişi eklenirse ona bağla.
+    const pad2 = n => String(n).padStart(2, '0');
+    const isoDay = d => `${d.getFullYear()}-${pad2(d.getMonth() + 1)}-${pad2(d.getDate())}`;
+    const activeDays = new Set((STATE.userData.activityLog || []).map(a => String(a.date || '').slice(0, 10)));
+    const today = new Date();
+    const monday = new Date(today);
+    monday.setDate(today.getDate() - ((today.getDay() + 6) % 7));
+    const weekHtml = ['P', 'S', 'Ç', 'P', 'C', 'C', 'P'].map((l, i) => {
+      const d = new Date(monday);
+      d.setDate(monday.getDate() + i);
+      const cls = [activeDays.has(isoDay(d)) ? 'is-done' : '', i === (today.getDay() + 6) % 7 ? 'is-today' : ''].join(' ');
+      return `<span class="hw-day ${cls}">${l}</span>`;
+    }).join('');
+
     container.innerHTML = `
-      <!-- HERO: Aktif Rota + CTA + 4 Metrik -->
+      <!-- HERO: Aktif Rota + Günün Destesi + CTA + 4 Metrik -->
       <article class="hero-feature-card home-orientation-hero">
-        <div class="hero-decorative-blob" aria-hidden="true"></div>
+        <svg class="hero-organic-blob" viewBox="0 0 200 200" aria-hidden="true"><path d="M44.7,-58.5C57.4,-49.9,66.9,-36.1,71.2,-20.6C75.5,-5.1,74.6,12.1,67.5,26.2C60.4,40.3,47.1,51.4,32.2,59.5C17.3,67.6,0.8,72.8,-16.9,71.5C-34.6,70.2,-53.5,62.4,-63.8,48.4C-74.1,34.4,-75.8,14.2,-72.1,-4.1C-68.4,-22.4,-59.3,-38.8,-46.2,-47.6C-33.1,-56.4,-16.6,-57.6,-0.3,-57.2C15.9,-56.8,32,-67.1,44.7,-58.5Z" transform="translate(100 100)"/></svg>
         <div style="position:relative;z-index:1;">
-          <div style="display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;">
-            <div>
-              <span class="hero-tag-label">AKTİF ROTA</span>
-              <h2 class="hero-card-title" style="font-size:22px;margin-top:4px;">${escapeHtml(moduleLabels[module] || moduleLabels.maarif)}</h2>
+          <div class="home-hero-grid">
+            <div class="home-hero-main">
+              <span class="home-unit-chip">${renderIcon('target', 14)} ${escapeHtml(unitChip)}</span>
+              <h2 class="hero-card-title home-hero-title">${escapeHtml(moduleLabels[module] || moduleLabels.maarif)}</h2>
+              <div class="home-day-progress">
+                <div class="hdp-top"><span>Günün ilerlemesi</span><span class="num">${dayLearned} / ${dayWords.length}</span></div>
+                <div class="hdp-segs" role="progressbar" aria-label="Günün ilerlemesi" aria-valuemin="0" aria-valuemax="${dayWords.length}" aria-valuenow="${dayLearned}">
+                  ${dayWords.length <= 25 ? dayWords.map((w, i) => `<i class="${STATE.userData.learned.has(w.id) ? 'on' : ''}"></i>`).join('') : ''}
+                </div>
+              </div>
+              <button type="button" class="hero-primary-cta-btn" onclick="window.APP.switchView('daily')">
+                <span>${module === 'yds' ? "GÜNÜN 20'SİNİ BAŞLAT" : "GÜNÜN 10'LUSUNU BAŞLAT"}</span>
+                <span class="cta-arrow" aria-hidden="true">→</span>
+              </button>
             </div>
-            <button type="button" class="hero-primary-cta-btn" onclick="window.APP.switchView('daily')">
-              <span>${module === 'yds' ? "GÜNÜN 20'SİNİ BAŞLAT" : "GÜNÜN 10'LUSUNU BAŞLAT"}</span>
-              <span class="cta-arrow">→</span>
-            </button>
+            ${deckWord ? `
+            <div class="home-deck" aria-label="Bugünün destesi">
+              <div class="hd-card hd-back2" aria-hidden="true"></div>
+              <div class="hd-card hd-back1" aria-hidden="true"></div>
+              <div class="hd-card hd-front">
+                <div class="hd-meta"><span>Bugünün destesi</span><span class="num hd-count">${deckIdx} / ${dayWords.length}</span></div>
+                <div class="hd-word" lang="en">${escapeHtml(deckWord.en)}</div>
+                ${deckWord.phonetic ? `<div class="hd-ipa">${escapeHtml(deckWord.phonetic)}</div>` : ''}
+                <div class="hd-tr">${escapeHtml(deckWord.tr || '')}</div>
+                <button type="button" class="hd-say" onclick="window.APP.speakWord(this.dataset.word)" data-word="${escapeHtml(deckWord.en)}" aria-label="Dinle: ${escapeHtml(deckWord.en)}">${renderIcon('speaker', 18)}</button>
+              </div>
+            </div>` : ''}
           </div>
 
-          <div class="bento-metrics-grid" style="margin-top:20px;">
+          <div class="bento-metrics-grid home-metrics">
             <div class="bento-metric-card">
-              <span class="bento-card-title">GÜNLÜK SERİ</span>
-              <div class="bento-card-content">
-                <div class="bento-circular-icon">${renderIcon('flame', 18)}</div>
-                <span class="bento-val">${String(streakDays).padStart(2, '0')} GÜN</span>
-              </div>
+              <span class="bento-card-title">${renderIcon('flame', 14)} GÜNLÜK SERİ</span>
+              <span class="bento-val num">${streakDays}<small>gün</small></span>
+              <div class="home-week" aria-label="Bu haftaki çalışma günleri">${weekHtml}</div>
             </div>
             <div class="bento-metric-card">
-              <span class="bento-card-title">HAFIZA KALICILIĞI</span>
-              <div class="bento-card-content">
-                <div class="bento-circular-icon">${renderIcon('brain', 18)}</div>
-                <span class="bento-val">%${srsStats.retentionRate} (${srsStats.masteredCount} öğrenildi)</span>
-              </div>
+              <span class="bento-card-title">${renderIcon('brain', 14)} HAFIZA KALICILIĞI</span>
+              <span class="bento-val num">%${srsStats.retentionRate}</span>
+              <span class="bento-sub">${srsStats.masteredCount} kelime öğrenildi</span>
             </div>
             <div class="bento-metric-card ${srsDueWords.length > 0 ? 'metric-highlight-due' : ''}">
-              <span class="bento-card-title">ARALIKLI TEKRAR</span>
-              <div class="bento-card-content">
-                <div class="bento-circular-icon">${renderIcon('repeat', 18)}</div>
-                <span class="bento-val">${srsDueWords.length} BEKLEYEN</span>
-              </div>
+              <span class="bento-card-title">${renderIcon('repeat', 14)} ARALIKLI TEKRAR</span>
+              <span class="bento-val num">${srsDueWords.length}<small>bekleyen</small></span>
+              <span class="bento-sub">${srsDueWords.length > 0 ? 'Tekrar zamanı geldi' : 'Bekleyen tekrar yok'}</span>
             </div>
             <div class="bento-metric-card ${activeMistakes.length > 0 ? 'metric-highlight-mistake' : ''}">
-              <span class="bento-card-title">HATA DEFTERİ</span>
-              <div class="bento-card-content">
-                <div class="bento-circular-icon">${renderIcon('alert', 18)}</div>
-                <span class="bento-val">${activeMistakes.length} ZAYIF NOKTA</span>
-              </div>
+              <span class="bento-card-title">${renderIcon('alert', 14)} HATA DEFTERİ</span>
+              <span class="bento-val num">${activeMistakes.length}<small>zayıf nokta</small></span>
+              <span class="bento-sub">${activeMistakes.length > 0 ? 'Hatalar ile pekiştir' : 'Henüz hata yok'}</span>
             </div>
           </div>
         </div>
@@ -4748,7 +4804,7 @@
           <button type="button" class="home-qa-btn" onclick="window.APP.startMistakeQuiz()">${renderIcon('alert', 20)}<span>Hatalar</span></button>
           <button type="button" class="home-qa-btn" onclick="window.APP.switchView('notebooks')">${renderIcon('book', 20)}<span>Defterler</span></button>
           <button type="button" class="home-qa-btn" onclick="window.APP.switchView('directory')">${renderIcon('search', 20)}<span>Sözlük</span></button>
-          <button type="button" class="home-qa-btn" onclick="window.APP.openSpeechCoach('pronunciation')">${renderIcon('mic', 20)}<span>Telaffuz</span></button>
+          <button type="button" class="home-qa-btn" title="Telaffuz Koçu" onclick="window.APP.openSpeechCoach('pronunciation')">${renderIcon('mic', 20)}<span>Telaffuz</span></button>
           <button type="button" class="home-qa-btn" onclick="window.APP.openPdfStudio()">${renderIcon('printer', 20)}<span>PDF</span></button>
         </div>
       </section>
@@ -4757,19 +4813,21 @@
       <section class="home-guide-section" aria-label="Öğrenim Rotaları">
         <div class="home-section-header">
           <div class="hsh-left">
-            <span class="home-section-badge">${renderIcon('compass', 13)} ÖĞRENME ROTASI</span>
             <h3 class="home-section-title">Aktif Rotanı Seç</h3>
           </div>
+          <p class="home-section-meta num">3 rota · ${WORDS_DATA.length.toLocaleString('tr-TR')} kelime</p>
         </div>
 
         <div class="home-routes-grid">
           <!-- Rota 1: MEB Maarif Modeli -->
           <article class="home-route-card ${module === 'maarif' ? 'is-active-route' : ''}">
+            ${module === 'maarif' ? `<span class="hrc-active-tag">${renderIcon('check', 13)} Aktif</span>` : ''}
             <div class="hrc-header">
               <span class="hrc-tag tag-maarif">1. – 12. SINIFLAR • K-12 MÜFREDAT</span>
               <div class="hrc-icon-circle">${renderIcon('school', 26)}</div>
             </div>
             <h4 class="hrc-title">MEB Türkiye Yüzyılı Maarif Modeli</h4>
+            <div class="hrc-count num">${getActiveGradePool().length.toLocaleString('tr-TR')}<small>kelime · ${getActiveGrade()}. sınıf</small></div>
             <p class="hrc-desc">
               İlkokul (1-4), ortaokul (5-8) ve lise (9-12) düzeyindeki tüm MEB İngilizce müfredatına tam uyumludur. 36 haftalık resmi akademik takvime göre haftanın odak teması, hedef kelimeleri ve resmi kazanım kodları (<code>ENG.5.2.L1</code>) ile çalışılır.
             </p>
@@ -4794,11 +4852,13 @@
 
           <!-- Rota 2: YDS & YÖKDİL -->
           <article class="home-route-card ${module === 'yds' ? 'is-active-route' : ''}">
+            ${module === 'yds' ? `<span class="hrc-active-tag">${renderIcon('check', 13)} Aktif</span>` : ''}
             <div class="hrc-header">
               <span class="hrc-tag tag-yds">ÖSYM B2–C1 • AKADEMİK SINAVLAR</span>
               <div class="hrc-icon-circle">${renderIcon('target', 26)}</div>
             </div>
             <h4 class="hrc-title">YDS, YÖKDİL, YDT &amp; TIPDİL</h4>
+            <div class="hrc-count num">${WORDS_DATA.filter(isYDSWord).length.toLocaleString('tr-TR')}<small>kelime ve kalıp</small></div>
             <p class="hrc-desc">
               ÖSYM sınavlarında yüksek puan hedefleyenler için B2–C1 seviye yoğun kelime ve kalıp antrenmanıdır. 2020–2026 sınavlarında çıkmış gerçek soru kökleri, akademik paragraf bağlamları, sık sorulan edatlar ve eş anlamlılar içerir.
             </p>
@@ -4820,11 +4880,13 @@
 
           <!-- Rota 3: Kelime Kütüphanesi -->
           <article class="home-route-card ${module === 'oxford' ? 'is-active-route' : ''}">
+            ${module === 'oxford' ? `<span class="hrc-active-tag">${renderIcon('check', 13)} Aktif</span>` : ''}
             <div class="hrc-header">
               <span class="hrc-tag tag-oxford">CEFR A1–C1 • KÜTÜPHANE</span>
               <div class="hrc-icon-circle">${renderIcon('book', 26)}</div>
             </div>
             <h4 class="hrc-title">Kelime Kütüphanesi (A1–C1)</h4>
+            <div class="hrc-count num">${WORDS_DATA.filter(isOxfordWord).length.toLocaleString('tr-TR')}<small>Oxford 5000</small></div>
             <p class="hrc-desc">
               İngilizce konuşulan ve yazılan tüm metinlerin %90'ından fazlasını kapsayan, A1'den C1'e uluslararası standartlarda ${WORDS_DATA.filter(isOxfordWord).length.toLocaleString('tr-TR')} temel ve ileri düzey kelimelik zengin başvuru kütüphanesidir.
             </p>
@@ -7903,6 +7965,7 @@
     document.querySelectorAll('.nav-btn').forEach(btn => {
       btn.classList.toggle('active', btn.getAttribute('data-view') === viewName);
     });
+    moveNavPill();
 
     document.querySelectorAll('.view-section').forEach(sec => {
       sec.classList.toggle('active', sec.id === `view-${viewName}`);

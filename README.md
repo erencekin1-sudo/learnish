@@ -29,7 +29,7 @@ Learnish/
 ├── GitHuba_Gonder.command       -> Otomatik GitHub senkronizasyonu
 ├── manifest.json & service-worker.js -> PWA çevrimdışı mobil yükleme yapılandırması
 ├── favicon.png, icon-192.png, icon-512.png -> Uygulama simgeleri
-└── belgeler/                    -> Kaynak Word/Excel belgeleri ve CEFR veritabanı
+└── belgeler/                    -> CEFR veritabanı JSONları (ham Word/PDF/Excel kaynakları yalnızca yerelde)
 ```
 
 ---
