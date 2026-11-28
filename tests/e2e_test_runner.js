@@ -727,6 +727,34 @@ registerTest(1, 'Daily Advance', 'test_maarif_flashcard_daily_source_follows_cur
   assert(JSON.stringify(day1Pool) !== JSON.stringify(day99Pool), 'Gün değişince flashcard kartları da değişmeli');
 });
 
+registerTest(1, 'Daily Advance', 'test_maarif_flashcard_matches_daily_view_across_entire_pool', () => {
+  // Tek bir güne bakmak yetmez: havuzun SONUNA kadar (son — muhtemelen eksik — gün dahil)
+  // her gün için Flashcard'ın gösterdiği kelimeler Günün Çalışması'yla birebir aynı olmalı,
+  // beklenen boyut (son gün hariç 10) tutmalı ve hiçbir iki gün aynı kelime setini vermemeli.
+  const env = createFreshAppEnvironment();
+  env.APP.switchGrade(5);
+  const pool = env.APP.getActiveGradePool();
+  const totalDays = Math.ceil(pool.length / 10);
+  const seenSets = new Set();
+  for (let d = 1; d <= totalDays; d++) {
+    env.APP.getState().currentDay = d;
+    env.APP.switchView('daily');
+    env.APP.switchView('flashcard');
+    const expectedSize = Math.min(10, pool.length - (d - 1) * 10);
+    const dailyIds = pool.slice((d - 1) * 10, d * 10).map(w => w.id);
+    const fcIds = env.APP.getState().filteredFlashcards.map(w => w.id);
+    assertEqual(fcIds.length, expectedSize, `Gün ${d}: flashcard havuzu boyutu beklenenden farklı`);
+    assertEqual(JSON.stringify(fcIds), JSON.stringify(dailyIds), `Gün ${d}: flashcard kartları Günün Çalışması ile aynı olmalı`);
+    const key = JSON.stringify(fcIds);
+    assert(!seenSets.has(key), `Gün ${d}: bu kelime seti daha önce başka bir günde de görüldü (tekrar)`);
+    seenSets.add(key);
+  }
+  // Havuzun ötesine geçilince (totalDays + 5), renderDailyView gün sayacını 1'e sarmalı.
+  env.APP.getState().currentDay = totalDays + 5;
+  env.APP.switchView('daily');
+  assertEqual(env.APP.getState().currentDay, 1, 'Havuz taşınca gün 1\'e sarmalı');
+});
+
 registerTest(1, 'Navigation & Canopy', 'test_nav_flashcard_view_activation', () => {
   const env = createFreshAppEnvironment();
   env.APP.switchView('flashcard');
