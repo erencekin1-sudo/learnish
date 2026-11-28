@@ -25,3 +25,17 @@ node_modules/
 
 # Graphify tarafından üretilen bilgi grafiği önbelleği (repoda tutulmaz)
 graphify-out/
+
+# Ham kaynak belgeler (yalnızca yerelde; build.py --all bunları okur)
+belgeler/*.pdf
+belgeler/*.docx
+belgeler/*.xlsx
+belgeler/*.html
+belgeler/yillik-planlar/
+
+# Geçici taslaklar, AI plan notları ve eski ekran görüntüleri
+scratch/
+docs/superpowers/
+learnish_desktop_preview.png
+learnish_mobile_preview.png
+.claude/launch.json
