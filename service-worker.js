@@ -3,7 +3,7 @@
  * Caches core assets for offline usage on mobile and desktop
  */
 
-const CACHE_NAME = 'learnish-7720c315';
+const CACHE_NAME = 'learnish-ad636fa3';
 const ASSETS_TO_CACHE = [
   './',
   './index.html',
