@@ -1,0 +1,321 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Learnish — Sonra (önizleme)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#171e19; --red:#ca0013; --red-h:#b00010; --red-10:rgba(202,0,19,.10); --red-sh:rgba(202,0,19,.35);
+  --paper:#eeebe3; --sage:#b7c6c2; --sage-b:rgba(183,198,194,.30); --sage-bg:rgba(183,198,194,.20);
+  --white:#fff; --muted:#47524c; --subtle:#6b7771; --surface-1:#f7f5f0; --sand:#d8d3c5;
+  --green:#047857; --amber:#92400e; --blue:#075985;
+  --r-card:40px; --r-nest:24px; --r-bento:16px;
+  --sh-lg:0 20px 50px -12px rgba(23,30,25,.10); --sh-md:0 10px 30px -6px rgba(23,30,25,.08); --sh-xs:0 2px 8px -1px rgba(23,30,25,.06);
+  --ease:cubic-bezier(.22,1,.36,1);
+}
+*{box-sizing:border-box;margin:0}
+html{background:var(--paper);color:var(--ink);font-family:Nunito,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+body{min-height:100vh;
+  /* kağıt dokusu: çok hafif sıcak grain */
+  background-image:radial-gradient(rgba(23,30,25,.035) 1px,transparent 1px);background-size:4px 4px}
+::selection{background:var(--red);color:#fff}
+:focus-visible{outline:3px solid var(--red);outline-offset:3px;border-radius:12px}
+::-webkit-scrollbar{width:10px;height:8px}::-webkit-scrollbar-thumb{background:var(--sand);border-radius:99px;border:2px solid var(--paper)}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
+svg.i{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.num{font-variant-numeric:tabular-nums}
+
+.wrap{max-width:1076px;margin:0 auto;padding:28px 20px 140px}
+
+/* ---------- header ---------- */
+header{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:22px}
+.date{font-size:13px;font-weight:700;color:var(--muted);display:flex;align-items:center;gap:8px}
+.date b{width:6px;height:6px;border-radius:50%;background:var(--red)}
+h1{font-size:34px;font-weight:900;letter-spacing:-.02em;line-height:1.1;margin-top:4px}
+.hdr-r{display:flex;align-items:center;gap:10px}
+.route{display:flex;align-items:center;gap:10px;background:#fff;border-radius:999px;padding:7px 14px 7px 8px;box-shadow:var(--sh-xs);border:1px solid var(--sage-b);transition:box-shadow .25s var(--ease)}
+.route:hover{box-shadow:var(--sh-md)}
+.route .ic{width:30px;height:30px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center}
+.route .ic svg{width:15px;height:15px}
+.route small{display:block;font-size:11px;font-weight:800;letter-spacing:.06em;color:var(--red);text-transform:uppercase}
+.route span{font-size:13px;font-weight:800}
+.ghost{display:flex;align-items:center;gap:7px;height:40px;padding:0 15px;border-radius:999px;font-size:13px;font-weight:800;border:1px solid var(--sage-b);background:rgba(255,255,255,.55);transition:background .2s,border-color .2s,transform .2s var(--ease)}
+.ghost:hover{background:#fff;border-color:var(--sage);transform:translateY(-1px)}
+.ghost svg{width:16px;height:16px}
+.avatar{width:46px;height:46px;border-radius:50%;background:var(--ink);border:2px solid #fff;position:relative;display:grid;place-items:center;color:#f5b301;font-weight:900;font-size:20px;box-shadow:var(--sh-xs)}
+.avatar::after{content:"";position:absolute;right:-2px;bottom:-2px;width:13px;height:13px;border-radius:50%;background:var(--red);border:2px solid var(--paper)}
+
+/* ---------- nav ---------- */
+nav.tabs{position:relative;display:flex;gap:2px;background:#fff;border-radius:999px;padding:6px;box-shadow:var(--sh-md);border:1px solid var(--sage-b);margin-bottom:22px;overflow-x:auto;scrollbar-width:none}
+nav.tabs::-webkit-scrollbar{display:none}
+.pill{position:absolute;top:6px;bottom:6px;left:6px;border-radius:999px;background:var(--ink);transition:transform .45s var(--ease),width .45s var(--ease);z-index:0}
+.tab{position:relative;z-index:1;display:flex;align-items:center;gap:8px;white-space:nowrap;padding:11px 16px;border-radius:999px;font-size:14px;font-weight:800;color:var(--muted);transition:color .3s}
+.tab:hover{color:var(--ink)}
+.tab[aria-current]{color:#fff}
+.tab svg{width:16px;height:16px}
+
+/* ---------- hero ---------- */
+.hero{position:relative;background:#fff;border-radius:var(--r-card);box-shadow:var(--sh-lg);padding:34px 34px 28px;overflow:hidden;isolation:isolate}
+.blob{position:absolute;right:-60px;top:-70px;width:420px;z-index:-1;opacity:.55}
+.hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:28px;align-items:center}
+.unit{display:inline-flex;align-items:center;gap:8px;font-size:12px;font-weight:800;color:var(--green);background:rgba(4,120,87,.08);padding:6px 12px;border-radius:999px}
+.hero h2{font-size:40px;font-weight:900;letter-spacing:-.03em;line-height:1.05;margin:14px 0 8px}
+.hero p.lead{font-size:16px;color:var(--muted);font-weight:600;max-width:42ch;line-height:1.5}
+.day{margin:22px 0 18px}
+.day-top{display:flex;justify-content:space-between;font-size:12px;font-weight:800;color:var(--muted);margin-bottom:8px}
+.segs{display:grid;grid-template-columns:repeat(10,1fr);gap:5px}
+.segs i{height:8px;border-radius:99px;background:var(--surface-1);border:1px solid var(--sage-b)}
+.segs i.on{background:var(--red);border-color:var(--red)}
+.cta{position:relative;width:100%;height:60px;border-radius:999px;background:var(--red);color:#fff;font-size:16px;font-weight:900;letter-spacing:.04em;display:flex;align-items:center;justify-content:center;gap:12px;box-shadow:0 14px 28px -10px var(--red-sh),inset 0 -3px 0 rgba(0,0,0,.14);transition:transform .2s var(--ease),box-shadow .2s,background .2s;overflow:hidden}
+.cta:hover{background:var(--red-h);transform:translateY(-2px);box-shadow:0 20px 34px -12px var(--red-sh),inset 0 -3px 0 rgba(0,0,0,.14)}
+.cta:active{transform:translateY(1px) scale(.99)}
+.cta .arr{width:30px;height:30px;border-radius:50%;background:rgba(255,255,255,.18);display:grid;place-items:center;transition:transform .3s var(--ease)}
+.cta:hover .arr{transform:translateX(4px)}
+.cta-note{font-size:12px;font-weight:700;color:var(--subtle);text-align:center;margin-top:10px}
+
+/* deste */
+.deck{position:relative;height:300px;perspective:900px}
+.card{position:absolute;inset:18px 30px;border-radius:var(--r-nest);background:#fff;border:1px solid var(--sage-b);box-shadow:var(--sh-md);padding:24px;display:flex;flex-direction:column;transition:transform .6s var(--ease)}
+.card.c3{transform:rotate(8deg) translate(26px,8px);background:var(--surface-1)}
+.card.c2{transform:rotate(-6deg) translate(-22px,6px);background:#fbfaf6}
+.card.c1{transform:none}
+.deck:hover .c3{transform:rotate(12deg) translate(48px,10px)}
+.deck:hover .c2{transform:rotate(-10deg) translate(-44px,8px)}
+.deck:hover .c1{transform:translateY(-6px)}
+.c1 .meta{display:flex;justify-content:space-between;align-items:center;font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--subtle)}
+.c1 .meta .n{color:var(--red)}
+.word{font-size:38px;font-weight:900;letter-spacing:-.02em;margin-top:auto}
+.ipa{font-size:15px;font-weight:600;color:var(--subtle);margin-top:2px}
+.tr{font-size:17px;font-weight:800;color:var(--muted);margin-top:14px;padding-top:14px;border-top:1px dashed var(--sage)}
+.say{position:absolute;right:20px;bottom:22px;width:44px;height:44px;border-radius:50%;background:var(--red-10);color:var(--red);display:grid;place-items:center;transition:background .2s,color .2s,transform .2s var(--ease)}
+.say:hover{background:var(--red);color:#fff;transform:scale(1.06)}
+@media (prefers-reduced-motion:no-preference){
+  .card{animation:deal .9s var(--ease) both}
+  .card.c2{animation-delay:.08s}.card.c1{animation-delay:.16s}
+  @keyframes deal{from{transform:translateY(40px) rotate(0);opacity:0}}
+}
+
+/* metrikler */
+.metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:26px}
+.m{border-radius:var(--r-bento);background:var(--surface-1);border:1px solid var(--sage-b);padding:16px;transition:background .2s,border-color .2s}
+.m:hover{background:#fff;border-color:var(--sage)}
+.m h3{font-size:11px;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:var(--subtle);display:flex;align-items:center;gap:7px}
+.m h3 svg{width:15px;height:15px;color:var(--red)}
+.m .v{font-size:28px;font-weight:900;letter-spacing:-.02em;margin-top:8px;line-height:1}
+.m .v small{font-size:14px;font-weight:800;color:var(--muted);margin-left:4px;letter-spacing:0}
+.m .s{font-size:12px;font-weight:700;color:var(--muted);margin-top:8px}
+.week{display:flex;gap:5px;margin-top:10px}
+.week span{flex:1;text-align:center;font-size:11px;font-weight:800;color:var(--subtle)}
+.week span::before{content:"";display:block;height:6px;border-radius:99px;background:var(--sand);margin-bottom:4px}
+.week span.t{color:var(--red)}.week span.t::before{background:#fff;outline:2px solid var(--red);outline-offset:-2px}
+
+/* hızlı erişim */
+.quick{display:grid;grid-template-columns:repeat(8,1fr);gap:12px;margin:22px 0 46px}
+.q{display:flex;flex-direction:column;align-items:center;gap:9px;padding:16px 6px 14px;border-radius:var(--r-bento);background:rgba(255,255,255,.6);border:1px solid var(--sage-b);font-size:13px;font-weight:800;transition:transform .25s var(--ease),background .25s,box-shadow .25s}
+.q span.c{width:42px;height:42px;border-radius:50%;background:var(--sage-bg);display:grid;place-items:center;transition:background .25s,color .25s}
+.q:hover{transform:translateY(-3px);background:#fff;box-shadow:var(--sh-md)}
+.q:hover span.c{background:var(--red);color:#fff}
+
+/* rotalar */
+.sec-h{display:flex;align-items:baseline;justify-content:space-between;margin-bottom:16px}
+.sec-h h2{font-size:28px;font-weight:900;letter-spacing:-.02em}
+.sec-h p{font-size:13px;font-weight:700;color:var(--muted)}
+.routes{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.rc{position:relative;background:#fff;border-radius:32px;padding:24px;border:2px solid transparent;box-shadow:var(--sh-md);display:flex;flex-direction:column;gap:12px;transition:transform .3s var(--ease),box-shadow .3s}
+.rc:hover{transform:translateY(-4px);box-shadow:var(--sh-lg)}
+.rc.on{border-color:var(--red)}
+.rc .top{display:flex;justify-content:space-between;align-items:flex-start}
+.chip{font-size:11px;font-weight:900;letter-spacing:.06em;text-transform:uppercase;padding:5px 10px;border-radius:8px}
+.rc .ico{width:44px;height:44px;border-radius:14px;background:var(--surface-1);border:1px solid var(--sage-b);display:grid;place-items:center}
+.rc h3{font-size:20px;font-weight:900;letter-spacing:-.01em;line-height:1.2}
+.rc .big{font-size:44px;font-weight:900;letter-spacing:-.03em;line-height:1;margin-top:auto}
+.rc .big small{font-size:13px;font-weight:800;color:var(--muted);letter-spacing:0;margin-left:6px}
+.active-tag{position:absolute;top:-11px;left:24px;background:var(--red);color:#fff;font-size:11px;font-weight:900;padding:4px 10px 4px 7px;border-radius:999px;display:flex;align-items:center;gap:4px;box-shadow:0 6px 14px -6px var(--red-sh)}
+.active-tag svg{width:13px;height:13px;stroke-width:3}
+
+/* mentor */
+.mentor{position:fixed;right:22px;bottom:22px;width:70px;height:70px;border-radius:50%;background:#fff;border:3px solid var(--ink);box-shadow:var(--sh-lg);overflow:hidden}
+.mentor img{width:100%;height:100%;object-fit:cover}
+.mentor-badge{position:fixed;right:20px;bottom:76px;width:20px;height:20px;border-radius:50%;background:var(--red);color:#fff;font-size:11px;font-weight:900;display:grid;place-items:center;border:2px solid var(--paper)}
+
+/* alt bar (mobil) */
+.bottom{display:none}
+
+@media (max-width:860px){
+  .wrap{padding:18px 14px 120px}
+  header{flex-direction:column;align-items:stretch;gap:14px}
+  h1{font-size:28px}
+  .ghost .lbl{display:none}.ghost{width:42px;padding:0;justify-content:center}
+  .hdr-r .route{margin-right:auto}
+  nav.tabs{display:none}
+  .hero{padding:22px 18px 20px;border-radius:32px}
+  .hero-grid{grid-template-columns:1fr;gap:4px}
+  .hero h2{font-size:30px;margin-top:10px}
+  .hero p.lead{font-size:14px}
+  .deck{height:200px;order:-1;margin:0 -4px}
+  .card{inset:8px 34px;padding:16px}
+  .word{font-size:28px}.tr{font-size:15px;margin-top:8px;padding-top:8px}
+  .say{width:38px;height:38px;right:14px;bottom:14px}
+  .day{margin:14px 0 14px}
+  .cta{height:56px;font-size:15px}
+  .metrics{grid-template-columns:1fr 1fr;gap:10px;margin-top:18px}
+  .m{padding:13px}.m .v{font-size:24px}
+  .quick{display:flex;overflow-x:auto;margin:18px -14px 34px;padding:2px 14px 6px;scroll-snap-type:x mandatory;scroll-padding-inline:14px}
+  .q{flex:0 0 84px;scroll-snap-align:start}
+  .routes{grid-template-columns:1fr}
+  .sec-h h2{font-size:23px}
+  .mentor{width:58px;height:58px;bottom:92px;right:14px}.mentor-badge{bottom:136px;right:12px}
+  .bottom{display:flex;position:fixed;left:10px;right:10px;bottom:10px;height:64px;background:var(--ink);border-radius:999px;align-items:center;justify-content:space-around;box-shadow:0 20px 40px -8px rgba(23,30,25,.35);z-index:5}
+  .bottom button{width:48px;height:48px;display:grid;place-items:center;color:var(--sage);position:relative}
+  .bottom button.on{color:#fff}.bottom button.on::after{content:"";position:absolute;bottom:5px;width:4px;height:4px;border-radius:50%;background:#fff}
+  .fab{width:60px!important;height:60px!important;border-radius:50%;background:var(--red);color:#fff!important;border:4px solid var(--paper);margin-top:-34px;box-shadow:var(--sh-lg),0 10px 25px -4px var(--red-sh)}
+}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="home" viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></symbol>
+  <symbol id="cal" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></symbol>
+  <symbol id="cards" viewBox="0 0 24 24"><path d="m12 2 10 5-10 5L2 7z"/><path d="m2 17 10 5 10-5M2 12l10 5 10-5"/></symbol>
+  <symbol id="zap" viewBox="0 0 24 24"><path d="M13 2 3 14h9l-1 8 10-12h-9z"/></symbol>
+  <symbol id="rep" viewBox="0 0 24 24"><path d="m17 2 4 4-4 4"/><path d="M3 11v-1a4 4 0 0 1 4-4h14M7 22l-4-4 4-4"/><path d="M21 13v1a4 4 0 0 1-4 4H3"/></symbol>
+  <symbol id="shield" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M12 8v4M12 16h.01"/></symbol>
+  <symbol id="search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></symbol>
+  <symbol id="mic" viewBox="0 0 24 24"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M19 10v1a7 7 0 0 1-14 0v-1M12 19v3"/></symbol>
+  <symbol id="print" viewBox="0 0 24 24"><path d="M6 9V2h12v7M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></symbol>
+  <symbol id="mail" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></symbol>
+  <symbol id="cap" viewBox="0 0 24 24"><path d="M22 10 12 5 2 10l10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></symbol>
+  <symbol id="chev" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+  <symbol id="arrow" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></symbol>
+  <symbol id="vol" viewBox="0 0 24 24"><path d="M11 5 6 9H2v6h4l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"/></symbol>
+  <symbol id="flame" viewBox="0 0 24 24"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.4-.5-2-1-3-1-2.1-.2-4 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.2.4-2.3 1-3.3.3 1.6 1.4 2.8 2.5 2.8z"/></symbol>
+  <symbol id="brain" viewBox="0 0 24 24"><path d="M12 5a3 3 0 1 0-5.997.125 4 4 0 0 0-2.526 5.77 4 4 0 0 0 .556 6.588A4 4 0 1 0 12 18Z"/><path d="M12 5a3 3 0 1 1 5.997.125 4 4 0 0 1 2.526 5.77 4 4 0 0 1-.556 6.588A4 4 0 1 1 12 18Z"/><path d="M12 5v13"/></symbol>
+  <symbol id="target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></symbol>
+  <symbol id="book" viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V2H6.5A2.5 2.5 0 0 0 4 4.5z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></symbol>
+  <symbol id="bars" viewBox="0 0 24 24"><path d="M3 3v18h18M8 17v-4M13 17V8M18 17v-7"/></symbol>
+  <symbol id="quiz" viewBox="0 0 24 24"><path d="m9 11 3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></symbol>
+  <symbol id="flash" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M7 10h10M7 14h6"/></symbol>
+  <symbol id="file" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h5"/></symbol>
+  <symbol id="check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+  <symbol id="play" viewBox="0 0 24 24"><path d="M7 4v16l13-8z" fill="currentColor"/></symbol>
+</svg>
+
+<div class="wrap">
+  <header>
+    <div>
+      <div class="date"><b></b>Cumartesi, 28 Kasım · MEB Müfredatı</div>
+      <h1>MEB Müfredatı</h1>
+    </div>
+    <div class="hdr-r">
+      <button class="route" aria-label="Aktif rotayı değiştir"><span class="ic"><svg class="i"><use href="#cap"/></svg></span><span><small>Aktif rota</small><span>5. Sınıf MEB</span></span><svg class="i" style="width:14px"><use href="#chev"/></svg></button>
+      <button class="ghost" style="color:var(--red)"><svg class="i"><use href="#print"/></svg><span class="lbl">PDF Föyü</span></button>
+      <button class="ghost" style="color:var(--blue)"><svg class="i"><use href="#mail"/></svg><span class="lbl">Bize Ulaşın</span></button>
+      <div class="avatar" aria-label="Profil">L</div>
+    </div>
+  </header>
+
+  <nav class="tabs" aria-label="Ana bölümler">
+    <span class="pill" aria-hidden="true"></span>
+    <button class="tab" aria-current="page"><svg class="i"><use href="#home"/></svg>Kontrol Merkezi</button>
+    <button class="tab"><svg class="i"><use href="#cal"/></svg>Günün Çalışması</button>
+    <button class="tab"><svg class="i"><use href="#flash"/></svg>Flashcard</button>
+    <button class="tab"><svg class="i"><use href="#quiz"/></svg>Quiz &amp; Test</button>
+    <button class="tab"><svg class="i"><use href="#book"/></svg>Kelime Havuzu</button>
+    <button class="tab"><svg class="i"><use href="#bars"/></svg>İstatistik</button>
+    <button class="tab"><svg class="i"><use href="#file"/></svg>PDF &amp; Yazdır</button>
+  </nav>
+
+  <section class="hero">
+    <svg class="blob" viewBox="0 0 200 200" aria-hidden="true"><path fill="#b7c6c2" fill-opacity=".35" d="M44.7,-58.5C57.4,-49.9,66.9,-36.1,71.2,-20.6C75.5,-5.1,74.6,12.1,67.5,26.2C60.4,40.3,47.1,51.4,32.2,59.5C17.3,67.6,0.8,72.8,-16.9,71.5C-34.6,70.2,-53.5,62.4,-63.8,48.4C-74.1,34.4,-75.8,14.2,-72.1,-4.1C-68.4,-22.4,-59.3,-38.8,-46.2,-47.6C-33.1,-56.4,-16.6,-57.6,-0.3,-57.2C15.9,-56.8,32,-67.1,44.7,-58.5Z" transform="translate(100 100)"/></svg>
+    <div class="hero-grid">
+      <div>
+        <span class="unit"><svg class="i" style="width:14px;height:14px"><use href="#target"/></svg>Ünite 1 · Hello! · 1. gün</span>
+        <h2>MEB 5. Sınıf</h2>
+        <p class="lead">Bugünün 10 kelimesi hazır. Önce kartlarla tanış, sonra kısa bir quiz ile pekiştir.</p>
+        <div class="day">
+          <div class="day-top"><span>Günün ilerlemesi</span><span class="num">0 / 10</span></div>
+          <div class="segs" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        </div>
+        <button class="cta">GÜNÜN 10'LUSUNU BAŞLAT <span class="arr"><svg class="i"><use href="#arrow"/></svg></span></button>
+        <p class="cta-note">Yaklaşık 6 dakika sürer</p>
+      </div>
+      <div class="deck" aria-label="Bugünün destesi">
+        <div class="card c3"></div>
+        <div class="card c2"></div>
+        <div class="card c1">
+          <div class="meta"><span>Bugünün destesi</span><span class="n num">1 / 10</span></div>
+          <div class="word">classmate</div>
+          <div class="ipa">/ˈklɑːs.meɪt/ · noun</div>
+          <div class="tr">sınıf arkadaşı</div>
+          <button class="say" aria-label="Telaffuzu dinle"><svg class="i"><use href="#vol"/></svg></button>
+        </div>
+      </div>
+    </div>
+
+    <div class="metrics">
+      <div class="m"><h3><svg class="i"><use href="#flame"/></svg>Günlük seri</h3><div class="v num">0<small>gün</small></div>
+        <div class="week"><span>P</span><span>S</span><span>Ç</span><span>P</span><span>C</span><span class="t">C</span><span>P</span></div></div>
+      <div class="m"><h3><svg class="i"><use href="#brain"/></svg>Hafıza kalıcılığı</h3><div class="v num">%0</div><div class="s">0 kelime usta seviyede</div></div>
+      <div class="m"><h3><svg class="i"><use href="#rep"/></svg>Aralıklı tekrar</h3><div class="v num">0<small>bekleyen</small></div><div class="s">İlk tekrar yarın açılır</div></div>
+      <div class="m"><h3><svg class="i"><use href="#shield"/></svg>Hata defteri</h3><div class="v num">0<small>zayıf nokta</small></div><div class="s">Henüz hata yok, temiz sayfa</div></div>
+    </div>
+  </section>
+
+  <div class="quick">
+    <button class="q"><span class="c"><svg class="i"><use href="#cal"/></svg></span>Günlük</button>
+    <button class="q"><span class="c"><svg class="i"><use href="#cards"/></svg></span>Kartlar</button>
+    <button class="q"><span class="c"><svg class="i"><use href="#zap"/></svg></span>Quiz</button>
+    <button class="q"><span class="c"><svg class="i"><use href="#rep"/></svg></span>Tekrar</button>
+    <button class="q"><span class="c"><svg class="i"><use href="#shield"/></svg></span>Hatalar</button>
+    <button class="q"><span class="c"><svg class="i"><use href="#search"/></svg></span>Sözlük</button>
+    <button class="q"><span class="c"><svg class="i"><use href="#mic"/></svg></span>Telaffuz</button>
+    <button class="q"><span class="c"><svg class="i"><use href="#print"/></svg></span>PDF</button>
+  </div>
+
+  <div class="sec-h"><h2>Aktif Rotanı Seç</h2><p class="num">3 rota · 9.234 kelime</p></div>
+  <div class="routes">
+    <article class="rc on">
+      <span class="active-tag"><svg class="i"><use href="#check"/></svg>Aktif</span>
+      <div class="top"><span class="chip" style="background:rgba(4,120,87,.09);color:var(--green)">1–12. sınıflar · K-12</span><span class="ico"><svg class="i"><use href="#cap"/></svg></span></div>
+      <h3>MEB Türkiye Yüzyılı Maarif Modeli</h3>
+      <div class="big num">815<small>kelime · 82 gün</small></div>
+    </article>
+    <article class="rc">
+      <div class="top"><span class="chip" style="background:var(--red-10);color:var(--red)">ÖSYM B2–C1 · Akademik</span><span class="ico"><svg class="i"><use href="#target"/></svg></span></div>
+      <h3>YDS, YÖKDİL, YDT &amp; TIPDİL</h3>
+      <div class="big num">7.387<small>kelime ve kalıp</small></div>
+    </article>
+    <article class="rc">
+      <div class="top"><span class="chip" style="background:rgba(7,89,133,.08);color:var(--blue)">CEFR A1–C1 · Kütüphane</span><span class="ico"><svg class="i"><use href="#book"/></svg></span></div>
+      <h3>Kelime Kütüphanesi (A1–C1)</h3>
+      <div class="big num">4.886<small>Oxford 5000</small></div>
+    </article>
+  </div>
+</div>
+
+<div class="mentor"><img src="../../assets/mentor-rest.png" alt="Mentor"></div>
+<span class="mentor-badge">1</span>
+
+<nav class="bottom" aria-label="Alt menü">
+  <button class="on" aria-label="Ana sayfa"><svg class="i" style="width:22px;height:22px"><use href="#home"/></svg></button>
+  <button aria-label="Günlük"><svg class="i" style="width:22px;height:22px"><use href="#cal"/></svg></button>
+  <button class="fab" aria-label="Günün 10'lusunu başlat"><svg class="i" style="width:22px;height:22px"><use href="#play"/></svg></button>
+  <button aria-label="Flashcard"><svg class="i" style="width:22px;height:22px"><use href="#flash"/></svg></button>
+  <button aria-label="Quiz"><svg class="i" style="width:22px;height:22px"><use href="#quiz"/></svg></button>
+</nav>
+
+<script>
+// sekme göstergesi aktif sekmenin altına kayar
+const pill=document.querySelector('.pill');
+function move(t){pill.style.width=t.offsetWidth+'px';pill.style.transform=`translateX(${t.offsetLeft-6}px)`}
+document.querySelectorAll('.tab').forEach(t=>t.addEventListener('click',()=>{
+  document.querySelector('.tab[aria-current]')?.removeAttribute('aria-current');t.setAttribute('aria-current','page');move(t)}));
+addEventListener('load',()=>move(document.querySelector('.tab[aria-current]')));
+addEventListener('resize',()=>move(document.querySelector('.tab[aria-current]')));
+</script>
+</body>
+</html>
