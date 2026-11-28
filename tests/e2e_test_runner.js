@@ -708,6 +708,25 @@ registerTest(1, 'Daily Advance', 'test_maarif_daily_view_refreshes_stale_day_on_
   assert(env.document.getElementById('view-daily').innerHTML.includes(`GÜN ${today}`), 'Banner bugünün gün numarasını göstermeli');
 });
 
+registerTest(1, 'Daily Advance', 'test_maarif_flashcard_daily_source_follows_current_day_not_stale_week', () => {
+  // renderFlashcardView'in 'daily' kaynağı da (renderDailyView gibi) getActiveGradePool +
+  // STATE.currentDay dilimini kullanmalı — eski haftalık sched.targetWords listesini DEĞİL,
+  // aksi halde gün değiştirilse bile flashcard kartları değişmez (o haftanın ~50 kelimesi
+  // sabit kalır) ve kart sayısı günlük hedef olan 10 yerine haftanın tüm kelime sayısı olur.
+  const env = createFreshAppEnvironment();
+  env.APP.switchGrade(5);
+  env.APP.getState().currentDay = 1;
+  env.APP.switchView('flashcard');
+  const day1Pool = env.APP.getState().filteredFlashcards.map(w => w.en);
+  assertEqual(day1Pool.length, 10, 'Günlük flashcard havuzu 10 kelime olmalı (haftanın tüm kelimeleri değil)');
+
+  env.APP.getState().currentDay = 99;
+  env.APP.switchView('flashcard');
+  const day99Pool = env.APP.getState().filteredFlashcards.map(w => w.en);
+  assertEqual(day99Pool.length, 10, 'Gün 99 flashcard havuzu da 10 kelime olmalı');
+  assert(JSON.stringify(day1Pool) !== JSON.stringify(day99Pool), 'Gün değişince flashcard kartları da değişmeli');
+});
+
 registerTest(1, 'Navigation & Canopy', 'test_nav_flashcard_view_activation', () => {
   const env = createFreshAppEnvironment();
   env.APP.switchView('flashcard');
