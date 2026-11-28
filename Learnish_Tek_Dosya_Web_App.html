@@ -14317,26 +14317,13 @@ if (typeof module !== 'undefined' && module.exports) {
         const isOxford = STATE.activeModule === 'oxford';
         const isAll = STATE.activeModule === 'all';
         if (!isYDS && !isOxford && !isAll) {
-          // Maarif mode: synchronize with 36-week curriculum schedule
-          const gNum = STATE.selectedGrade || 5;
-          let sched = null;
-          if (typeof window !== 'undefined' && window.CURRICULUM_CLASSIFIER) {
-            sched = STATE.activeCurriculumWeek 
-              ? window.CURRICULUM_CLASSIFIER.getWeekByNumber(gNum, STATE.activeCurriculumWeek)
-              : window.CURRICULUM_CLASSIFIER.getSchedule(gNum);
-          }
-          if (!sched && typeof window !== 'undefined' && window.CURRICULUM_DATA && window.CURRICULUM_DATA[gNum]?.calendar) {
-            sched = window.CURRICULUM_DATA[gNum].calendar[0];
-          }
-          const targetWordsList = (sched && sched.targetWords) ? sched.targetWords : [];
-          if (targetWordsList.length > 0) {
-            pool = targetWordsList.map((wStr, idx) => resolveCurriculumWord(wStr, gNum, idx)).filter(Boolean);
-          } else {
-            const targetPool = getActiveGradePool();
-            const bSize = 10;
-            const start = (STATE.currentDay - 1) * bSize;
-            pool = targetPool.slice(start, start + bSize);
-          }
+          // Maarif mode: aynı günlük havuz/gün dilimi mantığı (renderDailyView ile tutarlı) —
+          // haftalık sched.targetWords KULLANILMAZ, aksi halde gün değiştirilse de kartlar
+          // değişmez ve günlük 10 kelime hedefi yerine o haftanın tüm kelimeleri gösterilir.
+          const targetPool = getActiveGradePool();
+          const bSize = 10;
+          const start = (STATE.currentDay - 1) * bSize;
+          pool = targetPool.slice(start, start + bSize);
         } else {
           const targetPool = isYDS 
             ? WORDS_DATA.filter(isYDSWord) 
