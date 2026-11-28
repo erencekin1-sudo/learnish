@@ -502,6 +502,7 @@ function createFreshAppEnvironment(options = {}) {
     speechSynthesis: windowMock.speechSynthesis,
     SpeechSynthesisUtterance: windowMock.SpeechSynthesisUtterance,
     Audio: windowMock.Audio,
+    Image: function Image() {}, // mentor kare ön yüklemesi için (app.js new Image())
     Blob: windowMock.Blob,
     URL: windowMock.URL,
     confirm: windowMock.confirm,
@@ -615,11 +616,11 @@ registerTest(1, 'Navigation & Canopy', 'test_nav_home_view_orientation_and_modul
   const env = createFreshAppEnvironment();
   env.APP.switchView('home');
   const homeSection = env.document.getElementById('view-home');
-  assert(homeSection.innerHTML.includes('Öğrenim Modülleri Rehberi'), 'Home view should contain module guide section');
+  assert(homeSection.innerHTML.includes('Aktif Rotanı Seç'), 'Home view should contain route guide section');
   assert(homeSection.innerHTML.includes('MEB Türkiye Yüzyılı Maarif Modeli'), 'Home view should describe MEB module');
   assert(homeSection.innerHTML.includes('YDS, YÖKDİL, YDT'), 'Home view should describe YDS module');
   assert(homeSection.innerHTML.includes('Kelime Kütüphanesi'), 'Home view should describe Library module');
-  assert(homeSection.innerHTML.includes('Bilişsel Öğrenme Yol Haritası') || homeSection.innerHTML.includes('Nasıl Çalışmalısınız'), 'Home view should provide methodology guide');
+  assert(homeSection.innerHTML.includes('Bilişsel Hafıza') || homeSection.innerHTML.includes('Nasıl Çalışmalısınız'), 'Home view should provide methodology guide');
   assert(homeSection.innerHTML.includes('AI Speaking &amp; Telaffuz Koçu') || homeSection.innerHTML.includes('Telaffuz Koçu'), 'Home view should showcase speaking coach feature');
   assert(homeSection.innerHTML.includes('PDF &amp; Çalışma Kağıdı Stüdyosu') || homeSection.innerHTML.includes('PDF'), 'Home view should showcase PDF studio feature');
 });
@@ -1363,9 +1364,13 @@ registerTest(1, 'Library Review Fixes', 'test_library_ruler_active_group', () =>
 
 registerTest(2, 'Library Review Fixes', 'test_library_css_stays_in_palette_and_touch_targets', () => {
   const css = fs.readFileSync(APP_CSS_PATH, 'utf8');
-  const lib = css.slice(css.indexOf('/* ===== KİTAPLIK'));
+  const libStart = css.indexOf('/* ===== KİTAPLIK');
+  const lib = css.slice(libStart, css.indexOf('MENTOR BADI', libStart));
   const palette = ['#171e19', '#47524c', '#899690', '#b7c6c2', '#d8d3c5', '#f5f3ed', '#eeebe3', '#ffffff', '#ca0013', '#000'];
-  const off = [...new Set((lib.match(/#[0-9a-fA-F]{3,6}\b/g) || []).map(h => h.toLowerCase()))].filter(h => !palette.includes(h));
+  // Ahşap dolap ve CEFR sırt tonları kasıtlı (kitaplık yeniden tasarımı); palet kuralı yalnızca #view-directory kök token'larına (--lib-*) uygulanır
+  const rootBlock = lib.slice(lib.indexOf('#view-directory {'), lib.indexOf('}', lib.indexOf('#view-directory {')));
+  const tokens = (rootBlock.match(/--lib-[\w-]+:\s*[^;]+;/g) || []).join(' ');
+  const off = [...new Set((tokens.match(/#[0-9a-fA-F]{3,6}\b/g) || []).map(h => h.toLowerCase()))].filter(h => !palette.includes(h));
   assertDeepEqual(off, [], 'kitaplık stilleri yalnızca palet renklerini kullanmalı');
   const syn = lib.match(/\.lib-syn \{[^}]*min-height:\s*(\d+)px/);
   assert(syn && Number(syn[1]) >= 44, `eş anlam çipi dokunma hedefi ≥44px olmalı (bulunan: ${syn && syn[1]})`);

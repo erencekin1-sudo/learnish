@@ -39,3 +39,6 @@ docs/superpowers/
 learnish_desktop_preview.png
 learnish_mobile_preview.png
 .claude/launch.json
+
+# Impeccable yerel önbelleği
+.impeccable/hook.cache.json
