@@ -4968,259 +4968,24 @@
 
     const module = STATE.activeModule;
 
-    // A. MEB K-12 MÜFREDAT VE GÜNLÜK TAKİP (1. Sınıftan 12. Sınıfa Kadar)
+    // Not: Eskiden burada MEB müfredatı için haftalık (hafta/tema bazlı) ayrı bir görünüm vardı.
+    // Artık tüm modüller (maarif dahil) aşağıdaki GÜNLÜK (Gün N / toplam gün) akışını kullanıyor;
+    // böylece MEB öğrencisi de her okul günü 10 yeni kelime görür, hafta sonunda değil.
     if (module === 'maarif') {
-      const gNum = STATE.selectedGrade || 5;
-      const gData = (typeof window !== 'undefined' && window.CURRICULUM_DATA && window.CURRICULUM_DATA[gNum]) || null;
-      let sched = null;
-      if (typeof window !== 'undefined' && window.CURRICULUM_CLASSIFIER) {
-        sched = STATE.activeCurriculumWeek 
-          ? window.CURRICULUM_CLASSIFIER.getWeekByNumber(gNum, STATE.activeCurriculumWeek)
-          : window.CURRICULUM_CLASSIFIER.getSchedule(gNum);
+      // Bugünün okul gününü her render'da tazele: tarayıcı açık kalsa da gün değişince otomatik ilerler.
+      const todayInfo = getMEBCalendarInfo();
+      const savedDate = localStorage.getItem('mk_current_day_date');
+      if (savedDate !== mkLocalDateKey()) {
+        STATE.currentDay = todayInfo.day;
       }
-      if (!sched && gData && gData.calendar) {
-        sched = gData.calendar[0];
-      }
-
-      const targetWordsList = (sched && sched.targetWords) ? sched.targetWords : [];
-      const isViewingToday = !STATE.activeCurriculumWeek;
-
-      // Haftalık Hedef Kelime Kartları
-      let cardsHtml = '';
-      let weekLearnedCount = 0;
-
-      targetWordsList.forEach((wStr, idx) => {
-        const item = resolveCurriculumWord(wStr, gNum, idx);
-        if (!item) return;
-        const wId = item.id;
-        const wEn = item.en;
-        const wTr = item.tr;
-        const wPhonetic = item.phonetic || '';
-        const wCefr = item.cefr || (gData ? gData.cefr : 'A1');
-        const wDesc = item.desc || 'hedef kelime';
-        const wExample = item.example || `In our English class, we learn the word "${wEn}".`;
-
-        const isLearned = STATE.userData.learned.has(wId);
-        const isStarred = STATE.userData.starred.has(wId);
-        if (isLearned) weekLearnedCount++;
-
-        cardsHtml += `
-          <article class="secondary-feed-card word-card-item ${isLearned ? 'is-learned' : ''}" data-id="${wId}">
-            <div class="feed-audio-cluster" style="display: flex; flex-direction: column; gap: 6px; align-items: center; justify-content: center;">
-              <button type="button" class="feed-icon-box speak-btn" data-word="${escapeHtml(wEn)}" title="Sesli Telaffuz (${STATE.settings.accent})" aria-label="Dinle: ${escapeHtml(wEn)}">
-                ${renderIcon('speaker', 15)}
-              </button>
-              <button type="button" class="feed-icon-box coach-mic-btn" onclick="event.stopPropagation(); window.APP.openSpeechCoach('${escapeHtml(wEn)}')" title="Speaking Koçu ile Telaffuz Et" aria-label="Telaffuz Koçu: ${escapeHtml(wEn)}" style="background: rgba(202, 0, 19, 0.08); color: var(--dp-color-accent-ink); border-color: rgba(202, 0, 19, 0.2);">
-                ${renderIcon('mic', 15)}
-              </button>
-            </div>
-
-            <div class="feed-content-wrap">
-              <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
-                <h4 class="feed-card-title">${escapeHtml(wEn)}</h4>
-                ${wPhonetic ? `<span class="feed-card-meta">${escapeHtml(wPhonetic)}</span>` : ''}
-                ${getCefrBadgeHtml(wCefr)}
-                <button type="button" class="word-context-btn" onclick="event.stopPropagation(); window.APP.openClassifierForWord('${escapeHtml(wEn)}')" title="Bu kelimeyi müfredata bağla">${renderIcon('sparkles', 12)} Bağlamı İncele</button>
-              </div>
-              <div class="feed-card-tr">${escapeHtml(wTr)}</div>
-              <div class="feed-card-meta">${escapeHtml(wDesc)}</div>
-              ${wExample ? `<div class="feed-card-example">“${highlightWordInText(wExample.replace(/^["“”]|["“”]$/g, ''), wEn)}”</div>` : ''}
-            </div>
-
-            <div style="display: flex; flex-direction: column; gap: 8px; align-items: center;">
-              <button type="button" class="feed-trailing-btn ${isLearned ? 'checked' : ''}" onclick="window.APP.toggleLearned(${wId})" title="${isLearned ? 'Öğrenildi' : 'Öğrenildi Olarak İşaretle'}" aria-label="Öğrenildi"></button>
-              <button type="button" class="feed-trailing-btn ${isStarred ? 'active' : ''}" onclick="window.APP.toggleStarred(${wId})" title="${isStarred ? 'Favorilerden Çıkar' : 'Favorilere Ekle'}" aria-label="Favori" aria-pressed="${isStarred ? 'true' : 'false'}" style="font-size: 14px;">
-                ${renderIcon(isStarred ? 'starFilled' : 'starOutline', 16)}
-              </button>
-            </div>
-          </article>
-        `;
-      });
-
-      // Bağlama Motoru ile Zenginleştirilen Kelimeler (Contextually Enriched Words)
-      let enrichedDeckHtml = '';
-      if (window.CURRICULUM_CLASSIFIER && sched) {
-        const targetWordsLower = targetWordsList.map(w => w.toLowerCase());
-        const enrichedList = [];
-        for (const w of WORDS_DATA) {
-          if (targetWordsLower.includes(w.en.toLowerCase())) continue;
-          const cls = window.CURRICULUM_CLASSIFIER.classify(w, gNum);
-          if (cls.unitNum === sched.unitNum && cls.confidence >= 0.4) {
-            enrichedList.push({ word: w, confidence: cls.confidence });
-            if (enrichedList.length >= 8) break;
-          }
-        }
-
-        if (enrichedList.length > 0) {
-          enrichedDeckHtml = `
-            <div class="curriculum-enriched-deck">
-              <div class="ced-header">
-                <span class="ced-title">
-                  ${renderIcon('sparkles', 14)} BAĞLAMA MOTORU İLE İLİŞKİLENDİRİLEN EK KELİMELER
-                </span>
-                <span class="ced-badge">THE OXFORD 5000 &bull; ÜNİTEYE BAĞLI</span>
-              </div>
-              <p style="font-size: 12px; color: var(--dp-color-ink-muted); margin: 0 0 10px 0;">
-                Bu kelimeler yıllık plan listesi dışından, semantik bağlam motoru tarafından <strong>${sched.unitTitle}</strong> ünitesine bağlanmıştır:
-              </p>
-              <div class="ced-grid">
-                ${enrichedList.map(item => `
-                  <button type="button" class="ced-word-chip" onclick="window.APP.openClassifierForWord('${escapeHtml(item.word.en)}')">
-                    <span class="ced-word-body">
-                      <span class="ced-word-en">${escapeHtml(item.word.en)}</span>
-                      <span class="ced-word-tr">${escapeHtml(item.word.tr ? item.word.tr.slice(0, 24) + '...' : '')}</span>
-                    </span>
-                    <span style="font-family: var(--dp-typography-mono); font-size: 10px; font-weight: 800; color: var(--dp-ink-sky);">%${Math.round(item.confidence * 100)}</span>
-                  </button>
-                `).join('')}
-              </div>
-            </div>
-          `;
-        }
-      }
-
-      const weekPercent = Math.round((weekLearnedCount / (targetWordsList.length || 1)) * 100);
-
-      container.innerHTML = `
-        <div class="curriculum-tracker-deck">
-          
-          <!-- Tracker Header -->
-          <div class="curriculum-tracker-header">
-            <div class="cth-badge-row">
-              <span class="cth-grade-badge">${sched ? sched.badge : `${gNum}. SINIF`}</span>
-              <span class="cth-stage-badge">${sched ? sched.stageTr : 'MEB'}</span>
-              <span class="cth-week-badge">HAFTA ${sched ? sched.weekNum : 1} &bull; ${sched ? sched.dates : ''}</span>
-              <button type="button" class="cth-switch-grade-btn" onclick="window.APP.openGradeModal()">SINIF DEĞİŞTİR ▾</button>
-            </div>
-
-            <div class="cth-unit-card">
-              <div class="cth-unit-left">
-                <span class="cth-unit-code">${sched ? sched.unitCode : 'UNIT'}</span>
-                <h2 class="cth-unit-title">${sched ? sched.unitTitle : 'MÜFREDAT DERSİ'}</h2>
-                <span class="cth-unit-title-tr">${sched ? sched.unitTitleTr : ''}</span>
-              </div>
-
-              <div class="cth-week-nav">
-                <button type="button" class="cth-nav-btn" onclick="window.APP.changeScheduleWeek(${(sched ? sched.weekNum : 1) - 1})" ${(sched && sched.weekNum <= 1) ? 'disabled' : ''}>◀ Önceki</button>
-                <span class="cth-nav-label">${sched ? sched.weekNum : 1} / 36</span>
-                <button type="button" class="cth-nav-btn" onclick="window.APP.changeScheduleWeek(${(sched ? sched.weekNum : 1) + 1})" ${(sched && sched.weekNum >= 36) ? 'disabled' : ''}>Sonraki ▶</button>
-              </div>
-            </div>
-
-            ${!isViewingToday ? `
-              <div style="margin-top: 10px; display: flex; align-items: center; justify-content: space-between; background: rgba(217, 119, 6, 0.1); border: 1px solid rgba(217, 119, 6, 0.25); border-radius: 8px; padding: 6px 12px; font-size: 11.5px;">
-                <span style="display:inline-flex; align-items:center; gap:6px;">${renderIcon('pin', 13)} Özel hafta inceleniyor (Hafta ${sched.weekNum})</span>
-                <button type="button" style="background:transparent; border:none; color:var(--dp-color-amber); font-weight:800; cursor:pointer;" onclick="window.APP.goToTodayCurriculumWeek()">Bugünün Haftasına Dön</button>
-              </div>
-            ` : ''}
-          </div>
-
-          <!-- Outcomes Card -->
-          <div class="curriculum-outcomes-card">
-            <div class="coc-item coc-focus-row">
-              <strong class="coc-label">Haftanın Odağı:</strong>
-              <span class="coc-focus-text">${sched ? escapeHtml(sched.focus) : 'Müfredat konuları'}</span>
-            </div>
-            ${sched && sched.outcomesList && sched.outcomesList.length > 0 ? `
-              <div class="coc-item coc-outcomes-block">
-                <div class="coc-outcomes-header">
-                  <strong class="coc-label">Kazanımlar &amp; İletişimsel İşlevler:</strong>
-                  <span class="coc-count-pill">${sched.outcomesList.length} Kazanım</span>
-                </div>
-                <div class="coc-outcomes-preview">
-                  ${sched.outcomesList.slice(0, 2).map(o => `
-                    <div class="coc-outcome-row">
-                      <span class="coc-code-badge">${escapeHtml(o.code)}</span>
-                      <span class="coc-skill-badge skill-${escapeHtml(o.skill.toLowerCase())}">${escapeHtml(o.skill)}</span>
-                      <span class="coc-outcome-text">${escapeHtml(o.text)}</span>
-                    </div>
-                  `).join('')}
-                </div>
-                ${sched.outcomesList.length > 2 ? `
-                  <div id="cocAllOutcomesDrawer" class="coc-outcomes-drawer" style="display: none;">
-                    ${sched.outcomesList.slice(2).map(o => `
-                      <div class="coc-outcome-row">
-                        <span class="coc-code-badge">${escapeHtml(o.code)}</span>
-                        <span class="coc-skill-badge skill-${escapeHtml(o.skill.toLowerCase())}">${escapeHtml(o.skill)}</span>
-                        <span class="coc-outcome-text">${escapeHtml(o.text)}</span>
-                      </div>
-                    `).join('')}
-                  </div>
-                  <button type="button" class="coc-toggle-btn" onclick="window.APP.toggleCurriculumOutcomes(this)" data-total="${sched.outcomesList.length}" data-remaining="${sched.outcomesList.length - 2}">
-                    <span>Tüm Kazanımları Gör (${sched.outcomesList.length} Kazanım)</span> ▾
-                  </button>
-                ` : ''}
-              </div>
-            ` : (sched && sched.outcomes ? `
-              <div class="coc-item">
-                <strong class="coc-label">Kazanımlar &amp; İletişimsel İşlevler:</strong>
-                <span>${escapeHtml(sched.outcomes)}</span>
-              </div>
-            ` : '')}
-            ${sched && sched.importantDays ? `
-              <div class="coc-item coc-celebration">
-                <strong class="coc-label">Önemli Gün &amp; Etkinlik:</strong>
-                <span>${escapeHtml(sched.importantDays)}</span>
-              </div>
-            ` : ''}
-          </div>
-
-          <!-- Progress Bar & Actions -->
-          <div class="daily-progress-bar-wrap" style="margin: 4px 0;">
-            <div class="daily-progress-fill" style="width: ${weekPercent}%;"></div>
-          </div>
-
-          <div style="display: flex; gap: 10px; margin: 4px 0 12px 0; flex-wrap: wrap;">
-            <button type="button" class="fc-action-btn" onclick="window.APP.startDailyFlashcards(false)">
-              ${renderIcon('layers', 15)} <span>Haftanın Kartlarıyla Çalış (${targetWordsList.length})</span>
-            </button>
-            <button type="button" class="fc-action-btn" onclick="window.APP.startDailyFlashcards(true)" title="Kelimeleri rastgele karıştırarak başlat">
-              ${renderIcon('repeat', 15)} <span>Karışık Kartlar</span>
-            </button>
-            <button type="button" class="fc-action-btn learned-btn" onclick="window.APP.startDailyQuiz()">
-              ${renderIcon('zap', 15)} <span>Haftalık Kazanım Testi &rarr;</span>
-            </button>
-            <button type="button" class="fc-action-btn pdf-btn" onclick="window.APP.openPdfStudio('daily')" title="Bu haftanın çalışma föyünü PDF olarak çıkart" style="background: rgba(202, 0, 19, 0.08); color: var(--dp-color-accent-ink); border-color: rgba(202, 0, 19, 0.25);">
-              ${renderIcon('fileText', 15)} <span>Haftalık Föyü İndir (PDF)</span>
-            </button>
-          </div>
-
-          <!-- Target Words List -->
-          <div class="section-header-row" style="margin-top: 14px;">
-            <span class="section-title">HAFTALIK HEDEF KELİMELER (${targetWordsList.length} KELİME)</span>
-            <span style="font-family:var(--dp-typography-mono); font-size:11px; font-weight:800; color:var(--dp-color-amber-ink);">%${weekPercent} TAMAMLANDI</span>
-          </div>
-
-          <div class="daily-feed-column">
-            ${cardsHtml || `
-              <div class="daily-feed-empty" style="padding:18px; border:1px dashed var(--dp-color-border, #ccc); border-radius:10px; font-size:0.9rem; color:var(--dp-color-ink-muted);">
-                ${sched && sched.weekType === 'orientation'
-                  ? 'Uyum haftası: yıllık planda bu hafta için hedef kelime yok. Tanışma, sınıf kuralları ve ders materyalleri tanıtılır.'
-                  : 'Yıllık planda bu hafta için hedef kelime bulunmuyor.'}
-              </div>`}
-          </div>
-
-          <!-- Enriched Words via Context Classifier -->
-          ${enrichedDeckHtml}
-
-        </div>
-      `;
-
-      container.querySelectorAll('.speak-btn').forEach(btn => {
-        btn.addEventListener('click', (e) => {
-          e.stopPropagation();
-          const word = btn.getAttribute('data-word');
-          speakWord(word);
-        });
-      });
-      return;
     }
 
-    // B. YDS / OXFORD / TÜM KÜTÜPHANE WORKOUT MODU (Mevcut Günlük Akış)
+    // YDS / OXFORD / TÜM KÜTÜPHANE / MEB GÜNLÜK ÇALIŞMA AKIŞI (ortak günlük gösterim)
     let targetPool = [];
     let batchSize = 10;
     let bannerTitle = '';
     let bannerDesc = '';
+    let dayWordMeta = null;
 
     if (module === 'yds') {
       targetPool = WORDS_DATA.filter(isYDSWord);
@@ -5242,14 +5007,68 @@
       batchSize = 10;
       const gNum = getActiveGrade();
       const firstWord = targetPool[(STATE.currentDay - 1) * batchSize];
-      const meta = firstWord ? gradeWordMeta(firstWord.id, gNum) : null;
-      const unitLabel = meta && meta.unitNum ? `TEMA ${meta.unitNum}: ${(meta.unitTitleTr || meta.unitTitle).toLocaleUpperCase('tr')}` : 'MÜFREDAT';
-      const weekLabel = meta && meta.weekNum ? ` • ${meta.weekNum}. HAFTA` : '';
+      dayWordMeta = firstWord ? gradeWordMeta(firstWord.id, gNum) : null;
+      const unitLabel = dayWordMeta && dayWordMeta.unitNum ? `TEMA ${dayWordMeta.unitNum}: ${(dayWordMeta.unitTitleTr || dayWordMeta.unitTitle).toLocaleUpperCase('tr')}` : 'MÜFREDAT';
+      const weekLabel = dayWordMeta && dayWordMeta.weekNum ? ` • ${dayWordMeta.weekNum}. HAFTA` : '';
       bannerTitle = `GÜN ${STATE.currentDay} • ${gNum}. SINIF MEB${weekLabel} • ${unitLabel}`;
       bannerDesc = `MEB ${gNum}. Sınıf İngilizce yıllık plan kelimeleri, hafta sırasıyla günlük ${batchSize} kelimelik odaklı çalışma.`;
     }
     const totalDays = Math.ceil(targetPool.length / batchSize) || 1;
     if (STATE.currentDay > totalDays) STATE.currentDay = 1;
+
+    // Günün kelimeleri, yıllık planda belirli bir haftaya denk geliyorsa (yeni eklenen dolgu
+    // kelimeler hariç) o haftanın kazanımlarını ve önemli gün/etkinlik bilgisini göster.
+    let outcomesHtml = '';
+    if (module === 'maarif' && dayWordMeta && dayWordMeta.weekNum && window.CURRICULUM_CLASSIFIER) {
+      const weekSched = window.CURRICULUM_CLASSIFIER.getWeekByNumber(getActiveGrade(), dayWordMeta.weekNum);
+      if (weekSched) {
+        outcomesHtml = `
+          <div class="curriculum-outcomes-card">
+            <div class="coc-item coc-focus-row">
+              <strong class="coc-label">Haftanın Odağı:</strong>
+              <span class="coc-focus-text">${escapeHtml(weekSched.focus || '')}</span>
+            </div>
+            ${weekSched.outcomesList && weekSched.outcomesList.length > 0 ? `
+              <div class="coc-item coc-outcomes-block">
+                <div class="coc-outcomes-header">
+                  <strong class="coc-label">Kazanımlar &amp; İletişimsel İşlevler:</strong>
+                  <span class="coc-count-pill">${weekSched.outcomesList.length} Kazanım</span>
+                </div>
+                <div class="coc-outcomes-preview">
+                  ${weekSched.outcomesList.slice(0, 2).map(o => `
+                    <div class="coc-outcome-row">
+                      <span class="coc-code-badge">${escapeHtml(o.code)}</span>
+                      <span class="coc-skill-badge skill-${escapeHtml(o.skill.toLowerCase())}">${escapeHtml(o.skill)}</span>
+                      <span class="coc-outcome-text">${escapeHtml(o.text)}</span>
+                    </div>
+                  `).join('')}
+                </div>
+                ${weekSched.outcomesList.length > 2 ? `
+                  <div id="cocAllOutcomesDrawer" class="coc-outcomes-drawer" style="display: none;">
+                    ${weekSched.outcomesList.slice(2).map(o => `
+                      <div class="coc-outcome-row">
+                        <span class="coc-code-badge">${escapeHtml(o.code)}</span>
+                        <span class="coc-skill-badge skill-${escapeHtml(o.skill.toLowerCase())}">${escapeHtml(o.skill)}</span>
+                        <span class="coc-outcome-text">${escapeHtml(o.text)}</span>
+                      </div>
+                    `).join('')}
+                  </div>
+                  <button type="button" class="coc-toggle-btn" onclick="window.APP.toggleCurriculumOutcomes(this)" data-total="${weekSched.outcomesList.length}" data-remaining="${weekSched.outcomesList.length - 2}">
+                    <span>Tüm Kazanımları Gör (${weekSched.outcomesList.length} Kazanım)</span> ▾
+                  </button>
+                ` : ''}
+              </div>
+            ` : ''}
+            ${weekSched.importantDays ? `
+              <div class="coc-item coc-celebration">
+                <strong class="coc-label">Önemli Gün &amp; Etkinlik:</strong>
+                <span>${escapeHtml(weekSched.importantDays)}</span>
+              </div>
+            ` : ''}
+          </div>
+        `;
+      }
+    }
 
     // MEB Annual Calendar Anchor Banner
     let mebCalendarHtml = '';
@@ -5424,6 +5243,7 @@
     container.innerHTML = `
       ${celebrationHtml}
       ${mebCalendarHtml}
+      ${outcomesHtml}
 
       <!-- DAILY HEADER CARD (40px Radius & Soft Atmospheric Depth) -->
       <section class="daily-header-card">

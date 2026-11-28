@@ -668,13 +668,44 @@ registerTest(1, 'Navigation & Canopy', 'test_curriculum_outcomes_and_focus_untru
 
 registerTest(1, 'Navigation & Canopy', 'test_daily_view_curriculum_outcomes_drawer_and_toggle', () => {
   const env = createFreshAppEnvironment();
+  // Grade 5's day 46 (10 words/day, no gaps) is the first day whose words all fall under
+  // yearly-plan Week 10 (Theme 2 "CLASSROOM LIFE", 23 outcomes) in the 2026-2027 calendar.
+  // Mark the manual day pick as "already saved today" so the daily view's per-render
+  // auto-advance-to-today refresh (see renderDailyView) doesn't immediately overwrite it.
+  const today = new Date();
+  const todayKey = today.getFullYear() + '-' + String(today.getMonth() + 1).padStart(2, '0') + '-' + String(today.getDate()).padStart(2, '0');
+  env.localStorage.setItem('mk_current_day_date', todayKey);
+  env.APP.getState().currentDay = 46;
   env.APP.switchView('daily');
-  env.APP.changeScheduleWeek(10);
   const dailySection = env.document.getElementById('view-daily');
   assert(dailySection.innerHTML.includes('curriculum-outcomes-card'), 'Daily view must render curriculum-outcomes-card');
   assert(dailySection.innerHTML.includes('23 Kazanım'), 'Outcomes card must show 23 Kazanım pill badge');
   assert(dailySection.innerHTML.includes('ENG.5.2.L1'), 'Outcomes card must include ENG.5.2.L1');
   assert(typeof env.APP.toggleCurriculumOutcomes === 'function', 'toggleCurriculumOutcomes must be exposed on APP');
+});
+
+registerTest(1, 'Daily Advance', 'test_maarif_daily_view_renders_day_based_banner_not_weekly', () => {
+  // Maarif'in ana "Günün Çalışması" görünümü artık (eski haftalık "HAFTA N" temalı görünüm
+  // değil) günlük GÜN N / toplam gün akışını kullanmalı — bkz. renderDailyView.
+  const env = createFreshAppEnvironment();
+  env.APP.switchGrade(5);
+  env.APP.switchView('daily');
+  const dailySection = env.document.getElementById('view-daily');
+  assert(dailySection.innerHTML.includes('GÜN'), 'Günlük görünüm "GÜN N" ibaresi içermeli');
+  assert(!dailySection.innerHTML.includes('cth-week-nav'), 'Eski haftalık ünite gezinme bileşeni artık render edilmemeli');
+});
+
+registerTest(1, 'Daily Advance', 'test_maarif_daily_view_refreshes_stale_day_on_render', () => {
+  // Uygulama açık kalıp gün değişse bile (sadece ilk yüklemede değil, her render'da) Maarif
+  // günü bugünün gerçek MEB okul gününe otomatik ilerlemeli.
+  const env = createFreshAppEnvironment({ initialStorage: {
+    learnish_active_module: 'maarif', learnish_selected_grade: '5',
+    mk_current_day: '2', mk_current_day_date: '2000-01-01'
+  }});
+  const today = env.APP.getMEBCalendarInfo().day;
+  env.APP.switchView('daily');
+  assertEqual(env.APP.getState().currentDay, today, 'Eski render yolu da bugünün MEB gününü göstermeli');
+  assert(env.document.getElementById('view-daily').innerHTML.includes(`GÜN ${today}`), 'Banner bugünün gün numarasını göstermeli');
 });
 
 registerTest(1, 'Navigation & Canopy', 'test_nav_flashcard_view_activation', () => {
