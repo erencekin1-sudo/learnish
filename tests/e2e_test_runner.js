@@ -668,13 +668,44 @@ registerTest(1, 'Navigation & Canopy', 'test_curriculum_outcomes_and_focus_untru
 
 registerTest(1, 'Navigation & Canopy', 'test_daily_view_curriculum_outcomes_drawer_and_toggle', () => {
   const env = createFreshAppEnvironment();
+  // Grade 5's day 46 (10 words/day, no gaps) is the first day whose words all fall under
+  // yearly-plan Week 10 (Theme 2 "CLASSROOM LIFE", 23 outcomes) in the 2026-2027 calendar.
+  // Mark the manual day pick as "already saved today" so the daily view's per-render
+  // auto-advance-to-today refresh (see renderDailyView) doesn't immediately overwrite it.
+  const today = new Date();
+  const todayKey = today.getFullYear() + '-' + String(today.getMonth() + 1).padStart(2, '0') + '-' + String(today.getDate()).padStart(2, '0');
+  env.localStorage.setItem('mk_current_day_date', todayKey);
+  env.APP.getState().currentDay = 46;
   env.APP.switchView('daily');
-  env.APP.changeScheduleWeek(10);
   const dailySection = env.document.getElementById('view-daily');
   assert(dailySection.innerHTML.includes('curriculum-outcomes-card'), 'Daily view must render curriculum-outcomes-card');
   assert(dailySection.innerHTML.includes('23 Kazanım'), 'Outcomes card must show 23 Kazanım pill badge');
   assert(dailySection.innerHTML.includes('ENG.5.2.L1'), 'Outcomes card must include ENG.5.2.L1');
   assert(typeof env.APP.toggleCurriculumOutcomes === 'function', 'toggleCurriculumOutcomes must be exposed on APP');
+});
+
+registerTest(1, 'Daily Advance', 'test_maarif_daily_view_renders_day_based_banner_not_weekly', () => {
+  // Maarif'in ana "Günün Çalışması" görünümü artık (eski haftalık "HAFTA N" temalı görünüm
+  // değil) günlük GÜN N / toplam gün akışını kullanmalı — bkz. renderDailyView.
+  const env = createFreshAppEnvironment();
+  env.APP.switchGrade(5);
+  env.APP.switchView('daily');
+  const dailySection = env.document.getElementById('view-daily');
+  assert(dailySection.innerHTML.includes('GÜN'), 'Günlük görünüm "GÜN N" ibaresi içermeli');
+  assert(!dailySection.innerHTML.includes('cth-week-nav'), 'Eski haftalık ünite gezinme bileşeni artık render edilmemeli');
+});
+
+registerTest(1, 'Daily Advance', 'test_maarif_daily_view_refreshes_stale_day_on_render', () => {
+  // Uygulama açık kalıp gün değişse bile (sadece ilk yüklemede değil, her render'da) Maarif
+  // günü bugünün gerçek MEB okul gününe otomatik ilerlemeli.
+  const env = createFreshAppEnvironment({ initialStorage: {
+    learnish_active_module: 'maarif', learnish_selected_grade: '5',
+    mk_current_day: '2', mk_current_day_date: '2000-01-01'
+  }});
+  const today = env.APP.getMEBCalendarInfo().day;
+  env.APP.switchView('daily');
+  assertEqual(env.APP.getState().currentDay, today, 'Eski render yolu da bugünün MEB gününü göstermeli');
+  assert(env.document.getElementById('view-daily').innerHTML.includes(`GÜN ${today}`), 'Banner bugünün gün numarasını göstermeli');
 });
 
 registerTest(1, 'Navigation & Canopy', 'test_nav_flashcard_view_activation', () => {
@@ -2360,15 +2391,26 @@ registerTest(3, 'Grade Pool', 'test_distractors_come_from_selected_grade_pool', 
   }
 });
 
-registerTest(4, 'Real-World Scenarios', 'test_scenario_daily_day_points_to_this_weeks_words', () => {
+registerTest(4, 'Real-World Scenarios', 'test_scenario_daily_day_advances_each_school_day', () => {
+  // Yeni günlük mantık: her okul günü = 10 benzersiz kelime.
+  // 7 Ekim (Çarşamba) = 18. okul günü → pool[170..179]
+  // 8 Ekim (Perşembe) = 19. okul günü → pool[180..189]  (farklı kelimeler)
+  // 10-11 Ekim (hafta sonu) → tatil, sayılmaz
+  // 12 Ekim (Pazartesi) = 21. okul günü
   const env = createFreshAppEnvironment();
   env.APP.switchGrade(5);
-  const info = env.APP.getMEBCalendarInfo(new Date(2026, 9, 7));    // 7 Ekim 2026: 4. hafta, Tema 1 ilk hafta
-  assertEqual(info.weekNum, 4, '7 Ekim 4. hafta');
+  const info7 = env.APP.getMEBCalendarInfo(new Date(2026, 9, 7));   // 7 Ekim (Çar)
+  const info8 = env.APP.getMEBCalendarInfo(new Date(2026, 9, 8));   // 8 Ekim (Per)
+  const info12 = env.APP.getMEBCalendarInfo(new Date(2026, 9, 12)); // 12 Ekim (Pzt)
+  assertEqual(info7.day, 18, '7 Ekim 18. okul günü olmalı');
+  assertEqual(info8.day, 19, '8 Ekim 19. okul günü olmalı');
+  assertEqual(info12.day, 21, '12 Ekim 21. okul günü olmalı (hafta sonu atlandı)');
+  // Her gün farklı kelime dilimi göstermeli
   const pool = env.APP.getActiveGradePool();
-  const dayWords = pool.slice((info.day - 1) * 10, info.day * 10).map(w => w.en.toLowerCase());
-  const weekWords = info.schedule.targetWords.map(t => (env.APP.lookupCurriculumWord(t) || { en: '' }).en.toLowerCase());
-  assert(dayWords.some(w => weekWords.includes(w)), 'Günlük çalışma bu haftanın kelimelerini göstermeli');
+  const words7 = pool.slice((info7.day - 1) * 10, info7.day * 10).map(w => w.en);
+  const words8 = pool.slice((info8.day - 1) * 10, info8.day * 10).map(w => w.en);
+  assert(words7.length > 0 || pool.length < 10, '7 Ekim için kelime dilimi mevcut olmalı');
+  assert(words7.join() !== words8.join(), '7 Ekim ve 8 Ekim farklı kelimeler göstermeli');
 });
 
 registerTest(1, 'Daily Advance', 'test_daily_autoadvances_when_saved_day_is_stale', () => {

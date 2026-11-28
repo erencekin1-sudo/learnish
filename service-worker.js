@@ -3,7 +3,7 @@
  * Caches core assets for offline usage on mobile and desktop
  */
 
-const CACHE_NAME = 'learnish-04dce111';
+const CACHE_NAME = 'learnish-cce477f8';
 const ASSETS_TO_CACHE = [
   './',
   './index.html',
@@ -49,7 +49,9 @@ self.addEventListener('activate', (event) => {
 // SW bunu alınca beklemeyi atlayıp hemen aktif hale geçer.
 self.addEventListener('message', (event) => {
   if (event.data && event.data.type === 'SKIP_WAITING') {
-    self.skipWaiting();
+    if (event.origin === self.location.origin) {
+      self.skipWaiting();
+    }
   }
 });
 
