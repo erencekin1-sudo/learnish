@@ -5432,11 +5432,16 @@
   // ==========================================================================
   // VIEW 2: 3D FLASHCARD MODU
   // ==========================================================================
-  function renderFlashcardView(preservePool = false) {
+  function renderFlashcardView(preservePool = false, fromDropdown = false) {
     const container = document.getElementById('view-flashcard');
     if (!container) return;
 
-    const sourceSelect = document.getElementById('fc-source-select');
+    // sourceSelect yalnızca kullanıcı açılır menüden SEÇİM DEĞİŞTİRDİĞİNDE (onchange) okunur.
+    // Aksi halde — örn. startNotebookFlashcards() gibi bir fonksiyon STATE.flashcardSource'u
+    // programatik olarak değiştirip switchView('flashcard') çağırdığında — görünümler arası
+    // geçişte DOM'dan silinmeyen ESKİ <select> öğesi (ör. önceden 'daily' seçiliydi) STATE'teki
+    // güncel kaynağın üzerine yazıp yanlış desteyi gösterirdi.
+    const sourceSelect = fromDropdown ? document.getElementById('fc-source-select') : null;
     const sourceVal = sourceSelect ? sourceSelect.value : (STATE.flashcardSource || 'daily');
     const sourceChanged = (STATE.flashcardSource !== sourceVal);
     STATE.flashcardSource = sourceVal;
@@ -5564,7 +5569,7 @@
       container.innerHTML = `
         <div class="flashcard-wrapper">
           <div class="flashcard-toolbar">
-            <select class="filter-source-select" id="fc-source-select" onchange="window.APP.renderFlashcardView()" aria-label="Kart Kaynağı Seçimi">
+            <select class="filter-source-select" id="fc-source-select" onchange="window.APP.renderFlashcardView(false, true)" aria-label="Kart Kaynağı Seçimi">
               ${flashcardSourceOptions}
             </select>
           </div>
@@ -5609,7 +5614,7 @@
     container.innerHTML = `
       <div class="flashcard-wrapper">
         <div class="flashcard-toolbar">
-          <select class="filter-source-select" id="fc-source-select" onchange="window.APP.renderFlashcardView()" aria-label="Kart Kaynağı Seçimi">
+          <select class="filter-source-select" id="fc-source-select" onchange="window.APP.renderFlashcardView(false, true)" aria-label="Kart Kaynağı Seçimi">
             ${flashcardSourceOptions}
           </select>
 

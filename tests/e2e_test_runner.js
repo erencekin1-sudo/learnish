@@ -2696,6 +2696,23 @@ registerTest(1, 'Renkli Defterler', 'test_notebook_session_ends_after_rating_all
   assert(/nb-complete|Bugünlük bitti/.test(html), 'son kart puanlanınca sarmalamadan tamamlanmalı');
 });
 
+registerTest(1, 'Renkli Defterler', 'test_notebook_study_today_shows_notebook_deck_not_stale_daily_dom', () => {
+  // Regresyon: Flashcard görünümü önce 'daily' kaynakla açılıp DOM'daki #fc-source-select
+  // 'daily' değerinde kalınca; sonradan Renkli Defterler'den "Bugünü Çalış"a basılması
+  // (startNotebookFlashcards → STATE.flashcardSource='notebook') DOM'daki eski <select>
+  // yüzünden günlük çalışma destesini göstermeye devam ediyordu.
+  const env = createFreshAppEnvironment({ initialStorage: { learnish_active_module: 'maarif', learnish_selected_grade: '5', mk_current_day: '3', mk_current_day_date: '2000-01-01' }});
+  env.APP.switchView('flashcard'); // 'daily' kaynakla render edilir
+  assertEqual(env.APP.getState().flashcardSource, 'daily', 'ilk açılışta kaynak daily olmalı');
+
+  const notebookSet = env.APP.buildNotebookDailySet();
+  env.APP.startNotebookFlashcards();
+
+  assertEqual(env.APP.getState().flashcardSource, 'notebook', 'Bugünü Çalış sonrası kaynak notebook olmalı, daily kalmamalı');
+  const fcIds = env.APP.getState().filteredFlashcards.map(w => w.id);
+  assertEqual(JSON.stringify(fcIds), JSON.stringify(notebookSet.map(w => w.id)), 'flashcard destesi renkli defterler kümesiyle aynı olmalı, günlük çalışma destesiyle değil');
+});
+
 registerTest(1, 'Renkli Defterler', 'test_studying_enrolls_words', () => {
   const env = createFreshAppEnvironment({ initialStorage: { learnish_active_module: 'maarif', learnish_selected_grade: '5' }});
   const set = env.APP.buildNotebookDailySet();
