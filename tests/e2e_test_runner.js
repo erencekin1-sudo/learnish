@@ -2877,6 +2877,84 @@ registerTest(1, 'Renkli Defterler', 'test_reset_clears_notebook_daily_key', () =
   assertEqual(env.localStorage.getItem('mk_notebook_daily'), null, 'null değerde mk_notebook_daily anahtarı silinmeli');
 });
 
+// ----- Renkli Defterler çalışma modları: Karışık / Yeni / Geçmiş (Tekrar) -----
+
+registerTest(1, 'Renkli Defterler', 'test_notebook_study_mode_defaults_to_mixed', () => {
+  const env = createFreshAppEnvironment();
+  assertEqual(env.APP.getNotebookStudyMode(), 'mixed', 'varsayılan mod karışık olmalı');
+});
+
+registerTest(1, 'Renkli Defterler', 'test_notebook_new_mode_skips_already_studied_words', () => {
+  const env = createFreshAppEnvironment({ initialStorage: { learnish_active_module: 'yds', mk_current_day: '3', mk_current_day_date: '2000-01-01' }});
+  env.APP.setNotebookDailyCount(20);
+  const unlocked = env.APP.getUnlockedModuleWords();
+  // ilk kelimeyi daha önce çalışılmış/renklendirilmiş gibi işaretle (tekrarı gelen eski kelime)
+  const already = unlocked[0].id;
+  env.APP.rateNotebookColor(already, 'red'); // nextReview = yarın (tomorrow), bugün için due değil artık
+
+  const set = env.APP.buildNotebookDailySet('new');
+  assert(!set.some(w => w.id === already), '"Yeni Kelimelerle Çalış" modu daha önce çalışılmış kelimeyi getirmemeli');
+  assert(set.length > 0, 'hiç çalışılmamış yeni kelimeler gelmeli');
+  set.forEach(w => assert(env.APP.getNotebookRecord(w.id) != null, 'yeni modda servis edilen kelime kaydedilmeli'));
+});
+
+registerTest(1, 'Renkli Defterler', 'test_notebook_review_mode_never_enrolls_new_words', () => {
+  const env = createFreshAppEnvironment({ initialStorage: { learnish_active_module: 'yds', mk_current_day: '3', mk_current_day_date: '2000-01-01' }});
+  env.APP.setNotebookDailyCount(50); // kotayı bilerek bol tutuyoruz — review modunda hâlâ yeni kelime EKLENMEMELİ
+  const before = Object.keys(env.APP.getState().userData.notebooks || {}).length;
+  const set = env.APP.buildNotebookDailySet('review');
+  assertEqual(set.length, 0, 'hiç çalışılmış kelime yokken review modu boş dönmeli');
+  const after = Object.keys(env.APP.getState().userData.notebooks || {}).length;
+  assertEqual(after, before, '"Geçmiş Kelimelerle Tekrar Et" modu hiçbir yeni kelimeyi deftere kaydetmemeli');
+});
+
+registerTest(1, 'Renkli Defterler', 'test_notebook_review_mode_surfaces_due_old_word_ahead_of_quota_pressure', () => {
+  // Kullanıcı şikâyeti: "Bugünü Çalış" kotası hep yeni kelimelerle doluyor, eski/testine gidecek
+  // kelimeler tekrar gelemiyor. Review modu bunu, kotayı YALNIZCA eski due kelimelerle doldurarak çözer.
+  const env = createFreshAppEnvironment({ initialStorage: { learnish_active_module: 'yds', mk_current_day: '3', mk_current_day_date: '2000-01-01' }});
+  const unlocked = env.APP.getUnlockedModuleWords();
+  const oldWordId = unlocked[0].id;
+  const r = env.APP.enrollNotebookWord(oldWordId);
+  r.nextReview = env.APP.getTodayDateString(); // bugün due
+  r.candidate = true; // seviye geçme testine gidecek bir aday olsun
+
+  env.APP.setNotebookDailyCount(5);
+  const set = env.APP.buildNotebookDailySet('review');
+  assert(set.some(w => w.id === oldWordId), 'seviye geçme testine gidecek eski aday kelime review modunda gelmeli');
+});
+
+registerTest(1, 'Renkli Defterler', 'test_notebook_review_mode_prioritizes_most_overdue_first', () => {
+  const env = createFreshAppEnvironment({ initialStorage: { learnish_active_module: 'yds', mk_current_day: '3', mk_current_day_date: '2000-01-01' }});
+  const unlocked = env.APP.getUnlockedModuleWords();
+  const older = env.APP.enrollNotebookWord(unlocked[0].id);
+  older.nextReview = env.APP.getTodayDateString(-5); // 5 gün önce due olması gerekiyordu
+  const newer = env.APP.enrollNotebookWord(unlocked[1].id);
+  newer.nextReview = env.APP.getTodayDateString(); // bugün due
+
+  env.APP.setNotebookDailyCount(1); // tek slot — hangisi önce gelecek?
+  const set = env.APP.buildNotebookDailySet('review');
+  assertEqual(set.length, 1, 'kota 1 iken tek kelime dönmeli');
+  assertEqual(set[0].id, unlocked[0].id, 'en acil/eski tekrar (5 gün gecikmiş) önce gelmeli');
+});
+
+registerTest(1, 'Renkli Defterler', 'test_notebook_start_flashcards_persists_chosen_mode', () => {
+  const env = createFreshAppEnvironment({ initialStorage: { learnish_active_module: 'yds', mk_current_day: '3', mk_current_day_date: '2000-01-01' }});
+  env.APP.startNotebookFlashcards('review');
+  assertEqual(env.APP.getNotebookStudyMode(), 'review', 'startNotebookFlashcards(mode) kalıcı modu değiştirmeli');
+  assertEqual(env.APP.getState().flashcardSource, 'notebook', 'kaynak notebook olmalı');
+  // Mod kalıcı olduğu için argümansız tekrar çağrı da aynı modu (review) kullanmalı.
+  const reviewSet = env.APP.buildNotebookDailySet();
+  const explicitReviewSet = env.APP.buildNotebookDailySet('review');
+  assertEqual(JSON.stringify(reviewSet.map(w => w.id)), JSON.stringify(explicitReviewSet.map(w => w.id)), 'argümansız çağrı kalıcı modu kullanmalı');
+});
+
+registerTest(1, 'Renkli Defterler', 'test_notebook_review_due_count_badge_matches_set', () => {
+  const env = createFreshAppEnvironment({ initialStorage: { learnish_active_module: 'yds', mk_current_day: '3', mk_current_day_date: '2000-01-01' }});
+  const unlocked = env.APP.getUnlockedModuleWords();
+  const r1 = env.APP.enrollNotebookWord(unlocked[0].id); r1.nextReview = env.APP.getTodayDateString(-1);
+  const r2 = env.APP.enrollNotebookWord(unlocked[1].id); r2.nextReview = env.APP.getTodayDateString(1); // henüz due değil
+  assertEqual(env.APP.getNotebookReviewDueCount(), 1, 'yalnızca due olan 1 kelime sayılmalı');
+});
 
 // ============================================================================
 // 7.X MENTOR CONCIERGE (Task 1)
