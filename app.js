@@ -4000,6 +4000,169 @@
     renderPdfPreview();
   }
 
+  // ==========================================================================
+  // SAYFALAMA YARDIMCILARI — önizleme ile baskının HER ZAMAN aynı, öngörülebilir
+  // A4 sayfalarına bölünmesini sağlar. Önceki sürümde tek bir uzun .ws-doc
+  // CSS column-count ile "dengeleniyordu"; bu, ekranda düzensiz/eşitsiz
+  // sütunlara, baskıda ise rastgele kesilen sayfalara yol açıyordu.
+  // ==========================================================================
+  function chunkArray(arr, size) {
+    const out = [];
+    for (let i = 0; i < arr.length; i += size) out.push(arr.slice(i, i + size));
+    return out;
+  }
+
+  function wordCardsPerPage(state) {
+    let n = 10;
+    if (state.showWritingPractice) n -= 3;
+    if (state.showExamples) n -= 1;
+    return Math.max(6, n);
+  }
+
+  function buildWordCardHtml(w, idx, state) {
+    const mistakeData = STATE.userData.mistakes[w.id];
+    const mistakeCount = (mistakeData && mistakeData.wrongCount) || 1;
+    const posText = w.pos || w.desc || 'kelime';
+    return `
+      <div class="ws-word-card">
+        <div class="ws-wc-top">
+          <div class="ws-wc-left">
+            <span class="ws-wc-index">#${idx + 1}</span>
+            <span class="ws-wc-en">${escapeHtml(w.en)}</span>
+            ${state.showPhonetic && w.phonetic ? `<span class="ws-wc-phonetic">${escapeHtml(w.phonetic)}</span>` : ''}
+            <span class="ws-wc-pos">${escapeHtml(posText)}</span>
+            ${w.cefr ? `<span class="ws-wc-pos" style="background:#fef3c7; border-color:#fde68a; color:#b45309;">${escapeHtml(w.cefr)}</span>` : ''}
+          </div>
+          ${state.template === 'mistakes' ? `<span class="ws-wc-badge">⚠️ ${mistakeCount}x Yanlış Yapıldı</span>` : ''}
+        </div>
+
+        ${state.showTr ? `<div class="ws-wc-tr"><strong>Türkçe Anlamı:</strong> ${escapeHtml(w.tr || '—')}</div>` : ''}
+        ${state.showExamples && (displayExample(w.example) || w.definition) ? `
+          <div class="ws-wc-example"><strong>Örnek Cümle:</strong> "${escapeHtml(displayExample(w.example) || w.definition)}"</div>
+        ` : ''}
+
+        ${state.showWritingPractice ? `
+          <div class="ws-practice-grid">
+            <div class="ws-practice-line-row">
+              <span>Doğru Yazım (3x):</span>
+              <span class="ws-dotted-blank"></span>
+              <span class="ws-dotted-blank"></span>
+              <span class="ws-dotted-blank"></span>
+            </div>
+            <div class="ws-practice-line-row" style="margin-top:2px;">
+              <span>Kendi Cümleniz:</span>
+              <span class="ws-dotted-blank"></span>
+            </div>
+          </div>
+        ` : ''}
+      </div>
+    `;
+  }
+
+  function buildMatchingSectionHtml(words) {
+    if (words.length < 4) return '';
+    const matchSlice = words.slice(0, Math.min(6, words.length));
+    const shuffledTr = matchSlice.map((w, i) => ({ tr: w.tr, originalIndex: i }))
+                                 .sort(() => 0.5 - Math.random());
+    return `
+      <div class="ws-matching-section">
+        <div class="ws-matching-title">BÖLÜM B: HIZLI EŞLEŞTİRME ALIŞTIRMASI (MATCHING CHALLENGE)</div>
+        <div style="font-size:10.5px; color:#64748b; margin-bottom:8px;">Sol taraftaki İngilizce kelimeleri sağ taraftaki doğru Türkçe karşılıkları ile ok çekerek eşleştiriniz:</div>
+        <div class="ws-matching-columns">
+          <div>
+            ${matchSlice.map((w, i) => `
+              <div class="ws-match-item">
+                <span class="ws-match-bullet"></span>
+                <strong>${i + 1}.</strong>
+                <span>${escapeHtml(w.en)}</span>
+              </div>
+            `).join('')}
+          </div>
+          <div>
+            ${shuffledTr.map((item, i) => `
+              <div class="ws-match-item">
+                <span class="ws-match-bullet"></span>
+                <strong>${String.fromCharCode(65 + i)})</strong>
+                <span>${escapeHtml(item.tr)}</span>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+      </div>
+    `;
+  }
+
+  // Ön/arka yüz çift taraflı baskıda hizalama: her satırdaki kartların sırasını
+  // ters çevirir. Çoğu yazıcı/tarayıcının varsayılan çift taraflı modu "uzun
+  // kenardan çevirme"dir — kağıt bu eksende çevrildiğinde sütunlar yer
+  // değiştirir, bu yüzden arka yüz ızgarasında da aynı satırdaki kartları ters
+  // sıralamak gerekir ki kesilen kartın arkasında doğru Türkçe karşılığı çıksın.
+  function mirrorRowPairs(arr, cols) {
+    const out = arr.slice();
+    for (let start = 0; start < arr.length; start += cols) {
+      const row = arr.slice(start, start + cols).slice().reverse();
+      for (let c = 0; c < row.length; c++) out[start + c] = row[c];
+    }
+    return out;
+  }
+
+  const FC_CARDS_PER_PAGE = 8; // 2 sütun x 4 satır
+
+  function buildFlashcardSideHtml(numbered, side, state) {
+    const cornerMarks = `<i class="ws-fc-corner tl"></i><i class="ws-fc-corner tr"></i><i class="ws-fc-corner bl"></i><i class="ws-fc-corner br"></i>`;
+    let html = `<div class="ws-fc-page-grid">`;
+    numbered.forEach(({ w, num }) => {
+      if (side === 'en') {
+        html += `
+          <div class="ws-fc-card-solid">
+            ${cornerMarks}
+            <span class="ws-fc-tag">KART #${num}</span>
+            <div class="ws-fc-main-en">${escapeHtml(w.en)}</div>
+            ${state.showPhonetic && w.phonetic ? `<div class="ws-fc-phonetic">${escapeHtml(w.phonetic)}</div>` : ''}
+            <div class="ws-fc-pos">${escapeHtml(w.desc || w.pos || 'kelime')}</div>
+          </div>
+        `;
+      } else {
+        html += `
+          <div class="ws-fc-card-solid ws-fc-card-back">
+            ${cornerMarks}
+            <span class="ws-fc-tag">KART #${num}</span>
+            ${state.showTr ? `<div class="ws-fc-main-tr">${escapeHtml(w.tr || '—')}</div>` : ''}
+            ${state.showExamples && displayExample(w.example) ? `<div class="ws-fc-example">"${escapeHtml(displayExample(w.example))}"</div>` : ''}
+          </div>
+        `;
+      }
+    });
+    html += `</div>`;
+    return html;
+  }
+
+  function renderWorksheetPageShell({ pageNum, totalPages, titleMain, subTitle, studentTableHtml, bannerHtml, bodyHtml, dateFormatted }) {
+    return `
+      <div class="ws-doc ws-doc-page">
+        <header class="ws-header">
+          <div class="ws-brand-wrap">
+            <span class="ws-logo-text">LEARNISH</span>
+            <span style="font-size:10px; font-weight:800; background:#ca0013; color:#fff; padding:2px 6px; border-radius:4px;">STUDY SHEET</span>
+          </div>
+          <div class="ws-title-wrap">
+            <h1 class="ws-main-title">${titleMain}</h1>
+            <p class="ws-sub-title">${subTitle}</p>
+          </div>
+        </header>
+
+        ${pageNum === 1 ? studentTableHtml : ''}
+        ${pageNum === 1 ? bannerHtml : ''}
+        ${bodyHtml}
+
+        <footer class="ws-footer">
+          <span>Learnish İngilizce Öğrenim Uygulaması • MEB Maarif Modeli</span>
+          <span>${dateFormatted} • Sayfa ${pageNum}/${totalPages}</span>
+        </footer>
+      </div>
+    `;
+  }
+
   function generateWorksheetHTML(state = PDF_STUDIO_STATE, isForPrint = false) {
     const words = getWorksheetTargetWords(state);
     const dateFormatted = new Date().toLocaleDateString('tr-TR', { day: 'numeric', month: 'long', year: 'numeric' });
@@ -4052,12 +4215,12 @@
         </div>
       `;
     } else if (state.template === 'flashcards') {
-      titleMain = 'YAZDIRILABİLİR KES &amp; KATLA KELİME KARTLARI';
-      subTitle = `${gradeLabel} • Çift Taraflı Çalışma Kartları`;
+      titleMain = 'YAZDIRILABİLİR KES &amp; AYIR KELİME KARTLARI';
+      subTitle = `${gradeLabel} • Çift Taraflı (Önlü-Arkalı) Çalışma Kartları`;
       bannerHtml = `
         <div class="ws-banner banner-flashcards">
           <span class="ws-banner-title">${renderIcon('scissors', 15)} KULLANIM KILAVUZU:</span>
-          <span class="ws-banner-desc">Kesik çizgilerden (---) kesiniz, ortadaki noktalı çizgiden (:::) ikiye katlayınız. Bir yüzü İngilizce, diğer yüzü Türkçe taşınabilir kartınız hazır!</span>
+          <span class="ws-banner-desc">Yazdırırken yazıcı ayarlarından <strong>“Çift Taraflı Yazdır” (Duplex) → “Uzun Kenardan Çevir”</strong> seçeneğini kullanın: her ÖN YÜZ sayfasının arkasına, aynı konumda doğru Türkçe karşılığını taşıyan ARKA YÜZ otomatik gelir. Ardından köşe işaretlerinden kartları kesiniz — katlama gerekmez. Çift taraflı yazıcınız yoksa önce ÖN YÜZ sayfalarını, sonra kağıtları ters besleyip ARKA YÜZ sayfalarını yazdırabilirsiniz.</span>
         </div>
       `;
     }
@@ -4081,169 +4244,88 @@
       </table>
     `;
 
-    let bodyHtml = '';
-
-    if (state.template === 'mistakes' || state.template === 'curriculum') {
-      bodyHtml += `<div class="ws-cards-list">`;
-      words.forEach((w, idx) => {
-        const mistakeData = STATE.userData.mistakes[w.id];
-        const mistakeCount = (mistakeData && mistakeData.wrongCount) || 1;
-        const posText = w.pos || w.desc || 'kelime';
-
-        bodyHtml += `
-          <div class="ws-word-card">
-            <div class="ws-wc-top">
-              <div class="ws-wc-left">
-                <span class="ws-wc-index">#${idx + 1}</span>
-                <span class="ws-wc-en">${escapeHtml(w.en)}</span>
-                ${state.showPhonetic && w.phonetic ? `<span class="ws-wc-phonetic">${escapeHtml(w.phonetic)}</span>` : ''}
-                <span class="ws-wc-pos">${escapeHtml(posText)}</span>
-                ${w.cefr ? `<span class="ws-wc-pos" style="background:#fef3c7; border-color:#fde68a; color:#b45309;">${escapeHtml(w.cefr)}</span>` : ''}
-              </div>
-              ${state.template === 'mistakes' ? `<span class="ws-wc-badge">⚠️ ${mistakeCount}x Yanlış Yapıldı</span>` : ''}
-            </div>
-
-            ${state.showTr ? `<div class="ws-wc-tr"><strong>Türkçe Anlamı:</strong> ${escapeHtml(w.tr || '—')}</div>` : ''}
-            ${state.showExamples && (displayExample(w.example) || w.definition) ? `
-              <div class="ws-wc-example"><strong>Örnek Cümle:</strong> “${escapeHtml(displayExample(w.example) || w.definition)}”</div>
-            ` : ''}
-
-            ${state.showWritingPractice ? `
-              <div class="ws-practice-grid">
-                <div class="ws-practice-line-row">
-                  <span>Doğru Yazım (3x):</span>
-                  <span class="ws-dotted-blank"></span>
-                  <span class="ws-dotted-blank"></span>
-                  <span class="ws-dotted-blank"></span>
-                </div>
-                <div class="ws-practice-line-row" style="margin-top:2px;">
-                  <span>Kendi Cümleniz:</span>
-                  <span class="ws-dotted-blank"></span>
-                </div>
-              </div>
-            ` : ''}
-          </div>
-        `;
-      });
-      bodyHtml += `</div>`;
-
-      if (state.showMatching && words.length >= 4) {
-        const matchSlice = words.slice(0, Math.min(6, words.length));
-        const shuffledTr = matchSlice.map((w, i) => ({ tr: w.tr, originalIndex: i }))
-                                     .sort(() => 0.5 - Math.random());
-
-        bodyHtml += `
-          <div class="ws-matching-section">
-            <div class="ws-matching-title">BÖLÜM B: HIZLI EŞLEŞTİRME ALIŞTIRMASI (MATCHING CHALLENGE)</div>
-            <div style="font-size:10.5px; color:#64748b; margin-bottom:8px;">Sol taraftaki İngilizce kelimeleri sağ taraftaki doğru Türkçe karşılıkları ile ok çekerek eşleştiriniz:</div>
-            <div class="ws-matching-columns">
-              <div>
-                ${matchSlice.map((w, i) => `
-                  <div class="ws-match-item">
-                    <span class="ws-match-bullet"></span>
-                    <strong>${i + 1}.</strong>
-                    <span>${escapeHtml(w.en)}</span>
-                  </div>
-                `).join('')}
-              </div>
-              <div>
-                ${shuffledTr.map((item, i) => `
-                  <div class="ws-match-item">
-                    <span class="ws-match-bullet"></span>
-                    <strong>${String.fromCharCode(65 + i)})</strong>
-                    <span>${escapeHtml(item.tr)}</span>
-                  </div>
-                `).join('')}
-              </div>
-            </div>
-          </div>
-        `;
-      }
-    } else if (state.template === 'quiz') {
-      const letters = ['A', 'B', 'C', 'D'];
-      const quiz = buildQuizModel(state, words);
-
-      bodyHtml += `<div class="ws-quiz-list">`;
-      quiz.items.forEach((item, qIdx) => {
-        bodyHtml += `
-          <div class="ws-quiz-item">
-            <div class="ws-quiz-q-title">${qIdx + 1}. "${escapeHtml(item.en)}" kelimesinin Türkçe karşılığı aşağıdakilerden hangisidir?</div>
-            <div class="ws-quiz-options-grid">
-              ${item.options.map((opt, oIdx) => `
-                <div class="ws-quiz-opt">
-                  <span class="ws-opt-letter">${letters[oIdx]})</span>
-                  <span>${escapeHtml(opt)}</span>
-                </div>
-              `).join('')}
-            </div>
-          </div>
-        `;
-      });
-      bodyHtml += `</div>`;
-
-      if (state.includeAnswerKey) {
-        const answerKey = quiz.items.map((it, i) => `${i + 1}-${letters[it.correctIdx]}`);
-        bodyHtml += `
-          <div class="ws-answer-key-box">
-            <div class="ws-answer-key-title">${renderIcon('scissors', 14)} CEVAP ANAHTARI (ANSWER KEY):</div>
-            <div class="ws-answer-key-content">${answerKey.join('   •   ')}</div>
-          </div>
-        `;
-      }
-    } else if (state.template === 'flashcards') {
-      const targetLimit = state.limit === 'all' ? words.length : (parseInt(state.limit, 10) || 8);
-      const fcWords = words.slice(0, targetLimit);
-      bodyHtml += `<div class="ws-flashcards-grid">`;
-      fcWords.forEach((w, idx) => {
-        bodyHtml += `
-          <div class="ws-fc-cut-card">
-            <div class="ws-fc-side-en">
-              <span style="font-size:9px; font-weight:800; color:#94a3b8;">KART #${idx + 1}</span>
-              <div style="font-size:16px; font-weight:900; color:#171e19; margin:4px 0 2px 0;">${escapeHtml(w.en)}</div>
-              ${state.showPhonetic && w.phonetic ? `<div style="font-size:10px; color:#64748b; font-style:italic;">${escapeHtml(w.phonetic)}</div>` : ''}
-              <div style="font-size:9.5px; font-weight:700; color:#0284c7; margin-top:4px;">${escapeHtml(w.desc || w.pos || 'kelime')}</div>
-            </div>
-            <div class="ws-fc-side-tr">
-              <span style="font-size:9px; font-weight:800; color:#94a3b8;">TÜRKÇE / ÖRNEK</span>
-              ${state.showTr ? `<div style="font-size:13px; font-weight:800; color:#334155; margin:4px 0 2px 0;">${escapeHtml(w.tr || '—')}</div>` : ''}
-              ${state.showExamples && displayExample(w.example) ? `<div style="font-size:10px; color:#475569; font-style:italic; line-height:1.3;">“${escapeHtml(displayExample(w.example))}”</div>` : ''}
-            </div>
-          </div>
-        `;
-      });
-      bodyHtml += `</div>`;
-    }
+    let pageBodies = [];
+    let pageSubtitles = [];
 
     if (!words.length) {
       const hint = (state.scope === 'mistakes')
         ? 'Henüz kayıtlı yanlışınız yok. Birkaç test/quiz çözün ya da yukarıdan Kapsam’ı değiştirin.'
         : 'Bu kapsam için kelime bulunamadı. Sınıf, kapsam veya ünite seçimini değiştirin.';
-      bodyHtml = `<div class="ws-empty-note" style="padding:28px 20px; text-align:center; color:#64748b; border:1.5px dashed #cbd5e1; border-radius:12px; background:#f8fafc; font-size:13px; font-weight:600; margin-top:10px;">${renderIcon('alert', 18)}<div style="margin-top:8px;">${escapeHtml(hint)}</div></div>`;
+      pageBodies.push(`<div class="ws-empty-note" style="padding:28px 20px; text-align:center; color:#64748b; border:1.5px dashed #cbd5e1; border-radius:12px; background:#f8fafc; font-size:13px; font-weight:600; margin-top:10px;">${renderIcon('alert', 18)}<div style="margin-top:8px;">${escapeHtml(hint)}</div></div>`);
+    } else if (state.template === 'mistakes' || state.template === 'curriculum') {
+      const perPage = wordCardsPerPage(state);
+      const chunks = chunkArray(words, perPage);
+      chunks.forEach((chunk, pIdx) => {
+        let body = `<div class="ws-cards-list">`;
+        chunk.forEach((w, i) => { body += buildWordCardHtml(w, pIdx * perPage + i, state); });
+        body += `</div>`;
+        if (pIdx === chunks.length - 1 && state.showMatching) {
+          body += buildMatchingSectionHtml(words);
+        }
+        pageBodies.push(body);
+      });
+    } else if (state.template === 'quiz') {
+      const letters = ['A', 'B', 'C', 'D'];
+      const quiz = buildQuizModel(state, words);
+      const perPage = 8;
+      const chunks = chunkArray(quiz.items, perPage);
+      chunks.forEach((chunk, pIdx) => {
+        let body = `<div class="ws-quiz-list">`;
+        chunk.forEach((item, i) => {
+          const qIdx = pIdx * perPage + i;
+          body += `
+            <div class="ws-quiz-item">
+              <div class="ws-quiz-q-title">${qIdx + 1}. "${escapeHtml(item.en)}" kelimesinin Türkçe karşılığı aşağıdakilerden hangisidir?</div>
+              <div class="ws-quiz-options-grid">
+                ${item.options.map((opt, oIdx) => `
+                  <div class="ws-quiz-opt">
+                    <span class="ws-opt-letter">${letters[oIdx]})</span>
+                    <span>${escapeHtml(opt)}</span>
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+          `;
+        });
+        body += `</div>`;
+        if (pIdx === chunks.length - 1 && state.includeAnswerKey) {
+          const answerKey = quiz.items.map((it, i) => `${i + 1}-${letters[it.correctIdx]}`);
+          body += `
+            <div class="ws-answer-key-box">
+              <div class="ws-answer-key-title">${renderIcon('scissors', 14)} CEVAP ANAHTARI (ANSWER KEY):</div>
+              <div class="ws-answer-key-content">${answerKey.join('   •   ')}</div>
+            </div>
+          `;
+        }
+        pageBodies.push(body);
+      });
+    } else if (state.template === 'flashcards') {
+      const targetLimit = state.limit === 'all' ? words.length : (parseInt(state.limit, 10) || 8);
+      const fcWords = words.slice(0, targetLimit);
+      const batches = chunkArray(fcWords, FC_CARDS_PER_PAGE);
+      let runningIdx = 0;
+      batches.forEach((batch) => {
+        const numbered = batch.map((w, i) => ({ w, num: runningIdx + i + 1 }));
+        runningIdx += batch.length;
+        const backOrder = mirrorRowPairs(numbered, 2);
+        pageBodies.push(buildFlashcardSideHtml(numbered, 'en', state));
+        pageSubtitles.push('ÖN YÜZ (İngilizce)');
+        pageBodies.push(buildFlashcardSideHtml(backOrder, 'tr', state));
+        pageSubtitles.push('ARKA YÜZ (Türkçe) — Ön Yüzle Aynı Konumda Hizalanır');
+      });
     }
 
-    return `
-      <div class="ws-doc">
-        <header class="ws-header">
-          <div class="ws-brand-wrap">
-            <span class="ws-logo-text">LEARNISH</span>
-            <span style="font-size:10px; font-weight:800; background:#ca0013; color:#fff; padding:2px 6px; border-radius:4px;">STUDY SHEET</span>
-          </div>
-          <div class="ws-title-wrap">
-            <h1 class="ws-main-title">${titleMain}</h1>
-            <p class="ws-sub-title">${subTitle}</p>
-          </div>
-        </header>
-
-        ${studentTableHtml}
-        ${bannerHtml}
-        ${bodyHtml}
-
-        <footer class="ws-footer">
-          <span>Learnish İngilizce Öğrenim Uygulaması • MEB Maarif Modeli</span>
-          <span>${dateFormatted} • Başarılar Dileriz!</span>
-        </footer>
-      </div>
-    `;
+    const totalPages = pageBodies.length;
+    return pageBodies.map((body, i) => renderWorksheetPageShell({
+      pageNum: i + 1,
+      totalPages,
+      titleMain,
+      subTitle: pageSubtitles[i] ? `${subTitle} • ${pageSubtitles[i]}` : subTitle,
+      studentTableHtml,
+      bannerHtml,
+      bodyHtml: body,
+      dateFormatted
+    })).join('');
   }
 
   function openPdfStudio(presetMode = null) {
@@ -4393,8 +4475,8 @@
               <button type="button" class="pdf-template-btn ${state.template === 'flashcards' ? 'active' : ''}" onclick="window.APP.updatePdfStudioOption('template', 'flashcards')">
                 <span class="ptb-icon">${renderIcon('scissors', 22)}</span>
                 <div class="ptb-info">
-                  <span class="ptb-title">Kes &amp; Katla Kartları</span>
-                  <span class="ptb-desc">A4 basılıp katlanan çift taraflı cep kartları</span>
+                  <span class="ptb-title">Kes &amp; Ayır Kartları</span>
+                  <span class="ptb-desc">Çift taraflı (önlü-arkalı) basılan, kesilen cep kartları</span>
                 </div>
               </button>
             </div>
@@ -4504,6 +4586,11 @@
     const previewContainer = document.getElementById('pdf-live-preview-viewport');
     if (!previewContainer) return;
     previewContainer.innerHTML = generateWorksheetHTML(PDF_STUDIO_STATE, false);
+    const pageCountBadge = document.getElementById('pdf-preview-page-count');
+    if (pageCountBadge) {
+      const n = previewContainer.querySelectorAll('.ws-doc-page').length;
+      pageCountBadge.textContent = n > 1 ? `Standart A4 • ${n} Sayfa` : 'Standart A4 • 210 x 297 mm';
+    }
     fitPdfPreview();
   }
 

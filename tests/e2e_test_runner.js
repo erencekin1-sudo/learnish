@@ -1799,14 +1799,46 @@ registerTest(1, 'PDF & Worksheet Studio', 'test_pdf_worksheet_generation_quiz_wi
   assert(html.includes('20-'), 'Answer key should contain answers up to question 20');
 });
 
-registerTest(1, 'PDF & Worksheet Studio', 'test_pdf_worksheet_generation_cut_fold_flashcards', () => {
+registerTest(1, 'PDF & Worksheet Studio', 'test_pdf_worksheet_generation_duplex_flashcards', () => {
   const env = createFreshAppEnvironment();
   env.APP.updatePdfStudioOption('template', 'flashcards');
 
   const html = env.APP.generateWorksheetHTML(env.APP.PDF_STUDIO_STATE);
-  assert(html.includes('KES &amp; KATLA') || html.includes('KES & KATLA'), 'Flashcard worksheet should contain cut and fold title');
-  assert(html.includes('---') && html.includes(':::'), 'Flashcard worksheet should display cutting scissors and fold line indicator');
-  assert(html.includes('ws-fc-cut-card'), 'Flashcard worksheet should contain cut card elements');
+  assert(html.includes('KES') && html.includes('KELİME KARTLARI'), 'Flashcard worksheet should contain a cut-cards title');
+  assert(html.includes('ws-fc-card-solid'), 'Flashcard worksheet should contain solid-bordered cut cards (no fold design)');
+  assert(html.includes('ÖN YÜZ') && html.includes('ARKA YÜZ'), 'Flashcard worksheet should label front and back pages for duplex printing');
+  assert(html.includes('KART #1'), 'Flashcard worksheet should number the cards');
+});
+
+registerTest(1, 'PDF & Worksheet Studio', 'test_pdf_flashcards_duplex_pages_mirror_row_pairs', () => {
+  const env = createFreshAppEnvironment();
+  env.APP.updatePdfStudioOption('template', 'flashcards');
+  env.APP.updatePdfStudioOption('limit', 10);
+
+  const html = env.APP.generateWorksheetHTML(env.APP.PDF_STUDIO_STATE);
+  const pageCount = (html.match(/ws-doc-page/g) || []).length;
+  assertEqual(pageCount, 4, '10 flashcards at 8-per-page should produce 2 front/back page pairs (4 pages)');
+
+  for (let n = 1; n <= 10; n++) {
+    const occurrences = (html.match(new RegExp(`KART #${n}\\b`, 'g')) || []).length;
+    assertEqual(occurrences, 2, `Card #${n} should appear exactly once on its front page and once on its back page`);
+  }
+});
+
+registerTest(1, 'PDF & Worksheet Studio', 'test_pdf_worksheet_paginates_long_lists_into_multiple_a4_pages', () => {
+  const env = createFreshAppEnvironment();
+  env.APP.updatePdfStudioOption('template', 'curriculum');
+  env.APP.updatePdfStudioOption('grade', 'oxford');
+  env.APP.updatePdfStudioOption('scope', 'all');
+  env.APP.updatePdfStudioOption('limit', 'all');
+
+  const words = env.APP.getWorksheetTargetWords(env.APP.PDF_STUDIO_STATE);
+  assert(words.length > 20, 'Oxford pool should provide enough words to force multiple pages');
+
+  const html = env.APP.generateWorksheetHTML(env.APP.PDF_STUDIO_STATE);
+  const pageCount = (html.match(/ws-doc-page/g) || []).length;
+  assert(pageCount >= 2, 'A large word list should be split across at least two A4 pages instead of one overflowing sheet');
+  assert(html.includes('Sayfa 1/') && html.includes('Sayfa 2/'), 'Each page footer should show its own page number out of the total');
 });
 
 registerTest(1, 'PDF & Worksheet Studio', 'test_pdf_print_and_download_handlers', () => {
