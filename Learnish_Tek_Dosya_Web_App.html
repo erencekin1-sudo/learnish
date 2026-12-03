@@ -7718,6 +7718,12 @@ h1, h2, h3 { text-wrap: balance; line-height: 1.2; }
 .nb-levelup-btn { background: var(--dp-color-accent); color: var(--dp-color-accent-ink, #fff); }
 .nb-levelup-hint { font-size: 0.8rem; color: var(--dp-color-ink-muted); display: inline-flex; align-items: center; gap: 6px; }
 
+.nb-study-mode-group { display: flex; flex-wrap: wrap; gap: 8px; }
+.nb-mode-btn.active {
+  background: var(--dp-color-accent); color: var(--dp-color-accent-ink, #fff);
+  border-color: var(--dp-color-accent);
+}
+
 .notebooks-buckets { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
 .notebook-bucket {
   --nb: var(--dp-color-ink-muted);
@@ -11191,13 +11197,38 @@ if (typeof module !== 'undefined' && module.exports) {
     return Math.max(0, getNotebookDailyCount() - servedToday);
   }
 
+  /** Aktif renkli defter çalışma modu: 'mixed' (varsayılan, eski davranış) | 'new' | 'review'. */
+  function getNotebookStudyMode() {
+    const m = STATE.userData.notebookStudyMode;
+    return (m === 'new' || m === 'review') ? m : 'mixed';
+  }
+
+  /** Çalışma modunu kalıcı yapar; "Bugünü Çalış" bir dahaki açılışta da bu modu kullanır. */
+  function setNotebookStudyMode(mode) {
+    if (mode !== 'mixed' && mode !== 'new' && mode !== 'review') return;
+    STATE.userData.notebookStudyMode = mode;
+    saveUserData();
+  }
+
   /**
-   * O günün çalışma kümesi (aktif modül, arşiv hariç). Kota kelime-id bazlı idempotenttir:
-   *  1) bugün servis edilmiş ama hâlâ tekrarı gelen (puanlanmamış) kelimeler tekrar gösterilir,
-   *  2) kalan kota kadar henüz servis edilmemiş yeni/tekrarı gelen kelime eklenir.
-   * Tekrar "Bugünü Çalış" aynı kelimeleri getirir, günde farklı kelime sayısını adedle sınırlar.
+   * O günün çalışma kümesi (aktif modül, arşiv hariç). Seçili moda göre üç farklı kaynaktan gelir:
+   *  - 'mixed'  : eski/varsayılan davranış — due (tekrarı gelen) ESKİ kelimeler + kalan kotaya YENİ kelime.
+   *  - 'new'    : yalnızca hiç çalışılmamış YENİ kelimeler (eski tekrarları atlar, onları tüketmez).
+   *  - 'review' : yalnızca DAHA ÖNCE deftere kaydedilmiş (renklendirilmiş/adaylaşmış dahil) ESKİ
+   *               kelimelerden tekrarı gelenler — hiç yeni kelime kaydetmez, böylece seviye geçme
+   *               testine gidecek adaylar da dahil olmak üzere eski kelimeler "yeni kelime" tarafından
+   *               kota içinde bastırılmaz.
+   * Kota kelime-id bazlı idempotenttir: aynı gün tekrar "Bugünü Çalış" aynı (puanlanmamış) kelimeleri
+   * getirir, günde farklı kelime sayısını adedle sınırlar — bu, üç mod için de ortaktır.
    */
-  function buildNotebookDailySet() {
+  function buildNotebookDailySet(mode) {
+    const m = mode || getNotebookStudyMode();
+    if (m === 'new') return _buildNotebookNewOnlySet();
+    if (m === 'review') return _buildNotebookReviewOnlySet();
+    return _buildNotebookMixedSet();
+  }
+
+  function _buildNotebookMixedSet() {
     const unlocked = getUnlockedModuleWords();
     const today = mkLocalDateKey();
     const mod = STATE.activeModule;
@@ -11229,6 +11260,101 @@ if (typeof module !== 'undefined' && module.exports) {
     return result;
   }
 
+  /** Yalnızca hiç deftere kaydedilmemiş (gerçekten yeni) kelimeler — eski tekrarları tüketmez. */
+  function _buildNotebookNewOnlySet() {
+    const unlocked = getUnlockedModuleWords();
+    const mod = STATE.activeModule;
+    const d = notebookDayState();
+    const served = d.served[mod] = d.served[mod] || [];
+    const servedSet = new Set(served);
+    const N = getNotebookDailyCount();
+    const result = [];
+    const used = new Set();
+    // 1) bugün bu modda servis edilmiş ama hâlâ puanlanmamış (rengi yok) kelimeler — tekrar göster
+    for (const w of unlocked) {
+      if (!servedSet.has(w.id) || used.has(w.id)) continue;
+      const rec = getNotebookRecord(w.id);
+      if (!rec || rec.color == null) { used.add(w.id); result.push(w); }
+    }
+    // 2) kalan kota kadar HİÇ kaydı olmayan yeni kelime (eskiden çalışılmış kelimeyi atla)
+    let added = 0;
+    const remaining = Math.max(0, N - served.length);
+    for (const w of unlocked) {
+      if (added >= remaining) break;
+      if (servedSet.has(w.id) || used.has(w.id)) continue;
+      if (getNotebookRecord(w.id)) continue; // zaten çalışılmış — bu modda atlanır (Geçmiş Kelimeler'de gelir)
+      enrollNotebookWord(w.id);
+      served.push(w.id); servedSet.add(w.id);
+      used.add(w.id); result.push(w); added++;
+    }
+    if (added > 0) saveUserData();
+    return result;
+  }
+
+  /** Aktif modülün (maarifte sınıfın) defterine kayıtlı, arşivlenmemiş, tekrarı gelen (due) kelimeleri döndürür. */
+  function _notebookDueRecords() {
+    const nb = STATE.userData.notebooks || {};
+    const mod = STATE.activeModule;
+    const grade = getActiveGrade();
+    const today = mkLocalDateKey();
+    const isDue = rec => rec && !rec.archived && (rec.nextReview == null || rec.nextReview <= today);
+    return Object.keys(nb).map(Number).filter(id => {
+      const r = nb[id];
+      if (!isDue(r)) return false;
+      if (r.srcModule == null) r.srcModule = mod; // v1 geriye-uyum
+      if (r.srcModule !== mod) return false;
+      if (mod === 'maarif' && r.srcGrade != null && r.srcGrade !== grade) return false;
+      return true;
+    }).map(id => ({ id, rec: nb[id] }))
+      // en acil/eski tekrar önce: hiç puanlanmamış (nextReview yok) > en geride kalan tarih
+      .sort((a, b) => (a.rec.nextReview || '0000-00-00').localeCompare(b.rec.nextReview || '0000-00-00'));
+  }
+
+  /** "Geçmiş Kelimeler" modunda bugün tekrar edilebilecek, daha önce çalışılmış kelime sayısı (rozet için). */
+  function getNotebookReviewDueCount() {
+    return _notebookDueRecords().length;
+  }
+
+  /** Aktif modülde hiç deftere kaydedilmemiş, henüz açılmış (unlocked) kelime sayısı (rozet için). */
+  function getNotebookNewAvailableCount() {
+    return getUnlockedModuleWords().filter(w => !getNotebookRecord(w.id)).length;
+  }
+
+  /**
+   * Yalnızca DAHA ÖNCE deftere kaydedilmiş (renklendirilmiş/aday dahil) kelimelerden tekrarı
+   * gelenler — hiçbir yeni kelimeyi deftere kaydetmez. En acil tekrardan başlar, böylece seviye
+   * geçme testine gidecek adaylar da dahil eski kelimeler yeni kelimeler tarafından bastırılmaz.
+   */
+  function _buildNotebookReviewOnlySet() {
+    const due = _notebookDueRecords();
+    const mod = STATE.activeModule;
+    const d = notebookDayState();
+    const served = d.served[mod] = d.served[mod] || [];
+    const servedSet = new Set(served);
+    const N = getNotebookDailyCount();
+    const result = [];
+    const used = new Set();
+    // 1) bugün servis edilmiş, hâlâ due (puanlanmamış) kelimeler — tekrar göster
+    due.forEach(({ id }) => {
+      if (!servedSet.has(id) || used.has(id)) return;
+      const w = WORDS_DATA.find(x => x.id === id);
+      if (w) { used.add(id); result.push(w); }
+    });
+    // 2) kalan kota kadar henüz bugün servis edilmemiş due eski kelime (en acilden)
+    let added = 0;
+    const remaining = Math.max(0, N - served.length);
+    due.forEach(({ id }) => {
+      if (added >= remaining) return;
+      if (servedSet.has(id) || used.has(id)) return;
+      const w = WORDS_DATA.find(x => x.id === id);
+      if (!w) return;
+      served.push(id); servedSet.add(id);
+      used.add(id); result.push(w); added++;
+    });
+    if (added > 0) saveUserData();
+    return result;
+  }
+
   /** Flash kart puanlama yönlendirici (SRS kaynakları için). Notebook kartları doğrudan rateNotebookColor çağırır. */
   function rateFlashcard(wordId, quality) {
     markFlashcardSRS(wordId, quality);
@@ -11251,7 +11377,9 @@ if (typeof module !== 'undefined' && module.exports) {
   }
 
   /** Renkli Defterler günlük çalışmasını flash kart motorunda başlatır. */
-  function startNotebookFlashcards() {
+  /** mode verilirse ('mixed'|'new'|'review') kalıcı çalışma modunu değiştirip öyle başlatır. */
+  function startNotebookFlashcards(mode) {
+    if (mode) setNotebookStudyMode(mode);
     STATE.flashcardSource = 'notebook';
     STATE.activeFlashcardIndex = 0;
     STATE.flashcardFlipped = false;
@@ -11390,6 +11518,9 @@ if (typeof module !== 'undefined' && module.exports) {
     const eligibleCount = getNotebookCandidates().length;
     const dailyCount = getNotebookDailyCount();
     const offerTest = shouldOfferLevelUpTest();
+    const studyMode = getNotebookStudyMode();
+    const reviewDueCount = getNotebookReviewDueCount();
+    const newAvailableCount = getNotebookNewAvailableCount();
 
     const bucketHtml = ['red', 'yellow', 'green'].map(color => {
       const meta = NOTEBOOK_COLOR_META[color];
@@ -11451,9 +11582,20 @@ if (typeof module !== 'undefined' && module.exports) {
           <label class="nb-daily-label" for="nb-daily-count">Bugün kaç kelime?</label>
           <input type="number" id="nb-daily-count" class="nb-daily-input" min="1" max="50" value="${dailyCount}"
             onchange="window.APP.setNotebookDailyCount(this.value); window.APP.renderNotebooksView();" aria-label="Günlük kelime adedi">
-          <button type="button" class="fc-action-btn nb-study-btn" onclick="window.APP.startNotebookFlashcards()">
-            ${renderIcon('layers', 15)} <span>Bugünü Çalış (${dailyCount})</span>
-          </button>
+          <div class="nb-study-mode-group" role="group" aria-label="Çalışma Modu">
+            <button type="button" class="fc-action-btn nb-study-btn nb-mode-btn ${studyMode === 'mixed' ? 'active' : ''}"
+              onclick="window.APP.startNotebookFlashcards('mixed')" title="Tekrarı gelen eski kelimelerle kalan kotayı yeni kelime tamamlar">
+              ${renderIcon('layers', 15)} <span>Karışık Çalış (${dailyCount})</span>
+            </button>
+            <button type="button" class="fc-action-btn nb-study-btn nb-mode-btn ${studyMode === 'new' ? 'active' : ''}"
+              onclick="window.APP.startNotebookFlashcards('new')" title="Eski tekrarları atlar, yalnızca hiç çalışılmamış yeni kelimeleri getirir">
+              ${renderIcon('sparkles', 15)} <span>Yeni Kelimelerle Çalış (${newAvailableCount})</span>
+            </button>
+            <button type="button" class="fc-action-btn nb-study-btn nb-mode-btn ${studyMode === 'review' ? 'active' : ''}"
+              onclick="window.APP.startNotebookFlashcards('review')" title="Hiç yeni kelime eklemez; yalnızca daha önce çalıştığın (seviye geçme testine gidecekler dahil) eski kelimeleri tekrar ettirir">
+              ${renderIcon('refresh', 15)} <span>Geçmiş Kelimelerle Tekrar Et (${reviewDueCount})</span>
+            </button>
+          </div>
           ${offerTest ? `
             <button type="button" class="fc-action-btn nb-levelup-btn" onclick="window.APP.startNotebookLevelUpTest()" title="${eligibleCount} kelime teste hazır">
               ${renderIcon('zap', 15)} <span>Seviye Geçme Testi (${eligibleCount}) &rarr;</span>
@@ -14401,7 +14543,7 @@ if (typeof module !== 'undefined' && module.exports) {
 
     const flashcardSourceOptions = `
       <optgroup label="Renkli Defterler">
-        <option value="notebook" ${sourceVal === 'notebook' ? 'selected' : ''}>Renkli Defterler: Bugünün Kümesi</option>
+        <option value="notebook" ${sourceVal === 'notebook' ? 'selected' : ''}>Renkli Defterler: Bugünün Kümesi (${getNotebookStudyMode() === 'new' ? 'Yeni' : (getNotebookStudyMode() === 'review' ? 'Tekrar' : 'Karışık')})</option>
       </optgroup>
       <optgroup label="Tekrar ve Hata Defteri">
         <option value="srs_due" ${sourceVal === 'srs_due' ? 'selected' : ''}>Aralıklı Tekrar: Bugün Bekleyenler (${srsDueList.length})</option>
@@ -14444,7 +14586,13 @@ if (typeof module !== 'undefined' && module.exports) {
           <div class="glass-panel nb-complete" style="padding: 48px 24px; text-align: center; width: 100%;">
             <div style="margin-bottom: 12px; font-size: 32px;">✓</div>
             <h3>Bugünlük bitti</h3>
-            <p style="color: var(--dp-color-ink-muted); margin-top: 6px;">Bugünün Renkli Defterler kotasını tamamladın. Yeni kelimeler ve tekrarlar yarın gelecek.</p>
+            <p style="color: var(--dp-color-ink-muted); margin-top: 6px;">${
+              getNotebookStudyMode() === 'new'
+                ? 'Açılmış yeni kelimelerin hepsini çalıştın. Yarın yeni kelimeler gelecek — bu arada "Geçmiş Kelimelerle Tekrar Et"i deneyebilirsin.'
+                : getNotebookStudyMode() === 'review'
+                  ? 'Tekrarı gelen eski kelimen kalmadı. Yeni kelimeler için "Yeni Kelimelerle Çalış"ı dene.'
+                  : 'Bugünün Renkli Defterler kotasını tamamladın. Yeni kelimeler ve tekrarlar yarın gelecek.'
+            }</p>
             ${shouldOfferLevelUpTest() ? `<button type="button" class="fc-action-btn nb-levelup-btn" style="margin-top:14px;" onclick="window.APP.startNotebookLevelUpTest()">${renderIcon('zap', 15)} <span>Seviye Geçme Testi (${getNotebookCandidates().length}) &rarr;</span></button>` : ''}
           </div>` : `
           <div class="glass-panel" style="padding: 48px 24px; text-align: center; width: 100%;">
@@ -18235,6 +18383,10 @@ if (typeof module !== 'undefined' && module.exports) {
     getUnlockedModuleWords,
     getNotebookDailyCount,
     setNotebookDailyCount,
+    getNotebookStudyMode,
+    setNotebookStudyMode,
+    getNotebookReviewDueCount,
+    getNotebookNewAvailableCount,
     buildNotebookDailySet,
     startNotebookFlashcards,
     rateFlashcard,

@@ -7680,6 +7680,12 @@ h1, h2, h3 { text-wrap: balance; line-height: 1.2; }
 .nb-levelup-btn { background: var(--dp-color-accent); color: var(--dp-color-accent-ink, #fff); }
 .nb-levelup-hint { font-size: 0.8rem; color: var(--dp-color-ink-muted); display: inline-flex; align-items: center; gap: 6px; }
 
+.nb-study-mode-group { display: flex; flex-wrap: wrap; gap: 8px; }
+.nb-mode-btn.active {
+  background: var(--dp-color-accent); color: var(--dp-color-accent-ink, #fff);
+  border-color: var(--dp-color-accent);
+}
+
 .notebooks-buckets { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
 .notebook-bucket {
   --nb: var(--dp-color-ink-muted);
