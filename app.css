@@ -7677,12 +7677,15 @@ h1, h2, h3 { text-wrap: balance; line-height: 1.2; }
   border: 1px solid var(--dp-color-border); background: var(--dp-color-field);
   color: var(--dp-color-ink); font-size: 1rem; font-weight: 700;
 }
-.nb-levelup-btn { background: var(--dp-color-accent); color: var(--dp-color-accent-ink, #fff); }
+.nb-levelup-btn { background: var(--dp-color-accent); color: #fff; }
 .nb-levelup-hint { font-size: 0.8rem; color: var(--dp-color-ink-muted); display: inline-flex; align-items: center; gap: 6px; }
 
 .nb-study-mode-group { display: flex; flex-wrap: wrap; gap: 8px; }
 .nb-mode-btn.active {
-  background: var(--dp-color-accent); color: var(--dp-color-accent-ink, #fff);
+  /* not: --dp-color-accent-ink, accent kırmızısının ÜZERİNE okunabilir metin rengi DEĞİL, aksine
+     açık zemin üstünde kullanılan kırmızı "ink" tonu — ikisi light temada aynı kırmızı (#ca0013).
+     Accent zeminli bir buton üstünde kullanılırsa metin/ikon zeminle aynı renkte kaybolur. */
+  background: var(--dp-color-accent); color: #fff;
   border-color: var(--dp-color-accent);
 }
 
