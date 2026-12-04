@@ -3523,6 +3523,108 @@ registerTest(2, 'Mentor 2.0', 'test_mentor2_unknown_fallback_and_aria', () => {
   assert(!panel.classList.contains('is-on'), 'Escape paneli kapatmalı');
 });
 
+// --- Task 7 fix round 1 ---
+function lbStartQuiz(env, en) {
+  const w = env.sandbox.WORDS_DATA.find(x => x.en === en);
+  lbType(env, en + ' ne demek');
+  lbBtn(lbEl(env, 'lb-card'), 'Beni sına').click();
+  return { w, good: [w.en, w.tr.split(';')[0].trim()] };
+}
+function lbPick(env, good, wantRight) {
+  const opts = findByClass(lbEl(env, 'lb-mq'), 'lb-mq-opt');
+  const o = opts.find(x => good.includes(lbText(x).trim()) === wantRight);
+  const flush = captureTimers(env, 700);
+  o.click();
+  return { flush, o };
+}
+
+registerTest(2, 'Mentor 2.0', 'test_mentor2_listbox_returns_after_clearing_input', () => {
+  const env = createFreshAppEnvironment({ initialStorage: { mk_buddy_seen: '1' } });
+  const input = lbType(env, 'threshold ne demek');
+  const list = env.document.getElementById('lb-cg-listbox');
+  assertEqual(list.style.display, 'none', 'kart açıkken listbox gizli olmalı');
+  input.value = '';
+  input.dispatchEvent({ type: 'input', target: input });
+  assert(list.style.display !== 'none', 'giriş temizlenince listbox geri gelmeli');
+  assertEqual(input.getAttribute('aria-expanded'), 'true', 'aria-expanded true olmalı');
+});
+
+registerTest(3, 'Mentor 2.0', 'test_mentor2_stale_bubble_timer_keeps_panel_and_quiz', () => {
+  const env = createFreshAppEnvironment({ initialStorage: { mk_buddy_seen: '1' } });
+  const flush = captureTimers(env, 3500);
+  env.APP.buddy.nudge('kısa bir not');
+  lbStartQuiz(env, 'threshold');
+  flush(); // 3,5 sn'lik balon zamanlayıcısı şimdi çalışır
+  assert(env.document.getElementById('lb-concierge').classList.contains('is-on'), 'panel açık kalmalı');
+  assert(lbEl(env, 'lb-mq'), 'mini test bozulmamalı');
+});
+
+registerTest(3, 'Mentor 2.0', 'test_mentor2_mini_quiz_wrong_answer_path', () => {
+  const env = createFreshAppEnvironment({ initialStorage: { mk_buddy_seen: '1' } });
+  const st = env.APP.getState(), { w, good } = lbStartQuiz(env, 'threshold');
+  let r = lbPick(env, good, false);
+  assert(/Yanlış/.test(lbText(lbEl(env, 'lb-cg-status'))), 'yanlış cevap durumda metinle bildirilmeli');
+  assert(findByClass(lbEl(env, 'lb-mq'), 'lb-mq-opt').some(o => /^✗/.test(lbText(o).trim()) && /Yanlış/.test(o.getAttribute('aria-label'))), 'seçilen yanlış şık glif ve etiket taşımalı');
+  assert(findByClass(lbEl(env, 'lb-mq'), 'lb-mq-opt').some(o => /^✓/.test(lbText(o).trim()) && /Doğru/.test(o.getAttribute('aria-label'))), 'doğru şık işaretlenmeli');
+  r.flush();
+  for (let i = 0; i < 2; i++) { r = lbPick(env, good, true); r.flush(); }
+  assertEqual(st.userData.learned.has(w.id), false, 'yanlış testte learned değişmemeli');
+  assertEqual(st.userData.mistakes[w.id].context, 'mentor', 'yanlışlara mentor bağlamıyla girmeli');
+  assertEqual(mentorLogDay(env).a, 1, 'tek kayıt yazılmalı');
+  assertEqual(mentorLogDay(env).c || 0, 0, 'yanlış sonuç doğru sayılmamalı');
+});
+
+registerTest(3, 'Mentor 2.0', 'test_mentor2_abandoned_mini_quiz_writes_nothing', () => {
+  const env = createFreshAppEnvironment({ initialStorage: { mk_buddy_seen: '1' } });
+  const st = env.APP.getState(), { w, good } = lbStartQuiz(env, 'threshold');
+  const r = lbPick(env, good, true);
+  env.APP.buddy.hide(); // panel kapandı
+  r.flush();
+  assert(!st.userData.srs[w.id] && !st.userData.mistakes[w.id], 'yarım test SRS/hata yazmamalı');
+  assert(!mentorLogDay(env), 'yarım test günlüğe yazmamalı');
+});
+
+registerTest(3, 'Mentor 2.0', 'test_mentor2_reminder_line_and_badge_refresh_on_close', () => {
+  const env = createFreshAppEnvironment({ initialStorage: { mk_buddy_seen: '1' } });
+  const id = env.sandbox.WORDS_DATA[0].id;
+  env.APP.getState().userData.srs[id] = { interval: 1, repetitions: 0, easeFactor: 2.5, lastReview: '2000-01-01', nextReview: '2000-01-02', streak: 0, state: 'learning' };
+  env.localStorage.setItem('mk_mentor_log', JSON.stringify({ v: 1, d: { [env.APP.getTodayDateString(-1)]: { s: 1 } } }));
+  env.sandbox.Date = class extends Date { getHours() { return 19; } };
+  env.APP.buddy.openConcierge();
+  const rem = lbEl(env, 'lb-cg-remind');
+  assert(lbText(rem).includes(env.APP.buddy.brain().t('reminder', env.APP.getState().activeModule)), 'hatırlatma satırı görünmeli');
+  const ping = lbEl(env, 'lb-ping');
+  assertEqual(ping.style.display, 'none', 'panel açıkken işaret gizli');
+  env.APP.buddy.hide();
+  assert(ping.style.display !== 'none' && +ping.textContent >= 1, 'kapanınca işaret yenilenmeli');
+});
+
+registerTest(3, 'Mentor 2.0', 'test_mentor2_first_tips_quiz_flashcard_are_nudges', () => {
+  ['quiz', 'flashcard'].forEach(view => {
+    const env = createFreshAppEnvironment({ initialStorage: { mk_buddy_seen: '1' } });
+    const flush = captureTimers(env, 650);
+    env.APP.buddy.onView(view);
+    flush();
+    assert(lbEl(env, 'lb-text').textContent.length > 0, view + ' ipucu söylenmeli');
+    assertEqual(lbEl(env, 'lb-acts').children.length, 0, view + ' ipucunda düğme olmamalı');
+    assert(lbEl(env, 'lb-bubble').classList.contains('is-nudge'), view + ' ipucu is-nudge olmalı');
+  });
+});
+
+registerTest(3, 'Mentor 2.0', 'test_mentor2_card_tone_maarif_and_yds_line', () => {
+  const env = createFreshAppEnvironment({ initialStorage: { mk_buddy_seen: '1', learnish_active_module: 'maarif' } });
+  const b = env.APP.buddy;
+  b.openConcierge();
+  b.showIntent({ type: 'define', word: b.brain().wordById(1) });
+  const txt = lbText(lbEl(env, 'lb-card'));
+  assert(!/CEFR|\bA1\b|adjective|noun|verb|%|YDS/.test(txt), 'maarif/YDS olmayan kart teknik terim ve YDS satırı içermemeli: ' + txt);
+  const y = env.sandbox.WORDS_DATA.find(w => w.en === 'threshold');
+  b.showIntent({ type: 'define', word: b.brain().wordById(y.id) });
+  const t2 = lbText(lbEl(env, 'lb-card'));
+  assert(/YDS.de \d+ kez çıktı/.test(t2), 'YDS kelimesinde YDS satırı olmalı');
+  if (y.ydsExample) assert(t2.includes('Örnek sorular'), 'örnek künyeler "Örnek sorular" başlığıyla gösterilmeli');
+});
+
 // ============================================================================
 // 8. TEST EXECUTION & REPORTING
 // ============================================================================

@@ -7792,6 +7792,7 @@ h1, h2, h3 { text-wrap: balance; line-height: 1.2; }
 .lb-card-ex { font-style: italic; }
 .lb-card-yds { margin-top: 8px; padding: 8px 12px; border-radius: 16px; background: var(--dp-color-surface, #fff); }
 .lb-card-ydsl { margin-top: 0; font-weight: 900; color: var(--dp-color-ink, #171e19); }
+.lb-card-ydsh { margin: 6px 0 0; font-size: 11px; font-weight: 900; letter-spacing: 0.04em; text-transform: uppercase; color: var(--dp-color-ink-muted, #47524c); }
 .lb-card-ydss { margin-top: 3px; font-size: 12px; }
 .lb-card-acts { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
 .lb-card-acts .lb-btn[aria-pressed="true"] { background: var(--dp-color-ink, #171e19); color: var(--dp-color-ground, #eeebe3); }
@@ -19029,7 +19030,9 @@ if (typeof module !== 'undefined' && module.exports) {
       clearTimeout(hideT);
       const sp = Math.min(4200, 1100 + text.length * 45);
       setTimeout(() => talk(false), sp);
-      if (!opts.sticky) hideT = setTimeout(hide, opts.nudge ? 3500 : sp + 3000);
+      if (!opts.sticky) hideT = setTimeout(function () { // balon zamanlayıcısı açık paneli asla kapatmaz
+        if (conciergePanel && conciergePanel.classList.contains('is-on')) { bubble.classList.remove('is-on'); talk(false); } else hide();
+      }, opts.nudge ? 3500 : sp + 3000);
     }
     // Test/kart sırasında: düğmesiz, × gizli, odak almayan, 3,5 sn'de kaybolan kısa balon.
     function nudge(text) { if (text) say(text, [], { nudge: true }); }
@@ -19121,7 +19124,7 @@ if (typeof module !== 'undefined' && module.exports) {
       cgInput.addEventListener('input', function () {
         clearTimeout(cgDebounce);
         const q = cgInput.value.trim();
-        if (!q) { clearView(); renderList(''); return; }
+        if (!q) { clearView(); showList(true); renderList(''); return; }
         cgDebounce = setTimeout(function () { runQuery(q, false); }, 300);
       });
       cgInput.addEventListener('keydown', onCgKey);
@@ -19184,6 +19187,7 @@ if (typeof module !== 'undefined' && module.exports) {
       if (c.yds && w && w.isYds) { // YDS satırı yalnızca YDS kelimelerinde
         const y = el('div', 'lb-card-yds');
         if (c.yds.count != null) y.appendChild(el('p', 'lb-card-ydsl', 'YDS’de ' + c.yds.count + ' kez çıktı · ' + c.yds.exams + ' sınavda'));
+        if (c.yds.samples.length) y.appendChild(el('p', 'lb-card-ydsh', 'Örnek sorular'));
         c.yds.samples.forEach(function (sm) { y.appendChild(el('p', 'lb-card-ydss', sm)); });
         if (y.children.length) card.appendChild(y);
       }
@@ -19230,8 +19234,16 @@ if (typeof module !== 'undefined' && module.exports) {
     function answerMq(s, b, o, bs, q) {
       if (mq !== s || s.busy) return;
       s.busy = true; if (o.correct) s.ok++;
-      bs.forEach(function (x, i) { x.disabled = true; if (q.options[i].correct) x.classList.add('is-right'); });
-      if (!o.correct) b.classList.add('is-wrong');
+      bs.forEach(function (x, i) {
+        x.disabled = true;
+        const right = q.options[i].correct, mine = x === b;
+        if (right || mine) { // renge ek olarak glif + erişilebilir ad
+          const t = (right ? '✓ ' : '✗ ') + q.options[i].text;
+          x.textContent = t; x.setAttribute('aria-label', (right ? 'Doğru: ' : 'Yanlış: ') + q.options[i].text);
+          x.classList.add(right ? 'is-right' : 'is-wrong');
+        }
+      });
+      setStatus(o.correct ? 'Doğru!' : 'Yanlış. Doğru cevap: ' + q.options.find(function (z) { return z.correct; }).text);
       setTimeout(function () {
         if (mq !== s) return; // panel kapandı / başka görünüme geçildi
         if (++s.i < s.qs.length) { s.busy = false; renderMq(); } else finishMq(s);
@@ -19382,7 +19394,7 @@ if (typeof module !== 'undefined' && module.exports) {
     }
 
     function openConcierge() {
-      cgBuild();
+      cgBuild(); clearTimeout(hideT);
       if (ping) ping.style.display = 'none';
       if (bubble && bubble.classList.contains('is-on')) { bubble.classList.remove('is-on'); talk(false); }
       base = 'smile'; setFace('smile');
