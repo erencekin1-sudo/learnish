@@ -7666,10 +7666,12 @@ h1, h2, h3 { text-wrap: balance; line-height: 1.2; }
   width: min(300px, calc(100vw - 28px)); background: var(--dp-color-surface, #fff); color: var(--dp-color-ink, #171e19);
   border: 1px solid var(--dp-color-border, rgba(183, 198, 194, 0.6)); border-radius: 20px 20px 6px 20px;
   padding: 14px 16px; box-shadow: 0 18px 40px -14px rgba(23, 30, 25, 0.4);
-  opacity: 0; transform: translateY(8px); transition: opacity 0.22s var(--lb-ease), transform 0.22s var(--lb-ease), visibility 0s 0.22s;
-  pointer-events: none; visibility: hidden; /* kapalıyken sekme odağına girmesin */
+  opacity: 0; transform: translateY(8px); transition: opacity 0.22s var(--lb-ease), transform 0.22s var(--lb-ease);
+  pointer-events: none;
 }
-.lb-bubble.is-on { opacity: 1; transform: none; pointer-events: auto; visibility: visible; transition-delay: 0s; }
+.lb-bubble.is-on { opacity: 1; transform: none; pointer-events: auto; }
+/* canlı bölge ağaçta kalır; yalnız düğmeler kapalıyken odak/AT dışı */
+.lb-bubble:not(.is-on) button { visibility: hidden; }
 .lb-bubble::after {
   content: ""; position: absolute; right: 30px; bottom: -9px; width: 16px; height: 16px; background: var(--dp-color-surface, #fff);
   border-right: 1px solid var(--dp-color-border, rgba(183, 198, 194, 0.6)); border-bottom: 1px solid var(--dp-color-border, rgba(183, 198, 194, 0.6)); transform: rotate(45deg);
