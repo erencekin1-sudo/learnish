@@ -82,6 +82,16 @@
       yds: 'İlk yanlışını telafi ettin, tebrikler.',
       oxford: 'İlk yanlışını telafi ettin, tebrikler.'
     },
+    mqDone: {
+      maarif: 'Harika! 3 sorunun hepsini bildin.',
+      yds: 'Hepsi doğru, 3/3. Kelime tekrar planına girdi.',
+      oxford: 'Hepsi doğru, 3/3. Kelime tekrar planına girdi.'
+    },
+    mqMiss: {
+      maarif: '3 sorudan {ok} tanesini bildin. Bu kelimeyi tekrar edeceğiz.',
+      yds: '{ok}/3 doğru. Kelime yanlışlar listene eklendi.',
+      oxford: '{ok}/3 doğru. Kelime yanlışlar listene eklendi.'
+    },
     reminder: {
       maarif: 'Dün çalışmıştın, bugün de bir göz atalım mı? Serin bozulmasın!',
       yds: 'Dün çalıştın, bugün henüz yok. Kısa bir tekrar serini korur.',

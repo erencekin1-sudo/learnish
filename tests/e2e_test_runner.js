@@ -3099,7 +3099,7 @@ registerTest(1, 'Mentor Concierge', 'test_mentor_panel_lists_suggestions', () =>
   const env = createFreshAppEnvironment({ initialStorage: { learnish_active_module: 'maarif' } });
   env.APP.buddy.openConcierge();
   const panel = env.document.getElementById('lb-concierge');
-  assert(panel.querySelectorAll('[data-sg]').length >= 1, 'en az bir öneri çipi çizilmeli');
+  assert(findByClass(panel, 'lb-plan').length === 1, 'öneri çipleri yerine plan alanı çizilmeli');
 });
 
 registerTest(5, 'Mentor Concierge', 'test_mentor_panel_reopen_no_duplicate', () => {
@@ -3412,6 +3412,115 @@ registerTest(2, 'Mentor 2.0', 'test_mentor2_no_autopanel_on_open', () => {
   const ping = lbEl(env, 'lb-ping');
   assert(ping && ping.style.display !== 'none', 'bekleyen iş varken köşe işareti görünmeli');
   assert(+ping.textContent >= 1, 'işaret sayısı en az 1 olmalı');
+});
+
+// ============================================================================
+// 7.Z MENTOR 2.0 (Task 7: panel görünümleri)
+// ============================================================================
+
+function lbText(n) { return (n.textContent || '') + ' ' + (n.children || []).map(lbText).join(' '); }
+function lbType(env, text) {
+  env.APP.buddy.openConcierge();
+  const input = env.document.getElementById('lb-concierge').querySelector('input');
+  input.value = text;
+  input.dispatchEvent({ type: 'keydown', key: 'Enter', target: input, preventDefault: () => {} });
+  return input;
+}
+function lbBtn(root, label) { const out = []; const w = n => (n.children || []).forEach(c => { if (c.tagName === 'BUTTON' && lbText(c).trim() === label) out.push(c); w(c); }); w(root); return out[0] || null; }
+function lbDueSrs(ids) {
+  const o = {}; ids.forEach(id => { o[id] = { interval: 1, repetitions: 0, easeFactor: 2.5, lastReview: '2000-01-01', nextReview: '2000-01-02', streak: 0, state: 'learning' }; });
+  return JSON.stringify(o);
+}
+
+registerTest(4, 'Mentor 2.0', 'test_mentor2_panel_plan_on_open', () => {
+  const ids = [SHARED_WORDS_DATA[0].id, SHARED_WORDS_DATA[1].id];
+  const env = createFreshAppEnvironment({ initialStorage: { mk_buddy_seen: '1', mk_srs: lbDueSrs(ids) } });
+  env.APP.buddy.openConcierge();
+  const plan = lbEl(env, 'lb-plan');
+  assert(plan, 'açılışta .lb-plan görünmeli');
+  assert(/\b2\b/.test(lbText(plan)), 'plan bekleyen 2 tekrarı göstermeli');
+  const go = lbBtn(plan, 'Başlat');
+  assert(go, 'Başlat düğmesi olmalı');
+  go.click();
+  assertEqual(env.APP.getState().quizState.source, 'srs_due', 'Başlat tekrar testini başlatmalı');
+});
+
+registerTest(4, 'Mentor 2.0', 'test_mentor2_define_shows_card_and_speaks', () => {
+  const env = createFreshAppEnvironment({ initialStorage: { mk_buddy_seen: '1' } });
+  lbType(env, 'threshold ne demek');
+  const card = lbEl(env, 'lb-card');
+  assert(card, '.lb-card görünmeli');
+  assert(lbText(card).includes('eşik'), 'kart Türkçe karşılığı içermeli');
+  assert(/YDS/.test(lbText(card)), 'YDS kelimesinde YDS satırı olmalı');
+  const before = env.spokenUtterances.length;
+  lbBtn(card, 'Dinle').click();
+  assert(env.spokenUtterances.length > before, 'Dinle konuşturmalı');
+  assertEqual(env.spokenUtterances[env.spokenUtterances.length - 1].text, 'threshold', 'son konuşma threshold olmalı');
+});
+
+registerTest(4, 'Mentor 2.0', 'test_mentor2_mini_quiz_flow', () => {
+  const env = createFreshAppEnvironment({ initialStorage: { mk_buddy_seen: '1' } });
+  const st = env.APP.getState(), w = env.sandbox.WORDS_DATA.find(x => x.en === 'threshold');
+  lbType(env, 'threshold ne demek');
+  lbBtn(lbEl(env, 'lb-card'), 'Beni sına').click();
+  const good = [w.en, w.tr.split(';')[0].trim()];
+  for (let i = 1; i <= 3; i++) {
+    const mq = lbEl(env, 'lb-mq');
+    assert(mq, i + '. soruda .lb-mq olmalı');
+    assert(lbText(mq).includes(i + '/3'), 'ilerleme ' + i + '/3 olmalı');
+    const opts = findByClass(mq, 'lb-mq-opt');
+    assert(opts.length >= 2, 'şıklar olmalı');
+    const flush = captureTimers(env, 700);
+    opts.find(o => good.includes(lbText(o).trim())).click();
+    flush(); // 700 ms bekleme
+  }
+  assert(lbText(lbEl(env, 'lb-mq')).includes(env.APP.buddy.brain().t('mqDone', env.APP.getState().activeModule)), 'sonuç metni (mqDone) görünmeli');
+  assertEqual(st.userData.srs[w.id].state, 'learning', 'SRS durumu learning olmalı');
+  assertEqual(st.userData.learned.has(w.id), false, 'learned\'e eklenmemeli');
+  assertEqual(mentorLogDay(env).a, 1, 'mini test tek kayıt yazmalı (soru başına değil)');
+});
+
+registerTest(3, 'Mentor 2.0', 'test_mentor2_did_you_mean', () => {
+  const env = createFreshAppEnvironment({ initialStorage: { mk_buddy_seen: '1' } });
+  lbType(env, 'threshhold');
+  assert(lbText(lbEl(env, 'lb-cg-status')).includes('Bunu mu demek istedin'), 'status "Bunu mu demek istedin" demeli');
+  const opt = findByClass(env.document.body, 'lb-cg-opt').find(o => lbText(o).includes('threshold'));
+  assert(opt, 'threshold seçeneği olmalı');
+  assertEqual(opt.getAttribute('role'), 'option', 'seçenek role=option olmalı');
+  opt.click();
+  assert(lbEl(env, 'lb-card'), 'seçince kart açılmalı');
+});
+
+registerTest(3, 'Mentor 2.0', 'test_mentor2_report_maarif_no_jargon', () => {
+  const env = createFreshAppEnvironment({ initialStorage: { mk_buddy_seen: '1', learnish_active_module: 'maarif' } });
+  lbType(env, 'karnem');
+  const rep = lbEl(env, 'lb-report');
+  assert(rep, '.lb-report görünmeli');
+  const txt = lbText(rep);
+  assert(txt.trim().length > 5, 'karne metni olmalı');
+  assert(!/CEFR|%/.test(txt), 'maarif karnesinde CEFR/% olmamalı');
+});
+
+registerTest(3, 'Mentor 2.0', 'test_mentor2_list_rows_open_card', () => {
+  const env = createFreshAppEnvironment({ initialStorage: { mk_buddy_seen: '1' } });
+  lbType(env, "yds'de en çok çıkan fiiller");
+  const v = lbEl(env, 'lb-listv');
+  assert(v, '.lb-listv görünmeli');
+  const rows = findByClass(v, 'lb-listv-row');
+  assert(rows.length > 0 && rows.length <= 20, 'satırlar 1..20 olmalı, bulunan ' + rows.length);
+  rows[0].click();
+  assert(lbEl(env, 'lb-card'), 'satır tıklanınca kart açılmalı');
+});
+
+registerTest(2, 'Mentor 2.0', 'test_mentor2_unknown_fallback_and_aria', () => {
+  const env = createFreshAppEnvironment({ initialStorage: { mk_buddy_seen: '1' } });
+  const input = lbType(env, 'qqqq');
+  const panel = env.document.getElementById('lb-concierge');
+  assert(lbText(lbEl(env, 'lb-cg-status')).includes('anlamadım'), 'status geri dönüş metni vermeli');
+  const kids = panel.querySelector('[role="listbox"]').children;
+  for (let i = 0; i < kids.length; i++) assertEqual(kids[i].getAttribute('role'), 'option', 'listbox çocukları yalnızca option olmalı');
+  input.dispatchEvent({ type: 'keydown', key: 'Escape', target: input, preventDefault: () => {} });
+  assert(!panel.classList.contains('is-on'), 'Escape paneli kapatmalı');
 });
 
 // ============================================================================
