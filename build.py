@@ -1178,6 +1178,8 @@ def bundle_single_file(words_js=None, output_path=SINGLE_HTML_PATH, write_to_dis
         app_css = f.read()
     with open(app_js_path, 'r', encoding='utf-8') as f:
         app_js = f.read()
+    with open(os.path.join(BASE_DIR, 'mentor.js'), 'r', encoding='utf-8') as f:
+        mentor_js = f.read()
 
     curriculum_js = ''
     if os.path.exists(curriculum_path):
@@ -1202,12 +1204,13 @@ def bundle_single_file(words_js=None, output_path=SINGLE_HTML_PATH, write_to_dis
     script_pattern = re.compile(
         r'<script\s+src=["\']curriculum-data\.js.*?["\']>\s*</script>\s*'
         r'<script\s+src=["\']words-data\.js.*?["\']>\s*</script>\s*'
+        r'<script\s+src=["\']mentor\.js.*?["\']>\s*</script>\s*'
         r'<script\s+src=["\']app\.js.*?["\']>\s*</script>'
     )
     if not script_pattern.search(bundle_html):
-        raise RuntimeError("Paketleme Hatası: index.html içinde modüler <script> etiketleri (curriculum, words, app) bulunamadı!")
+        raise RuntimeError("Paketleme Hatası: index.html içinde modüler <script> etiketleri (curriculum, words, mentor, app) bulunamadı!")
     bundle_html, script_count = script_pattern.subn(
-        lambda _: f'<script>\n{curriculum_js}\n</script>\n<script>\n{words_js}\n</script>\n<script>\n{app_js}\n</script>',
+        lambda _: f'<script>\n{curriculum_js}\n</script>\n<script>\n{words_js}\n</script>\n<script>\n{mentor_js}\n</script>\n<script>\n{app_js}\n</script>',
         bundle_html,
         count=1
     )
@@ -1228,6 +1231,8 @@ def bundle_single_file(words_js=None, output_path=SINGLE_HTML_PATH, write_to_dis
         raise AssertionError("Geçersizlik Kontrolü Başarısız: Pakette harici app.js scripti kaldı!")
     if re.search(r'<script\s+[^>]*src=["\']words-data\.js', bundle_html):
         raise AssertionError("Geçersizlik Kontrolü Başarısız: Pakette harici words-data.js scripti kaldı!")
+    if re.search(r'<script\s+[^>]*src=["\']mentor\.js', bundle_html):
+        raise AssertionError("Geçersizlik Kontrolü Başarısız: Pakette harici mentor.js scripti kaldı!")
     if re.search(r'<script\s+[^>]*src=["\']curriculum-data\.js', bundle_html):
         raise AssertionError("Geçersizlik Kontrolü Başarısız: Pakette harici curriculum-data.js scripti kaldı!")
 
@@ -1248,7 +1253,7 @@ def stamp_asset_versions():
     """index.html'deki ?v= etiketlerini ve service-worker önbellek adını dosya içeriğinden türetir.
     Sabit etiketler yüzünden Vercel'in 7 günlük önbelleği eski app.css/app.js/words-data.js sunabiliyordu."""
     import hashlib
-    assets = ['app.css', 'app.js', 'words-data.js', 'curriculum-data.js']
+    assets = ['app.css', 'app.js', 'mentor.js', 'words-data.js', 'curriculum-data.js']
     digests = {}
     for name in assets:
         path = os.path.join(BASE_DIR, name)
@@ -1299,6 +1304,8 @@ def check_bundle_sync():
         app_css = f.read()
     with open(os.path.join(BASE_DIR, 'app.js'), 'r', encoding='utf-8') as f:
         app_js = f.read()
+    with open(os.path.join(BASE_DIR, 'mentor.js'), 'r', encoding='utf-8') as f:
+        mentor_js = f.read()
     curriculum_path = os.path.join(BASE_DIR, 'curriculum-data.js')
     curriculum_js = ''
     if os.path.exists(curriculum_path):
@@ -1312,6 +1319,7 @@ def check_bundle_sync():
         ("app.js içeriği pakette mevcut", app_js in existing_bundle),
         ("curriculum-data.js içeriği pakette mevcut", curriculum_js in existing_bundle),
         ("words-data.js içeriği pakette mevcut", words_js in existing_bundle),
+        ("mentor.js içeriği pakette mevcut", mentor_js in existing_bundle),
         ("Harici app.css linki yok", re.search(r'<link\s+[^>]*href=["\']app\.css', existing_bundle) is None),
         ("Harici app.js scripti yok", re.search(r'<script\s+[^>]*src=["\']app\.js', existing_bundle) is None),
         ("Birebir bayt eşitliği", existing_bundle == expected_bundle)

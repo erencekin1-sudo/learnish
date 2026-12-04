@@ -294,6 +294,7 @@ staticDbSandbox.globalThis = staticDbSandbox;
 
 const rawCurriculumCode = fs.readFileSync(CURRICULUM_DATA_PATH, 'utf8');
 const rawWordsCode = fs.readFileSync(WORDS_DATA_PATH, 'utf8');
+const rawMentorCode = fs.readFileSync(path.join(PROJECT_ROOT, 'mentor.js'), 'utf8');
 const rawAppJsCode = fs.readFileSync(APP_JS_PATH, 'utf8');
 const rawIndexHtml = fs.readFileSync(INDEX_HTML_PATH, 'utf8');
 const rawAppCss = fs.readFileSync(APP_CSS_PATH, 'utf8');
@@ -533,7 +534,9 @@ function createFreshAppEnvironment(options = {}) {
   sandbox.global = sandbox;
   sandbox.globalThis = sandbox;
 
-  // Evaluate app.js in sandbox
+  // Evaluate mentor.js (brain) then app.js in sandbox
+  vm.runInNewContext(rawMentorCode, sandbox);
+  windowMock.MENTOR = sandbox.MENTOR;
   vm.runInNewContext(rawAppJsCode, sandbox);
 
   // Trigger DOMContentLoaded
