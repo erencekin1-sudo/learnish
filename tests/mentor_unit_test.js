@@ -247,3 +247,10 @@ test('liste tema maarif', () => { const b = makeBrain({ unitOf: id => ({ unitNum
   assert.deepEqual(b.list({ unit: 3 }, snap({ module: 'yds' })), []); });
 test('listUnitUnsupported üç ton', () => { const b = makeBrain();
   ['maarif', 'yds', 'oxford'].forEach(m => assert.ok(b.t('listUnitUnsupported', m).length > 0)); });
+test('backfill: daha önce kurtarılmış yanlış varsa ilk kurtarma kutlanmaz', () => { const b = makeBrain();
+  b.backfill(snap({ mistakes: { 2: { lastWrongDate: '2026-12-01', wrongCount: 2, cleared: true } } })); b.milestones(snap());
+  b.recordRecovered(); assert.equal(b.milestones(snap()).includes(b.t('msRecovery', 'yds')), false);
+  const b2 = makeBrain(); b2.backfill(snap({ mistakes: { 2: { lastWrongDate: '2026-12-01', wrongCount: 1, cleared: false } } })); b2.milestones(snap());
+  b2.recordRecovered(); assert.deepEqual(b2.milestones(snap()), [b2.t('msRecovery', 'yds')]); });
+test('backfill etkinlik günlerini de çalışılmış sayar', () => { const b = makeBrain();
+  b.backfill(snap({ activityDays: ['2026-12-01', 'bozuk'] })); assert.deepEqual([...b.studiedDays()], ['2026-12-01']); });

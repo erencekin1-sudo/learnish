@@ -3300,8 +3300,10 @@ registerTest(2, 'Mentor 2.0', 'test_mentor2_export_import_reset_include_mentor_k
   env.localStorage.setItem('mk_mentor_log', JSON.stringify(log));
   env.localStorage.setItem('mk_mentor_flags', JSON.stringify(flags));
   env.APP.resetAllProgress();
-  assertEqual(env.localStorage.getItem('mk_mentor_log'), null, 'resetAllProgress mk_mentor_log anahtarını silmeli');
-  assertEqual(env.localStorage.getItem('mk_mentor_flags'), null, 'resetAllProgress mk_mentor_flags anahtarını silmeli');
+  // sayfa yenilenmeden ana sayfa yeniden çizilir; Mentor günlüğü boş veriden yeniden kurulabilir, eski içerik kalmaz
+  const rl = JSON.parse(env.localStorage.getItem('mk_mentor_log') || '{"d":{}}'), rf = JSON.parse(env.localStorage.getItem('mk_mentor_flags') || '{}');
+  assertEqual(Object.keys(rl.d).length, 0, 'resetAllProgress eski Mentor günlerini silmeli');
+  assertEqual(rf.ms, undefined, 'resetAllProgress eski eşik bayraklarını silmeli');
   // geri yükleme ham nesneleri geri yazar
   const env2 = createFreshAppEnvironment();
   env2.sandbox.FileReader = class { readAsText() { this.onload({ target: { result: JSON.stringify(payload) } }); } };
@@ -3623,6 +3625,78 @@ registerTest(3, 'Mentor 2.0', 'test_mentor2_card_tone_maarif_and_yds_line', () =
   const t2 = lbText(lbEl(env, 'lb-card'));
   assert(/YDS.de \d+ kez çıktı/.test(t2), 'YDS kelimesinde YDS satırı olmalı');
   if (y.ydsExample) assert(t2.includes('Örnek sorular'), 'örnek künyeler "Örnek sorular" başlığıyla gösterilmeli');
+});
+
+// ----- Final review fixes -----
+
+registerTest(3, 'Mentor 2.0', 'test_mentor2_launch_shows_milestones_crossed_since_last_check', () => {
+  const ids = createFreshAppEnvironment().APP.getActiveGradePool().slice(0, 50).map(w => w.id);
+  assertEqual(ids.length, 50, 'havuzda 50 kelime olmalı');
+  const opts = st => ({ immediateTimers: true, reducedMotion: true, initialStorage: st });
+  // ilk çalıştırma: geçilmiş eşikler sessizce tohumlanır
+  const env1 = createFreshAppEnvironment(opts({ mk_buddy_seen: '1', mk_learned: JSON.stringify(ids.slice(0, 10)) }));
+  const t = env1.APP.buddy.brain().t;
+  assert(!lbEl(env1, 'lb-text').textContent.includes(t('msLearned', 'maarif', { n: 10 })), 'ilk çalıştırma kutlamamalı');
+  const stored = env1.localStorage._dump();
+  // sonraki açılış: arada geçilen eşik gösterilir (düğmesiz)
+  const env2 = createFreshAppEnvironment(opts(Object.assign({}, stored, { mk_learned: JSON.stringify(ids) })));
+  assert(lbEl(env2, 'lb-text').textContent.includes(t('msLearned', 'maarif', { n: 50 })), 'açılışta arada geçilen eşik gösterilmeli: ' + lbEl(env2, 'lb-text').textContent);
+  assertEqual(lbEl(env2, 'lb-acts').children.length, 0, 'açılış kutlamasında düğme olmamalı');
+  const panel = env2.document.getElementById('lb-concierge');
+  assert(!panel || !panel.classList.contains('is-on'), 'panel kapalı kalmalı');
+  // karşılama turu henüz görülmediyse kutlama turun üstüne çıkmaz
+  const st3 = Object.assign({}, stored, { mk_learned: JSON.stringify(ids) }); delete st3.mk_buddy_seen;
+  const env3 = createFreshAppEnvironment(opts(st3));
+  assert(/Merhaba, ben Mentor/.test(lbEl(env3, 'lb-text').textContent), 'karşılama balonu görünmeli');
+});
+
+registerTest(3, 'Mentor 2.0', 'test_mentor2_mini_quiz_never_learns_unlearned_word', () => {
+  const env = createFreshAppEnvironment();
+  const st = env.APP.getState(), W = env.sandbox.WORDS_DATA, a = W[20].id, b = W[21].id;
+  st.userData.srs[b] = { interval: 3, repetitions: 1, easeFactor: 2.5, lastReview: '2000-01-01', nextReview: '2000-01-04', streak: 1, state: 'learning' };
+  const before = JSON.stringify([...st.userData.learned].sort());
+  env.APP.applyMentorQuizResult(a, true);
+  env.APP.applyMentorQuizResult(a, true); // panelde "Tekrar" ile ikinci 3/3
+  env.APP.applyMentorQuizResult(b, true); // eski 'learning' kaydı olan, learned'de olmayan kelime
+  assertEqual(JSON.stringify([...st.userData.learned].sort()), before, 'learned hiçbir yolda değişmemeli');
+  [a, b].forEach(id => {
+    assertEqual(st.userData.srs[id].state, 'learning', 'kayıt learning kalmalı');
+    assertEqual(st.userData.srs[id].lastReview, env.APP.getTodayDateString(), 'son tekrar bugün olmalı');
+    assertEqual(st.userData.srs[id].nextReview, env.APP.getTodayDateString(1), 'sonraki tekrar yarın olmalı');
+  });
+});
+
+registerTest(3, 'Mentor 2.0', 'test_mentor2_activity_log_backfilled_before_first_home_render', () => {
+  const now = new Date(), pad = n => String(n).padStart(2, '0');
+  const d = new Date(now); if ((now.getDay() + 6) % 7 > 0) d.setDate(now.getDate() - 1);
+  const key = `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+  const env = createFreshAppEnvironment({ initialStorage: { mk_buddy_seen: '1', mk_activity_log: JSON.stringify([{ date: key + ' 10:00', module: 'X', result: 'Y' }]) } });
+  assert(env.APP.buddy.brain().studiedDays().has(key), 'yükseltme öncesi etkinlik günü Mentor günlüğüne girmeli');
+  const done = (env.document.getElementById('view-home').innerHTML.match(/class="hw-day is-done/g) || []).length;
+  assert(done >= 1, 'ilk ana sayfa çiziminde şerit o günü dolu göstermeli');
+});
+
+registerTest(3, 'Mentor 2.0', 'test_mentor2_new_study_hides_buttoned_bubble', () => {
+  ['quiz', 'flashcard'].forEach(next => {
+    const env = createFreshAppEnvironment({ initialStorage: { mk_buddy_seen: '1' } });
+    env.APP.switchView('quiz');
+    env.APP.startQuiz();
+    const qs = env.APP.getState().quizState;
+    const flush = captureTimers(env, 700);
+    while (qs.currentIndex < qs.questions.length) {
+      env.APP.handleQuizAnswer(qs.questions[qs.currentIndex].options.findIndex(o => !o.isCorrect));
+      env.APP.nextQuizQuestion();
+    }
+    flush();
+    const bubble = lbEl(env, 'lb-bubble');
+    assert(bubble.classList.contains('is-on') && lbEl(env, 'lb-acts').children.length > 0, 'test sonu balonu düğmeli açılmalı');
+    if (next === 'quiz') env.APP.startQuiz(); else env.APP.startDailyFlashcards();
+    assert(!bubble.classList.contains('is-on'), 'yeni ' + next + ' başlayınca düğmeli balon kapanmalı');
+  });
+  const env = createFreshAppEnvironment({ initialStorage: { mk_buddy_seen: '1' } });
+  env.APP.buddy.nudge('Hata yapmak doğal.');
+  env.APP.startQuiz();
+  assert(lbEl(env, 'lb-bubble').classList.contains('is-on'), 'kısa teşvik balonu kapanmamalı');
 });
 
 // ============================================================================

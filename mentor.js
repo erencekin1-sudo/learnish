@@ -346,7 +346,10 @@
       function mark(d) { if (typeof d === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(d)) dayOf(log, d).s = 1; }
       Object.keys(user.srs || {}).forEach(function (id) { mark(user.srs[id] && user.srs[id].lastReview); });
       Object.keys(user.mistakes || {}).forEach(function (id) { mark(user.mistakes[id] && user.mistakes[id].lastWrongDate); });
+      (user.activityDays || []).forEach(mark);
       writeLog(log);
+      // daha önce kurtarılmış yanlışı olan kullanıcıya "ilk kurtarma" kutlanmaz
+      if (Object.keys(user.mistakes || {}).some(function (id) { return user.mistakes[id] && user.mistakes[id].cleared; })) flags.firstRecovery = true;
       flags.backfilled = true;
       deps.store.set(FLAGS_KEY, JSON.stringify(flags));
     }

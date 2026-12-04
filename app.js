@@ -2808,15 +2808,16 @@
 
   /**
    * Mentor mini testi (aynı kelimeye 3 soru) tek bir tekrar sayılır (spec §9.1).
-   * Hiç çalışılmamış kelime test edildi diye learned'e GİRMEZ: doğruysa SRS'e "learning" olarak,
-   * yanlışsa calculateSRS(…,1) (learned'e eklemez, review'e ekler) + Hata Defteri ile girer.
+   * learned'de olmayan kelime bu yoldan ASLA learned'e girmez (tekrarlanan 3/3 dahil): doğruysa SRS kaydı
+   * "learning" olarak yazılır/tazelenir; yanlışsa calculateSRS(…,1) (learned'e eklemez) + Hata Defteri.
    */
   function applyMentorQuizResult(wordId, allCorrect) {
     wordId = parseInt(wordId, 10);
-    const isNew = !STATE.userData.srs[wordId] && !STATE.userData.learned.has(wordId);
-    if (allCorrect && isNew) {
-      // calculateSRS(id,4) learned'e ekleyeceği için kullanılmaz; aynı ilk-tekrar kaydı elle yazılır
-      STATE.userData.srs[wordId] = { interval: 1, repetitions: 0, easeFactor: 2.5, lastReview: getTodayDateString(), nextReview: getTodayDateString(1), streak: 0, state: 'learning' };
+    if (allCorrect && !STATE.userData.learned.has(wordId)) {
+      // calculateSRS(id,4) learned'e ekleyeceği için kullanılmaz; kayıt elle "learning", yarın tekrar
+      STATE.userData.srs[wordId] = Object.assign({ repetitions: 0, easeFactor: 2.5, streak: 0 }, STATE.userData.srs[wordId],
+        { interval: 1, lastReview: getTodayDateString(), nextReview: getTodayDateString(1), state: 'learning' });
+      recordMistakeSuccess(wordId);
     } else if (allCorrect) {
       calculateSRS(wordId, 4);
       recordMistakeSuccess(wordId);
@@ -2835,9 +2836,7 @@
     startQuiz('mentor_set');
   }
 
-  function getMentorStudiedDays() {
-    try { return Buddy.brain().studiedDays(); } catch (e) { return new Set(); }
-  }
+  function getMentorStudiedDays() { return Buddy.studiedDays(); }
 
   /**
    * Bugün aralıklı tekrarı gelmiş kelimeleri listeler
@@ -5025,11 +5024,10 @@
       if (meta && meta.unitNum) unitChip = `Tema ${meta.unitNum} · ${meta.unitTitleTr || meta.unitTitle} · Gün ${dayNum}`;
     }
 
-    // Haftalık şerit: Mentor günlüğündeki çalışılan günler (+ etkinlik kaydı) dolu gösterilir.
+    // Haftalık şerit: Mentor günlüğündeki çalışılan günler dolu gösterilir (Mentor serisiyle aynı kaynak).
     const pad2 = n => String(n).padStart(2, '0');
     const isoDay = d => `${d.getFullYear()}-${pad2(d.getMonth() + 1)}-${pad2(d.getDate())}`;
     const activeDays = getMentorStudiedDays();
-    (STATE.userData.activityLog || []).forEach(a => activeDays.add(String(a.date || '').slice(0, 10)));
     const today = new Date();
     const monday = new Date(today);
     monday.setDate(today.getDate() - ((today.getDay() + 6) % 7));
@@ -8197,6 +8195,7 @@
 
   function startQuiz(forcedSource = null) {
     cancelQuizSpeaking();
+    Buddy.quiet();
     const modeSelect = document.getElementById('quiz-mode-select');
     const sourceSelect = document.getElementById('quiz-source-select');
     const countSelect = document.getElementById('quiz-count-select');
@@ -9432,6 +9431,15 @@
       });
       refreshPing();
     }
+    // Yükseltme öncesi geçmiş (SRS, yanlışlar, etkinlik kaydı) yalnızca ilk çalıştırmada günlüğe aktarılır.
+    function backfill(b) {
+      b.backfill({ module: mod(), srs: STATE.userData.srs, mistakes: STATE.userData.mistakes,
+        activityDays: (STATE.userData.activityLog || []).map(a => String(a.date || '').slice(0, 10)) });
+    }
+    // Ana sayfa şeridi Buddy.init'ten önce çizilebilir: önce backfill (idempotent).
+    function studiedDays() { return safe(function (b) { backfill(b); return b.studiedDays(); }) || new Set(); }
+    // Yeni test/kart çalışması başlarken düğmeli balon kapanır (kısa teşvik balonları kalır).
+    function quiet() { if (bubble && bubble.classList.contains('is-on') && !bubble.classList.contains('is-nudge')) hide(); }
     function onStudy() { safe(function (b) { b.recordStudy(); }); refreshPing(); }
     function onRecovered() { safe(function (b) { b.recordRecovered(); }); }
     function onLearned() {
@@ -9806,26 +9814,29 @@
     function init() {
       build();
       // Mevcut kullanıcının geçmişi ve geçilmiş eşikleri sessizce tohumlanır (kutlama seli olmaz).
-      safe(function (b) { const u = snap(); b.backfill(u); b.milestones(u); });
+      // İlk çalıştırmada geçilmiş eşikler sessizce tohumlanır; sonraki açılışlarda arada geçilenler gösterilir.
+      const ms = safe(function (b) { backfill(b); return b.milestones(snap()); }) || [];
       refreshPing();
+      if (ms.length && seen()) setTimeout(() => nudge(ms.join(' ')), 900);
       if (!seen()) {
         setTimeout(() => say('Merhaba, ben Mentor. Learnish’te sana yol göstereyim mi? Kısa bir tur atabiliriz.', [{ label: 'Turu başlat', pri: true, on: startTour }, { label: 'Şimdi değil', on: () => { markSeen(); hide(); } }], { sticky: true }), 900);
       }
     }
     function onView(viewName) {
+      if (viewName === 'quiz' || viewName === 'flashcard') quiet();
       if (!built || !seen()) return;
       if (bubble.classList.contains('is-on')) return;
       let tips = {}; try { tips = JSON.parse(localStorage.getItem(TIP_KEY) || '{}'); } catch (e) {}
       if (tips[viewName] || !TIPS[viewName]) return;
       tips[viewName] = 1; try { localStorage.setItem(TIP_KEY, JSON.stringify(tips)); } catch (e) {}
       // Test ve kart ekranında düğmesiz (çalışmayı bölmez), diğerlerinde "Anladım"
-      const quiet = viewName === 'quiz' || viewName === 'flashcard';
-      const acts = quiet ? [] : [{ label: 'Anladım', pri: true, on: hide }];
-      setTimeout(() => { if (!bubble.classList.contains('is-on')) say(TIPS[viewName], acts, { nudge: quiet }); }, 650);
+      const study = viewName === 'quiz' || viewName === 'flashcard';
+      const acts = study ? [] : [{ label: 'Anladım', pri: true, on: hide }];
+      setTimeout(() => { if (!bubble.classList.contains('is-on')) say(TIPS[viewName], acts, { nudge: study }); }, 650);
     }
 
     return { init, onView, open, startTour, pronounce, react, say, hide, normalize, resolveWordLookup, getCommands, matchCommands, brain, buildSuggestions, openConcierge, showIntent,
-      snap, nudge, onAnswer, onStudy, onRecovered, onLearned, onQuizEnd, runAction };
+      snap, nudge, quiet, studiedDays, onAnswer, onStudy, onRecovered, onLearned, onQuizEnd, runAction };
   })();
 
   // ==========================================================================
