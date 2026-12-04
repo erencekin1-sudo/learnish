@@ -42,14 +42,20 @@ const yds = suf => WORDS.filter(w => w.cat === 'YDS & YÖKDİL (' + suf + ')');
 
 function makeBrain(overrides) {
   const MENTOR = require('../mentor.js');
+  const patch = (overrides && overrides.patch) || {};
+  const words = WORDS.map(w => (patch[w.en] ? Object.assign({}, w, patch[w.en]) : w));
   const m = new Map(Object.entries((overrides && overrides.initial) || {}));
   return MENTOR.createBrain(Object.assign({
-    words: WORDS,
+    words,
     store: { get: k => (m.has(k) ? m.get(k) : null), set: (k, v) => { m.set(k, String(v)); } },
     today: () => '2026-12-04', hour: () => 10,
     commands: COMMANDS, modulePool: m => (m === 'yds' ? ydsPool() : WORDS), unitOf: () => null
-  }, overrides));
+  }, overrides, overrides && overrides.words ? {} : { words }));
 }
+
+const byEn = en => WORDS.find(w => w.en === en);
+const seeded = n => () => { n = (n * 1664525 + 1013904223) >>> 0; return n / 4294967296; };
+const sampleWords = k => ['maarif', 'yds', 'oxford'].flatMap(m => { const p = WORDS.filter(w => (m === 'maarif' ? w.isMaarif : m === 'yds' ? w.isYds : w.isOxford)); return p.filter((_, i) => i % Math.floor(p.length / k) === 0); });
 
 test('normalize türkçe', () => { const b = makeBrain();
   assert.equal(b.normalize('ŞINAV'), 'sinav'); assert.equal(b.normalize("  Çok   Güzel! "), 'cok guzel'); });
@@ -178,3 +184,34 @@ test('maarif etiketi CEFR/tür içermez, havuz dışı kelime zayıf grup olmaz'
   const ws = b.weakSpot(snap({ module: 'maarif' })); assert.ok(ws);
   const txt = ws.label + ' ' + b.weeklyReport(snap({ module: 'maarif' })).text + ' ' + b.quizEnd(snap({ module: 'maarif' }), { total: 6, correct: 0, wrongIds: mw.map(w => w.id) }).text;
   assert.doesNotMatch(txt, /CEFR|%|[abc][12]|isim|fiil|sıfat|zarf/i); });
+
+// --- Task 5: teacher ---
+test('kart yds sayıları', () => { const b = makeBrain(); const w = byEn('collect'); const c = b.wordCard(w.id, snap({}));
+  assert.deepEqual([c.yds.count, c.yds.exams], [13, 7]); assert.ok(c.yds.samples.length >= 1); assert.equal(c.status, 'new'); });
+test('kart geçersiz ydsStats sayı göstermez', () => { const b = makeBrain({ patch: { collect: { ydsStats: '1 2' } } });
+  const c = b.wordCard(byEn('collect').id, snap({})); assert.equal(c.yds.count, null); });
+test('kart durumları', () => { const b = makeBrain(); const id = byEn('threshold').id;
+  assert.equal(b.wordCard(id, snap({ mistakes: { [id]: { wrongCount: 1, cleared: false } } })).status, 'mistake');
+  assert.equal(b.wordCard(id, snap({ srs: { [id]: { state: 'mastered', interval: 20 } } })).status, 'mastered');
+  assert.equal(b.wordCard(id, snap({ srs: { [id]: { state: 'learning', interval: 1 } } })).status, 'learning'); });
+test('mini test geçerliliği', () => { const b = makeBrain({ rand: seeded(42) });
+  [byEn('threshold'), byEn('assistant'), ...sampleWords(30)].forEach(w => { const qs = b.miniQuiz(w.id);
+    assert.equal(qs.length, 3, w.en); assert.equal(new Set(qs.map(q => q.type)).size, 3, w.en + ' tipler farklı');
+    qs.forEach(q => { assert.equal(q.options.filter(o => o.correct).length, 1, w.en);
+      assert.equal(new Set(q.options.map(o => b.normalize(o.text))).size, q.options.length, w.en);
+      assert.ok(q.options.length >= 3, w.en);
+      q.options.filter(o => !o.correct).forEach(o => { const x = WORDS.find(v => v.tr && b.normalize(v.tr.split(';')[0]) === b.normalize(o.text));
+        if (x) assert.notEqual(b.normalize(x.tr), b.normalize(w.tr), w.en + ' çeldirici aynı anlam'); }); }); }); });
+test('cloze yalnızca örnekte kelime geçiyorsa', () => { const b = makeBrain(); const w = byEn('threshold');
+  const cz = b.miniQuiz(w.id).find(q => q.type === 'cloze'); assert.ok(cz); assert.doesNotMatch(cz.prompt, /threshold/i);
+  const b2 = makeBrain({ patch: { threshold: { example: 'no match here' } } });
+  assert.ok(!b2.miniQuiz(w.id).some(q => q.type === 'cloze')); });
+test('liste yds fiil sıklık', () => { const l = makeBrain().list({ module: 'yds', pos: 'verb', sort: 'yds' }, snap({}));
+  assert.ok(l.length > 0 && l.length <= 20); const n = w => +w.ydsStats.split(' ')[0];
+  for (let i = 1; i < l.length; i++) assert.ok(n(l[i - 1]) >= n(l[i])); });
+test('liste tema maarif', () => { const b = makeBrain({ unitOf: id => ({ unitNum: id % 2 ? 3 : 4 }), modulePool: m => (m === 'maarif' ? WORDS.filter(w => w.isMaarif) : WORDS) });
+  const l = b.list({ unit: 3 }, snap({ module: 'maarif' })); assert.ok(l.length > 0);
+  l.forEach(w => assert.equal(w.id % 2, 1));
+  assert.deepEqual(b.list({ unit: 3 }, snap({ module: 'yds' })), []); });
+test('listUnitUnsupported üç ton', () => { const b = makeBrain();
+  ['maarif', 'yds', 'oxford'].forEach(m => assert.ok(b.t('listUnitUnsupported', m).length > 0)); });

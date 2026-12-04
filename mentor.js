@@ -67,6 +67,11 @@
       yds: '{n} kelimeye ulaştın, tebrikler.',
       oxford: '{n} kelimeye ulaştın, tebrikler.'
     },
+    listUnitUnsupported: {
+      maarif: 'Tema filtresi bu listede kullanılamıyor.',
+      yds: 'Tema filtresi yalnızca Maarif modülünde çalışır.',
+      oxford: 'Tema filtresi yalnızca Maarif modülünde çalışır.'
+    },
     msStreak: {
       maarif: '{n} gündür aralıksız çalışıyorsun, süpersin!',
       yds: '{n} günlük seri yakaladın, böyle devam.',
@@ -495,7 +500,95 @@
       return ((user.dueCount || 0) > 0 ? 1 : 0) + ((user.activeMistakes || 0) > 0 ? 1 : 0) + (deps.hour() >= 18 && missedToday() ? 1 : 0);
     }
 
-    return { plan: plan, weakSpot: weakSpot, weeklyReport: weeklyReport, quizEnd: quizEnd, milestones: milestones, reminder: reminder, badgeCount: badgeCount,
+    // --- Teacher: word card, 3-question mini quiz, filtered list ---
+    var POS_NORM = { noun: 'noun', isim: 'noun', verb: 'verb', fiil: 'verb', adjective: 'adjective', 'sıfat': 'adjective', adverb: 'adverb', zarf: 'adverb' };
+    function posOf(w) { return POS_NORM[w.pos] || 'other'; }
+    function modOf(w) { return w.isMaarif ? 'maarif' : w.isYds ? 'yds' : 'oxford'; }
+
+    function ydsNums(w) { // 6 integers with n0 = n1+n2+n3+n4, else null
+      var a = String(w.ydsStats || '').trim().split(/\s+/);
+      if (a.length !== 6 || !a.every(function (x) { return /^\d+$/.test(x); })) return null;
+      var n = a.map(Number);
+      return n[0] === n[1] + n[2] + n[3] + n[4] ? n : null;
+    }
+
+    function wordCard(wordId, user) {
+      var w = wordById(wordId);
+      if (!w) return null;
+      var n = ydsNums(w), mis = user && user.mistakes && user.mistakes[w.id], srs = user && user.srs && user.srs[w.id];
+      var yds = null;
+      if (n || w.ydsStats || w.ydsExample) {
+        yds = { count: n ? n[0] : null, exams: n ? n[5] : null,
+          samples: String(w.ydsExample || '').split(/\s+(?=\d{4}\s)/).filter(function (x) { return x.indexOf('·') > 0; }).slice(0, 4) };
+      }
+      var status = mis && !mis.cleared ? 'mistake' : srs && srs.state === 'mastered' ? 'mastered'
+        : srs || (user && user.learned && user.learned.has(w.id)) ? 'learning' : 'new';
+      return { id: w.id, en: w.en, tr: w.tr, ipa: w.phonetic || '', definition: w.definition || '', example: w.example || '', yds: yds, status: status };
+    }
+
+    function miniQuiz(wordId) {
+      var w = wordById(wordId), rand = deps.rand || Math.random;
+      if (!w) return [];
+      function shuffle(a) { a = a.slice(); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(rand() * (i + 1)), x = a[i]; a[i] = a[j]; a[j] = x; } return a; }
+      function shortTr(v) { return String(v.tr || '').split(';')[0].trim(); }
+      var pool = (deps.modulePool(modOf(w)) || []).filter(function (v) { return v && v.en; }), myTr = normalize(w.tr);
+      var levels = [
+        pool.filter(function (v) { return posOf(v) === posOf(w) && v.cefr === w.cefr; }),
+        pool.filter(function (v) { return posOf(v) === posOf(w); }),
+        pool, words
+      ];
+      // field: 'tr' or 'en'; used: normalized option texts already taken (correct answer first); never mutates after return
+      function distractors(field, used) {
+        var out = [];
+        for (var l = 0; l < levels.length && out.length < 3; l++) {
+          shuffle(levels[l]).some(function (v) {
+            var txt = field === 'tr' ? shortTr(v) : v.en, nt = normalize(txt);
+            if (v.id === w.id || !nt || used.has(nt) || normalize(v.tr) === myTr || normalize(shortTr(v)) === normalize(shortTr(w))) return false;
+            used.add(nt); out.push(txt);
+            return out.length >= 3;
+          });
+        }
+        return out;
+      }
+      function opts(correct, field, used) {
+        used.add(normalize(correct));
+        return shuffle([{ text: correct, correct: true }].concat(distractors(field, used).map(function (x) { return { text: x, correct: false }; })));
+      }
+      var usedEn = new Set([normalize(w.en)]);
+      var qs = [
+        { type: 'meaning', prompt: w.en, options: opts(shortTr(w), 'tr', new Set()) },
+        { type: 'reverse', prompt: shortTr(w), options: opts(w.en, 'en', usedEn) }
+      ];
+      var re = null;
+      try { re = new RegExp('\\b' + String(w.en).replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '[a-z]*\\b', 'ig'); } catch (e) { re = null; }
+      var cloze = re && w.example && re.test(w.example) ? w.example.replace(re, '_____') : null;
+      if (cloze && !new RegExp(String(w.en).replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'i').test(cloze)) {
+        qs.push({ type: 'cloze', prompt: cloze, options: opts(w.en, 'en', new Set([normalize(w.en)])) });
+      } else {
+        var def = w.definition && normalize(w.definition) !== myTr ? w.definition : '‘' + shortTr(w) + '’ anlamına gelen kelime hangisi?';
+        qs.push({ type: 'definition', prompt: def, options: opts(w.en, 'en', usedEn) }); // shares usedEn: differs from reverse
+      }
+      return qs;
+    }
+
+    function list(filter, user) {
+      var f = filter || {}, mod = f.module || (user && user.module) || curModule;
+      if (f.unit != null && (mod !== 'maarif' || !deps.unitOf)) return [];
+      var out = (deps.modulePool(mod) || []).filter(function (w) {
+        if (f.pos && posOf(w) !== f.pos) return false;
+        if (f.cefr && String(w.cefr).toUpperCase() !== String(f.cefr).toUpperCase()) return false;
+        if (f.catKey && groupOf(w, mod).key !== f.catKey) return false;
+        if (f.unit != null) { var u = deps.unitOf(w.id); if (!u || u.unitNum !== f.unit) return false; }
+        return true;
+      });
+      if (f.sort === 'yds') {
+        out = out.map(function (w, i) { var n = ydsNums(w); return { w: w, i: i, c: n ? n[0] : -1 }; })
+          .sort(function (a, b) { return b.c - a.c || a.i - b.i; }).map(function (x) { return x.w; });
+      }
+      return out.slice(0, 20);
+    }
+
+    return { wordCard: wordCard, miniQuiz: miniQuiz, list: list, plan: plan, weakSpot: weakSpot, weeklyReport: weeklyReport, quizEnd: quizEnd, milestones: milestones, reminder: reminder, badgeCount: badgeCount,
       normalize: normalize, t: t, findWord: findWord, wordById: wordById, matchCommands: matchCommands, parse: parse, lookup: lookup,
       recordAnswer: recordAnswer, recordStudy: recordStudy, recordRecovered: recordRecovered, backfill: backfill,
       studiedDays: studiedDays, streak: streak, dayStats: dayStats,
