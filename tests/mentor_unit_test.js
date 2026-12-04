@@ -165,3 +165,16 @@ test('seri eşiği ve ilk telafi kutlaması', () => { let clock = '2026-12-01'; 
 test('eşik bayrakları backfilled bayrağını korur', () => { const b = makeBrain(); b.backfill(snap()); b.milestones(snap());
   const b2 = makeBrain({ initial: { mk_mentor_flags: '{"backfilled":true}' } }); b2.milestones(snap({ module: 'yds' }));
   b2.backfill(snap({ srs: { 1: { lastReview: '2026-12-02' } } })); assert.equal(b2.studiedDays().size, 0); });
+
+test('maarif tüm metinler teknik terimsiz', () => { const MENTOR = require('../mentor.js');
+  Object.keys(MENTOR.TEXT).forEach(k => assert.doesNotMatch(MENTOR.TEXT[k].maarif, /CEFR|%|\b(noun|verb|adjective|adverb)\b|isim|fiil|sıfat|zarf/i, k)); });
+test('maarif etiketi CEFR/tür içermez, havuz dışı kelime zayıf grup olmaz', () => {
+  const c2 = WORDS.find(w => w.isMaarif && /\(.*C2\)/.test(w.cat)), mw = [1, 2, 3, 4, 5, 6].map(i => Object.assign({}, c2, { id: 900000 + i, en: 'zzfake' + i })), ox = WORDS.filter(w => !w.isMaarif).slice(0, 8);
+  const all = WORDS.concat(mw), b = makeBrain({ words: all, modulePool: m => (m === 'maarif' ? all.filter(w => w.isMaarif) : all) });
+  ox.forEach(w => b.recordAnswer(w.id, false, 'quiz', 's')); // outside maarif pool
+  assert.equal(b.weakSpot(snap({ module: 'maarif' })), null);
+  mw.forEach(w => b.recordAnswer(w.id, false, 'quiz', 's'));
+  WORDS.filter(w => w.isMaarif && !/\(.*C2\)/.test(w.cat)).slice(0, 20).forEach(w => b.recordAnswer(w.id, true, 'quiz', 's'));
+  const ws = b.weakSpot(snap({ module: 'maarif' })); assert.ok(ws);
+  const txt = ws.label + ' ' + b.weeklyReport(snap({ module: 'maarif' })).text + ' ' + b.quizEnd(snap({ module: 'maarif' }), { total: 6, correct: 0, wrongIds: mw.map(w => w.id) }).text;
+  assert.doesNotMatch(txt, /CEFR|%|[abc][12]|isim|fiil|sıfat|zarf/i); });

@@ -9046,6 +9046,7 @@ if (typeof module !== 'undefined' && module.exports) {
     }
   };
   var POS_TR = { noun: 'isimler', verb: 'fiiller', adjective: 'sıfatlar', adverb: 'zarflar' };
+  var TECH = /cefr|noun|verb|adjective|adverb|isim|fiil|sıfat|sifat|zarf|\b[abc][12]\b/i;
   var THRESHOLDS = [10, 50, 100, 500], STREAKS = [7, 30];
 
   var TR_MAP = { 'İ': 'i', 'I': 'i', 'ı': 'i', 'Ş': 's', 'ş': 's', 'Ğ': 'g', 'ğ': 'g', 'Ü': 'u', 'ü': 'u', 'Ö': 'o', 'ö': 'o', 'Ç': 'c', 'ç': 'c' };
@@ -9342,7 +9343,10 @@ if (typeof module !== 'undefined' && module.exports) {
     function groupOf(w, mod) {
       var m = /\((.*)\)\s*$/.exec(w.cat || ''), inner = m ? m[1] : (w.cat || '');
       if (mod === 'oxford') { var k = (w.cefr || '?') + ' ' + (POS_TR[w.pos] || 'diğer'); return { key: k, label: k }; }
-      return { key: mod === 'maarif' ? w.cat : inner, label: inner };
+      if (mod !== 'maarif') return { key: inner, label: inner };
+      // maarif tone has no CEFR/grammar terms: use the whole cat when the paren part is a level, generic label if still technical
+      var label = /\b[abc][12]\b/i.test(inner) ? (w.cat || '').replace(/\s*\(.*\)\s*$/, '') : inner;
+      return { key: w.cat, label: TECH.test(label) ? 'Bazı kelimeler' : label };
     }
     function pickGroup(counts, minTotal, minRate, overall) { // counts: key -> {label, wrong, total, ids}
       var best = null;
@@ -9359,12 +9363,14 @@ if (typeof module !== 'undefined' && module.exports) {
       if (wrong) c.ids.push(w.id);
     }
 
+    function poolSet(mod) { return new Set((deps.modulePool(mod) || []).map(function (w) { return w.id; })); }
+
     function weakSpot(user, days) {
-      var mod = setUser(user), today = deps.today(), counts = {}, ov = 0, tot = 0;
+      var mod = setUser(user), pool = poolSet(mod), today = deps.today(), counts = {}, ov = 0, tot = 0;
       var st = dayStats(shiftDay(today, -((days || 7) - 1)), today);
       Object.keys(st.byWord).forEach(function (id) {
         var w = wordById(+id), v = st.byWord[id];
-        if (!w) return;
+        if (!w || !pool.has(w.id)) return;
         bump(counts, w, mod, v[1], v[0]); ov += v[1]; tot += v[0] + v[1];
       });
       var g = pickGroup(counts, 5, 0.4, tot ? ov / tot : 0);
@@ -9372,7 +9378,7 @@ if (typeof module !== 'undefined' && module.exports) {
       counts = {};
       Object.keys(user.mistakes || {}).forEach(function (id) {
         var m = user.mistakes[id], w = wordById(+id);
-        if (w && m && !m.cleared) bump(counts, w, mod, 1, 0);
+        if (w && pool.has(w.id) && m && !m.cleared) bump(counts, w, mod, 1, 0);
       });
       var big = null;
       Object.keys(counts).forEach(function (k) {
@@ -9399,13 +9405,13 @@ if (typeof module !== 'undefined' && module.exports) {
     }
 
     function quizEnd(user, r) {
-      var mod = setUser(user), total = r.total || 0, wrong = r.wrongIds || [], parts = [];
+      var mod = setUser(user), pool = poolSet(mod), total = r.total || 0, wrong = r.wrongIds || [], parts = [];
       parts.push(total && r.correct / total >= 0.7 ? t('quizPass', mod) : t('quizTry', mod));
       var action = null;
       if (wrong.length) {
         parts.push(t('quizRetry', mod));
         var counts = {}, best = null;
-        wrong.forEach(function (id) { var w = wordById(id); if (w) bump(counts, w, mod, 1, 0); });
+        wrong.forEach(function (id) { var w = wordById(id); if (w && pool.has(w.id)) bump(counts, w, mod, 1, 0); });
         Object.keys(counts).forEach(function (k) { if (counts[k].wrong >= 2 && (!best || counts[k].wrong > best.wrong)) best = counts[k]; });
         if (best) parts.push(t('weakLine', mod, { label: best.label, wrong: best.wrong, total: wrong.length }));
         action = { label: t('quizAction', mod), actionId: 'mentor-quiz', wordIds: wrong.slice() };
