@@ -98,7 +98,104 @@
 
     function wordById(id) { if (!byId) build(); return byId.get(id) || null; }
 
-    return { normalize: normalize, t: t, findWord: findWord, wordById: wordById };
+
+    // --- Commands: token sets and scoring (exact token +2, substring +1) ---
+    var cmdToks = null, allToks = null;
+    function cmdTokens() {
+      if (cmdToks) return cmdToks;
+      cmdToks = []; allToks = new Set();
+      (deps.commands || []).forEach(function (c) {
+        var set = new Set();
+        normalize(c.label).split(' ').forEach(function (x) { if (x) set.add(x); });
+        (c.keywords || []).forEach(function (k) { var n = normalize(k); if (n) set.add(n); });
+        set.forEach(function (x) { allToks.add(x); });
+        cmdToks.push({ id: c.id, toks: set });
+      });
+      return cmdToks;
+    }
+
+    function matchCommands(query) {
+      var qt = normalize(query).split(' ').filter(Boolean), out = [];
+      if (!qt.length) return out;
+      cmdTokens().forEach(function (c) {
+        var score = 0;
+        qt.forEach(function (q) {
+          if (c.toks.has(q)) { score += 2; return; }
+          var sub = false;
+          c.toks.forEach(function (ct) { if (ct && (ct.indexOf(q) >= 0 || q.indexOf(ct) >= 0)) sub = true; });
+          if (sub) score += 1;
+        });
+        if (score > 0) out.push({ id: c.id, score: score });
+      });
+      out.sort(function (a, b) { return b.score - a.score; });
+      return out.slice(0, 6);
+    }
+
+    // --- Intent parser ---
+    var STOP = new Set('ne demek anlami anlamini nedir ogret ogretir misin turkcesi sor test et sina dene'.split(' '));
+    var POS = { isim: 'noun', isimler: 'noun', fiil: 'verb', fiiller: 'verb', sifat: 'adjective', sifatlar: 'adjective', zarf: 'adverb', zarflar: 'adverb' };
+
+    function lookup(raw, strip) { // -> {word, exact} | null; strip drops command/pattern tokens first
+      cmdTokens();
+      var toks = String(raw).split(/\s+/).filter(function (t) {
+        var n = normalize(t);
+        return n && !(strip && (STOP.has(n) || allToks.has(n)));
+      });
+      if (!toks.length) return null;
+      var r = findWord(toks.join(' ')), fuzzy = null;
+      if (r && r.exact) return r;
+      if (r) fuzzy = r;
+      for (var i = 0; i < toks.length; i++) {
+        var x = findWord(toks[i]);
+        if (x && x.exact) return x;
+        if (x && !fuzzy) fuzzy = x;
+      }
+      return fuzzy;
+    }
+
+    function parse(text) {
+      var n = normalize(text), m, f = {};
+      if (!n) return { type: 'unknown' };
+      if (/\b(bugun ne|ne calis|ne yap|plan)/.test(n)) return { type: 'plan' };
+      if (/\b(nasil gidiyorum|karne|bu hafta|haftalik|rapor)/.test(n)) return { type: 'report' };
+      if (/\b(zorlan|zayif|eksik)/.test(n)) return { type: 'weak' };
+
+      var tk = n.split(' ');
+      if (/\b(en cok cikan|listele|kelimeleri)\b/.test(n) || /\b[abc][12]\b/.test(n) || tk.some(function (x) { return POS[x]; }) || /\btema \d+/.test(n)) {
+        if ((m = n.match(/\b(yds|oxford|maarif)\b/))) f.module = m[1];
+        tk.some(function (x) { if (POS[x]) { f.pos = POS[x]; return true; } });
+        if ((m = n.match(/\b([abc][12])\b/))) f.cefr = m[1].toUpperCase();
+        if ((m = n.match(/\btema (\d+)/))) f.unit = +m[1];
+        if (/\ben cok cikan\b/.test(n)) f.sort = 'yds';
+        if (Object.keys(f).length) return { type: 'list', filter: f };
+      }
+
+      var cm = matchCommands(text);
+      // R2: a single exact command keyword is a command (word attached when it is also a dictionary word)
+      if (tk.length === 1 && cm.length && cm[0].score >= 2) {
+        var w1 = findWord(text), c1 = { type: 'command', commands: cm };
+        if (w1 && w1.exact) c1.word = w1.word;
+        return c1;
+      }
+      var hit = lookup(text, true);
+      function withWord(type) {
+        var i = { type: type };
+        if (hit.exact) i.word = hit.word; else i.didYouMean = hit.word;
+        return i;
+      }
+      if (hit && /\b(sor|test et|sina|dene)\b/.test(n)) return withWord('quiz_word');
+      if (hit && /\b(ne demek|anlami|nedir|ogret|turkcesi)/.test(n)) return withWord('define');
+      var whole = findWord(text);
+      if (whole && whole.exact) return { type: 'define', word: whole.word };
+      if (cm.length) {
+        var c = { type: 'command', commands: cm };
+        if (hit && hit.exact) c.word = hit.word;
+        return c;
+      }
+      return { type: 'unknown' };
+    }
+
+    return { normalize: normalize, t: t, findWord: findWord, wordById: wordById, matchCommands: matchCommands, parse: parse, lookup: lookup };
   }
 
   return { createBrain: createBrain, TEXT: TEXT };

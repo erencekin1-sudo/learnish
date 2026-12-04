@@ -9178,38 +9178,27 @@
 
     function el(tag, cls, text) { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
 
-    // --- Concierge beyni: metin normalleştirme + kelime arama indeksi ---
-    const TR_MAP = { 'İ': 'i', 'I': 'i', 'ı': 'i', 'Ş': 's', 'ş': 's', 'Ğ': 'g', 'ğ': 'g', 'Ü': 'u', 'ü': 'u', 'Ö': 'o', 'ö': 'o', 'Ç': 'c', 'ç': 'c' };
-    function normalize(str) {
-      return String(str == null ? '' : str)
-        .replace(/[İIıŞşĞğÜüÖöÇç]/g, function (ch) { return TR_MAP[ch] || ch; })
-        .toLowerCase()
-        .replace(/[^a-z0-9\s]+/g, ' ')
-        .replace(/\s+/g, ' ')
-        .trim();
-    }
-    let wordIndex = null;
-    function wordSet() {
-      if (!wordIndex) {
-        wordIndex = new Set();
-        try { (WORDS_DATA || []).forEach(function (w) { if (w && w.en) wordIndex.add(normalize(w.en)); }); } catch (e) {}
+    // --- Concierge beyni: normalize / kelime arama / komut puanlama mentor.js'e delege edilir ---
+    let _brain = null;
+    function brain() {
+      if (!_brain) {
+        _brain = MENTOR.createBrain({
+          words: WORDS_DATA,
+          store: { get: function (k) { try { return localStorage.getItem(k); } catch (e) { return null; } }, set: function (k, v) { try { localStorage.setItem(k, v); } catch (e) {} } },
+          today: function () { return getTodayDateString(); },
+          hour: function () { return new Date().getHours(); },
+          commands: MENTOR_COMMANDS.map(function (c) { return { id: c.id, label: c.label, keywords: c.keywords, type: c.type, help: c.help }; }),
+          modulePool: function (mod) { return mod === 'maarif' ? getActiveGradePool() : WORDS_DATA.filter(mod === 'yds' ? isYDSWord : isOxfordWord); },
+          unitOf: function (id) { const m = gradeWordMeta(id); return m ? { unitNum: m.unitNum, unitTitleTr: m.unitTitleTr } : null; }
+        });
       }
-      return wordIndex;
+      return _brain;
     }
-    // Sözlük araması yalnızca komut-tetikleyici token'lar düşüldükten sonra kalan
-    // gerçek sözcükler için yapılır (spec §5.1): "quiz", "test" gibi komut kelimeleri
-    // körlemesine sözlüğe yönlendirilmez.
+    function normalize(str) { return brain().normalize(str); }
+    // Sözlük araması yalnızca komut-tetikleyici token'lar düşüldükten sonra kalan gerçek sözcükler için (spec §5.1).
     function resolveWordLookup(query) {
-      const norm = normalize(query);
-      if (!norm) return null;
-      const set = wordSet();
-      const cmdToks = allCommandTokens();
-      const remaining = norm.split(' ').filter(function (t) { return t && !cmdToks.has(t); });
-      if (!remaining.length) return null;
-      const phrase = remaining.join(' ');
-      if (set.has(phrase)) return { word: phrase };
-      for (let i = 0; i < remaining.length; i++) { if (set.has(remaining[i])) return { word: remaining[i] }; }
-      return null;
+      const r = brain().lookup(query, true);
+      return r && r.exact ? { word: normalize(r.word.en) } : null;
     }
 
     // --- Komut kataloğu: her 'run' yalnızca var olan bir APP fonksiyonunu çağırır ---
@@ -9305,41 +9294,12 @@
       return out.slice(0, 4);
     }
 
-    function cmdTokenSet(cmd) {
-      const set = new Set();
-      normalize(cmd.label).split(' ').forEach(function (t) { if (t) set.add(t); });
-      (cmd.keywords || []).forEach(function (k) { const n = normalize(k); if (n) set.add(n); });
-      return set;
-    }
-
-    let _allCmdToks = null;
-    function allCommandTokens() {
-      if (!_allCmdToks) {
-        _allCmdToks = new Set();
-        MENTOR_COMMANDS.forEach(function (cmd) { cmdTokenSet(cmd).forEach(function (t) { _allCmdToks.add(t); }); });
-      }
-      return _allCmdToks;
-    }
-
     function matchCommands(query) {
-      const qNorm = normalize(query);
-      if (!qNorm) return [];
-      const qTokens = qNorm.split(' ').filter(Boolean);
-      if (!qTokens.length) return [];
-      const scored = [];
-      MENTOR_COMMANDS.forEach(function (cmd) {
-        const toks = cmdTokenSet(cmd);
-        let score = 0;
-        qTokens.forEach(function (qt) {
-          if (toks.has(qt)) { score += 2; return; }
-          let sub = false;
-          toks.forEach(function (ct) { if (ct && (ct.indexOf(qt) >= 0 || qt.indexOf(ct) >= 0)) sub = true; });
-          if (sub) score += 1;
-        });
-        if (score > 0) scored.push({ id: cmd.id, label: cmd.label, type: cmd.type, score: score, run: cmd.run, help: cmd.help });
+      const byId = {}; MENTOR_COMMANDS.forEach(function (c) { byId[c.id] = c; });
+      let top = brain().matchCommands(query).map(function (m) {
+        const cmd = byId[m.id];
+        return { id: cmd.id, label: cmd.label, type: cmd.type, score: m.score, run: cmd.run, help: cmd.help };
       });
-      scored.sort(function (a, b) { return b.score - a.score; });
-      let top = scored.slice(0, 6);
       const wl = resolveWordLookup(query);
       if (wl) {
         const w = wl.word;
@@ -9559,7 +9519,7 @@
       setTimeout(() => { if (!bubble.classList.contains('is-on')) say(TIPS[viewName], [{ label: 'Anladım', pri: true, on: hide }]); }, 650);
     }
 
-    return { init, onView, open, startTour, pronounce, react, say, hide, normalize, resolveWordLookup, getCommands, matchCommands, buildSuggestions, openConcierge };
+    return { init, onView, open, startTour, pronounce, react, say, hide, normalize, resolveWordLookup, getCommands, matchCommands, brain, buildSuggestions, openConcierge };
   })();
 
   // ==========================================================================
