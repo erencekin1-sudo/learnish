@@ -200,7 +200,93 @@
       return { type: 'unknown' };
     }
 
-    return { normalize: normalize, t: t, findWord: findWord, wordById: wordById, matchCommands: matchCommands, parse: parse, lookup: lookup };
+    // --- Event log (mk_mentor_log), flags (mk_mentor_flags), streak ---
+    var LOG_KEY = 'mk_mentor_log', FLAGS_KEY = 'mk_mentor_flags', KEEP_DAYS = 60;
+    var curModule = 'oxford', sess = { sid: null, streakWrong: 0, nudges: 0, armed: true };
+
+    function readJSON(key) { try { return JSON.parse(deps.store.get(key)); } catch (e) { return null; } }
+    function isObj(o) { return o && typeof o === 'object' && !Array.isArray(o); }
+    function readLog() { var l = readJSON(LOG_KEY); return isObj(l) && l.v === 1 && isObj(l.d) ? l : { v: 1, d: {} }; }
+    function readFlags() { var f = readJSON(FLAGS_KEY); return isObj(f) ? f : {}; }
+    function shiftDay(ymd, n) { // UTC arithmetic: timezone-safe
+      var p = ymd.split('-');
+      return new Date(Date.UTC(+p[0], +p[1] - 1, +p[2] + n)).toISOString().slice(0, 10);
+    }
+    function dayOf(log, ymd) {
+      var e = isObj(log.d[ymd]) ? log.d[ymd] : (log.d[ymd] = {});
+      ['a', 'c', 's', 'r'].forEach(function (k) { if (typeof e[k] !== 'number') e[k] = 0; });
+      if (!isObj(e.x)) e.x = {};
+      return e;
+    }
+    function writeLog(log) {
+      var cut = shiftDay(deps.today(), -KEEP_DAYS);
+      Object.keys(log.d).forEach(function (d) { if (d < cut) delete log.d[d]; });
+      deps.store.set(LOG_KEY, JSON.stringify(log));
+    }
+
+    function recordAnswer(wordId, correct, ctx, sid) {
+      var log = readLog(), e = dayOf(log, deps.today());
+      e.a++; if (correct) e.c++;
+      e.s = 1;
+      if (ctx !== 'levelup') {
+        var x = Array.isArray(e.x[wordId]) ? e.x[wordId] : (e.x[wordId] = [0, 0]);
+        x[correct ? 0 : 1]++;
+      }
+      writeLog(log);
+      if (ctx !== 'quiz') return null;
+      sid = sid == null ? '' : sid;
+      if (sess.sid !== sid) sess = { sid: sid, streakWrong: 0, nudges: 0, armed: true };
+      if (correct) { sess.streakWrong = 0; sess.armed = true; return null; }
+      if (++sess.streakWrong >= 3 && sess.armed && sess.nudges < 2) {
+        sess.nudges++; sess.armed = false;
+        return { nudge: t('nudge3', curModule) };
+      }
+      return null;
+    }
+    function recordStudy() { var log = readLog(); dayOf(log, deps.today()).s = 1; writeLog(log); }
+    function recordRecovered() { var log = readLog(); dayOf(log, deps.today()).r++; writeLog(log); }
+
+    function backfill(user) {
+      if (user && user.module) curModule = user.module;
+      var flags = readFlags();
+      if (flags.backfilled || !user) return;
+      var log = readLog();
+      function mark(d) { if (typeof d === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(d)) dayOf(log, d).s = 1; }
+      Object.keys(user.srs || {}).forEach(function (id) { mark(user.srs[id] && user.srs[id].lastReview); });
+      Object.keys(user.mistakes || {}).forEach(function (id) { mark(user.mistakes[id] && user.mistakes[id].lastWrongDate); });
+      writeLog(log);
+      flags.backfilled = true;
+      deps.store.set(FLAGS_KEY, JSON.stringify(flags));
+    }
+
+    function studiedDays() {
+      var d = readLog().d;
+      return new Set(Object.keys(d).filter(function (k) { return isObj(d[k]) && d[k].s === 1; }));
+    }
+    function streak() {
+      var days = studiedDays(), day = deps.today(), n = 0;
+      if (!days.has(day)) day = shiftDay(day, -1);
+      while (days.has(day)) { n++; day = shiftDay(day, -1); }
+      return n;
+    }
+    function dayStats(from, to) {
+      var out = { answered: 0, correct: 0, recovered: 0, byWord: {} }, d = readLog().d;
+      Object.keys(d).forEach(function (k) {
+        if (k < from || k > to || !isObj(d[k])) return;
+        var e = dayOf({ d: d }, k);
+        out.answered += e.a; out.correct += e.c; out.recovered += e.r;
+        Object.keys(e.x).forEach(function (id) {
+          var v = e.x[id], o = out.byWord[id] || (out.byWord[id] = [0, 0]);
+          if (Array.isArray(v)) { o[0] += v[0] || 0; o[1] += v[1] || 0; }
+        });
+      });
+      return out;
+    }
+
+    return { normalize: normalize, t: t, findWord: findWord, wordById: wordById, matchCommands: matchCommands, parse: parse, lookup: lookup,
+      recordAnswer: recordAnswer, recordStudy: recordStudy, recordRecovered: recordRecovered, backfill: backfill,
+      studiedDays: studiedDays, streak: streak, dayStats: dayStats,
+      get module() { return curModule; }, set module(m) { curModule = m; } };
   }
 
   return { createBrain: createBrain, TEXT: TEXT };

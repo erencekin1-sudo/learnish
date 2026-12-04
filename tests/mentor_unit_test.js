@@ -35,9 +35,11 @@ const COMMANDS = [
   { id: 'guide-backup', label: 'İlerlememi nasıl yedeklerim?', keywords: ['yedek', 'kaydet', 'disa', 'aktar', 'backup', 'nasil'], type: 'guide' }
 ];
 
+const snap = over => Object.assign({ module: 'yds', learned: new Set(), srs: {}, mistakes: {}, dueCount: 0, activeMistakes: 0, todayNewCount: 0 }, over);
+
 function makeBrain(overrides) {
   const MENTOR = require('../mentor.js');
-  const m = new Map();
+  const m = new Map(Object.entries((overrides && overrides.initial) || {}));
   return MENTOR.createBrain(Object.assign({
     words: WORDS,
     store: { get: k => (m.has(k) ? m.get(k) : null), set: (k, v) => { m.set(k, String(v)); } },
@@ -82,3 +84,41 @@ test('plan sınırı: plant/planet kelime', () => {
   const a = P('plant ne demek'); assert.equal(a.type, 'define'); assert.equal(a.word.en, 'plant');
   const b = P('planet'); assert.equal(b.type, 'define'); assert.equal(b.word.en, 'planet');
   assert.equal(P('plan').type, 'plan'); });
+
+test('3 yanlışta nudge, oturumda en fazla 2', () => { const b = makeBrain();
+  assert.equal(b.recordAnswer(1, false, 'quiz', 's1'), null); assert.equal(b.recordAnswer(2, false, 'quiz', 's1'), null);
+  assert.ok(b.recordAnswer(3, false, 'quiz', 's1').nudge);
+  assert.equal(b.recordAnswer(4, false, 'quiz', 's1'), null);
+  b.recordAnswer(5, true, 'quiz', 's1'); [6,7].forEach(id => b.recordAnswer(id, false, 'quiz', 's1'));
+  assert.ok(b.recordAnswer(8, false, 'quiz', 's1').nudge);
+  b.recordAnswer(9, true, 'quiz', 's1'); [10,11].forEach(id => b.recordAnswer(id, false, 'quiz', 's1'));
+  assert.equal(b.recordAnswer(12, false, 'quiz', 's1'), null);
+  [13,14].forEach(id => b.recordAnswer(id, false, 'quiz', 's2')); assert.ok(b.recordAnswer(15, false, 'quiz', 's2').nudge); });
+test('nudge yalnızca quiz', () => { const b = makeBrain(); [1,2,3].forEach(id => assert.equal(b.recordAnswer(id, false, 'mentor'), null)); });
+test('levelup x yazmaz', () => { const b = makeBrain(); b.recordAnswer(7, false, 'levelup');
+  const s = b.dayStats('2026-12-04', '2026-12-04'); assert.equal(s.answered, 1); assert.deepEqual(s.byWord, {}); });
+test('dayStats toplamları ve recovered', () => { const b = makeBrain();
+  b.recordAnswer(1, true, 'quiz'); b.recordAnswer(1, false, 'mentor'); b.recordRecovered();
+  const s = b.dayStats('2026-12-01', '2026-12-04');
+  assert.equal(s.answered, 2); assert.equal(s.correct, 1); assert.equal(s.recovered, 1); assert.deepEqual(s.byWord, { 1: [1, 1] }); });
+test('seri', () => { let clock = '2026-12-01'; const b = makeBrain({ today: () => clock });
+  b.recordStudy(); clock = '2026-12-02'; b.recordStudy(); clock = '2026-12-03'; b.recordStudy();
+  clock = '2026-12-04'; assert.equal(b.streak(), 3); b.recordStudy(); assert.equal(b.streak(), 4);
+  clock = '2026-12-06'; assert.equal(b.streak(), 0); });
+test('seri ay sınırı', () => { let clock = '2026-02-27'; const b = makeBrain({ today: () => clock });
+  ['2026-02-27', '2026-02-28', '2026-03-01'].forEach(d => { clock = d; b.recordStudy(); }); assert.equal(b.streak(), 3); });
+test('backfill srs ve mistakes tarihlerinden, bir kez', () => { const b = makeBrain();
+  b.backfill(snap({ srs: { 1: { lastReview: '2026-12-02' } }, mistakes: { 2: { lastWrongDate: '2026-12-03', wrongCount: 1 } } }));
+  assert.deepEqual([...b.studiedDays()].sort(), ['2026-12-02', '2026-12-03']);
+  b.backfill(snap({ srs: { 1: { lastReview: '2026-11-20' } } })); assert.equal(b.studiedDays().has('2026-11-20'), false); });
+test('bozuk log', () => { const b = makeBrain({ initial: { mk_mentor_log: '{bozuk' } });
+  assert.equal(b.streak(), 0); b.recordStudy(); assert.equal(b.streak(), 1); });
+test('eski biçimli log ve bayraklar çökertmez', () => { const b = makeBrain({ initial: { mk_mentor_log: '{"x":1}', mk_mentor_flags: '[1]' } });
+  assert.equal(b.streak(), 0); b.backfill(snap({ srs: { 1: { lastReview: '2026-12-04' } } })); assert.equal(b.streak(), 1); });
+test('backfill diğer bayrakları korur', () => { const m = { mk_mentor_flags: '{"seeded":true}' };
+  const st = new Map(Object.entries(m)); const b = makeBrain({ store: { get: k => (st.has(k) ? st.get(k) : null), set: (k, v) => st.set(k, String(v)) } });
+  b.backfill(snap()); assert.deepEqual(JSON.parse(st.get('mk_mentor_flags')), { seeded: true, backfilled: true }); });
+test('60 gün budama', () => { let clock = '2026-09-01'; const b = makeBrain({ today: () => clock }); b.recordStudy();
+  clock = '2026-12-04'; b.recordStudy(); assert.equal(b.studiedDays().has('2026-09-01'), false); });
+test('nudge metni son backfill modülünden', () => { const b = makeBrain(); b.backfill(snap({ module: 'maarif' }));
+  [1, 2].forEach(id => b.recordAnswer(id, false, 'quiz', 's')); assert.equal(b.recordAnswer(3, false, 'quiz', 's').nudge, b.t('nudge3', 'maarif')); });
