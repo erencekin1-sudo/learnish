@@ -78,3 +78,7 @@ test('komutlar geri uyumlu', () => { const i = P('quiz'); assert.equal(i.type, '
 test('anlaşılmayan', () => assert.equal(P('qqqq wwww').type, 'unknown'));
 test('matchCommands en çok 6, azalan', () => { const r = makeBrain().matchCommands('kart tekrar test'); assert.ok(r.length <= 6);
   for (let k = 1; k < r.length; k++) assert.ok(r[k - 1].score >= r[k].score); });
+test('plan sınırı: plant/planet kelime', () => {
+  const a = P('plant ne demek'); assert.equal(a.type, 'define'); assert.equal(a.word.en, 'plant');
+  const b = P('planet'); assert.equal(b.type, 'define'); assert.equal(b.word.en, 'planet');
+  assert.equal(P('plan').type, 'plan'); });

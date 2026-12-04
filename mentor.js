@@ -156,7 +156,12 @@
     function parse(text) {
       var n = normalize(text), m, f = {};
       if (!n) return { type: 'unknown' };
-      if (/\b(bugun ne|ne calis|ne yap|plan)/.test(n)) return { type: 'plan' };
+      // explicit define phrase with an exact dictionary word beats plan/report/weak patterns ("plant ne demek")
+      if (/\b(ne demek|anlami|nedir|ogret|turkcesi)/.test(n)) {
+        var dh = lookup(text, true);
+        if (dh && dh.exact) return { type: 'define', word: dh.word };
+      }
+      if (/\b(bugun ne|ne calis|ne yap|plan\b)/.test(n)) return { type: 'plan' };
       if (/\b(nasil gidiyorum|karne|bu hafta|haftalik|rapor)/.test(n)) return { type: 'report' };
       if (/\b(zorlan|zayif|eksik)/.test(n)) return { type: 'weak' };
 
