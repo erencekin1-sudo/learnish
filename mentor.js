@@ -219,7 +219,7 @@
       return e;
     }
     function writeLog(log) {
-      var cut = shiftDay(deps.today(), -KEEP_DAYS);
+      var cut = shiftDay(deps.today(), -(KEEP_DAYS - 1));
       Object.keys(log.d).forEach(function (d) { if (d < cut) delete log.d[d]; });
       deps.store.set(LOG_KEY, JSON.stringify(log));
     }

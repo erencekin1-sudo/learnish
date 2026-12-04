@@ -122,3 +122,6 @@ test('60 gün budama', () => { let clock = '2026-09-01'; const b = makeBrain({ t
   clock = '2026-12-04'; b.recordStudy(); assert.equal(b.studiedDays().has('2026-09-01'), false); });
 test('nudge metni son backfill modülünden', () => { const b = makeBrain(); b.backfill(snap({ module: 'maarif' }));
   [1, 2].forEach(id => b.recordAnswer(id, false, 'quiz', 's')); assert.equal(b.recordAnswer(3, false, 'quiz', 's').nudge, b.t('nudge3', 'maarif')); });
+test('60 gün sınırı: -59 kalır, -60 silinir', () => { let clock = '2026-10-05'; const b = makeBrain({ today: () => clock });
+  b.recordStudy(); clock = '2026-10-06'; b.recordStudy(); clock = '2026-12-04'; b.recordStudy();
+  const d = b.studiedDays(); assert.equal(d.has('2026-10-06'), true); assert.equal(d.has('2026-10-05'), false); });
