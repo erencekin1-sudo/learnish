@@ -1804,6 +1804,8 @@
   // VERİ YEDEKLEME, GERİ YÜKLEME VE SIFIRLAMA
   // ==========================================================================
 
+  function readJSONKey(k) { try { return JSON.parse(localStorage.getItem(k)); } catch (e) { return null; } }
+
   function exportProgress() {
     try {
       const payload = {
@@ -1826,7 +1828,9 @@
           mistakes: STATE.userData.mistakes,
           notebooks: STATE.userData.notebooks,
           notebookDailyCount: STATE.userData.notebookDailyCount,
-          notebookDay: STATE.userData.notebookDay
+          notebookDay: STATE.userData.notebookDay,
+          mentorLog: readJSONKey('mk_mentor_log'),
+          mentorFlags: readJSONKey('mk_mentor_flags')
         },
         currentDay: STATE.currentDay,
         activeModule: STATE.activeModule,
@@ -1873,6 +1877,10 @@
         STATE.userData.notebooks = ud.notebooks && typeof ud.notebooks === 'object' ? ud.notebooks : {};
         STATE.userData.notebookDailyCount = typeof ud.notebookDailyCount === 'number' ? ud.notebookDailyCount : null;
         STATE.userData.notebookDay = ud.notebookDay && typeof ud.notebookDay === 'object' ? ud.notebookDay : null;
+        // Mentor günlüğü/bayrakları: yedekte yoksa silinir ki Mentor içe aktarılan ilerlemeden yeniden kurulsun
+        [['mk_mentor_log', ud.mentorLog], ['mk_mentor_flags', ud.mentorFlags]].forEach(([k, v]) => {
+          try { if (v && typeof v === 'object') localStorage.setItem(k, JSON.stringify(v)); else localStorage.removeItem(k); } catch (_) {}
+        });
 
         if (data.settings) {
           if (data.settings.accent) STATE.settings.accent = data.settings.accent;
@@ -1900,7 +1908,7 @@
   function resetProgress() {
     if (!confirm('Tüm öğrenme ilerlemeniz, hata defteriniz ve istatistikleriniz silinecek.\nBu işlem GERİ ALINAMAZ. Devam etmek istiyor musunuz?')) return;
     if (!confirm('Emin misiniz? Bu işlemi geri alamazsınız.')) return;
-    const keysToRemove = ['mk_learned', 'mk_review', 'mk_starred', 'mk_stats', 'mk_activity_log', 'mk_srs', 'mk_mistakes', 'mk_notebooks', 'mk_notebook_daily', 'mk_notebook_day', 'mk_current_day', 'mk_current_day_date', 'mk_schema_version'];
+    const keysToRemove = ['mk_learned', 'mk_review', 'mk_starred', 'mk_stats', 'mk_activity_log', 'mk_srs', 'mk_mistakes', 'mk_notebooks', 'mk_notebook_daily', 'mk_notebook_day', 'mk_current_day', 'mk_current_day_date', 'mk_schema_version', 'mk_mentor_log', 'mk_mentor_flags'];
     keysToRemove.forEach(k => { try { localStorage.removeItem(k); } catch (_) {} });
     _showToast('Tüm ilerleme sıfırlandı. Sayfa yenileniyor...', 'success');
     setTimeout(() => location.reload(), 1000);
@@ -2037,6 +2045,7 @@
     }
     saveUserData();
     updateWordCardDOM(wordId);
+    if (STATE.userData.learned.has(wordId)) Buddy.onLearned();
   }
 
   function toggleReview(wordId) {
@@ -2789,10 +2798,44 @@
         'KURTARMA KAMPI • HATA DEFTERİ',
         `KURTARILDI: [${wName}] 2 kez üst üste doğru bilinerek Hata Defterinden temizlendi!`
       );
+      Buddy.onRecovered();
     }
 
     saveUserData();
     return { cleared: justCleared, mistake };
+  }
+
+  /**
+   * Mentor mini testi (aynı kelimeye 3 soru) tek bir tekrar sayılır (spec §9.1).
+   * Hiç çalışılmamış kelime test edildi diye learned'e GİRMEZ: doğruysa SRS'e "learning" olarak,
+   * yanlışsa calculateSRS(…,1) (learned'e eklemez, review'e ekler) + Hata Defteri ile girer.
+   */
+  function applyMentorQuizResult(wordId, allCorrect) {
+    wordId = parseInt(wordId, 10);
+    const isNew = !STATE.userData.srs[wordId] && !STATE.userData.learned.has(wordId);
+    if (allCorrect && isNew) {
+      // calculateSRS(id,4) learned'e ekleyeceği için kullanılmaz; aynı ilk-tekrar kaydı elle yazılır
+      STATE.userData.srs[wordId] = { interval: 1, repetitions: 0, easeFactor: 2.5, lastReview: getTodayDateString(), nextReview: getTodayDateString(1), streak: 0, state: 'learning' };
+    } else if (allCorrect) {
+      calculateSRS(wordId, 4);
+      recordMistakeSuccess(wordId);
+    } else {
+      calculateSRS(wordId, 1);
+      recordMistake(wordId, 'mentor');
+    }
+    try { Buddy.brain().recordAnswer(wordId, allCorrect, 'mentor'); } catch (e) { console.warn('[Mentor]', e); }
+    saveUserData();
+  }
+
+  function startMentorQuiz(wordIds) {
+    STATE.mentorQuizIds = Array.isArray(wordIds) ? wordIds : [];
+    STATE.quizState.active = false;
+    switchView('quiz');
+    startQuiz('mentor_set');
+  }
+
+  function getMentorStudiedDays() {
+    try { return Buddy.brain().studiedDays(); } catch (e) { return new Set(); }
   }
 
   /**
@@ -4981,11 +5024,11 @@
       if (meta && meta.unitNum) unitChip = `Tema ${meta.unitNum} · ${meta.unitTitleTr || meta.unitTitle} · Gün ${dayNum}`;
     }
 
-    // Haftalık şerit: etkinlik kaydındaki günler dolu gösterilir.
-    // shortcut: activityLog son 8 kaydı tutuyor, yoğun haftada eski günler boş görünebilir; gerçek gün geçmişi eklenirse ona bağla.
+    // Haftalık şerit: Mentor günlüğündeki çalışılan günler (+ etkinlik kaydı) dolu gösterilir.
     const pad2 = n => String(n).padStart(2, '0');
     const isoDay = d => `${d.getFullYear()}-${pad2(d.getMonth() + 1)}-${pad2(d.getDate())}`;
-    const activeDays = new Set((STATE.userData.activityLog || []).map(a => String(a.date || '').slice(0, 10)));
+    const activeDays = getMentorStudiedDays();
+    (STATE.userData.activityLog || []).forEach(a => activeDays.add(String(a.date || '').slice(0, 10)));
     const today = new Date();
     const monday = new Date(today);
     monday.setDate(today.getDate() - ((today.getDay() + 6) % 7));
@@ -6151,10 +6194,9 @@
         );
         saveUserData();
 
-        // Mentor başarılı testi (≥%70) bir kez kutlar
-        if (typeof Buddy !== 'undefined' && Buddy.react && accuracy >= 70) {
-          setTimeout(() => Buddy.react('quizPass'), 700);
-        }
+        // Mentor test sonu: kutlama + zorlanılan grup + "Yanlışları çalış" (quizPass'in yerine)
+        const mentorSummary = { sid: qState.mentorSid, total: totalQ, correct: qState.score, wrongIds: qState.mentorWrong || [] };
+        setTimeout(() => Buddy.onQuizEnd(mentorSummary), 700);
       }
 
       let statusCode = '[ OTURUM TAMAMLANDI ]';
@@ -8160,7 +8202,7 @@
 
     const mode = modeSelect ? modeSelect.value : 'en-tr';
     const source = forcedSource || (sourceSelect ? sourceSelect.value : 'daily');
-    if (sourceSelect && forcedSource) sourceSelect.value = forcedSource;
+    if (sourceSelect && forcedSource && forcedSource !== 'mentor_set') sourceSelect.value = forcedSource;
     const countVal = countSelect ? countSelect.value : '10';
     const levelVal = levelSelect ? levelSelect.value : 'all';
 
@@ -8197,6 +8239,9 @@
         alert('Hata Defteriniz şu an tertemiz! Zayıf nokta bulunmuyor.');
         return;
       }
+    } else if (source === 'mentor_set') {
+      const ids = STATE.mentorQuizIds || [];
+      pool = WORDS_DATA.filter(w => ids.includes(w.id));
     } else if (source === 'review') {
       pool = WORDS_DATA.filter(w => STATE.userData.review.has(w.id));
     } else if (source === 'maarif') {
@@ -8224,7 +8269,7 @@
       return;
     }
 
-    if (pool.length < 4 && source !== 'srs_due' && source !== 'mistakes') {
+    if (pool.length < 4 && source !== 'srs_due' && source !== 'mistakes' && source !== 'mentor_set') {
       alert('Seçilen kriterlerde yeterli kelime (en az 4) bulunamadı. Lütfen tüm kelimeleri seçin.');
       return;
     }
@@ -8298,6 +8343,7 @@
     });
 
     announceStatus(selectedOpt.isCorrect ? 'Doğru cevap' : 'Yanlış cevap. Doğru seçenek vurgulandı');
+    Buddy.onAnswer(currentQ.targetWord.id, selectedOpt.isCorrect, STATE.quizState.source === 'notebook_levelup' ? 'levelup' : 'quiz');
 
     if (selectedOpt.isCorrect) {
       STATE.quizState.score++;
@@ -8563,6 +8609,7 @@
 
     const feedbackSlot = document.getElementById('quiz-speaking-feedback');
     const isPassing = evalResult.score >= 70;
+    Buddy.onAnswer(targetWord.id, isPassing, STATE.quizState.source === 'notebook_levelup' ? 'levelup' : 'quiz');
 
     if (isPassing) {
       STATE.quizState.answered = true;
@@ -8682,6 +8729,7 @@
     wordId = parseInt(wordId, 10);
     const wordObj = WORDS_DATA.find(w => w.id === wordId);
     const srsRec = calculateSRS(wordId, quality);
+    Buddy.onStudy(); // kart öz değerlendirmesi günü "çalışıldı" sayar, doğru/yanlış sayılmaz
 
     if (quality < 3) {
       recordMistake(wordId, 'flashcard');
@@ -9343,11 +9391,68 @@
       base = 'smile'; setFace('smile');
       bText.textContent = text; bActs.innerHTML = '';
       (acts || []).forEach(a => { const b = el('button', 'lb-btn' + (a.pri ? ' lb-pri' : ''), a.label); b.type = 'button'; b.onclick = a.on; bActs.appendChild(b); });
+      bubble.classList.toggle('is-nudge', !!opts.nudge);
       bubble.classList.add('is-on'); talk(true);
       clearTimeout(hideT);
       const sp = Math.min(4200, 1100 + text.length * 45);
       setTimeout(() => talk(false), sp);
-      if (!opts.sticky) hideT = setTimeout(hide, sp + 3000);
+      if (!opts.sticky) hideT = setTimeout(hide, opts.nudge ? 3500 : sp + 3000);
+    }
+    // Test/kart sırasında: düğmesiz, × gizli, odak almayan, 3,5 sn'de kaybolan kısa balon.
+    function nudge(text) { if (text) say(text, [], { nudge: true }); }
+
+    // --- Mentor beyni olay kancaları: hiçbiri bir test/kart akışını bozamaz (hatalar yutulur) ---
+    function safe(fn) { try { return fn(brain()); } catch (e) { console.warn('[Mentor]', e); return null; } }
+    function mod() { return ['maarif', 'yds', 'oxford'].indexOf(STATE.activeModule) >= 0 ? STATE.activeModule : 'oxford'; }
+    function snap() {
+      let srs = {}, mis = {};
+      try { srs = getSRSStats() || srs; } catch (e) {}
+      try { mis = getMistakeStats() || mis; } catch (e) {}
+      // Günün kelimeleri: updateUI'daki günlük hedef dilimiyle aynı
+      const isYds = STATE.activeModule === 'yds', isOxford = STATE.activeModule === 'oxford';
+      const pool = isYds ? WORDS_DATA.filter(isYDSWord) : (isOxford ? WORDS_DATA.filter(isOxfordWord) : getActiveGradePool());
+      const size = isYds ? 20 : (isOxford ? 25 : 10), start = (STATE.currentDay - 1) * size;
+      const todayNewCount = pool.slice(start, start + size).filter(w => !STATE.userData.learned.has(w.id)).length;
+      return { module: mod(), learned: STATE.userData.learned, srs: STATE.userData.srs, mistakes: STATE.userData.mistakes,
+        dueCount: srs.dueCount || 0, activeMistakes: mis.activeMistakes || 0, todayNewCount: todayNewCount };
+    }
+    // Quiz cevabı (ctx 'quiz' | 'levelup'): oturum kimliği ve yanlışlar quizState'te tutulur.
+    function onAnswer(wordId, correct, ctx) {
+      safe(function (b) {
+        const qs = STATE.quizState;
+        if (qs.mentorSid == null) qs.mentorSid = Date.now();
+        const wrong = qs.mentorWrong = qs.mentorWrong || [];
+        if (!correct && wrong.indexOf(wordId) < 0) wrong.push(wordId); // konuşma quiz'inde tekrar denemeler çift saymasın
+        b.module = mod();
+        const r = b.recordAnswer(wordId, correct, ctx, qs.mentorSid);
+        if (r && r.nudge) nudge(r.nudge);
+      });
+    }
+    function onStudy() { safe(function (b) { b.recordStudy(); }); }
+    function onRecovered() { safe(function (b) { b.recordRecovered(); }); }
+    function onLearned() {
+      safe(function (b) { b.recordStudy(); const ms = b.milestones(snap()); if (ms.length) nudge(ms.join(' ')); });
+    }
+    function onQuizEnd(summary) {
+      safe(function (b) {
+        const u = snap(), r = b.quizEnd(u, summary), ms = b.milestones(u);
+        const acts = r.action
+          ? [{ label: r.action.label, pri: true, on: () => { hide(); runAction(r.action.actionId, r.action); } }, { label: 'Kapat', on: hide }]
+          : [{ label: 'Devam', pri: true, on: hide }];
+        if (summary.total && summary.correct / summary.total >= 0.7) happy();
+        say(ms.concat(r.text).join(' '), acts);
+      });
+    }
+    function runAction(actionId, payload) {
+      if (actionId === 'mentor-quiz') return startMentorQuiz((payload && payload.wordIds) || []);
+      const cmd = MENTOR_COMMANDS.find(c => c.id === actionId);
+      if (cmd) return cmd.run();
+      console.warn('[Mentor] bilinmeyen eylem: ' + actionId);
+    }
+    function refreshPing() {
+      if (!ping) return;
+      const n = safe(function (b) { return b.badgeCount(snap()); }) || 0;
+      ping.textContent = String(n); ping.style.display = n ? '' : 'none';
     }
     function hide() {
       if (bubble) bubble.classList.remove('is-on');
@@ -9506,9 +9611,12 @@
 
     function init() {
       build();
+      // Mevcut kullanıcının geçmişi ve geçilmiş eşikleri sessizce tohumlanır (kutlama seli olmaz).
+      safe(function (b) { const u = snap(); b.backfill(u); b.milestones(u); });
+      refreshPing();
       if (!seen()) {
         setTimeout(() => say('Merhaba, ben Mentor. Learnish’te sana yol göstereyim mi? Kısa bir tur atabiliriz.', [{ label: 'Turu başlat', pri: true, on: startTour }, { label: 'Şimdi değil', on: () => { markSeen(); hide(); } }], { sticky: true }), 900);
-      } else if (ping) { ping.style.display = 'none'; }
+      }
     }
     function onView(viewName) {
       if (!built || !seen()) return;
@@ -9516,10 +9624,13 @@
       let tips = {}; try { tips = JSON.parse(localStorage.getItem(TIP_KEY) || '{}'); } catch (e) {}
       if (tips[viewName] || !TIPS[viewName]) return;
       tips[viewName] = 1; try { localStorage.setItem(TIP_KEY, JSON.stringify(tips)); } catch (e) {}
-      setTimeout(() => { if (!bubble.classList.contains('is-on')) say(TIPS[viewName], [{ label: 'Anladım', pri: true, on: hide }]); }, 650);
+      // Test ve kart ekranında düğmesiz (çalışmayı bölmez), diğerlerinde "Anladım"
+      const acts = viewName === 'quiz' || viewName === 'flashcard' ? [] : [{ label: 'Anladım', pri: true, on: hide }];
+      setTimeout(() => { if (!bubble.classList.contains('is-on')) say(TIPS[viewName], acts); }, 650);
     }
 
-    return { init, onView, open, startTour, pronounce, react, say, hide, normalize, resolveWordLookup, getCommands, matchCommands, brain, buildSuggestions, openConcierge };
+    return { init, onView, open, startTour, pronounce, react, say, hide, normalize, resolveWordLookup, getCommands, matchCommands, brain, buildSuggestions, openConcierge,
+      snap, nudge, onAnswer, onStudy, onRecovered, onLearned, onQuizEnd, runAction };
   })();
 
   // ==========================================================================
@@ -9709,6 +9820,9 @@
     copyFeedbackToClipboard,
     getState: () => STATE,
     buddy: Buddy,
+    applyMentorQuizResult,
+    startMentorQuiz,
+    getMentorStudiedDays,
     debugAdvanceDay,
     debugResetDate
   };

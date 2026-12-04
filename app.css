@@ -7683,6 +7683,7 @@ h1, h2, h3 { text-wrap: balance; line-height: 1.2; }
 }
 .lb-btn.lb-pri { background: var(--dp-color-ink, #171e19); color: var(--dp-color-ground, #eeebe3); border-color: transparent; }
 .lb-x { position: absolute; top: 7px; right: 10px; min-width: 28px; min-height: 28px; border: 0; background: none; font-size: 17px; color: var(--dp-color-ink-muted, #47524c); cursor: pointer; line-height: 1; }
+.lb-bubble.is-nudge .lb-x { display: none; }
 
 /* Concierge paneli — aria-live olmayan ayrı kap */
 .lb-cg {
