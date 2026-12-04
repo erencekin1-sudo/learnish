@@ -8974,8 +8974,79 @@ if (typeof module !== 'undefined' && module.exports) {
       maarif: 'Hata yapmak çok doğal! Soruyu yavaşça bir kez daha oku.',
       yds: 'Hata yapmak doğal. Soruyu bir kez daha dikkatle oku.',
       oxford: 'Hata yapmak doğal. Soruyu bir kez daha dikkatle oku.'
+    },
+    planEmpty: {
+      maarif: 'Bugün bekleyen bir şey yok. Yeni kelimelere bakmaya ne dersin?',
+      yds: 'Bugün için bekleyen tekrar ya da yanlış yok. Yeni kelime çalışabilirsin.',
+      oxford: 'Bugün için bekleyen tekrar ya da yanlış yok. Yeni kelime çalışabilirsin.'
+    },
+    plan: {
+      maarif: 'Bugünkü planın hazır: {list}. Yaklaşık {min} dakika sürer.',
+      yds: 'Bugünün planı: {list}. Tahmini süre {min} dk.',
+      oxford: 'Bugünün planı: {list}. Tahmini süre {min} dk.'
+    },
+    planReview: { maarif: '{n} tekrar', yds: '{n} tekrar', oxford: '{n} tekrar' },
+    planNew: { maarif: '{n} yeni kelime', yds: '{n} yeni kelime', oxford: '{n} yeni kelime' },
+    planMistakes: { maarif: '{n} yanlış', yds: '{n} yanlış', oxford: '{n} yanlış' },
+    weakLine: {
+      maarif: 'Biraz zorlandığın yer: {label}.',
+      yds: 'En çok zorlandığın grup: {label} ({wrong}/{total} yanlış).',
+      oxford: 'En çok zorlandığın grup: {label} ({wrong}/{total} yanlış).'
+    },
+    reportEmpty: {
+      maarif: 'Bu hafta henüz soru çözmedin. Küçük bir başlangıç yapalım!',
+      yds: 'Son 7 günde henüz cevaplanmış soru yok. Bir testle başlayabilirsin.',
+      oxford: 'Son 7 günde henüz cevaplanmış soru yok. Bir testle başlayabilirsin.'
+    },
+    report: {
+      maarif: 'Bu hafta {days} gün çalıştın: {stars}',
+      yds: 'Son 7 günde {days} gün çalıştın, {answered} soru çözdün; doğruluk %{pct}.',
+      oxford: 'Son 7 günde {days} gün çalıştın, {answered} soru çözdün; doğruluk %{pct}.'
+    },
+    recoveredLine: {
+      maarif: '{n} yanlışını düzelttin, aferin!',
+      yds: '{n} yanlışı telafi ettin.',
+      oxford: '{n} yanlışı telafi ettin.'
+    },
+    quizPass: {
+      maarif: 'Çok iyi! Testten başarıyla çıktın.',
+      yds: 'Çok iyi! Testten başarıyla çıktın.',
+      oxford: 'Çok iyi! Testten başarıyla çıktın.'
+    },
+    quizTry: {
+      maarif: 'Bu sefer olmadı, ama her deneme seni ileri taşır.',
+      yds: 'Bu sefer olmadı; her deneme seni ileri taşır.',
+      oxford: 'Bu sefer olmadı; her deneme seni ileri taşır.'
+    },
+    quizRetry: {
+      maarif: 'Yanlışlarını birlikte tekrar edelim mi?',
+      yds: 'Yanlışlarını tekrar edelim.',
+      oxford: 'Yanlışlarını tekrar edelim.'
+    },
+    quizAction: { maarif: 'Yanlışlarımı çalış', yds: 'Yanlışları çalış', oxford: 'Yanlışları çalış' },
+    msLearned: {
+      maarif: '{n} kelime öğrendin, harikasın!',
+      yds: '{n} kelimeye ulaştın, tebrikler.',
+      oxford: '{n} kelimeye ulaştın, tebrikler.'
+    },
+    msStreak: {
+      maarif: '{n} gündür aralıksız çalışıyorsun, süpersin!',
+      yds: '{n} günlük seri yakaladın, böyle devam.',
+      oxford: '{n} günlük seri yakaladın, böyle devam.'
+    },
+    msRecovery: {
+      maarif: 'İlk yanlışını düzelttin, harika!',
+      yds: 'İlk yanlışını telafi ettin, tebrikler.',
+      oxford: 'İlk yanlışını telafi ettin, tebrikler.'
+    },
+    reminder: {
+      maarif: 'Dün çalışmıştın, bugün de bir göz atalım mı? Serin bozulmasın!',
+      yds: 'Dün çalıştın, bugün henüz yok. Kısa bir tekrar serini korur.',
+      oxford: 'Dün çalıştın, bugün henüz yok. Kısa bir tekrar serini korur.'
     }
   };
+  var POS_TR = { noun: 'isimler', verb: 'fiiller', adjective: 'sıfatlar', adverb: 'zarflar' };
+  var THRESHOLDS = [10, 50, 100, 500], STREAKS = [7, 30];
 
   var TR_MAP = { 'İ': 'i', 'I': 'i', 'ı': 'i', 'Ş': 's', 'ş': 's', 'Ğ': 'g', 'ğ': 'g', 'Ü': 'u', 'ü': 'u', 'Ö': 'o', 'ö': 'o', 'Ç': 'c', 'ç': 'c' };
   function normalize(str) {
@@ -9206,7 +9277,12 @@ if (typeof module !== 'undefined' && module.exports) {
       return null;
     }
     function recordStudy() { var log = readLog(); dayOf(log, deps.today()).s = 1; writeLog(log); }
-    function recordRecovered() { var log = readLog(); dayOf(log, deps.today()).r++; writeLog(log); }
+    function writeFlags(f) { deps.store.set(FLAGS_KEY, JSON.stringify(f)); }
+    function recordRecovered() {
+      var log = readLog(); dayOf(log, deps.today()).r++; writeLog(log);
+      var f = readFlags();
+      if (!f.firstRecovery && !f.pendingRecovery) { f.pendingRecovery = true; writeFlags(f); }
+    }
 
     function backfill(user) {
       if (user && user.module) curModule = user.module;
@@ -9245,7 +9321,138 @@ if (typeof module !== 'undefined' && module.exports) {
       return out;
     }
 
-    return { normalize: normalize, t: t, findWord: findWord, wordById: wordById, matchCommands: matchCommands, parse: parse, lookup: lookup,
+    // --- Coach ---
+    function setUser(u) { if (u && u.module) curModule = u.module; return curModule; }
+    var ACTION = { review: 'srs-quiz', new: 'continue-daily', mistakes: 'mistakes-quiz' };
+    var COST = { review: 0.5, new: 1, mistakes: 0.5 };
+
+    function plan(user) {
+      var mod = setUser(user), items = [], mins = 0;
+      [['review', user.dueCount], ['new', user.todayNewCount], ['mistakes', user.activeMistakes]].forEach(function (p) {
+        var n = +p[1] || 0;
+        if (n > 0) { items.push({ kind: p[0], count: n, actionId: ACTION[p[0]] }); mins += n * COST[p[0]]; }
+      });
+      var minutes = Math.ceil(mins);
+      if (!items.length) return { items: items, minutes: 0, text: t('planEmpty', mod) };
+      var list = items.map(function (i) { return t('plan' + i.kind.charAt(0).toUpperCase() + i.kind.slice(1), mod, { n: i.count }); }).join(', ');
+      return { items: items, minutes: minutes, text: t('plan', mod, { list: list, min: minutes }) };
+    }
+
+    // group key/label of a word per module: maarif cat, yds cat's parenthesised kind, oxford cefr + pos
+    function groupOf(w, mod) {
+      var m = /\((.*)\)\s*$/.exec(w.cat || ''), inner = m ? m[1] : (w.cat || '');
+      if (mod === 'oxford') { var k = (w.cefr || '?') + ' ' + (POS_TR[w.pos] || 'diğer'); return { key: k, label: k }; }
+      return { key: mod === 'maarif' ? w.cat : inner, label: inner };
+    }
+    function pickGroup(counts, minTotal, minRate, overall) { // counts: key -> {label, wrong, total, ids}
+      var best = null;
+      Object.keys(counts).forEach(function (k) {
+        var g = counts[k], rate = g.wrong / g.total;
+        if (g.total < minTotal || rate < minRate || (overall > 0 && rate < 1.5 * overall)) return;
+        if (!best || rate > best.rate || (rate === best.rate && g.total > best.g.total)) best = { g: g, rate: rate };
+      });
+      return best && { key: best.g.key, label: best.g.label, wrong: best.g.wrong, total: best.g.total, wordIds: best.g.ids.slice(0, 20) };
+    }
+    function bump(counts, w, mod, wrong, right) {
+      var g = groupOf(w, mod), c = counts[g.key] || (counts[g.key] = { key: g.key, label: g.label, wrong: 0, total: 0, ids: [] });
+      c.wrong += wrong; c.total += wrong + right;
+      if (wrong) c.ids.push(w.id);
+    }
+
+    function weakSpot(user, days) {
+      var mod = setUser(user), today = deps.today(), counts = {}, ov = 0, tot = 0;
+      var st = dayStats(shiftDay(today, -((days || 7) - 1)), today);
+      Object.keys(st.byWord).forEach(function (id) {
+        var w = wordById(+id), v = st.byWord[id];
+        if (!w) return;
+        bump(counts, w, mod, v[1], v[0]); ov += v[1]; tot += v[0] + v[1];
+      });
+      var g = pickGroup(counts, 5, 0.4, tot ? ov / tot : 0);
+      if (g) return g;
+      counts = {};
+      Object.keys(user.mistakes || {}).forEach(function (id) {
+        var m = user.mistakes[id], w = wordById(+id);
+        if (w && m && !m.cleared) bump(counts, w, mod, 1, 0);
+      });
+      var big = null;
+      Object.keys(counts).forEach(function (k) {
+        if (counts[k].wrong >= 3 && (!big || counts[k].wrong > big.wrong)) big = counts[k];
+      });
+      return big && { key: big.key, label: big.label, wrong: big.wrong, total: big.wrong, wordIds: big.ids.slice(0, 20) };
+    }
+
+    function weeklyReport(user) {
+      var mod = setUser(user), today = deps.today(), from = shiftDay(today, -6);
+      var st = dayStats(from, today), days = 0;
+      studiedDays().forEach(function (d) { if (d >= from && d <= today) days++; });
+      var ws = weakSpot(user), weak = ws ? ws.label : null;
+      var acc = st.answered ? st.correct / st.answered : 0;
+      var stars = !st.answered ? 0 : acc >= 0.9 ? 3 : acc >= 0.7 ? 2 : 1;
+      var text;
+      if (!st.answered) text = t('reportEmpty', mod);
+      else {
+        text = t('report', mod, { days: days, answered: st.answered, pct: Math.round(acc * 100), stars: '★★★☆☆☆'.slice(3 - stars, 6 - stars) });
+        if (st.recovered) text += ' ' + t('recoveredLine', mod, { n: st.recovered });
+        if (ws) text += ' ' + t('weakLine', mod, ws);
+      }
+      return { daysStudied: days, answered: st.answered, correct: st.correct, newLearned: null, recovered: st.recovered, weak: weak, stars: stars, text: text };
+    }
+
+    function quizEnd(user, r) {
+      var mod = setUser(user), total = r.total || 0, wrong = r.wrongIds || [], parts = [];
+      parts.push(total && r.correct / total >= 0.7 ? t('quizPass', mod) : t('quizTry', mod));
+      var action = null;
+      if (wrong.length) {
+        parts.push(t('quizRetry', mod));
+        var counts = {}, best = null;
+        wrong.forEach(function (id) { var w = wordById(id); if (w) bump(counts, w, mod, 1, 0); });
+        Object.keys(counts).forEach(function (k) { if (counts[k].wrong >= 2 && (!best || counts[k].wrong > best.wrong)) best = counts[k]; });
+        if (best) parts.push(t('weakLine', mod, { label: best.label, wrong: best.wrong, total: wrong.length }));
+        action = { label: t('quizAction', mod), actionId: 'mentor-quiz', wordIds: wrong.slice() };
+      }
+      return { text: parts.join(' '), action: action };
+    }
+
+    function milestones(user) {
+      var mod = setUser(user), out = [], f = readFlags(), dirty = false;
+      var pool = new Set((deps.modulePool(mod) || []).map(function (w) { return w.id; }));
+      var n = 0; (user.learned || new Set()).forEach(function (id) { if (pool.has(id)) n++; });
+      var ms = isObj(f.ms) ? f.ms : (f.ms = {}), seeded = isObj(f.seeded) ? f.seeded : (f.seeded = {});
+      var done = Array.isArray(ms[mod]) ? ms[mod] : (ms[mod] = []);
+      THRESHOLDS.forEach(function (th) {
+        if (n < th || done.indexOf(th) >= 0) return;
+        done.push(th); dirty = true;
+        if (seeded[mod]) out.push(t('msLearned', mod, { n: th }));
+      });
+      if (!seeded[mod]) { seeded[mod] = true; dirty = true; }
+      var sk = streak(), seen = Array.isArray(f.streak), sdone = seen ? f.streak : (f.streak = []);
+      STREAKS.forEach(function (th) {
+        if (sk < th || sdone.indexOf(th) >= 0) return;
+        sdone.push(th); dirty = true;
+        if (seen) out.push(t('msStreak', mod, { n: th }));
+      });
+      if (!seen) dirty = true;
+      if (f.pendingRecovery) { out.push(t('msRecovery', mod)); delete f.pendingRecovery; f.firstRecovery = true; dirty = true; }
+      if (dirty) writeFlags(f);
+      return out;
+    }
+
+    function missedToday() { // studied yesterday, not today
+      var d = studiedDays(), today = deps.today();
+      return !d.has(today) && d.has(shiftDay(today, -1));
+    }
+    function reminder(user) {
+      var mod = setUser(user), f = readFlags(), today = deps.today();
+      if (deps.hour() < 18 || !missedToday() || f.reminded === today) return null;
+      f.reminded = today; writeFlags(f);
+      return t('reminder', mod);
+    }
+    function badgeCount(user) {
+      return ((user.dueCount || 0) > 0 ? 1 : 0) + ((user.activeMistakes || 0) > 0 ? 1 : 0) + (deps.hour() >= 18 && missedToday() ? 1 : 0);
+    }
+
+    return { plan: plan, weakSpot: weakSpot, weeklyReport: weeklyReport, quizEnd: quizEnd, milestones: milestones, reminder: reminder, badgeCount: badgeCount,
+      normalize: normalize, t: t, findWord: findWord, wordById: wordById, matchCommands: matchCommands, parse: parse, lookup: lookup,
       recordAnswer: recordAnswer, recordStudy: recordStudy, recordRecovered: recordRecovered, backfill: backfill,
       studiedDays: studiedDays, streak: streak, dayStats: dayStats,
       get module() { return curModule; }, set module(m) { curModule = m; } };
