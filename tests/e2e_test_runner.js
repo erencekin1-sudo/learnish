@@ -3296,6 +3296,12 @@ registerTest(2, 'Mentor 2.0', 'test_mentor2_export_import_reset_include_mentor_k
   env.APP.resetProgress();
   assertEqual(env.localStorage.getItem('mk_mentor_log'), null, 'sıfırlama mk_mentor_log anahtarını silmeli');
   assertEqual(env.localStorage.getItem('mk_mentor_flags'), null, 'sıfırlama mk_mentor_flags anahtarını silmeli');
+  // istatistik ekranındaki ikinci sıfırlama yolu da Mentor anahtarlarını siler
+  env.localStorage.setItem('mk_mentor_log', JSON.stringify(log));
+  env.localStorage.setItem('mk_mentor_flags', JSON.stringify(flags));
+  env.APP.resetAllProgress();
+  assertEqual(env.localStorage.getItem('mk_mentor_log'), null, 'resetAllProgress mk_mentor_log anahtarını silmeli');
+  assertEqual(env.localStorage.getItem('mk_mentor_flags'), null, 'resetAllProgress mk_mentor_flags anahtarını silmeli');
   // geri yükleme ham nesneleri geri yazar
   const env2 = createFreshAppEnvironment();
   env2.sandbox.FileReader = class { readAsText() { this.onload({ target: { result: JSON.stringify(payload) } }); } };
@@ -3326,6 +3332,75 @@ registerTest(3, 'Mentor 2.0', 'test_mentor2_run_action_mentor_quiz', () => {
   assertEqual(env.APP.getState().currentView, 'quiz', 'quiz ekranına geçmeli');
   env.APP.buddy.runAction('yok-boyle-bir-eylem'); // bilinmeyen kimlik: hiçbir şey yapmaz, çökmez
   assertEqual(env.APP.getState().quizState, qs, 'bilinmeyen eylem durumu değiştirmemeli');
+});
+
+registerTest(3, 'Mentor 2.0', 'test_mentor2_notebook_rating_marks_studied_only', () => {
+  const env = createFreshAppEnvironment({ initialStorage: { learnish_active_module: 'yds' }});
+  const st = env.APP.getState(), id = env.sandbox.WORDS_DATA[0].id;
+  env.APP.enrollNotebookWord(id);
+  const before = JSON.stringify([st.userData.srs, st.userData.mistakes]);
+  env.APP.rateNotebookColor(id, 'red');
+  const day = mentorLogDay(env);
+  assert(day, 'defter kartı puanlaması günü kaydetmeli');
+  assertEqual(day.s, 1, 'gün çalışıldı sayılmalı');
+  assertEqual(day.a, 0, 'defter puanlaması cevap sayılmamalı');
+  assertEqual(JSON.stringify([st.userData.srs, st.userData.mistakes]), before, 'SRS ve yanlışlar değişmemeli');
+});
+
+registerTest(3, 'Mentor 2.0', 'test_mentor2_levelup_end_no_retry_action', () => {
+  const env = createFreshAppEnvironment({ initialStorage: { learnish_active_module: 'yds', mk_buddy_seen: '1' }});
+  env.sandbox.WORDS_DATA.slice(0, 22).forEach(w => { const r = env.APP.enrollNotebookWord(w.id); r.srcModule = 'yds'; r.candidate = true; });
+  env.APP.startNotebookLevelUpTest();
+  const qs = env.APP.getState().quizState;
+  const flush = captureTimers(env, 700);
+  while (qs.currentIndex < qs.questions.length) {
+    env.APP.handleQuizAnswer(qs.questions[qs.currentIndex].options.findIndex(o => !o.isCorrect));
+    env.APP.nextQuizQuestion();
+  }
+  assertEqual((qs.mentorWrong || []).length, 0, 'seviye testi yanlışları mentorWrong\'a girmemeli');
+  flush();
+  const b = env.APP.buddy.brain(), text = lbEl(env, 'lb-text').textContent;
+  assert(text.includes(b.t('quizTry', 'yds')), 'test sonu metni gösterilmeli: ' + text);
+  assert(!text.includes(b.t('quizRetry', 'yds')), 'seviye testi sonunda tekrar önerisi olmamalı');
+  const labels = findByClass(lbEl(env, 'lb-bubble'), 'lb-btn').map(x => x.textContent);
+  assert(!labels.includes(b.t('quizAction', 'yds')), '"Yanlışları çalış" düğmesi olmamalı: ' + labels.join(','));
+});
+
+registerTest(3, 'Mentor 2.0', 'test_mentor2_mentor_set_ignores_level_and_count', () => {
+  const env = createFreshAppEnvironment();
+  const ids = env.sandbox.WORDS_DATA.filter(w => w.cefr && w.cefr !== 'C1').slice(0, 6).map(w => w.id);
+  const orig = env.document.getElementById;
+  env.document.getElementById = (id) => id === 'quiz-level-select' ? { value: 'C1' } : id === 'quiz-count-select' ? { value: '5' } : orig(id);
+  env.APP.startMentorQuiz(ids);
+  const qs = env.APP.getState().quizState;
+  assertEqual(qs.source, 'mentor_set', 'mentor_set testi başlamalı');
+  assertDeepEqual(qs.questions.map(q => q.targetWord.id).sort(), ids.slice().sort(), 'seviye ve sayı seçiminden bağımsız tüm kelimeler sorulmalı');
+});
+
+registerTest(2, 'Mentor 2.0', 'test_mentor2_snap_all_module_uses_shared_pool', () => {
+  const env = createFreshAppEnvironment();
+  const st = env.APP.getState();
+  st.activeModule = 'all'; st.currentDay = 1;
+  const u = env.APP.buddy.snap();
+  assertEqual(u.module, 'oxford', 'all modülünde ton oxford olmalı');
+  assertEqual(u.todayNewCount, 25, 'all modülü 25 kelimelik tüm kütüphane dilimini saymalı');
+});
+
+registerTest(3, 'Mentor 2.0', 'test_mentor2_quiz_end_silent_if_new_study_started', () => {
+  ['quiz', 'flashcard'].forEach(next => {
+    const env = createFreshAppEnvironment({ initialStorage: { mk_buddy_seen: '1' } });
+    env.APP.switchView('quiz');
+    env.APP.startQuiz();
+    const qs = env.APP.getState().quizState;
+    const flush = captureTimers(env, 700);
+    while (qs.currentIndex < qs.questions.length) {
+      env.APP.handleQuizAnswer(qs.questions[qs.currentIndex].options.findIndex(o => o.isCorrect));
+      env.APP.nextQuizQuestion();
+    }
+    if (next === 'quiz') env.APP.startQuiz(); else env.APP.switchView('flashcard');
+    flush();
+    assert(!lbEl(env, 'lb-text').textContent.includes(env.APP.buddy.brain().t('quizPass', 'maarif')), 'yeni ' + next + ' sırasında test sonu balonu çıkmamalı');
+  });
 });
 
 registerTest(2, 'Mentor 2.0', 'test_mentor2_no_autopanel_on_open', () => {

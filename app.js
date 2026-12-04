@@ -2272,6 +2272,7 @@
     }
     rec.lastReview = today;
     saveUserData();
+    Buddy.onStudy(); // defter kartı puanlaması günü "çalışıldı" sayar; SRS/yanlışlara dokunmaz
     // Oturumdaki kartı kümeden düşür; küme bitince renderFlashcardView tamamlanma ekranını gösterir (sarmalamaz).
     if (Array.isArray(STATE.filteredFlashcards)) {
       STATE.filteredFlashcards = STATE.filteredFlashcards.filter(w => w.id !== wordId);
@@ -6196,7 +6197,8 @@
 
         // Mentor test sonu: kutlama + zorlanılan grup + "Yanlışları çalış" (quizPass'in yerine)
         const mentorSummary = { sid: qState.mentorSid, total: totalQ, correct: qState.score, wrongIds: qState.mentorWrong || [] };
-        setTimeout(() => Buddy.onQuizEnd(mentorSummary), 700);
+        // 700 ms içinde yeni test/kart çalışması başladıysa konuşmaz (çalışma sırasında düğmeli balon yok)
+        setTimeout(() => { if (!STATE.quizState.active && STATE.currentView !== 'flashcard') Buddy.onQuizEnd(mentorSummary); }, 700);
       }
 
       let statusCode = '[ OTURUM TAMAMLANDI ]';
@@ -8260,7 +8262,7 @@
       pool = WORDS_DATA;
     }
 
-    if (levelVal !== 'all') {
+    if (levelVal !== 'all' && source !== 'mentor_set') { // Mentor'un verdiği kelimeler aynen sorulur
       pool = pool.filter(w => w.cefr === levelVal);
     }
 
@@ -8275,7 +8277,7 @@
     }
 
     const shuffled = shuffleArray(pool);
-    const qCount = countVal === 'all' ? shuffled.length : Math.min(parseInt(countVal, 10), shuffled.length);
+    const qCount = countVal === 'all' || source === 'mentor_set' ? shuffled.length : Math.min(parseInt(countVal, 10), shuffled.length);
     const selectedTargets = shuffled.slice(0, qCount);
     const questions = selectedTargets.map(target => {
       const distractors = pickDistractors(target, 3, pool);
@@ -8930,6 +8932,7 @@
       STATE.userData.notebookDailyCount = null;
       STATE.userData.notebookDay = null;
       STATE.currentDay = 1;
+      ['mk_mentor_log', 'mk_mentor_flags'].forEach(k => { try { localStorage.removeItem(k); } catch (_) {} });
       saveUserData();
       updateUI();
     }
@@ -9408,11 +9411,8 @@
       let srs = {}, mis = {};
       try { srs = getSRSStats() || srs; } catch (e) {}
       try { mis = getMistakeStats() || mis; } catch (e) {}
-      // Günün kelimeleri: updateUI'daki günlük hedef dilimiyle aynı
-      const isYds = STATE.activeModule === 'yds', isOxford = STATE.activeModule === 'oxford';
-      const pool = isYds ? WORDS_DATA.filter(isYDSWord) : (isOxford ? WORDS_DATA.filter(isOxfordWord) : getActiveGradePool());
-      const size = isYds ? 20 : (isOxford ? 25 : 10), start = (STATE.currentDay - 1) * size;
-      const todayNewCount = pool.slice(start, start + size).filter(w => !STATE.userData.learned.has(w.id)).length;
+      const { targetPool, batchSize } = _activeModuleTargetAndBatch(), start = (STATE.currentDay - 1) * batchSize;
+      const todayNewCount = targetPool.slice(start, start + batchSize).filter(w => !STATE.userData.learned.has(w.id)).length;
       return { module: mod(), learned: STATE.userData.learned, srs: STATE.userData.srs, mistakes: STATE.userData.mistakes,
         dueCount: srs.dueCount || 0, activeMistakes: mis.activeMistakes || 0, todayNewCount: todayNewCount };
     }
@@ -9422,7 +9422,8 @@
         const qs = STATE.quizState;
         if (qs.mentorSid == null) qs.mentorSid = Date.now();
         const wrong = qs.mentorWrong = qs.mentorWrong || [];
-        if (!correct && wrong.indexOf(wordId) < 0) wrong.push(wordId); // konuşma quiz'inde tekrar denemeler çift saymasın
+        // seviye testi yanlışları zayıf nokta/"Yanlışları çalış"a girmez (spec §9.4); tekrar denemeler çift saymaz
+        if (!correct && ctx === 'quiz' && wrong.indexOf(wordId) < 0) wrong.push(wordId);
         b.module = mod();
         const r = b.recordAnswer(wordId, correct, ctx, qs.mentorSid);
         if (r && r.nudge) nudge(r.nudge);
