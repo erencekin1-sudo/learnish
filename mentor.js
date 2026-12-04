@@ -531,6 +531,8 @@
       if (!w) return [];
       function shuffle(a) { a = a.slice(); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(rand() * (i + 1)), x = a[i]; a[i] = a[j]; a[j] = x; } return a; }
       function shortTr(v) { return String(v.tr || '').split(';')[0].trim(); }
+      function toks(v) { return String(v.tr || '').split(/[;,]/).map(normalize).filter(Boolean); }
+      var myToks = new Set(toks(w));
       var pool = (deps.modulePool(modOf(w)) || []).filter(function (v) { return v && v.en; }), myTr = normalize(w.tr);
       var levels = [
         pool.filter(function (v) { return posOf(v) === posOf(w) && v.cefr === w.cefr; }),
@@ -543,7 +545,7 @@
         for (var l = 0; l < levels.length && out.length < 3; l++) {
           shuffle(levels[l]).some(function (v) {
             var txt = field === 'tr' ? shortTr(v) : v.en, nt = normalize(txt);
-            if (v.id === w.id || !nt || used.has(nt) || normalize(v.tr) === myTr || normalize(shortTr(v)) === normalize(shortTr(w))) return false;
+            if (v.id === w.id || !nt || used.has(nt) || normalize(v.tr) === myTr || toks(v).some(function (x) { return myToks.has(x); })) return false; // R6 + shared meaning token = second correct answer
             used.add(nt); out.push(txt);
             return out.length >= 3;
           });

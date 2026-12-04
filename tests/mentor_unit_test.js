@@ -200,8 +200,40 @@ test('mini test geçerliliği', () => { const b = makeBrain({ rand: seeded(42) }
     qs.forEach(q => { assert.equal(q.options.filter(o => o.correct).length, 1, w.en);
       assert.equal(new Set(q.options.map(o => b.normalize(o.text))).size, q.options.length, w.en);
       assert.ok(q.options.length >= 3, w.en);
-      q.options.filter(o => !o.correct).forEach(o => { const x = WORDS.find(v => v.tr && b.normalize(v.tr.split(';')[0]) === b.normalize(o.text));
-        if (x) assert.notEqual(b.normalize(x.tr), b.normalize(w.tr), w.en + ' çeldirici aynı anlam'); }); }); }); });
+      assertNoSharedMeaning(b, w, q); }); }); });
+const trToks = (b, tr) => String(tr || '').split(/[;,]/).map(b.normalize).filter(Boolean);
+// every wrong option must map to words none of whose tr tokens overlap the target's
+function assertNoSharedMeaning(b, w, q) {
+  const mine = new Set(trToks(b, w.tr));
+  q.options.filter(o => !o.correct).forEach(o => {
+    const n = b.normalize(o.text), src = WORDS.filter(v => b.normalize(v.en) === n || b.normalize(String(v.tr).split(';')[0]) === n);
+    assert.ok(src.length, w.en + ' kaynak yok: ' + o.text);
+    src.forEach(v => { if (v.id !== w.id) assert.ok(!trToks(b, v.tr).some(x => mine.has(x)), w.en + ' ~ ' + v.en + ' ortak anlam'); });
+  });
+}
+test('mini test eş anlamlı sızıntı yok', () => { const b = makeBrain({ rand: seeded(7) });
+  [['massive', 'enormous'], ['correction', 'amendment'], ['compelling', 'credible'], ['go', 'do'], ['running', 'race'], ['tell', 'sing']].forEach(([a, c]) => {
+    const wa = byEn(a), wc = byEn(c); if (!wa || !wc) return;
+    for (let s = 1; s <= 40; s++) { const bb = makeBrain({ rand: seeded(s) });
+      [[wa, wc], [wc, wa]].forEach(([t, d]) => bb.miniQuiz(t.id).forEach(q => { assert.ok(!q.options.some(o => !o.correct && (o.text === d.en || (b.normalize(o.text) === b.normalize(String(d.tr).split(';')[0]) && trToks(b, t.tr).includes(b.normalize(o.text))))), t.en + '/' + d.en); })); } }); });
+test('maarif kelimesi quiz', () => { const mp = WORDS.filter(w => w.isMaarif), b = makeBrain({ rand: seeded(3), modulePool: m => (m === 'maarif' ? mp : WORDS) });
+  mp.filter((_, i) => i % 40 === 0).forEach(w => { const qs = b.miniQuiz(w.id); assert.equal(new Set(qs.map(q => q.type)).size, 3); qs.forEach(q => { assert.ok(q.options.length >= 3); assert.equal(q.options.filter(o => o.correct).length, 1); assertNoSharedMeaning(b, w, q); }); }); });
+test('küçük havuz geri düşüş seviyeleri', () => { const w = byEn('threshold');
+  const same = WORDS.filter(v => v.isYds && v.pos === w.pos && v.cefr === w.cefr).slice(0, 2).concat([w]);
+  const pools = { 'tek kelime': [w], 'aynı poz': same, 'aynı modül az': WORDS.filter(v => v.isYds).slice(0, 2).concat([w]) };
+  Object.entries(pools).forEach(([name, pool]) => { const b = makeBrain({ rand: seeded(5), modulePool: () => pool });
+    const qs = b.miniQuiz(w.id); assert.equal(qs.length, 3, name); assert.equal(new Set(qs.map(q => q.type)).size, 3, name);
+    qs.forEach(q => { assert.ok(q.options.length >= 3, name); assert.equal(q.options.filter(o => o.correct).length, 1, name);
+      assert.equal(new Set(q.options.map(o => b.normalize(o.text))).size, q.options.length, name); assertNoSharedMeaning(b, w, q); }); }); });
+test('definition geri düşüşü: eksik ya da tr ile aynı tanım', () => {
+  const noDef = makeBrain({ patch: { threshold: { example: 'x', definition: '' } } }).miniQuiz(byEn('threshold').id);
+  assert.equal(noDef[2].type, 'definition'); assert.match(noDef[2].prompt, /anlamına gelen kelime hangisi\?$/);
+  const w = byEn('threshold'), eq = makeBrain({ patch: { threshold: { example: 'x', definition: w.tr } } }).miniQuiz(w.id);
+  assert.equal(eq[2].type, 'definition'); assert.match(eq[2].prompt, /anlamına gelen kelime hangisi\?$/);
+  const okDef = makeBrain({ patch: { threshold: { example: 'x' } } }).miniQuiz(w.id)[2]; assert.equal(okDef.prompt, w.definition);
+  assert.equal(new Set([noDef[1], noDef[2]].flatMap(q => q.options.filter(o => !o.correct).map(o => o.text))).size, 6); });
+test('kart durumu: yalnızca learned kümesinde', () => { const id = byEn('threshold').id;
+  assert.equal(makeBrain().wordCard(id, snap({ learned: new Set([id]) })).status, 'learning'); });
 test('cloze yalnızca örnekte kelime geçiyorsa', () => { const b = makeBrain(); const w = byEn('threshold');
   const cz = b.miniQuiz(w.id).find(q => q.type === 'cloze'); assert.ok(cz); assert.doesNotMatch(cz.prompt, /threshold/i);
   const b2 = makeBrain({ patch: { threshold: { example: 'no match here' } } });
