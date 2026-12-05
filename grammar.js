@@ -44,11 +44,91 @@
       return null;
     }
 
+    var PROGRESS_KEY = 'mk_grammar_progress';
+    var MASTERY_STREAK = 3;
+
+    function emptyProgress() {
+      return { attempts: 0, correct: 0, consecutiveCorrect: 0, mastered: false, lastSeen: null };
+    }
+
+    // Reads the whole { [pointId]: Progress } map from deps.store. Corrupt or
+    // missing data yields an empty map so the app never crashes on bad storage.
+    function readAll() {
+      var raw = null;
+      try { raw = deps.store.get(PROGRESS_KEY); } catch (err) { return {}; }
+      if (!raw) return {};
+      try {
+        var parsed = JSON.parse(raw);
+        return (parsed && typeof parsed === 'object') ? parsed : {};
+      } catch (err) {
+        return {};
+      }
+    }
+
+    function getProgress(pointId) {
+      var stored = readAll()[pointId];
+      if (!stored || typeof stored !== 'object') return emptyProgress();
+      var base = emptyProgress();
+      Object.keys(base).forEach(function (k) {
+        if (stored[k] !== undefined) base[k] = stored[k];
+      });
+      return base;
+    }
+
+    function buildPracticeSession(pointId) {
+      var items = (deps.items || []).filter(function (it) {
+        return it.grammarPointId === pointId;
+      });
+      var bank = items.slice();
+      var rand = deps.rand || Math.random;
+      // Fisher-Yates shuffle over a copy; deps.items is never mutated.
+      for (var i = bank.length - 1; i > 0; i--) {
+        var j = Math.floor(rand() * (i + 1));
+        var tmp = bank[i]; bank[i] = bank[j]; bank[j] = tmp;
+      }
+      return bank;
+    }
+
+    function recordAnswer(pointId, correct) {
+      var all = readAll();
+      var prev = all[pointId];
+      var p = emptyProgress();
+      if (prev && typeof prev === 'object') {
+        Object.keys(p).forEach(function (k) {
+          if (prev[k] !== undefined) p[k] = prev[k];
+        });
+      }
+      var wasMastered = p.mastered === true;
+
+      p.attempts += 1;
+      if (correct) {
+        p.correct += 1;
+        p.consecutiveCorrect += 1;
+      } else {
+        p.consecutiveCorrect = 0;
+      }
+      p.lastSeen = deps.today();
+      // One-way rule: once mastered, it is never cleared.
+      p.mastered = wasMastered || p.consecutiveCorrect >= MASTERY_STREAK;
+
+      all[pointId] = p;
+      deps.store.set(PROGRESS_KEY, JSON.stringify(all));
+
+      return {
+        consecutiveCorrect: p.consecutiveCorrect,
+        mastered: p.mastered,
+        justMastered: !wasMastered && p.mastered
+      };
+    }
+
     return {
       availableGrades: availableGrades,
       hasContent: hasContent,
       listUnits: listUnits,
-      getPoint: getPoint
+      getPoint: getPoint,
+      buildPracticeSession: buildPracticeSession,
+      recordAnswer: recordAnswer,
+      getProgress: getProgress
     };
   }
 
