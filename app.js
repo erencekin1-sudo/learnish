@@ -493,6 +493,8 @@
       pos: 'all' // 'all', 'verb', 'noun', 'adj_adv' (especially for YDS)
     },
     library: { letter: null, rendered: 0, bookId: null, searchOpen: false, filtersOpen: false, dirty: false },
+    // Gramer (Grammar) ekranı: oturum içi, kalıcı değil — kalıcı ilerleme grammarEngine() üzerinden mk_grammar_progress'e yazılır
+    grammarView: { grade: null, pointId: null, practiceItems: [], practiceIdx: 0 },
     settings: {
       accent: lsGet('mk_accent') || 'en-GB', // 'en-GB' or 'en-US'
       speed: parseFloat(lsGet('mk_speed') || '1.0') || 1.0,
@@ -1830,7 +1832,8 @@
           notebookDailyCount: STATE.userData.notebookDailyCount,
           notebookDay: STATE.userData.notebookDay,
           mentorLog: readJSONKey('mk_mentor_log'),
-          mentorFlags: readJSONKey('mk_mentor_flags')
+          mentorFlags: readJSONKey('mk_mentor_flags'),
+          grammarProgress: readJSONKey('mk_grammar_progress')
         },
         currentDay: STATE.currentDay,
         activeModule: STATE.activeModule,
@@ -1878,7 +1881,7 @@
         STATE.userData.notebookDailyCount = typeof ud.notebookDailyCount === 'number' ? ud.notebookDailyCount : null;
         STATE.userData.notebookDay = ud.notebookDay && typeof ud.notebookDay === 'object' ? ud.notebookDay : null;
         // Mentor günlüğü/bayrakları: yedekte yoksa silinir ki Mentor içe aktarılan ilerlemeden yeniden kurulsun
-        [['mk_mentor_log', ud.mentorLog], ['mk_mentor_flags', ud.mentorFlags]].forEach(([k, v]) => {
+        [['mk_mentor_log', ud.mentorLog], ['mk_mentor_flags', ud.mentorFlags], ['mk_grammar_progress', ud.grammarProgress]].forEach(([k, v]) => {
           try { if (v && typeof v === 'object') localStorage.setItem(k, JSON.stringify(v)); else localStorage.removeItem(k); } catch (_) {}
         });
 
@@ -1908,7 +1911,7 @@
   function resetProgress() {
     if (!confirm('Tüm öğrenme ilerlemeniz, hata defteriniz ve istatistikleriniz silinecek.\nBu işlem GERİ ALINAMAZ. Devam etmek istiyor musunuz?')) return;
     if (!confirm('Emin misiniz? Bu işlemi geri alamazsınız.')) return;
-    const keysToRemove = ['mk_learned', 'mk_review', 'mk_starred', 'mk_stats', 'mk_activity_log', 'mk_srs', 'mk_mistakes', 'mk_notebooks', 'mk_notebook_daily', 'mk_notebook_day', 'mk_current_day', 'mk_current_day_date', 'mk_schema_version', 'mk_mentor_log', 'mk_mentor_flags'];
+    const keysToRemove = ['mk_learned', 'mk_review', 'mk_starred', 'mk_stats', 'mk_activity_log', 'mk_srs', 'mk_mistakes', 'mk_notebooks', 'mk_notebook_daily', 'mk_notebook_day', 'mk_current_day', 'mk_current_day_date', 'mk_schema_version', 'mk_mentor_log', 'mk_mentor_flags', 'mk_grammar_progress'];
     keysToRemove.forEach(k => { try { localStorage.removeItem(k); } catch (_) {} });
     _showToast('Tüm ilerleme sıfırlandı. Sayfa yenileniyor...', 'success');
     setTimeout(() => location.reload(), 1000);
@@ -5109,6 +5112,7 @@
           <button type="button" class="home-qa-btn" onclick="window.APP.switchView('directory')">${renderIcon('search', 20)}<span>Sözlük</span></button>
           <button type="button" class="home-qa-btn" title="Telaffuz Koçu" onclick="window.APP.openSpeechCoach('pronunciation')">${renderIcon('mic', 20)}<span>Telaffuz</span></button>
           <button type="button" class="home-qa-btn" onclick="window.APP.openPdfStudio()">${renderIcon('printer', 20)}<span>PDF</span></button>
+          <button type="button" class="home-qa-btn" onclick="window.APP.switchView('grammar')">${renderIcon('bookOpen', 20)}<span>Gramer</span></button>
         </div>
       </section>
 
@@ -8134,6 +8138,7 @@
     if (viewName === 'directory') renderDirectoryView();
     if (viewName === 'stats') renderStatsView();
     if (viewName === 'notebooks') renderNotebooksView();
+    if (viewName === 'grammar') renderGrammarView();
 
     if (typeof Buddy !== 'undefined' && Buddy.onView) Buddy.onView(viewName);
   }
@@ -8931,7 +8936,7 @@
       STATE.userData.notebookDailyCount = null;
       STATE.userData.notebookDay = null;
       STATE.currentDay = 1;
-      ['mk_mentor_log', 'mk_mentor_flags'].forEach(k => { try { localStorage.removeItem(k); } catch (_) {} });
+      ['mk_mentor_log', 'mk_mentor_flags', 'mk_grammar_progress'].forEach(k => { try { localStorage.removeItem(k); } catch (_) {} });
       saveUserData();
       updateUI();
     }
@@ -9196,6 +9201,223 @@
       }
     }
     window.APP.applySwUpdate = applySwUpdate;
+  }
+
+  // ==========================================================================
+  // GRAMER (Task 6: Ana Sayfa kutucuğu, liste/ders/pratik ekranları)
+  // ==========================================================================
+  let _grammarEngine = null;
+  function grammarEngine() {
+    if (!_grammarEngine) {
+      _grammarEngine = GRAMMAR.createEngine({
+        points: GRAMMAR_POINTS,
+        items: GRAMMAR_ITEMS,
+        store: {
+          get: function (k) { try { return localStorage.getItem(k); } catch (e) { return null; } },
+          set: function (k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
+        },
+        today: function () { return getTodayDateString(); }
+      });
+    }
+    return _grammarEngine;
+  }
+
+  // Pratik ekranındaki son cevabın görsel geri bildirimi — kalıcı değil, STATE.grammarView'ın
+  // resmi arayüzünü (brief'teki {grade, pointId, practiceItems, practiceIdx}) kirletmemek için
+  // ayrı modül değişkenlerinde tutulur.
+  let _grammarFeedback = null; // { optionIdx, correct } | null
+  let _grammarLastMastered = false;
+
+  const GRAMMAR_EMPTY_HTML = `
+    <div class="gv-empty">
+      <div class="gv-empty-icon">${renderIcon('bookOpen', 32)}</div>
+      <h3>Gramer içerikleri hazırlanıyor</h3>
+      <p>Bu modül için gramer yapıları henüz eklenmedi. MEB müfredatı gramer yapıları yakında burada olacak.</p>
+    </div>`;
+
+  // Oturum içi sınıf seçimini belirler: STATE.grammarView.grade geçerliyse onu, ilk kullanımda
+  // global seçili sınıf içerik listesindeyse ondan, yoksa listenin ilk elemanını kullanır.
+  function grammarCurrentGrade() {
+    const grades = grammarEngine().availableGrades();
+    if (!grades.length) return null;
+    if (STATE.grammarView.grade != null && grades.includes(STATE.grammarView.grade)) {
+      return STATE.grammarView.grade;
+    }
+    const initial = grades.includes(STATE.selectedGrade) ? STATE.selectedGrade : grades[0];
+    STATE.grammarView.grade = initial;
+    return initial;
+  }
+
+  function renderGrammarView() {
+    const container = document.getElementById('view-grammar');
+    if (!container) return;
+
+    const engine = grammarEngine();
+    const grades = engine.availableGrades();
+
+    // Boş durum: maarif dışı bir modül (yds/oxford/all) ya da hiçbir sınıfta içerik yoksa.
+    // Üçü de aynı metni paylaşır — ayrı ayrı "boş durum" metinleri yazılmaz.
+    if (STATE.activeModule !== 'maarif' || grades.length === 0) {
+      container.innerHTML = GRAMMAR_EMPTY_HTML;
+      return;
+    }
+
+    if (STATE.grammarView.pointId != null) {
+      const point = engine.getPoint(STATE.grammarView.pointId);
+      if (point) {
+        container.innerHTML = renderGrammarLessonHtml(point);
+        return;
+      }
+      // Nokta artık veri setinde yok — listeye dön
+      STATE.grammarView.pointId = null;
+    }
+
+    const grade = grammarCurrentGrade();
+    const units = grade != null ? engine.listUnits(grade) : [];
+    if (!units.length) {
+      container.innerHTML = GRAMMAR_EMPTY_HTML;
+      return;
+    }
+    container.innerHTML = renderGrammarListHtml(engine, units, grades, grade);
+  }
+
+  function renderGrammarListHtml(engine, units, grades, grade) {
+    // Bu plan sonunda tek sınıf olduğu için gizli kalır, ama gelecekteki sınıflar için hazır.
+    const gradeSwitcherHtml = grades.length > 1
+      ? `<div class="gv-grade-switcher">${grades.map(g => `<button type="button" class="gv-grade-btn ${g === grade ? 'active' : ''}" onclick="window.APP.switchGrammarGrade(${g})">${g}. Sınıf</button>`).join('')}</div>`
+      : '';
+
+    const unitsHtml = units.map(u => `
+      <section class="gv-unit">
+        <h3 class="gv-unit-title">Ünite ${u.unitNum}: ${u.unitTitleTr}</h3>
+        <div class="gv-point-grid">
+          ${u.points.map(p => {
+            const progress = engine.getProgress(p.id);
+            const masteredBadge = progress.mastered ? `<span class="gv-mastered-badge">${renderIcon('check', 12)} Pekişti</span>` : '';
+            return `<button type="button" class="gv-point-card" onclick="window.APP.openGrammarPoint(${p.id})"><span class="gv-point-title">${p.titleTr}</span>${masteredBadge}</button>`;
+          }).join('')}
+        </div>
+      </section>`).join('');
+
+    return `
+      <div class="gv-list">
+        <div class="gv-list-header">
+          <h2>Gramer Yapıları</h2>
+          ${gradeSwitcherHtml}
+        </div>
+        ${unitsHtml}
+      </div>`;
+  }
+
+  function renderGrammarLessonHtml(point) {
+    const gv = STATE.grammarView;
+    if (gv.practiceItems && gv.practiceItems.length) {
+      return renderGrammarPracticeHtml(point);
+    }
+
+    const examplesHtml = (point.examples || []).map(ex =>
+      `<li class="gv-example"><span class="gv-example-en">${ex.en}</span><span class="gv-example-tr">${ex.tr}</span></li>`
+    ).join('');
+
+    return `
+      <div class="gv-lesson">
+        <button type="button" class="gv-back-btn" onclick="window.APP.closeGrammarPractice()">&larr; Listeye Dön</button>
+        <h2 class="gv-lesson-title">${point.titleTr}</h2>
+        <p class="gv-lesson-explanation">${point.explanationTr}</p>
+        <ul class="gv-example-list">${examplesHtml}</ul>
+        <button type="button" class="gv-practice-btn" onclick="window.APP.startGrammarPractice()">${renderIcon('zap', 18)} Alıştır</button>
+      </div>`;
+  }
+
+  function renderGrammarPracticeHtml(point) {
+    const gv = STATE.grammarView;
+    if (gv.practiceIdx >= gv.practiceItems.length) {
+      const summaryText = _grammarLastMastered
+        ? 'Tebrikler, bu yapı pekişti! Artık bu konuda ustalaştın.'
+        : 'Harika iş çıkardın, devam et.';
+      return `
+        <div class="gv-practice gv-practice-summary">
+          <h2>${renderIcon('sparkles', 20)} Alıştırma tamamlandı!</h2>
+          <p>${summaryText}</p>
+          <div class="gv-practice-actions">
+            <button type="button" class="gv-practice-btn" onclick="window.APP.startGrammarPractice()">${renderIcon('repeat', 16)} Tekrar Alıştır</button>
+            <button type="button" class="gv-back-btn" onclick="window.APP.closeGrammarPractice()">Listeye Dön</button>
+          </div>
+        </div>`;
+    }
+
+    const item = gv.practiceItems[gv.practiceIdx];
+    const fb = _grammarFeedback;
+    const optionsHtml = item.options.map((opt, idx) => {
+      let cls = 'gv-option';
+      if (fb) {
+        if (fb.optionIdx === idx) cls += fb.correct ? ' gv-option-correct' : ' gv-option-incorrect';
+        else if (opt.correct) cls += ' gv-option-correct';
+      }
+      return `<button type="button" class="${cls}" ${fb ? 'disabled' : ''} onclick="window.APP.answerGrammarPractice(${idx})">${opt.text}</button>`;
+    }).join('');
+
+    const feedbackHtml = fb
+      ? `<p class="gv-feedback-explanation ${fb.correct ? 'gv-feedback-correct' : 'gv-feedback-incorrect'}">${item.explanationTr}</p>`
+      : '';
+
+    return `
+      <div class="gv-practice">
+        <button type="button" class="gv-back-btn" onclick="window.APP.closeGrammarPractice()">&larr; Listeye Dön</button>
+        <p class="gv-practice-progress">${point.titleTr} &bull; ${gv.practiceIdx + 1}/${gv.practiceItems.length}</p>
+        <h3 class="gv-practice-prompt">${item.prompt}</h3>
+        <div class="gv-option-list">${optionsHtml}</div>
+        ${feedbackHtml}
+      </div>`;
+  }
+
+  // Yerel sınıf seçimi — asla switchGrade()'i çağırmaz, asla selectedGrade/activeModule/currentDay'a dokunmaz.
+  function switchGrammarGrade(grade) {
+    STATE.grammarView.grade = grade;
+    renderGrammarView();
+  }
+
+  function openGrammarPoint(id) {
+    STATE.grammarView.pointId = id;
+    STATE.grammarView.practiceItems = [];
+    STATE.grammarView.practiceIdx = 0;
+    _grammarFeedback = null;
+    renderGrammarView();
+  }
+
+  function startGrammarPractice() {
+    STATE.grammarView.practiceItems = grammarEngine().buildPracticeSession(STATE.grammarView.pointId);
+    STATE.grammarView.practiceIdx = 0;
+    _grammarFeedback = null;
+    renderGrammarView();
+  }
+
+  function answerGrammarPractice(optionIdx) {
+    const gv = STATE.grammarView;
+    const item = gv.practiceItems[gv.practiceIdx];
+    if (!item || _grammarFeedback) return;
+
+    const correct = !!(item.options[optionIdx] && item.options[optionIdx].correct);
+    // engine.recordAnswer eş zamanlı çağrılır — ilerleme yazımı, görsel ekran geçişindeki
+    // gecikmeye bağlı kalmadan her çağrıda hemen gerçekleşir.
+    const result = grammarEngine().recordAnswer(gv.pointId, correct);
+    _grammarFeedback = { optionIdx, correct };
+    _grammarLastMastered = result.mastered;
+    renderGrammarView();
+
+    setTimeout(() => {
+      gv.practiceIdx += 1;
+      _grammarFeedback = null;
+      renderGrammarView();
+    }, 1300);
+  }
+
+  function closeGrammarPractice() {
+    STATE.grammarView.pointId = null;
+    STATE.grammarView.practiceItems = [];
+    STATE.grammarView.practiceIdx = 0;
+    _grammarFeedback = null;
+    renderGrammarView();
   }
 
   // Export to Global Scope
@@ -9980,6 +10202,11 @@
     resetAllProgress,
     switchView,
     switchModule,
+    switchGrammarGrade,
+    openGrammarPoint,
+    startGrammarPractice,
+    answerGrammarPractice,
+    closeGrammarPractice,
     speakCurrentWord,
     retestDebugWord,
     selectHeatmapUnit,

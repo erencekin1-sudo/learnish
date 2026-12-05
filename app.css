@@ -8025,3 +8025,48 @@ html { scrollbar-color: var(--dp-color-sand) transparent; }
   .desktop-nav-bar { justify-content: flex-start; overflow-x: auto; scrollbar-width: none; }
   .desktop-nav-bar::-webkit-scrollbar { display: none; }
 }
+
+/* ==========================================================================
+   GRAMER (Task 6) — functional styling only; visual polish pass is Task 7
+   ========================================================================== */
+.gv-empty { display: flex; flex-direction: column; align-items: center; gap: 10px; padding: 48px 20px; text-align: center; color: var(--dp-color-ink-muted); }
+.gv-empty-icon { color: var(--dp-color-ink-subtle); }
+.gv-empty h3 { color: var(--dp-color-ink); margin: 0; }
+.gv-empty p { margin: 0; max-width: 420px; }
+
+.gv-list-header { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px; margin-bottom: 14px; }
+.gv-list-header h2 { margin: 0; color: var(--dp-color-ink); }
+.gv-grade-switcher { display: flex; gap: 6px; flex-wrap: wrap; }
+.gv-grade-btn { padding: 6px 12px; border-radius: 999px; border: 1px solid var(--dp-color-border); background: var(--dp-color-surface); color: var(--dp-color-ink); cursor: pointer; }
+.gv-grade-btn.active { background: var(--dp-color-accent); color: #fff; border-color: var(--dp-color-accent); }
+
+.gv-unit { margin-bottom: 20px; }
+.gv-unit-title { color: var(--dp-color-ink); margin: 0 0 10px; }
+.gv-point-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 10px; }
+.gv-point-card { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; padding: 14px; border: 1px solid var(--dp-color-border); border-radius: 12px; background: var(--dp-color-surface); cursor: pointer; text-align: left; }
+.gv-point-card:hover { border-color: var(--dp-color-accent); }
+.gv-point-title { font-weight: 700; color: var(--dp-color-ink); }
+.gv-mastered-badge { display: inline-flex; align-items: center; gap: 4px; font-size: 12px; font-weight: 700; color: var(--dp-ink-green); }
+
+.gv-lesson, .gv-practice { max-width: 640px; margin: 0 auto; padding: 8px 0 24px; }
+.gv-back-btn { background: none; border: none; color: var(--dp-color-ink-muted); cursor: pointer; padding: 4px 0; margin-bottom: 12px; font-size: 14px; }
+.gv-lesson-title { color: var(--dp-color-ink); margin: 0 0 10px; }
+.gv-lesson-explanation { color: var(--dp-color-ink-muted); line-height: 1.6; margin-bottom: 16px; }
+.gv-example-list { list-style: none; margin: 0 0 20px; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+.gv-example { display: flex; flex-direction: column; gap: 2px; padding: 10px 12px; background: var(--dp-color-sage-bg); border-radius: 10px; }
+.gv-example-en { font-weight: 700; color: var(--dp-color-ink); }
+.gv-example-tr { color: var(--dp-color-ink-muted); font-size: 14px; }
+.gv-practice-btn { display: inline-flex; align-items: center; gap: 8px; padding: 12px 20px; border: none; border-radius: 999px; background: var(--dp-color-accent); color: #fff; font-weight: 700; cursor: pointer; }
+
+.gv-practice-progress { color: var(--dp-color-ink-muted); font-size: 13px; margin-bottom: 8px; }
+.gv-practice-prompt { color: var(--dp-color-ink); margin: 0 0 16px; }
+.gv-option-list { display: flex; flex-direction: column; gap: 8px; }
+.gv-option { padding: 12px 14px; border: 1px solid var(--dp-color-border); border-radius: 10px; background: var(--dp-color-surface); text-align: left; cursor: pointer; color: var(--dp-color-ink); }
+.gv-option:disabled { cursor: default; }
+.gv-option-correct { border-color: var(--dp-ink-green); background: rgba(4, 120, 87, 0.10); }
+.gv-option-incorrect { border-color: var(--dp-color-red); background: var(--dp-color-red-light); }
+.gv-feedback-explanation { margin-top: 14px; padding: 10px 12px; border-radius: 10px; color: var(--dp-color-ink-muted); }
+.gv-feedback-correct { background: rgba(4, 120, 87, 0.10); }
+.gv-feedback-incorrect { background: var(--dp-color-red-light); }
+.gv-practice-summary { text-align: center; }
+.gv-practice-actions { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; margin-top: 16px; }
