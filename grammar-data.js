@@ -1,5 +1,5 @@
-// Gramer bölümü veri dosyası (Task 3: boş iskelet — içerik Task 4/5'te eklenir)
-// Task 4: 5. sınıf, Ünite 1-3 (16 gramer yapısı) — gerçek MEB müfredat yapıları, Türkçe içerik.
+// Gramer bölümü veri dosyası: 5. sınıf Maarif gramer yapıları (GRAMMAR_POINTS)
+// ve bu yapılara bağlı alıştırma bankası (GRAMMAR_ITEMS), Türkçe açıklamalı.
 
 const GRAMMAR_POINTS = [
   // ---------- ÜNİTE 1: Okul Yaşamı, Kulüpler & Ülkeler ----------
@@ -553,7 +553,7 @@ const GRAMMAR_ITEMS = [
   { id: 51002, grammarPointId: 510, prompt: 'The teacher asks _____ to raise a hand.', options: [ { text: 'we', correct: false }, { text: 'us', correct: true }, { text: 'our', correct: false }, { text: 'ours', correct: false } ], explanationTr: '"We" nesne durumunda "us" olur.' },
   { id: 51003, grammarPointId: 510, prompt: 'I can\'t find my book. Can you help _____?', options: [ { text: 'I', correct: false }, { text: 'me', correct: true }, { text: 'my', correct: false }, { text: 'he', correct: false } ], explanationTr: 'Yardım edilen kişi için nesne zamiri "me" kullanılır.' },
   { id: 51004, grammarPointId: 510, prompt: '"Defterini ona ödünç verir misin?" cümlesinin İngilizcesi hangisidir?', options: [ { text: 'Can you lend your notebook to he?', correct: false }, { text: 'Can you lend your notebook to him?', correct: true }, { text: 'Can you lend your notebook to his?', correct: false }, { text: 'Can you lend your notebook to he is?', correct: false } ], explanationTr: '"He" nesne durumunda "him" olur.' },
-  { id: 51005, grammarPointId: 510, prompt: 'This dictionary is new. I bought _____ yesterday.', options: [ { text: 'it', correct: true }, { text: 'its', correct: false }, { text: 'is', correct: false }, { text: 'this', correct: false } ], explanationTr: 'Bir eşyadan bahsederken nesne zamiri "it" kullanılır.' },
+  { id: 51005, grammarPointId: 510, prompt: 'This dictionary is new. I bought _____ yesterday.', options: [ { text: 'it', correct: true }, { text: 'its', correct: false }, { text: 'is', correct: false }, { text: 'these', correct: false } ], explanationTr: 'Bir eşyadan bahsederken nesne zamiri "it" kullanılır.' },
 
   // ---------- 511: To Be - saat ----------
   { id: 51101, grammarPointId: 511, prompt: 'What time _____ it?', options: [ { text: 'am', correct: false }, { text: 'is', correct: true }, { text: 'are', correct: false }, { text: 'do', correct: false } ], explanationTr: 'Saat sorarken "it" özne olduğundan "is" kullanılır.' },
@@ -676,7 +676,7 @@ const GRAMMAR_ITEMS = [
 
   // ---------- 528: Modal "Must" (external obligation) ----------
   { id: 52801, grammarPointId: 528, prompt: 'Visitors _____ stay away from the wild animals. (park kuralı)', options: [ { text: 'must', correct: true }, { text: 'can', correct: false }, { text: 'do', correct: false }, { text: 'are', correct: false } ], explanationTr: 'Bir kuraldan gelen zorunluluk için "must" kullanılır.' },
-  { id: 52802, grammarPointId: 528, prompt: 'You _____ not feed the bears in the forest. It is a park rule.', options: [ { text: 'must', correct: true }, { text: 'is', correct: false }, { text: 'do', correct: false }, { text: 'are', correct: false } ], explanationTr: 'Park kuralından gelen bir zorunluluk için "must not" kullanılır. "You" ile "is" asla kullanılmaz, bu seçenek hiçbir şekilde doğru bir cümle oluşturmaz.' },
+  { id: 52802, grammarPointId: 528, prompt: 'You _____ not feed the bears in the forest. It is a park rule.', options: [ { text: 'must', correct: true }, { text: 'is', correct: false }, { text: 'am', correct: false }, { text: 'are', correct: false } ], explanationTr: 'Park kuralından gelen bir zorunluluk için "must not" kullanılır. "You" ile "is" asla kullanılmaz, bu seçenek hiçbir şekilde doğru bir cümle oluşturmaz.' },
   { id: 52803, grammarPointId: 528, prompt: '"Ziyaretçiler kapıyı kapatmalı (kural)." cümlesinin İngilizcesi hangisidir?', options: [ { text: 'Visitors must close the gate.', correct: true }, { text: 'Visitors can close the gate.', correct: false }, { text: 'Visitors closes the gate.', correct: false }, { text: 'Visitors are close the gate.', correct: false } ], explanationTr: 'Bir kuraldan gelen zorunluluk için "must" kullanılır.' },
   { id: 52804, grammarPointId: 528, prompt: 'According to the park rules, tourists _____ keep a safe distance from the crocodiles.', options: [ { text: 'must', correct: true }, { text: 'can', correct: false }, { text: 'do', correct: false }, { text: 'is', correct: false } ], explanationTr: '"According to the rules" bir kuraldan gelen zorunluluğu gösterir; "must" kullanılır.' },
   { id: 52805, grammarPointId: 528, prompt: 'Hangi cümle bir kuraldan gelen zorunluluğu anlatır?', options: [ { text: 'All visitors must wear a helmet in the national park.', correct: true }, { text: 'A giraffe can run fast.', correct: false }, { text: 'Where do eagles live?', correct: false }, { text: 'The lion is stronger than the wolf.', correct: false } ], explanationTr: '"Must wear" bir kuraldan gelen zorunluluğu anlatır.' },

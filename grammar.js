@@ -75,18 +75,28 @@
       return base;
     }
 
+    var rand = deps.rand || Math.random;
+
+    // Fisher-Yates shuffle, in place, over the array passed in. Callers always
+    // pass a fresh copy — this never touches deps.points/deps.items originals.
+    function shuffle(arr) {
+      for (var i = arr.length - 1; i > 0; i--) {
+        var j = Math.floor(rand() * (i + 1));
+        var tmp = arr[i]; arr[i] = arr[j]; arr[j] = tmp;
+      }
+      return arr;
+    }
+
     function buildPracticeSession(pointId) {
       var items = (deps.items || []).filter(function (it) {
         return it.grammarPointId === pointId;
       });
-      var bank = items.slice();
-      var rand = deps.rand || Math.random;
-      // Fisher-Yates shuffle over a copy; deps.items is never mutated.
-      for (var i = bank.length - 1; i > 0; i--) {
-        var j = Math.floor(rand() * (i + 1));
-        var tmp = bank[i]; bank[i] = bank[j]; bank[j] = tmp;
-      }
-      return bank;
+      var bank = shuffle(items.slice());
+      // Each item is a shallow copy with its own shuffled options copy, so the
+      // static GRAMMAR_ITEMS entries (and their options arrays) are never mutated.
+      return bank.map(function (it) {
+        return Object.assign({}, it, { options: shuffle(it.options.slice()) });
+      });
     }
 
     function recordAnswer(pointId, correct) {

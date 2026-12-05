@@ -8111,7 +8111,8 @@
       quiz: 'KAZANIM SINAVI • TEST',
       directory: 'KELİME HAVUZU • ARAMA',
       stats: 'ÖĞRENİM TELEMETRİSİ • ANALİZ',
-      notebooks: 'RENKLİ DEFTERLER • KADEME'
+      notebooks: 'RENKLİ DEFTERLER • KADEME',
+      grammar: 'GRAMER • YAPILAR'
     };
     const activeModName = modTitles[STATE.activeModule] || 'MEB Müfredatı';
     if (labelEl) {
@@ -8126,6 +8127,7 @@
       else if (viewName === 'directory') titleEl.textContent = `Kelime Havuzu (${activeModName})`;
       else if (viewName === 'stats') titleEl.textContent = `İstatistik (${activeModName})`;
       else if (viewName === 'notebooks') titleEl.textContent = `Renkli Defterler (${activeModName})`;
+      else if (viewName === 'grammar') titleEl.textContent = `Gramer (${activeModName})`;
     }
 
     // Trigger Context Canopy ("İşte Buradasınız" Tülü & Haber Verici Çizgisi)
@@ -9076,7 +9078,7 @@
     }
 
     // Hash routing — default landing page is #home (Kontrol Merkezi)
-    const validViews = ['home', 'daily', 'flashcard', 'quiz', 'directory', 'stats', 'notebooks'];
+    const validViews = ['home', 'daily', 'flashcard', 'quiz', 'directory', 'stats', 'notebooks', 'grammar'];
     const viewAliases = { 'word-list': 'directory', 'words': 'directory' };
     const resolveView = (h) => {
       const clean = (h || '').replace('#', '').trim();
@@ -9222,17 +9224,23 @@
     return _grammarEngine;
   }
 
-  // Pratik ekranındaki son cevabın görsel geri bildirimi — kalıcı değil, STATE.grammarView'ın
+  // Pratik ekranındaki son cevabın görsel geri bildirimi, bu oturumun pekişme sonucu/skoru ve
+  // bekleyen gecikmeli geçişi geçersizleştiren oturum jetonu — kalıcı değil, STATE.grammarView'ın
   // resmi arayüzünü (brief'teki {grade, pointId, practiceItems, practiceIdx}) kirletmemek için
   // ayrı modül değişkenlerinde tutulur.
   let _grammarFeedback = null; // { optionIdx, correct } | null
-  let _grammarLastMastered = false;
+  let _grammarSessionOutcome = null; // 'justMastered' | 'alreadyMastered' | 'notMastered' | null
+  let _grammarSessionCorrect = 0; // bu pratik oturumundaki doğru cevap sayısı
+  // Her startGrammarPractice()/openGrammarPoint() çağrısında artar. answerGrammarPractice'in
+  // 1300ms'lik gecikmeli setTimeout'u bu jetonu yakalar; kullanıcı o süre içinde başka bir
+  // oturuma geçerse jeton uyuşmaz ve zamanlayıcı yeni/ilgisiz oturumu mutasyona uğratmadan çıkar.
+  let _grammarSessionToken = 0;
 
   const GRAMMAR_EMPTY_HTML = `
     <div class="gv-empty">
       <div class="gv-empty-icon">${renderIcon('bookOpen', 32)}</div>
       <h3>Gramer içerikleri hazırlanıyor</h3>
-      <p>Bu modül için gramer yapıları henüz eklenmedi. MEB müfredatı gramer yapıları yakında burada olacak.</p>
+      <p>Bu modül için gramer yapıları henüz eklenmedi. Gramer içeriği yakında burada olacak.</p>
     </div>`;
 
   // Oturum içi sınıf seçimini belirler: STATE.grammarView.grade geçerliyse onu, ilk kullanımda
@@ -9332,12 +9340,20 @@
   function renderGrammarPracticeHtml(point) {
     const gv = STATE.grammarView;
     if (gv.practiceIdx >= gv.practiceItems.length) {
-      const summaryText = _grammarLastMastered
+      // result.mastered tek yönlü bir bayraktır — zaten pekişmiş bir yapıda tamamen yanlış
+      // cevaplanan bir oturum da "true" kalır. Kutlama mesajı bu yüzden sadece bu oturumda
+      // justMastered olduğunda gösterilir; "zaten pekişmişti" ve "henüz pekişmedi" için ayrı,
+      // kutlama tonunda olmayan metinler kullanılır.
+      const summaryText = _grammarSessionOutcome === 'justMastered'
         ? 'Tebrikler, bu yapı pekişti! Artık bu konuda ustalaştın.'
-        : 'Harika iş çıkardın, devam et.';
+        : _grammarSessionOutcome === 'alreadyMastered'
+          ? 'Bu yapıda zaten ustalaşmıştın — tekrar etmek güzel bir alıştırmaydı.'
+          : 'Harika iş çıkardın, devam et.';
+      const scoreText = `${_grammarSessionCorrect}/${gv.practiceItems.length} doğru`;
       return `
         <div class="gv-practice gv-practice-summary">
-          <h2>${renderIcon('sparkles', 20)} Alıştırma tamamlandı!</h2>
+          <h2 tabindex="-1">${renderIcon('sparkles', 20)} Alıştırma tamamlandı!</h2>
+          <p class="gv-practice-score">${scoreText}</p>
           <p>${summaryText}</p>
           <div class="gv-practice-actions">
             <button type="button" class="gv-practice-btn" onclick="window.APP.startGrammarPractice()">${renderIcon('repeat', 16)} Tekrar Alıştır</button>
@@ -9382,6 +9398,7 @@
     STATE.grammarView.practiceItems = [];
     STATE.grammarView.practiceIdx = 0;
     _grammarFeedback = null;
+    _grammarSessionToken += 1;
     renderGrammarView();
   }
 
@@ -9389,7 +9406,21 @@
     STATE.grammarView.practiceItems = grammarEngine().buildPracticeSession(STATE.grammarView.pointId);
     STATE.grammarView.practiceIdx = 0;
     _grammarFeedback = null;
+    _grammarSessionOutcome = null;
+    _grammarSessionCorrect = 0;
+    _grammarSessionToken += 1;
     renderGrammarView();
+  }
+
+  // Pratik ekranı her cevapta/oturum sonunda innerHTML'i yeniden kurar; odağın <body>'ye
+  // düşmemesi için (bkz. refreshLibraryBook/lib-spread'daki aynı odak geri yükleme kalıbı) her
+  // yeniden çizimden sonra mantıklı bir hedefe taşınır: yeni soru için ilk şık, oturum sonunda
+  // özet başlığı, aradaki (şıklar devre dışıyken) geri bildirim karesinde ise "Listeye Dön".
+  function focusGrammarPracticeEl() {
+    const target = document.querySelector('#view-grammar .gv-practice-summary h2')
+      || document.querySelector('#view-grammar .gv-option:not([disabled])')
+      || document.querySelector('#view-grammar .gv-back-btn');
+    if (target) target.focus({ preventScroll: true });
   }
 
   function answerGrammarPractice(optionIdx) {
@@ -9401,14 +9432,23 @@
     // engine.recordAnswer eş zamanlı çağrılır — ilerleme yazımı, görsel ekran geçişindeki
     // gecikmeye bağlı kalmadan her çağrıda hemen gerçekleşir.
     const result = grammarEngine().recordAnswer(gv.pointId, correct);
+    if (correct) _grammarSessionCorrect += 1;
     _grammarFeedback = { optionIdx, correct };
-    _grammarLastMastered = result.mastered;
+    _grammarSessionOutcome = result.justMastered ? 'justMastered' : (result.mastered ? 'alreadyMastered' : 'notMastered');
     renderGrammarView();
+    focusGrammarPracticeEl();
+    announceStatus(`${correct ? 'Doğru cevap' : 'Yanlış cevap'}. ${item.explanationTr}`);
 
+    // Oturum jetonu: kullanıcı bu 1300ms içinde başka bir noktaya/oturuma geçerse (bkz. token
+    // artışları openGrammarPoint/startGrammarPractice'te), bu zamanlayıcı artık ilgisiz hale
+    // gelen eski oturumu mutasyona uğratmadan sessizce çıkar.
+    const token = _grammarSessionToken;
     setTimeout(() => {
+      if (token !== _grammarSessionToken) return;
       gv.practiceIdx += 1;
       _grammarFeedback = null;
       renderGrammarView();
+      focusGrammarPracticeEl();
     }, 1300);
   }
 

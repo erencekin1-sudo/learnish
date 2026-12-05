@@ -8069,4 +8069,5 @@ html { scrollbar-color: var(--dp-color-sand) transparent; }
 .gv-feedback-correct { background: rgba(4, 120, 87, 0.10); }
 .gv-feedback-incorrect { background: var(--dp-color-red-light); }
 .gv-practice-summary { text-align: center; }
+.gv-practice-score { font-weight: 700; color: var(--dp-color-ink); margin: 4px 0 0; }
 .gv-practice-actions { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; margin-top: 16px; }
