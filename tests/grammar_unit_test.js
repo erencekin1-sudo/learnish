@@ -1,6 +1,7 @@
 const test = require('node:test');
 const assert = require('node:assert');
 const { createEngine } = require('../grammar.js');
+const { GRAMMAR_POINTS, GRAMMAR_ITEMS } = require('../grammar-data.js');
 
 const P = (over) => Object.assign({ id: 1, module: 'maarif', grade: 5, unitNum: 1, unitTitleTr: 'Okul Yaşamı', titleEn: 'X', titleTr: 'X', explanationTr: 'açıklama', examples: [{en:'a',tr:'b'}] }, over);
 const mkStore = () => { const m = new Map(); return { get: k => m.has(k) ? m.get(k) : null, set: (k,v) => m.set(k,v) }; };
@@ -66,4 +67,30 @@ test('buildPracticeSession item bankasını döner, deterministik karıştırma'
   const e = createEngine({ points: [P()], items, store: mkStore(), today: () => '2026-12-05', rand: () => 0.999 });
   const session = e.buildPracticeSession(1);
   assert.equal(session.length, 4); assert.deepEqual(session.map(i=>i.id).sort(), [1,2,3,4]);
+});
+
+test('5. sınıf Ünite 1-3: 16 kayıt, alanlar dolu', () => {
+  const pts = GRAMMAR_POINTS.filter(p => p.module === 'maarif' && p.grade === 5 && [1,2,3].includes(p.unitNum));
+  assert.equal(pts.length, 16);
+  pts.forEach(p => {
+    assert.ok(p.titleTr && p.titleTr.trim(), p.id);
+    assert.ok(p.explanationTr && p.explanationTr.trim(), p.id);
+    assert.ok(p.examples.length >= 2 && p.examples.length <= 3, p.id);
+    p.examples.forEach(ex => { assert.ok(ex.en.trim()); assert.ok(ex.tr.trim()); });
+  });
+});
+test('her Ünite 1-3 noktasının geçerli bir alıştırma bankası var', () => {
+  const ids = new Set(GRAMMAR_POINTS.filter(p => p.module === 'maarif' && p.grade === 5 && [1,2,3].includes(p.unitNum)).map(p => p.id));
+  ids.forEach(id => {
+    const items = GRAMMAR_ITEMS.filter(it => it.grammarPointId === id);
+    assert.ok(items.length >= 3 && items.length <= 5, id);
+    items.forEach(it => {
+      assert.ok(it.prompt.trim());
+      assert.ok(it.explanationTr.trim());
+      assert.equal(it.options.filter(o => o.correct).length, 1, id + '/' + it.id);
+      assert.ok(it.options.length >= 3, id + '/' + it.id);
+      const norm = it.options.map(o => o.text.trim().toLowerCase());
+      assert.equal(new Set(norm).size, norm.length, id + '/' + it.id + ' tekrarsız şık');
+    });
+  });
 });
