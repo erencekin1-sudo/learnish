@@ -1804,6 +1804,8 @@
   // VERİ YEDEKLEME, GERİ YÜKLEME VE SIFIRLAMA
   // ==========================================================================
 
+  function readJSONKey(k) { try { return JSON.parse(localStorage.getItem(k)); } catch (e) { return null; } }
+
   function exportProgress() {
     try {
       const payload = {
@@ -1826,7 +1828,9 @@
           mistakes: STATE.userData.mistakes,
           notebooks: STATE.userData.notebooks,
           notebookDailyCount: STATE.userData.notebookDailyCount,
-          notebookDay: STATE.userData.notebookDay
+          notebookDay: STATE.userData.notebookDay,
+          mentorLog: readJSONKey('mk_mentor_log'),
+          mentorFlags: readJSONKey('mk_mentor_flags')
         },
         currentDay: STATE.currentDay,
         activeModule: STATE.activeModule,
@@ -1873,6 +1877,10 @@
         STATE.userData.notebooks = ud.notebooks && typeof ud.notebooks === 'object' ? ud.notebooks : {};
         STATE.userData.notebookDailyCount = typeof ud.notebookDailyCount === 'number' ? ud.notebookDailyCount : null;
         STATE.userData.notebookDay = ud.notebookDay && typeof ud.notebookDay === 'object' ? ud.notebookDay : null;
+        // Mentor günlüğü/bayrakları: yedekte yoksa silinir ki Mentor içe aktarılan ilerlemeden yeniden kurulsun
+        [['mk_mentor_log', ud.mentorLog], ['mk_mentor_flags', ud.mentorFlags]].forEach(([k, v]) => {
+          try { if (v && typeof v === 'object') localStorage.setItem(k, JSON.stringify(v)); else localStorage.removeItem(k); } catch (_) {}
+        });
 
         if (data.settings) {
           if (data.settings.accent) STATE.settings.accent = data.settings.accent;
@@ -1900,7 +1908,7 @@
   function resetProgress() {
     if (!confirm('Tüm öğrenme ilerlemeniz, hata defteriniz ve istatistikleriniz silinecek.\nBu işlem GERİ ALINAMAZ. Devam etmek istiyor musunuz?')) return;
     if (!confirm('Emin misiniz? Bu işlemi geri alamazsınız.')) return;
-    const keysToRemove = ['mk_learned', 'mk_review', 'mk_starred', 'mk_stats', 'mk_activity_log', 'mk_srs', 'mk_mistakes', 'mk_notebooks', 'mk_notebook_daily', 'mk_notebook_day', 'mk_current_day', 'mk_current_day_date', 'mk_schema_version'];
+    const keysToRemove = ['mk_learned', 'mk_review', 'mk_starred', 'mk_stats', 'mk_activity_log', 'mk_srs', 'mk_mistakes', 'mk_notebooks', 'mk_notebook_daily', 'mk_notebook_day', 'mk_current_day', 'mk_current_day_date', 'mk_schema_version', 'mk_mentor_log', 'mk_mentor_flags'];
     keysToRemove.forEach(k => { try { localStorage.removeItem(k); } catch (_) {} });
     _showToast('Tüm ilerleme sıfırlandı. Sayfa yenileniyor...', 'success');
     setTimeout(() => location.reload(), 1000);
@@ -2037,6 +2045,7 @@
     }
     saveUserData();
     updateWordCardDOM(wordId);
+    if (STATE.userData.learned.has(wordId)) Buddy.onLearned();
   }
 
   function toggleReview(wordId) {
@@ -2263,6 +2272,7 @@
     }
     rec.lastReview = today;
     saveUserData();
+    Buddy.onStudy(); // defter kartı puanlaması günü "çalışıldı" sayar; SRS/yanlışlara dokunmaz
     // Oturumdaki kartı kümeden düşür; küme bitince renderFlashcardView tamamlanma ekranını gösterir (sarmalamaz).
     if (Array.isArray(STATE.filteredFlashcards)) {
       STATE.filteredFlashcards = STATE.filteredFlashcards.filter(w => w.id !== wordId);
@@ -2789,11 +2799,44 @@
         'KURTARMA KAMPI • HATA DEFTERİ',
         `KURTARILDI: [${wName}] 2 kez üst üste doğru bilinerek Hata Defterinden temizlendi!`
       );
+      Buddy.onRecovered();
     }
 
     saveUserData();
     return { cleared: justCleared, mistake };
   }
+
+  /**
+   * Mentor mini testi (aynı kelimeye 3 soru) tek bir tekrar sayılır (spec §9.1).
+   * learned'de olmayan kelime bu yoldan ASLA learned'e girmez (tekrarlanan 3/3 dahil): doğruysa SRS kaydı
+   * "learning" olarak yazılır/tazelenir; yanlışsa calculateSRS(…,1) (learned'e eklemez) + Hata Defteri.
+   */
+  function applyMentorQuizResult(wordId, allCorrect) {
+    wordId = parseInt(wordId, 10);
+    if (allCorrect && !STATE.userData.learned.has(wordId)) {
+      // calculateSRS(id,4) learned'e ekleyeceği için kullanılmaz; kayıt elle "learning", yarın tekrar
+      STATE.userData.srs[wordId] = Object.assign({ repetitions: 0, easeFactor: 2.5, streak: 0 }, STATE.userData.srs[wordId],
+        { interval: 1, lastReview: getTodayDateString(), nextReview: getTodayDateString(1), state: 'learning' });
+      recordMistakeSuccess(wordId);
+    } else if (allCorrect) {
+      calculateSRS(wordId, 4);
+      recordMistakeSuccess(wordId);
+    } else {
+      calculateSRS(wordId, 1);
+      recordMistake(wordId, 'mentor');
+    }
+    try { Buddy.brain().recordAnswer(wordId, allCorrect, 'mentor'); } catch (e) { console.warn('[Mentor]', e); }
+    saveUserData();
+  }
+
+  function startMentorQuiz(wordIds) {
+    STATE.mentorQuizIds = Array.isArray(wordIds) ? wordIds : [];
+    STATE.quizState.active = false;
+    switchView('quiz');
+    startQuiz('mentor_set');
+  }
+
+  function getMentorStudiedDays() { return Buddy.studiedDays(); }
 
   /**
    * Bugün aralıklı tekrarı gelmiş kelimeleri listeler
@@ -4981,11 +5024,10 @@
       if (meta && meta.unitNum) unitChip = `Tema ${meta.unitNum} · ${meta.unitTitleTr || meta.unitTitle} · Gün ${dayNum}`;
     }
 
-    // Haftalık şerit: etkinlik kaydındaki günler dolu gösterilir.
-    // shortcut: activityLog son 8 kaydı tutuyor, yoğun haftada eski günler boş görünebilir; gerçek gün geçmişi eklenirse ona bağla.
+    // Haftalık şerit: Mentor günlüğündeki çalışılan günler dolu gösterilir (Mentor serisiyle aynı kaynak).
     const pad2 = n => String(n).padStart(2, '0');
     const isoDay = d => `${d.getFullYear()}-${pad2(d.getMonth() + 1)}-${pad2(d.getDate())}`;
-    const activeDays = new Set((STATE.userData.activityLog || []).map(a => String(a.date || '').slice(0, 10)));
+    const activeDays = getMentorStudiedDays();
     const today = new Date();
     const monday = new Date(today);
     monday.setDate(today.getDate() - ((today.getDay() + 6) % 7));
@@ -6151,10 +6193,10 @@
         );
         saveUserData();
 
-        // Mentor başarılı testi (≥%70) bir kez kutlar
-        if (typeof Buddy !== 'undefined' && Buddy.react && accuracy >= 70) {
-          setTimeout(() => Buddy.react('quizPass'), 700);
-        }
+        // Mentor test sonu: kutlama + zorlanılan grup + "Yanlışları çalış" (quizPass'in yerine)
+        const mentorSummary = { sid: qState.mentorSid, total: totalQ, correct: qState.score, wrongIds: qState.mentorWrong || [] };
+        // 700 ms içinde yeni test/kart çalışması başladıysa konuşmaz (çalışma sırasında düğmeli balon yok)
+        setTimeout(() => { if (!STATE.quizState.active && STATE.currentView !== 'flashcard') Buddy.onQuizEnd(mentorSummary); }, 700);
       }
 
       let statusCode = '[ OTURUM TAMAMLANDI ]';
@@ -8153,6 +8195,7 @@
 
   function startQuiz(forcedSource = null) {
     cancelQuizSpeaking();
+    Buddy.quiet();
     const modeSelect = document.getElementById('quiz-mode-select');
     const sourceSelect = document.getElementById('quiz-source-select');
     const countSelect = document.getElementById('quiz-count-select');
@@ -8160,7 +8203,7 @@
 
     const mode = modeSelect ? modeSelect.value : 'en-tr';
     const source = forcedSource || (sourceSelect ? sourceSelect.value : 'daily');
-    if (sourceSelect && forcedSource) sourceSelect.value = forcedSource;
+    if (sourceSelect && forcedSource && forcedSource !== 'mentor_set') sourceSelect.value = forcedSource;
     const countVal = countSelect ? countSelect.value : '10';
     const levelVal = levelSelect ? levelSelect.value : 'all';
 
@@ -8197,6 +8240,9 @@
         alert('Hata Defteriniz şu an tertemiz! Zayıf nokta bulunmuyor.');
         return;
       }
+    } else if (source === 'mentor_set') {
+      const ids = STATE.mentorQuizIds || [];
+      pool = WORDS_DATA.filter(w => ids.includes(w.id));
     } else if (source === 'review') {
       pool = WORDS_DATA.filter(w => STATE.userData.review.has(w.id));
     } else if (source === 'maarif') {
@@ -8215,7 +8261,7 @@
       pool = WORDS_DATA;
     }
 
-    if (levelVal !== 'all') {
+    if (levelVal !== 'all' && source !== 'mentor_set') { // Mentor'un verdiği kelimeler aynen sorulur
       pool = pool.filter(w => w.cefr === levelVal);
     }
 
@@ -8224,13 +8270,13 @@
       return;
     }
 
-    if (pool.length < 4 && source !== 'srs_due' && source !== 'mistakes') {
+    if (pool.length < 4 && source !== 'srs_due' && source !== 'mistakes' && source !== 'mentor_set') {
       alert('Seçilen kriterlerde yeterli kelime (en az 4) bulunamadı. Lütfen tüm kelimeleri seçin.');
       return;
     }
 
     const shuffled = shuffleArray(pool);
-    const qCount = countVal === 'all' ? shuffled.length : Math.min(parseInt(countVal, 10), shuffled.length);
+    const qCount = countVal === 'all' || source === 'mentor_set' ? shuffled.length : Math.min(parseInt(countVal, 10), shuffled.length);
     const selectedTargets = shuffled.slice(0, qCount);
     const questions = selectedTargets.map(target => {
       const distractors = pickDistractors(target, 3, pool);
@@ -8298,6 +8344,7 @@
     });
 
     announceStatus(selectedOpt.isCorrect ? 'Doğru cevap' : 'Yanlış cevap. Doğru seçenek vurgulandı');
+    Buddy.onAnswer(currentQ.targetWord.id, selectedOpt.isCorrect, STATE.quizState.source === 'notebook_levelup' ? 'levelup' : 'quiz');
 
     if (selectedOpt.isCorrect) {
       STATE.quizState.score++;
@@ -8563,6 +8610,7 @@
 
     const feedbackSlot = document.getElementById('quiz-speaking-feedback');
     const isPassing = evalResult.score >= 70;
+    Buddy.onAnswer(targetWord.id, isPassing, STATE.quizState.source === 'notebook_levelup' ? 'levelup' : 'quiz');
 
     if (isPassing) {
       STATE.quizState.answered = true;
@@ -8682,6 +8730,7 @@
     wordId = parseInt(wordId, 10);
     const wordObj = WORDS_DATA.find(w => w.id === wordId);
     const srsRec = calculateSRS(wordId, quality);
+    Buddy.onStudy(); // kart öz değerlendirmesi günü "çalışıldı" sayar, doğru/yanlış sayılmaz
 
     if (quality < 3) {
       recordMistake(wordId, 'flashcard');
@@ -8882,6 +8931,7 @@
       STATE.userData.notebookDailyCount = null;
       STATE.userData.notebookDay = null;
       STATE.currentDay = 1;
+      ['mk_mentor_log', 'mk_mentor_flags'].forEach(k => { try { localStorage.removeItem(k); } catch (_) {} });
       saveUserData();
       updateUI();
     }
@@ -9157,7 +9207,7 @@
     const FR = { rest: 'assets/mentor-rest.png', blink: 'assets/mentor-blink.png', smile: 'assets/mentor-smile.png', talk: 'assets/mentor-talk.png' };
     const SEEN_KEY = 'mk_buddy_seen', TIP_KEY = 'mk_buddy_tips';
     let root, face, badge, buddyBtn, ping, bubble, bText, bActs, spot, hole;
-    let conciergePanel = null, cgInput = null, cgSug = null, cgStatus = null, cgList = null, cgBuilt = false, cgActive = -1;
+    let conciergePanel = null, cgInput = null, cgRemind = null, cgPlan = null, cgView = null, cgStatus = null, cgList = null, cgBuilt = false, cgActive = -1, cgDebounce = null, mq = null;
     let base = 'rest', talking = false, talkI = null, hideT = null, blinkT = null, built = false, ti = 0;
     const reduce = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -9178,38 +9228,27 @@
 
     function el(tag, cls, text) { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
 
-    // --- Concierge beyni: metin normalleştirme + kelime arama indeksi ---
-    const TR_MAP = { 'İ': 'i', 'I': 'i', 'ı': 'i', 'Ş': 's', 'ş': 's', 'Ğ': 'g', 'ğ': 'g', 'Ü': 'u', 'ü': 'u', 'Ö': 'o', 'ö': 'o', 'Ç': 'c', 'ç': 'c' };
-    function normalize(str) {
-      return String(str == null ? '' : str)
-        .replace(/[İIıŞşĞğÜüÖöÇç]/g, function (ch) { return TR_MAP[ch] || ch; })
-        .toLowerCase()
-        .replace(/[^a-z0-9\s]+/g, ' ')
-        .replace(/\s+/g, ' ')
-        .trim();
-    }
-    let wordIndex = null;
-    function wordSet() {
-      if (!wordIndex) {
-        wordIndex = new Set();
-        try { (WORDS_DATA || []).forEach(function (w) { if (w && w.en) wordIndex.add(normalize(w.en)); }); } catch (e) {}
+    // --- Concierge beyni: normalize / kelime arama / komut puanlama mentor.js'e delege edilir ---
+    let _brain = null;
+    function brain() {
+      if (!_brain) {
+        _brain = MENTOR.createBrain({
+          words: WORDS_DATA,
+          store: { get: function (k) { try { return localStorage.getItem(k); } catch (e) { return null; } }, set: function (k, v) { try { localStorage.setItem(k, v); } catch (e) {} } },
+          today: function () { return getTodayDateString(); },
+          hour: function () { return new Date().getHours(); },
+          commands: MENTOR_COMMANDS.map(function (c) { return { id: c.id, label: c.label, keywords: c.keywords, type: c.type, help: c.help }; }),
+          modulePool: function (mod) { return mod === 'maarif' ? getActiveGradePool() : WORDS_DATA.filter(mod === 'yds' ? isYDSWord : isOxfordWord); },
+          unitOf: function (id) { const m = gradeWordMeta(id); return m ? { unitNum: m.unitNum, unitTitleTr: m.unitTitleTr } : null; }
+        });
       }
-      return wordIndex;
+      return _brain;
     }
-    // Sözlük araması yalnızca komut-tetikleyici token'lar düşüldükten sonra kalan
-    // gerçek sözcükler için yapılır (spec §5.1): "quiz", "test" gibi komut kelimeleri
-    // körlemesine sözlüğe yönlendirilmez.
+    function normalize(str) { return brain().normalize(str); }
+    // Sözlük araması yalnızca komut-tetikleyici token'lar düşüldükten sonra kalan gerçek sözcükler için (spec §5.1).
     function resolveWordLookup(query) {
-      const norm = normalize(query);
-      if (!norm) return null;
-      const set = wordSet();
-      const cmdToks = allCommandTokens();
-      const remaining = norm.split(' ').filter(function (t) { return t && !cmdToks.has(t); });
-      if (!remaining.length) return null;
-      const phrase = remaining.join(' ');
-      if (set.has(phrase)) return { word: phrase };
-      for (let i = 0; i < remaining.length; i++) { if (set.has(remaining[i])) return { word: remaining[i] }; }
-      return null;
+      const r = brain().lookup(query, true);
+      return r && r.exact ? { word: normalize(r.word.en) } : null;
     }
 
     // --- Komut kataloğu: her 'run' yalnızca var olan bir APP fonksiyonunu çağırır ---
@@ -9305,41 +9344,12 @@
       return out.slice(0, 4);
     }
 
-    function cmdTokenSet(cmd) {
-      const set = new Set();
-      normalize(cmd.label).split(' ').forEach(function (t) { if (t) set.add(t); });
-      (cmd.keywords || []).forEach(function (k) { const n = normalize(k); if (n) set.add(n); });
-      return set;
-    }
-
-    let _allCmdToks = null;
-    function allCommandTokens() {
-      if (!_allCmdToks) {
-        _allCmdToks = new Set();
-        MENTOR_COMMANDS.forEach(function (cmd) { cmdTokenSet(cmd).forEach(function (t) { _allCmdToks.add(t); }); });
-      }
-      return _allCmdToks;
-    }
-
     function matchCommands(query) {
-      const qNorm = normalize(query);
-      if (!qNorm) return [];
-      const qTokens = qNorm.split(' ').filter(Boolean);
-      if (!qTokens.length) return [];
-      const scored = [];
-      MENTOR_COMMANDS.forEach(function (cmd) {
-        const toks = cmdTokenSet(cmd);
-        let score = 0;
-        qTokens.forEach(function (qt) {
-          if (toks.has(qt)) { score += 2; return; }
-          let sub = false;
-          toks.forEach(function (ct) { if (ct && (ct.indexOf(qt) >= 0 || qt.indexOf(ct) >= 0)) sub = true; });
-          if (sub) score += 1;
-        });
-        if (score > 0) scored.push({ id: cmd.id, label: cmd.label, type: cmd.type, score: score, run: cmd.run, help: cmd.help });
+      const byId = {}; MENTOR_COMMANDS.forEach(function (c) { byId[c.id] = c; });
+      let top = brain().matchCommands(query).map(function (m) {
+        const cmd = byId[m.id];
+        return { id: cmd.id, label: cmd.label, type: cmd.type, score: m.score, run: cmd.run, help: cmd.help };
       });
-      scored.sort(function (a, b) { return b.score - a.score; });
-      let top = scored.slice(0, 6);
       const wl = resolveWordLookup(query);
       if (wl) {
         const w = wl.word;
@@ -9383,16 +9393,85 @@
       base = 'smile'; setFace('smile');
       bText.textContent = text; bActs.innerHTML = '';
       (acts || []).forEach(a => { const b = el('button', 'lb-btn' + (a.pri ? ' lb-pri' : ''), a.label); b.type = 'button'; b.onclick = a.on; bActs.appendChild(b); });
+      bubble.classList.toggle('is-nudge', !!opts.nudge);
       bubble.classList.add('is-on'); talk(true);
       clearTimeout(hideT);
       const sp = Math.min(4200, 1100 + text.length * 45);
       setTimeout(() => talk(false), sp);
-      if (!opts.sticky) hideT = setTimeout(hide, sp + 3000);
+      if (!opts.sticky) hideT = setTimeout(function () { // balon zamanlayıcısı açık paneli asla kapatmaz
+        if (conciergePanel && conciergePanel.classList.contains('is-on')) { bubble.classList.remove('is-on'); talk(false); } else hide();
+      }, opts.nudge ? 3500 : sp + 3000);
+    }
+    // Test/kart sırasında: düğmesiz, × gizli, odak almayan, 3,5 sn'de kaybolan kısa balon.
+    function nudge(text) { if (text) say(text, [], { nudge: true }); }
+
+    // --- Mentor beyni olay kancaları: hiçbiri bir test/kart akışını bozamaz (hatalar yutulur) ---
+    function safe(fn) { try { return fn(brain()); } catch (e) { console.warn('[Mentor]', e); return null; } }
+    function mod() { return ['maarif', 'yds', 'oxford'].indexOf(STATE.activeModule) >= 0 ? STATE.activeModule : 'oxford'; }
+    function snap() {
+      let srs = {}, mis = {};
+      try { srs = getSRSStats() || srs; } catch (e) {}
+      try { mis = getMistakeStats() || mis; } catch (e) {}
+      const { targetPool, batchSize } = _activeModuleTargetAndBatch(), start = (STATE.currentDay - 1) * batchSize;
+      const todayNewCount = targetPool.slice(start, start + batchSize).filter(w => !STATE.userData.learned.has(w.id)).length;
+      return { module: mod(), learned: STATE.userData.learned, srs: STATE.userData.srs, mistakes: STATE.userData.mistakes,
+        dueCount: srs.dueCount || 0, activeMistakes: mis.activeMistakes || 0, todayNewCount: todayNewCount };
+    }
+    // Quiz cevabı (ctx 'quiz' | 'levelup'): oturum kimliği ve yanlışlar quizState'te tutulur.
+    function onAnswer(wordId, correct, ctx) {
+      safe(function (b) {
+        const qs = STATE.quizState;
+        if (qs.mentorSid == null) qs.mentorSid = Date.now();
+        const wrong = qs.mentorWrong = qs.mentorWrong || [];
+        // seviye testi yanlışları zayıf nokta/"Yanlışları çalış"a girmez (spec §9.4); tekrar denemeler çift saymaz
+        if (!correct && ctx === 'quiz' && wrong.indexOf(wordId) < 0) wrong.push(wordId);
+        b.module = mod();
+        const r = b.recordAnswer(wordId, correct, ctx, qs.mentorSid);
+        if (r && r.nudge) nudge(r.nudge);
+      });
+      refreshPing();
+    }
+    // Yükseltme öncesi geçmiş (SRS, yanlışlar, etkinlik kaydı) yalnızca ilk çalıştırmada günlüğe aktarılır.
+    function backfill(b) {
+      b.backfill({ module: mod(), srs: STATE.userData.srs, mistakes: STATE.userData.mistakes,
+        activityDays: (STATE.userData.activityLog || []).map(a => String(a.date || '').slice(0, 10)) });
+    }
+    // Ana sayfa şeridi Buddy.init'ten önce çizilebilir: önce backfill (idempotent).
+    function studiedDays() { return safe(function (b) { backfill(b); return b.studiedDays(); }) || new Set(); }
+    // Yeni test/kart çalışması başlarken düğmeli balon kapanır (kısa teşvik balonları kalır).
+    function quiet() { if (bubble && bubble.classList.contains('is-on') && !bubble.classList.contains('is-nudge')) hide(); }
+    function onStudy() { safe(function (b) { b.recordStudy(); }); refreshPing(); }
+    function onRecovered() { safe(function (b) { b.recordRecovered(); }); }
+    function onLearned() {
+      safe(function (b) { b.recordStudy(); const ms = b.milestones(snap()); if (ms.length) nudge(ms.join(' ')); });
+    }
+    function onQuizEnd(summary) {
+      safe(function (b) {
+        const u = snap(), r = b.quizEnd(u, summary), ms = b.milestones(u);
+        const acts = r.action
+          ? [{ label: r.action.label, pri: true, on: () => { hide(); runAction(r.action.actionId, r.action); } }, { label: 'Kapat', on: hide }]
+          : [{ label: 'Devam', pri: true, on: hide }];
+        if (summary.total && summary.correct / summary.total >= 0.7) happy();
+        say(ms.concat(r.text).join(' '), acts);
+      });
+      refreshPing();
+    }
+    function runAction(actionId, payload) {
+      if (actionId === 'mentor-quiz') return startMentorQuiz((payload && payload.wordIds) || []);
+      const cmd = MENTOR_COMMANDS.find(c => c.id === actionId);
+      if (cmd) return cmd.run();
+      console.warn('[Mentor] bilinmeyen eylem: ' + actionId);
+    }
+    function refreshPing() {
+      if (!ping) return;
+      const n = safe(function (b) { return b.badgeCount(snap()); }) || 0;
+      ping.textContent = String(n); ping.style.display = n ? '' : 'none';
     }
     function hide() {
       if (bubble) bubble.classList.remove('is-on');
       if (conciergePanel) conciergePanel.classList.remove('is-on');
-      talk(false); base = 'rest'; setFace('rest'); endTour();
+      clearTimeout(cgDebounce); mq = null; // yarım kalan mini test hiçbir şey yazmaz
+      talk(false); base = 'rest'; setFace('rest'); endTour(); refreshPing();
     }
 
     function open() { openConcierge(); }
@@ -9407,7 +9486,7 @@
       conciergePanel.setAttribute('aria-label', 'Mentor — yardım ve komutlar');
       const x = el('button', 'lb-x', '×'); x.type = 'button'; x.setAttribute('aria-label', 'Kapat'); x.onclick = hide;
       const name = el('div', 'lb-name', 'Mentor');
-      cgSug = el('div', 'lb-cg-sug');
+      cgRemind = el('p', 'lb-cg-remind'); cgPlan = el('div', 'lb-plan'); cgView = el('div', 'lb-cg-view');
       cgInput = document.createElement('input'); cgInput.className = 'lb-cg-input'; cgInput.type = 'text';
       cgInput.setAttribute('placeholder', 'Ne yapmak istersin?');
       cgInput.setAttribute('aria-label', 'Mentor komut arama');
@@ -9417,27 +9496,208 @@
       cgInput.setAttribute('aria-controls', 'lb-cg-listbox');
       cgStatus = el('div', 'lb-cg-status'); cgStatus.setAttribute('role', 'status'); cgStatus.setAttribute('aria-live', 'polite');
       cgList = el('div', 'lb-cg-list'); cgList.setAttribute('id', 'lb-cg-listbox'); cgList.setAttribute('role', 'listbox'); cgList.setAttribute('aria-label', 'Öneriler ve komutlar');
-      conciergePanel.appendChild(x); conciergePanel.appendChild(name);
-      conciergePanel.appendChild(cgSug); conciergePanel.appendChild(cgInput); conciergePanel.appendChild(cgStatus); conciergePanel.appendChild(cgList);
+      [x, name, cgRemind, cgPlan, cgInput, cgStatus, cgList, cgView].forEach(n => conciergePanel.appendChild(n));
       root.appendChild(conciergePanel);
-      cgInput.addEventListener('input', function () { renderList(cgInput.value); });
+      cgInput.addEventListener('input', function () {
+        clearTimeout(cgDebounce);
+        const q = cgInput.value.trim();
+        if (!q) { clearView(); showList(true); renderList(''); return; }
+        cgDebounce = setTimeout(function () { runQuery(q, false); }, 300);
+      });
       cgInput.addEventListener('keydown', onCgKey);
+      conciergePanel.addEventListener('keydown', function (e) { if (e && e.key === 'Escape' && e.target !== cgInput) escClose(e); });
     }
 
-    function renderSug() {
-      if (!cgSug) return;
-      cgSug.innerHTML = '';
-      let sg = [];
-      try { sg = buildSuggestions() || []; } catch (e) {}
-      sg.forEach(function (s, i) {
-        const chip = el('button', 'lb-cg-chip'); chip.type = 'button';
-        chip.setAttribute('data-sg', String(i));
-        chip.appendChild(el('span', 'lb-cg-chip-t', s.text));
-        chip.appendChild(el('span', 'lb-cg-chip-a', s.actionLabel));
-        chip.onclick = function () { runAndClose(s.run); };
-        cgSug.appendChild(chip);
+    const PLAN_LBL = { review: 'Tekrar', new: 'Yeni kelime', mistakes: 'Yanlış' };
+    function renderPlan() {
+      cgPlan.innerHTML = '';
+      const p = brain().plan(snap());
+      if (p.items.length) {
+        p.items.forEach(function (it) {
+          const row = el('div', 'lb-plan-row');
+          row.appendChild(el('span', 'lb-plan-n', String(it.count)));
+          row.appendChild(el('span', 'lb-plan-l', PLAN_LBL[it.kind] || it.kind));
+          const go = el('button', 'lb-btn lb-pri', 'Başlat'); go.type = 'button';
+          go.setAttribute('aria-label', it.count + ' ' + (PLAN_LBL[it.kind] || '') + ' başlat');
+          go.addEventListener('click', function () { runAndClose(function () { runAction(it.actionId); }); });
+          row.appendChild(go); cgPlan.appendChild(row);
+        });
+        cgPlan.appendChild(el('p', 'lb-plan-text', p.text));
+      } else {
+        cgPlan.appendChild(el('p', 'lb-plan-text', p.text));
+        let sg = []; try { sg = buildSuggestions() || []; } catch (e) {}
+        const c = sg.find(function (s) { return s.id === 'sg-cross'; });
+        if (c) {
+          const chip = el('button', 'lb-cg-chip'); chip.type = 'button'; chip.setAttribute('data-sg', '0');
+          chip.appendChild(el('span', 'lb-cg-chip-t', c.text)); chip.appendChild(el('span', 'lb-cg-chip-a', c.actionLabel));
+          chip.addEventListener('click', function () { runAndClose(c.run); });
+          cgPlan.appendChild(chip);
+        }
+      }
+      const quick = el('div', 'lb-plan-quick');
+      [['Karnem', { type: 'report' }], ['Nerede zorlanıyorum?', { type: 'weak' }]].forEach(function (q) {
+        quick.appendChild(btn(q[0], 'lb-mini', function () { showIntent(q[1]); }));
       });
+      cgPlan.appendChild(quick);
     }
+
+    // ---- Görünümler: kart, mini test, karne, liste ----
+    function clearView() { if (cgView) cgView.innerHTML = ''; mq = null; }
+    function showList(on) { cgList.style.display = on ? '' : 'none'; cgInput.setAttribute('aria-expanded', on ? 'true' : 'false'); }
+    function shortTr(w) { return String(w.tr || '').split(';')[0].trim(); }
+    function btn(label, cls, on) { const b = el('button', cls, label); b.type = 'button'; b.addEventListener('click', on); return b; }
+
+    const STATUS_LBL = { new: 'Yeni', learning: 'Öğreniyorsun', mastered: 'Ustalaştın', mistake: 'Tekrar edilecek' };
+    function renderCard(id) {
+      const c = brain().wordCard(id, snap()), w = brain().wordById(id);
+      if (!c) return;
+      clearView(); showList(false); setStatus('');
+      const card = el('div', 'lb-card');
+      const head = el('div', 'lb-card-head');
+      head.appendChild(el('h3', 'lb-card-en', c.en));
+      if (c.ipa) head.appendChild(el('span', 'lb-card-ipa', c.ipa.replace(/\s+/g, ' ').trim()));
+      head.appendChild(el('span', 'lb-card-st is-' + c.status, STATUS_LBL[c.status]));
+      card.appendChild(head);
+      card.appendChild(el('p', 'lb-card-tr', c.tr));
+      if (c.definition) card.appendChild(el('p', 'lb-card-def', c.definition));
+      if (c.example) card.appendChild(el('p', 'lb-card-ex', c.example));
+      if (c.yds && w && w.isYds) { // YDS satırı yalnızca YDS kelimelerinde
+        const y = el('div', 'lb-card-yds');
+        if (c.yds.count != null) y.appendChild(el('p', 'lb-card-ydsl', 'YDS’de ' + c.yds.count + ' kez çıktı · ' + c.yds.exams + ' sınavda'));
+        if (c.yds.samples.length) y.appendChild(el('p', 'lb-card-ydsh', 'Örnek sorular'));
+        c.yds.samples.forEach(function (sm) { y.appendChild(el('p', 'lb-card-ydss', sm)); });
+        if (y.children.length) card.appendChild(y);
+      }
+      const acts = el('div', 'lb-card-acts');
+      acts.appendChild(btn('Dinle', 'lb-btn lb-pri', function () { try { speakWord(c.en); } catch (e) {} }));
+      acts.appendChild(btn('Beni sına', 'lb-btn', function () { startMq(id); }));
+      const nb = btn('Defterime ekle', 'lb-btn', function () {
+        try { enrollNotebookWord(id); } catch (e) { console.warn('[Mentor]', e); return; }
+        nb.textContent = 'Defterde'; nb.disabled = true; setStatus('Defterine eklendi.');
+      });
+      acts.appendChild(nb);
+      const fav = btn('Favori', 'lb-btn', function () {
+        toggleStarred(id); fav.setAttribute('aria-pressed', String(STATE.userData.starred.has(id)));
+      });
+      fav.setAttribute('aria-pressed', String(STATE.userData.starred.has(id)));
+      acts.appendChild(fav);
+      acts.appendChild(btn('Sözlükte aç', 'lb-btn', function () { runAndClose(function () { switchView('directory'); searchDirectory(c.en); }); }));
+      card.appendChild(acts); cgView.appendChild(card);
+    }
+
+    function startMq(id) {
+      const qs = brain().miniQuiz(id);
+      if (!qs.length) return;
+      clearView(); showList(false);
+      mq = { id: id, qs: qs, i: 0, ok: 0, busy: false };
+      renderMq();
+    }
+    function renderMq() {
+      const s = mq; if (!s) return;
+      cgView.innerHTML = '';
+      const q = s.qs[s.i], box = el('div', 'lb-mq');
+      box.setAttribute('role', 'group'); box.setAttribute('aria-label', 'Mini test');
+      box.appendChild(el('div', 'lb-mq-prog', (s.i + 1) + '/' + s.qs.length));
+      box.appendChild(el('p', 'lb-mq-q', q.prompt));
+      const opts = el('div', 'lb-mq-opts'), bs = [];
+      q.options.forEach(function (o) {
+        const b = btn(o.text, 'lb-mq-opt', function () { answerMq(s, b, o, bs, q); });
+        bs.push(b); opts.appendChild(b);
+      });
+      box.appendChild(opts); cgView.appendChild(box);
+      setStatus('Soru ' + (s.i + 1) + '/' + s.qs.length);
+      if (bs[0] && bs[0].focus) bs[0].focus();
+    }
+    function answerMq(s, b, o, bs, q) {
+      if (mq !== s || s.busy) return;
+      s.busy = true; if (o.correct) s.ok++;
+      bs.forEach(function (x, i) {
+        x.disabled = true;
+        const right = q.options[i].correct, mine = x === b;
+        if (right || mine) { // renge ek olarak glif + erişilebilir ad
+          const t = (right ? '✓ ' : '✗ ') + q.options[i].text;
+          x.textContent = t; x.setAttribute('aria-label', (right ? 'Doğru: ' : 'Yanlış: ') + q.options[i].text);
+          x.classList.add(right ? 'is-right' : 'is-wrong');
+        }
+      });
+      setStatus(o.correct ? 'Doğru!' : 'Yanlış. Doğru cevap: ' + q.options.find(function (z) { return z.correct; }).text);
+      setTimeout(function () {
+        if (mq !== s) return; // panel kapandı / başka görünüme geçildi
+        if (++s.i < s.qs.length) { s.busy = false; renderMq(); } else finishMq(s);
+      }, 700);
+    }
+    function finishMq(s) {
+      const all = s.ok === s.qs.length;
+      try { applyMentorQuizResult(s.id, all); } catch (e) { console.warn('[Mentor]', e); }
+      refreshPing(); mq = null;
+      const txt = brain().t(all ? 'mqDone' : 'mqMiss', mod(), { ok: s.ok });
+      cgView.innerHTML = '';
+      const box = el('div', 'lb-mq');
+      box.appendChild(el('p', 'lb-mq-done', txt));
+      const acts = el('div', 'lb-card-acts');
+      acts.appendChild(btn('Tekrar', 'lb-btn lb-pri', function () { startMq(s.id); }));
+      acts.appendChild(btn('Kapat', 'lb-btn', hide));
+      box.appendChild(acts); cgView.appendChild(box);
+      setStatus(txt);
+    }
+
+    function renderReport() {
+      const r = brain().weeklyReport(snap());
+      clearView(); showList(false); setStatus('');
+      const box = el('div', 'lb-report');
+      box.appendChild(el('p', 'lb-report-t', r.text));
+      cgView.appendChild(box);
+    }
+    function renderWeak() {
+      const u = snap(), ws = brain().weakSpot(u);
+      clearView(); showList(false); setStatus('');
+      if (!ws) { setStatus('Şu an belirgin bir zayıf noktan görünmüyor. Böyle devam!'); return; }
+      const box = el('div', 'lb-report');
+      box.appendChild(el('p', 'lb-report-t', brain().t('weakLine', u.module, ws)));
+      box.appendChild(btn('Bu kelimeleri çalış', 'lb-btn lb-pri', function () { runAndClose(function () { startMentorQuiz(ws.wordIds); }); }));
+      cgView.appendChild(box);
+    }
+    function renderListView(filter) {
+      const u = snap(), rows = brain().list(filter, u);
+      clearView(); showList(false); setStatus('');
+      if (!rows.length) { setStatus(filter && filter.unit != null ? brain().t('listUnitUnsupported', u.module) : 'Bu filtreyle kelime bulunamadı.'); return; }
+      const box = el('div', 'lb-listv'); box.setAttribute('role', 'group'); box.setAttribute('aria-label', 'Kelime listesi');
+      rows.forEach(function (w) {
+        const r = btn('', 'lb-listv-row', function () { renderCard(w.id); });
+        r.appendChild(el('span', 'lb-listv-en', w.en)); r.appendChild(el('span', 'lb-listv-tr', shortTr(w)));
+        box.appendChild(r);
+      });
+      cgView.appendChild(box);
+    }
+    function renderDidYouMean(w) {
+      clearView(); showList(true); cgList.innerHTML = ''; cgActive = -1; cgInput.removeAttribute('aria-activedescendant');
+      setStatus('Bunu mu demek istedin?');
+      cgList.appendChild(optionEl({ label: w.en, type: 'action', pick: function () { renderCard(w.id); } }, 0));
+    }
+
+    // Niyete göre görünümü seç. command/unknown mevcut listbox davranışını korur.
+    function showIntent(intent, query) {
+      cgBuild(); const q = (query != null ? query : (cgInput && cgInput.value) || '').trim();
+      intent = intent || { type: 'unknown' };
+      clearView(); setStatus('');
+      switch (intent.type) {
+        case 'define': if (intent.word) return renderCard(intent.word.id); if (intent.didYouMean) return renderDidYouMean(intent.didYouMean); break;
+        case 'quiz_word': if (intent.word) return startMq(intent.word.id); if (intent.didYouMean) return renderDidYouMean(intent.didYouMean); break;
+        case 'plan': showList(false); renderPlan(); return setStatus(brain().plan(snap()).text);
+        case 'report': return renderReport();
+        case 'weak': return renderWeak();
+        case 'list': return renderListView(intent.filter);
+        case 'unknown': { const h = q && brain().lookup(q, true); if (h && !h.exact) return renderDidYouMean(h.word); }
+      }
+      showList(true); renderList(q);
+    }
+    function runQuery(q, enter) {
+      clearTimeout(cgDebounce);
+      const intent = brain().parse(q);
+      showIntent(intent, q);
+      if (enter && intent.type === 'command') { const f = cgList.querySelector('[role="option"]'); if (f) f.click(); }
+    }
+    function escClose(e) { hide(); if (e && e.preventDefault) e.preventDefault(); if (buddyBtn && buddyBtn.focus) buddyBtn.focus(); }
 
     function optionEl(it, idx) {
       const o = el('button', 'lb-cg-opt' + (it.type === 'guide' ? ' is-guide' : '')); o.type = 'button';
@@ -9446,7 +9706,7 @@
       o.setAttribute('aria-selected', 'false');
       o.appendChild(el('span', 'lb-cg-opt-l', it.label));
       if (it.type === 'guide') o.appendChild(el('span', 'lb-cg-opt-badge', 'rehber'));
-      o.onclick = function () { selectItem(it); };
+      o.addEventListener('click', function () { if (it.pick) it.pick(); else selectItem(it); });
       return o;
     }
 
@@ -9474,9 +9734,8 @@
         setStatus(it.help || '');
         cgList.innerHTML = ''; cgActive = -1;
         if (cgInput) cgInput.removeAttribute('aria-activedescendant');
-        const go = optionEl({ label: 'Götür beni', type: 'action', run: it.run }, 0);
+        const go = optionEl({ label: 'Götür beni', type: 'action', run: it.run, pick: function () { runAndClose(it.run); } }, 0);
         go.classList.add('lb-cg-go');
-        go.onclick = function () { runAndClose(it.run); };
         cgList.appendChild(go);
       } else {
         runAndClose(it.run);
@@ -9489,10 +9748,16 @@
       if (!cgList) return;
       const opts = cgList.querySelectorAll('[role="option"]');
       const key = e && e.key;
-      if (key === 'Escape') { hide(); if (e.preventDefault) e.preventDefault(); return; }
+      if (key === 'Escape') { escClose(e); return; }
+      if (cgList.style.display === 'none') { if (key === 'Enter') { const q = cgInput.value.trim(); if (q) runQuery(q, true); if (e.preventDefault) e.preventDefault(); } return; }
       if (key === 'ArrowDown') { cgActive = Math.min(opts.length - 1, cgActive + 1); focusOpt(opts); if (e.preventDefault) e.preventDefault(); }
       else if (key === 'ArrowUp') { cgActive = Math.max(0, cgActive - 1); focusOpt(opts); if (e.preventDefault) e.preventDefault(); }
-      else if (key === 'Enter') { const t = opts[cgActive < 0 ? 0 : cgActive]; if (t && t.click) t.click(); if (e.preventDefault) e.preventDefault(); }
+      else if (key === 'Enter') {
+        const q = cgInput.value.trim();
+        if (cgActive < 0 && q) runQuery(q, true);
+        else { const t = opts[cgActive < 0 ? 0 : cgActive]; if (t && t.click) t.click(); }
+        if (e.preventDefault) e.preventDefault();
+      }
     }
     function focusOpt(opts) {
       let activeId = '';
@@ -9506,13 +9771,15 @@
     }
 
     function openConcierge() {
-      cgBuild();
+      cgBuild(); clearTimeout(hideT);
       if (ping) ping.style.display = 'none';
       if (bubble && bubble.classList.contains('is-on')) { bubble.classList.remove('is-on'); talk(false); }
       base = 'smile'; setFace('smile');
       if (cgInput) cgInput.value = '';
-      setStatus('');
-      renderSug(); renderList('');
+      setStatus(''); clearView(); showList(true);
+      const rem = safe(function (b) { return b.reminder(snap()); });
+      cgRemind.textContent = rem || ''; cgRemind.style.display = rem ? '' : 'none';
+      renderPlan(); renderList('');
       conciergePanel.classList.add('is-on');
       // Odak, hareket tercihinden bağımsız olarak kutuya taşınır (klavye/SR erişimi).
       if (cgInput && cgInput.focus) { try { cgInput.focus(); } catch (e) {} }
@@ -9546,20 +9813,30 @@
 
     function init() {
       build();
+      // Mevcut kullanıcının geçmişi ve geçilmiş eşikleri sessizce tohumlanır (kutlama seli olmaz).
+      // İlk çalıştırmada geçilmiş eşikler sessizce tohumlanır; sonraki açılışlarda arada geçilenler gösterilir.
+      const ms = safe(function (b) { backfill(b); return b.milestones(snap()); }) || [];
+      refreshPing();
+      if (ms.length && seen()) setTimeout(() => nudge(ms.join(' ')), 900);
       if (!seen()) {
         setTimeout(() => say('Merhaba, ben Mentor. Learnish’te sana yol göstereyim mi? Kısa bir tur atabiliriz.', [{ label: 'Turu başlat', pri: true, on: startTour }, { label: 'Şimdi değil', on: () => { markSeen(); hide(); } }], { sticky: true }), 900);
-      } else if (ping) { ping.style.display = 'none'; }
+      }
     }
     function onView(viewName) {
+      if (viewName === 'quiz' || viewName === 'flashcard') quiet();
       if (!built || !seen()) return;
       if (bubble.classList.contains('is-on')) return;
       let tips = {}; try { tips = JSON.parse(localStorage.getItem(TIP_KEY) || '{}'); } catch (e) {}
       if (tips[viewName] || !TIPS[viewName]) return;
       tips[viewName] = 1; try { localStorage.setItem(TIP_KEY, JSON.stringify(tips)); } catch (e) {}
-      setTimeout(() => { if (!bubble.classList.contains('is-on')) say(TIPS[viewName], [{ label: 'Anladım', pri: true, on: hide }]); }, 650);
+      // Test ve kart ekranında düğmesiz (çalışmayı bölmez), diğerlerinde "Anladım"
+      const study = viewName === 'quiz' || viewName === 'flashcard';
+      const acts = study ? [] : [{ label: 'Anladım', pri: true, on: hide }];
+      setTimeout(() => { if (!bubble.classList.contains('is-on')) say(TIPS[viewName], acts, { nudge: study }); }, 650);
     }
 
-    return { init, onView, open, startTour, pronounce, react, say, hide, normalize, resolveWordLookup, getCommands, matchCommands, buildSuggestions, openConcierge };
+    return { init, onView, open, startTour, pronounce, react, say, hide, normalize, resolveWordLookup, getCommands, matchCommands, brain, buildSuggestions, openConcierge, showIntent,
+      snap, nudge, quiet, studiedDays, onAnswer, onStudy, onRecovered, onLearned, onQuizEnd, runAction };
   })();
 
   // ==========================================================================
@@ -9749,6 +10026,9 @@
     copyFeedbackToClipboard,
     getState: () => STATE,
     buddy: Buddy,
+    applyMentorQuizResult,
+    startMentorQuiz,
+    getMentorStudiedDays,
     debugAdvanceDay,
     debugResetDate
   };

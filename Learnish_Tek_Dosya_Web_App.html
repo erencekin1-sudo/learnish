@@ -7704,15 +7704,17 @@ h1, h2, h3 { text-wrap: balance; line-height: 1.2; }
   width: min(300px, calc(100vw - 28px)); background: var(--dp-color-surface, #fff); color: var(--dp-color-ink, #171e19);
   border: 1px solid var(--dp-color-border, rgba(183, 198, 194, 0.6)); border-radius: 20px 20px 6px 20px;
   padding: 14px 16px; box-shadow: 0 18px 40px -14px rgba(23, 30, 25, 0.4);
-  opacity: 0; transform: translateY(8px) scale(0.96); transition: opacity 0.22s var(--lb-ease), transform 0.22s var(--lb-ease);
+  opacity: 0; transform: translateY(8px); transition: opacity 0.22s var(--lb-ease), transform 0.22s var(--lb-ease);
   pointer-events: none;
 }
 .lb-bubble.is-on { opacity: 1; transform: none; pointer-events: auto; }
+/* canlı bölge ağaçta kalır; yalnız düğmeler kapalıyken odak/AT dışı */
+.lb-bubble:not(.is-on) button { visibility: hidden; }
 .lb-bubble::after {
   content: ""; position: absolute; right: 30px; bottom: -9px; width: 16px; height: 16px; background: var(--dp-color-surface, #fff);
   border-right: 1px solid var(--dp-color-border, rgba(183, 198, 194, 0.6)); border-bottom: 1px solid var(--dp-color-border, rgba(183, 198, 194, 0.6)); transform: rotate(45deg);
 }
-.lb-name { font-size: 11px; font-weight: 900; letter-spacing: 0.05em; color: var(--dp-color-ink-subtle, #899690); text-transform: uppercase; margin-bottom: 3px; }
+.lb-name { font-size: 11px; font-weight: 900; letter-spacing: 0.05em; color: var(--dp-color-ink-muted, #47524c); text-transform: uppercase; margin-bottom: 3px; }
 .lb-text { font-size: 14px; font-weight: 700; line-height: 1.5; margin: 0; }
 .lb-acts { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
 .lb-btn {
@@ -7721,11 +7723,14 @@ h1, h2, h3 { text-wrap: balance; line-height: 1.2; }
 }
 .lb-btn.lb-pri { background: var(--dp-color-ink, #171e19); color: var(--dp-color-ground, #eeebe3); border-color: transparent; }
 .lb-x { position: absolute; top: 7px; right: 10px; min-width: 28px; min-height: 28px; border: 0; background: none; font-size: 17px; color: var(--dp-color-ink-muted, #47524c); cursor: pointer; line-height: 1; }
+.lb-bubble.is-nudge .lb-x { display: none; }
+.lb-bubble.is-nudge { padding: 10px 14px; max-width: 240px; }
+.lb-bubble.is-nudge .lb-text { font-size: 13px; }
 
 /* Concierge paneli — aria-live olmayan ayrı kap */
 .lb-cg {
   position: fixed; right: 14px; bottom: calc(166px + env(safe-area-inset-bottom, 0px)); z-index: 47;
-  width: min(320px, calc(100vw - 28px)); max-height: min(70vh, 560px); display: flex; flex-direction: column;
+  width: min(340px, calc(100vw - 28px)); max-height: min(80vh, 640px); overflow-y: auto; -webkit-overflow-scrolling: touch; display: flex; flex-direction: column;
   background: var(--dp-color-surface, #fff); color: var(--dp-color-ink, #171e19);
   border: 1px solid var(--dp-color-border, rgba(183, 198, 194, 0.6)); border-radius: 20px 20px 6px 20px;
   padding: 14px 14px 12px; box-shadow: 0 18px 40px -14px rgba(23, 30, 25, 0.4);
@@ -7765,13 +7770,67 @@ h1, h2, h3 { text-wrap: balance; line-height: 1.2; }
 .lb-cg-status { font-size: 13px; font-weight: 700; line-height: 1.5; color: var(--dp-color-ink-muted, #47524c); margin: 0 2px 6px; }
 .lb-cg-status:empty { display: none; }
 
+/* Mentor paneli görünümleri: hatırlatma, plan, kart, mini test, karne, liste */
+.lb-cg-remind { margin: 0 2px 8px; font-size: 13px; font-weight: 800; line-height: 1.45; color: var(--dp-color-ink, #171e19); }
+.lb-cg-remind:empty { display: none; }
+.lb-plan { display: flex; flex-direction: column; gap: 6px; margin-bottom: 10px; }
+.lb-plan-row { display: flex; align-items: center; gap: 10px; padding: 6px 8px 6px 12px; border-radius: 16px; background: var(--dp-color-surface-subtle, #f5f3ed); border: 1px solid var(--dp-color-border, rgba(183, 198, 194, 0.6)); }
+.lb-plan-n { font-size: 20px; font-weight: 900; min-width: 24px; }
+.lb-plan-l { flex: 1; font-size: 13px; font-weight: 800; }
+.lb-plan-text { margin: 2px 2px 0; font-size: 13px; font-weight: 700; line-height: 1.5; color: var(--dp-color-ink-muted, #47524c); }
+.lb-plan-quick { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 2px; }
+.lb-mini, .lb-listv-row { font: 800 12px/1.2 var(--dp-typography-face, "Nunito"); cursor: pointer; color: var(--dp-color-ink, #171e19); }
+.lb-mini { min-height: 32px; padding: 6px 12px; border-radius: 999px; border: 1px solid var(--dp-color-border, rgba(183, 198, 194, 0.6)); background: none; }
+.lb-mini:hover, .lb-mini:focus-visible { background: var(--dp-color-surface-subtle, #f5f3ed); outline: 2px solid var(--dp-color-ink, #171e19); outline-offset: 1px; }
+.lb-cg-view:empty { display: none; }
+.lb-cg-view { margin-top: 6px; }
+.lb-card, .lb-report, .lb-mq { padding: 14px; border-radius: 24px; background: var(--dp-color-surface-subtle, #f5f3ed); border: 1px solid var(--dp-color-border, rgba(183, 198, 194, 0.6)); }
+.lb-card-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; }
+.lb-card-en { margin: 0; font-size: 20px; font-weight: 900; }
+.lb-card-ipa { font-size: 12px; font-weight: 700; color: var(--dp-color-ink-muted, #47524c); }
+.lb-card-st { margin-left: auto; padding: 2px 10px; border-radius: 999px; font-size: 11px; font-weight: 900; background: var(--dp-color-surface, #fff); border: 1px solid var(--dp-color-border, rgba(183, 198, 194, 0.6)); color: var(--dp-color-ink, #171e19); }
+.lb-card-tr { margin: 6px 0 0; font-size: 15px; font-weight: 800; }
+.lb-card-def, .lb-card-ex, .lb-card-ydsl, .lb-card-ydss, .lb-report-t, .lb-mq-done { margin: 6px 0 0; font-size: 13px; font-weight: 700; line-height: 1.5; color: var(--dp-color-ink-muted, #47524c); }
+.lb-card-ex { font-style: italic; }
+.lb-card-yds { margin-top: 8px; padding: 8px 12px; border-radius: 16px; background: var(--dp-color-surface, #fff); }
+.lb-card-ydsl { margin-top: 0; font-weight: 900; color: var(--dp-color-ink, #171e19); }
+.lb-card-ydsh { margin: 6px 0 0; font-size: 11px; font-weight: 900; letter-spacing: 0.04em; text-transform: uppercase; color: var(--dp-color-ink-muted, #47524c); }
+.lb-card-ydss { margin-top: 3px; font-size: 12px; }
+.lb-card-acts { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
+.lb-card-acts .lb-btn[aria-pressed="true"] { background: var(--dp-color-ink, #171e19); color: var(--dp-color-ground, #eeebe3); }
+.lb-card-acts .lb-btn:disabled { opacity: 0.6; cursor: default; }
+.lb-mq-prog { font-size: 11px; font-weight: 900; letter-spacing: 0.05em; color: var(--dp-color-ink-muted, #47524c); }
+.lb-mq-q { margin: 6px 0 10px; font-size: 16px; font-weight: 900; line-height: 1.4; color: var(--dp-color-ink, #171e19); }
+.lb-mq-opts { display: flex; flex-direction: column; gap: 6px; }
+.lb-mq-opt {
+  min-height: 44px; padding: 8px 14px; border-radius: 16px; text-align: left; cursor: pointer;
+  border: 1px solid var(--dp-color-border, rgba(183, 198, 194, 0.6)); background: var(--dp-color-surface, #fff); color: var(--dp-color-ink, #171e19);
+  font: 700 14px/1.35 var(--dp-typography-face, "Nunito"); transition: background 0.15s var(--lb-ease);
+}
+.lb-mq-opt:focus-visible { outline: 2px solid var(--dp-color-ink, #171e19); outline-offset: 1px; }
+.lb-mq-opt:disabled { cursor: default; }
+.lb-mq-opt.is-right { background: #d7f0df; border-color: #1f7a3d; color: #0d3d1d; }
+.lb-mq-opt.is-wrong { background: #fbdcdc; border-color: #b3261e; color: #5c0f0b; }
+[data-theme="dark"] .lb-mq-opt.is-right { background: #1d4a2c; border-color: #6fd08c; color: #e3f7ea; }
+[data-theme="dark"] .lb-mq-opt.is-wrong { background: #5a2220; border-color: #f2938d; color: #fde8e6; }
+.lb-listv { display: flex; flex-direction: column; gap: 4px; }
+.lb-listv-row { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; width: 100%; min-height: 40px; padding: 8px 14px; border-radius: 16px; text-align: left; border: 1px solid transparent; background: var(--dp-color-surface-subtle, #f5f3ed); }
+.lb-listv-row:hover, .lb-listv-row:focus-visible { border-color: var(--dp-color-border, rgba(183, 198, 194, 0.6)); outline: 2px solid var(--dp-color-ink, #171e19); outline-offset: -2px; }
+.lb-listv-en { font-size: 14px; font-weight: 900; }
+.lb-listv-tr { font-size: 12px; font-weight: 700; color: var(--dp-color-ink-muted, #47524c); text-align: right; }
+@media (max-width: 600px) {
+  .lb-cg { left: 0; right: 0; bottom: 0; width: 100%; max-height: 80vh; border-radius: 24px 24px 0 0; padding-bottom: calc(14px + env(safe-area-inset-bottom, 0px)); z-index: 60; }
+  .lb-btn, .lb-mini, .lb-listv-row { min-height: 44px; }
+  .lb-x { min-width: 44px; min-height: 44px; top: 0; right: 0; }
+}
+
 .lb-spot { position: fixed; inset: 0; z-index: 44; pointer-events: none; display: none; }
 .lb-spot.is-on { display: block; }
 .lb-spot-hole { position: absolute; border-radius: 16px; box-shadow: 0 0 0 9999px rgba(20, 26, 22, 0.62); transition: all 0.35s var(--lb-ease); }
 
 @media (prefers-reduced-motion: reduce) {
   .lb-badge, .lb-buddy.is-happy .lb-badge { animation: none !important; }
-  .lb-bubble, .lb-spot-hole, .lb-cg { transition: none !important; }
+  .lb-bubble, .lb-spot-hole, .lb-cg, .lb-mq-opt { transition: none !important; }
 }
 
 /* ==========================================================================
@@ -8957,6 +9016,623 @@ if (typeof globalThis !== 'undefined') {
 if (typeof module !== 'undefined' && module.exports) {
   module.exports = { THEMES_DATA, WORDS_DATA };
 }
+
+</script>
+<script>
+/* Learnish Mentor: DOM-free offline brain. Browser: window.MENTOR, Node: module.exports. */
+(function (root, factory) {
+  var M = factory();
+  if (typeof module !== 'undefined' && module.exports) module.exports = M;
+  else root.MENTOR = M;
+})(this, function () {
+  'use strict';
+
+  // Tone table: { key: { maarif, yds, oxford } }; missing tone falls back to oxford.
+  var TEXT = {
+    nudge3: {
+      maarif: 'Hata yapmak çok doğal! Soruyu yavaşça bir kez daha oku.',
+      yds: 'Hata yapmak doğal. Soruyu bir kez daha dikkatle oku.',
+      oxford: 'Hata yapmak doğal. Soruyu bir kez daha dikkatle oku.'
+    },
+    planEmpty: {
+      maarif: 'Bugün bekleyen bir şey yok. Yeni kelimelere bakmaya ne dersin?',
+      yds: 'Bugün için bekleyen tekrar ya da yanlış yok. Yeni kelime çalışabilirsin.',
+      oxford: 'Bugün için bekleyen tekrar ya da yanlış yok. Yeni kelime çalışabilirsin.'
+    },
+    plan: {
+      maarif: 'Bugünkü planın hazır: {list}. Yaklaşık {min} dakika sürer.',
+      yds: 'Bugünün planı: {list}. Tahmini süre {min} dk.',
+      oxford: 'Bugünün planı: {list}. Tahmini süre {min} dk.'
+    },
+    planReview: { maarif: '{n} tekrar', yds: '{n} tekrar', oxford: '{n} tekrar' },
+    planNew: { maarif: '{n} yeni kelime', yds: '{n} yeni kelime', oxford: '{n} yeni kelime' },
+    planMistakes: { maarif: '{n} yanlış', yds: '{n} yanlış', oxford: '{n} yanlış' },
+    weakLine: {
+      maarif: 'Biraz zorlandığın yer: {label}.',
+      yds: 'En çok zorlandığın grup: {label} ({wrong}/{total} yanlış).',
+      oxford: 'En çok zorlandığın grup: {label} ({wrong}/{total} yanlış).'
+    },
+    reportEmpty: {
+      maarif: 'Bu hafta henüz soru çözmedin. Küçük bir başlangıç yapalım!',
+      yds: 'Son 7 günde henüz cevaplanmış soru yok. Bir testle başlayabilirsin.',
+      oxford: 'Son 7 günde henüz cevaplanmış soru yok. Bir testle başlayabilirsin.'
+    },
+    report: {
+      maarif: 'Bu hafta {days} gün çalıştın: {stars}',
+      yds: 'Son 7 günde {days} gün çalıştın, {answered} soru çözdün; doğruluk %{pct}.',
+      oxford: 'Son 7 günde {days} gün çalıştın, {answered} soru çözdün; doğruluk %{pct}.'
+    },
+    recoveredLine: {
+      maarif: '{n} yanlışını düzelttin, aferin!',
+      yds: '{n} yanlışı telafi ettin.',
+      oxford: '{n} yanlışı telafi ettin.'
+    },
+    quizPass: {
+      maarif: 'Çok iyi! Testten başarıyla çıktın.',
+      yds: 'Çok iyi! Testten başarıyla çıktın.',
+      oxford: 'Çok iyi! Testten başarıyla çıktın.'
+    },
+    quizTry: {
+      maarif: 'Bu sefer olmadı, ama her deneme seni ileri taşır.',
+      yds: 'Bu sefer olmadı; her deneme seni ileri taşır.',
+      oxford: 'Bu sefer olmadı; her deneme seni ileri taşır.'
+    },
+    quizRetry: {
+      maarif: 'Yanlışlarını birlikte tekrar edelim mi?',
+      yds: 'Yanlışlarını tekrar edelim.',
+      oxford: 'Yanlışlarını tekrar edelim.'
+    },
+    quizAction: { maarif: 'Yanlışlarımı çalış', yds: 'Yanlışları çalış', oxford: 'Yanlışları çalış' },
+    msLearned: {
+      maarif: '{n} kelime öğrendin, harikasın!',
+      yds: '{n} kelimeye ulaştın, tebrikler.',
+      oxford: '{n} kelimeye ulaştın, tebrikler.'
+    },
+    listUnitUnsupported: {
+      maarif: 'Tema filtresi bu listede kullanılamıyor.',
+      yds: 'Tema filtresi yalnızca Maarif modülünde çalışır.',
+      oxford: 'Tema filtresi yalnızca Maarif modülünde çalışır.'
+    },
+    msStreak: {
+      maarif: '{n} gündür aralıksız çalışıyorsun, süpersin!',
+      yds: '{n} günlük seri yakaladın, böyle devam.',
+      oxford: '{n} günlük seri yakaladın, böyle devam.'
+    },
+    msRecovery: {
+      maarif: 'İlk yanlışını düzelttin, harika!',
+      yds: 'İlk yanlışını telafi ettin, tebrikler.',
+      oxford: 'İlk yanlışını telafi ettin, tebrikler.'
+    },
+    mqDone: {
+      maarif: 'Harika! 3 sorunun hepsini bildin.',
+      yds: 'Hepsi doğru, 3/3. Kelime tekrar planına girdi.',
+      oxford: 'Hepsi doğru, 3/3. Kelime tekrar planına girdi.'
+    },
+    mqMiss: {
+      maarif: '3 sorudan {ok} tanesini bildin. Bu kelimeyi tekrar edeceğiz.',
+      yds: '{ok}/3 doğru. Kelime yanlışlar listene eklendi.',
+      oxford: '{ok}/3 doğru. Kelime yanlışlar listene eklendi.'
+    },
+    reminder: {
+      maarif: 'Dün çalışmıştın, bugün de bir göz atalım mı? Serin bozulmasın!',
+      yds: 'Dün çalıştın, bugün henüz yok. Kısa bir tekrar serini korur.',
+      oxford: 'Dün çalıştın, bugün henüz yok. Kısa bir tekrar serini korur.'
+    }
+  };
+  var POS_TR = { noun: 'isimler', verb: 'fiiller', adjective: 'sıfatlar', adverb: 'zarflar' };
+  var TECH = /cefr|noun|verb|adjective|adverb|isim|fiil|sıfat|sifat|zarf|\b[abc][12]\b/i;
+  var THRESHOLDS = [10, 50, 100, 500], STREAKS = [7, 30];
+
+  var TR_MAP = { 'İ': 'i', 'I': 'i', 'ı': 'i', 'Ş': 's', 'ş': 's', 'Ğ': 'g', 'ğ': 'g', 'Ü': 'u', 'ü': 'u', 'Ö': 'o', 'ö': 'o', 'Ç': 'c', 'ç': 'c' };
+  function normalize(str) {
+    return String(str == null ? '' : str)
+      .replace(/[İIıŞşĞğÜüÖöÇç]/g, function (ch) { return TR_MAP[ch] || ch; })
+      .toLowerCase()
+      .replace(/[^a-z0-9\s]+/g, ' ')
+      .replace(/\s+/g, ' ')
+      .trim();
+  }
+
+  // Turkish case/possessive suffixes, tried longest first.
+  var SUFFIXES = 'nin nın nun nün yi yı yu yü in ın un ün i ı u ü e a ye ya de da te ta'
+    .split(' ').sort(function (a, b) { return b.length - a.length; }).map(normalize);
+
+  // Optimal-string-alignment distance <= 1 (one insert/delete/substitute/adjacent swap).
+  function within1(a, b) {
+    if (a === b) return true;
+    var la = a.length, lb = b.length;
+    if (Math.abs(la - lb) > 1) return false;
+    var i = 0;
+    while (i < la && i < lb && a[i] === b[i]) i++;
+    if (la === lb) {
+      if (a.slice(i + 1) === b.slice(i + 1)) return true;
+      return a[i] === b[i + 1] && a[i + 1] === b[i] && a.slice(i + 2) === b.slice(i + 2);
+    }
+    return la > lb ? a.slice(i + 1) === b.slice(i) : b.slice(i + 1) === a.slice(i);
+  }
+
+  function createBrain(deps) {
+    var words = deps.words || [];
+    var byNorm = null, byLen = null, byId = null;
+
+    function build() { // index built once, on first lookup
+      byNorm = new Map(); byLen = {}; byId = new Map();
+      words.forEach(function (w) {
+        if (!w || !w.en) return;
+        byId.set(w.id, w);
+        var n = normalize(w.en);
+        if (!n || byNorm.has(n)) return;
+        byNorm.set(n, w);
+        (byLen[n.length] = byLen[n.length] || []).push({ n: n, w: w });
+      });
+    }
+
+    function t(key, mod, vars) {
+      var row = TEXT[key];
+      if (!row) return '';
+      var s = row[mod] || row.oxford;
+      return s.replace(/\{(\w+)\}/g, function (m, k) { return vars && vars[k] != null ? vars[k] : m; });
+    }
+
+    function findWord(query) {
+      if (!byNorm) build();
+      var raw = String(query == null ? '' : query);
+      var norm = normalize(raw), hit, i;
+      if (!norm) return null;
+      if ((hit = byNorm.get(norm))) return { word: hit, exact: true };
+
+      // R1: an apostrophe marks a suffix: "threshold'u" -> "threshold" (or "thresholdu").
+      var ap = raw.split(/['’ʼ`]/);
+      if (ap.length > 1) {
+        if ((hit = byNorm.get(normalize(ap[0]))) || (hit = byNorm.get(normalize(ap.join(''))))) return { word: hit, exact: true };
+      }
+      for (i = 0; i < SUFFIXES.length; i++) {
+        var suf = SUFFIXES[i];
+        if (norm.length - suf.length >= 2 && norm.slice(-suf.length) === suf &&
+            (hit = byNorm.get(norm.slice(0, -suf.length)))) return { word: hit, exact: true };
+      }
+
+      if (norm.length >= 4) {
+        var best = null;
+        for (var l = norm.length - 1; l <= norm.length + 1; l++) {
+          (byLen[l] || []).forEach(function (c) {
+            if (within1(norm, c.n) && (!best || c.w.en.length < best.en.length)) best = c.w;
+          });
+        }
+        if (best) return { word: best, exact: false };
+      }
+      return null;
+    }
+
+    function wordById(id) { if (!byId) build(); return byId.get(id) || null; }
+
+
+    // --- Commands: token sets and scoring (exact token +2, substring +1) ---
+    var cmdToks = null, allToks = null;
+    function cmdTokens() {
+      if (cmdToks) return cmdToks;
+      cmdToks = []; allToks = new Set();
+      (deps.commands || []).forEach(function (c) {
+        var set = new Set();
+        normalize(c.label).split(' ').forEach(function (x) { if (x) set.add(x); });
+        (c.keywords || []).forEach(function (k) { var n = normalize(k); if (n) set.add(n); });
+        set.forEach(function (x) { allToks.add(x); });
+        cmdToks.push({ id: c.id, toks: set });
+      });
+      return cmdToks;
+    }
+
+    function matchCommands(query) {
+      var qt = normalize(query).split(' ').filter(Boolean), out = [];
+      if (!qt.length) return out;
+      cmdTokens().forEach(function (c) {
+        var score = 0;
+        qt.forEach(function (q) {
+          if (c.toks.has(q)) { score += 2; return; }
+          var sub = false;
+          c.toks.forEach(function (ct) { if (ct && (ct.indexOf(q) >= 0 || q.indexOf(ct) >= 0)) sub = true; });
+          if (sub) score += 1;
+        });
+        if (score > 0) out.push({ id: c.id, score: score });
+      });
+      out.sort(function (a, b) { return b.score - a.score; });
+      return out.slice(0, 6);
+    }
+
+    // --- Intent parser ---
+    var STOP = new Set('ne demek anlami anlamini nedir ogret ogretir misin turkcesi sor test et sina dene'.split(' '));
+    var POS = { isim: 'noun', isimler: 'noun', fiil: 'verb', fiiller: 'verb', sifat: 'adjective', sifatlar: 'adjective', zarf: 'adverb', zarflar: 'adverb' };
+
+    function lookup(raw, strip) { // -> {word, exact} | null; strip drops command/pattern tokens first
+      cmdTokens();
+      var toks = String(raw).split(/\s+/).filter(function (t) {
+        var n = normalize(t);
+        return n && !(strip && (STOP.has(n) || allToks.has(n)));
+      });
+      if (!toks.length) return null;
+      var r = findWord(toks.join(' ')), fuzzy = null;
+      if (r && r.exact) return r;
+      if (r) fuzzy = r;
+      for (var i = 0; i < toks.length; i++) {
+        var x = findWord(toks[i]);
+        if (x && x.exact) return x;
+        if (x && !fuzzy) fuzzy = x;
+      }
+      return fuzzy;
+    }
+
+    function parse(text) {
+      var n = normalize(text), m, f = {};
+      if (!n) return { type: 'unknown' };
+      // explicit define phrase with an exact dictionary word beats plan/report/weak patterns ("plant ne demek")
+      if (/\b(ne demek|anlami|nedir|ogret|turkcesi)/.test(n)) {
+        var dh = lookup(text, true);
+        if (dh && dh.exact) return { type: 'define', word: dh.word };
+      }
+      if (/\b(bugun ne|ne calis|ne yap|plan\b)/.test(n)) return { type: 'plan' };
+      if (/\b(nasil gidiyorum|karne|bu hafta|haftalik|rapor)/.test(n)) return { type: 'report' };
+      if (/\b(zorlan|zayif|eksik)/.test(n)) return { type: 'weak' };
+
+      var tk = n.split(' ');
+      if (/\b(en cok cikan|listele|kelimeleri)\b/.test(n) || /\b[abc][12]\b/.test(n) || tk.some(function (x) { return POS[x]; }) || /\btema \d+/.test(n)) {
+        if ((m = n.match(/\b(yds|oxford|maarif)\b/))) f.module = m[1];
+        tk.some(function (x) { if (POS[x]) { f.pos = POS[x]; return true; } });
+        if ((m = n.match(/\b([abc][12])\b/))) f.cefr = m[1].toUpperCase();
+        if ((m = n.match(/\btema (\d+)/))) f.unit = +m[1];
+        if (/\ben cok cikan\b/.test(n)) f.sort = 'yds';
+        if (Object.keys(f).length) return { type: 'list', filter: f };
+      }
+
+      var cm = matchCommands(text);
+      // R2: a single exact command keyword is a command (word attached when it is also a dictionary word)
+      if (tk.length === 1 && cm.length && cm[0].score >= 2) {
+        var w1 = findWord(text), c1 = { type: 'command', commands: cm };
+        if (w1 && w1.exact) c1.word = w1.word;
+        return c1;
+      }
+      var hit = lookup(text, true);
+      function withWord(type) {
+        var i = { type: type };
+        if (hit.exact) i.word = hit.word; else i.didYouMean = hit.word;
+        return i;
+      }
+      if (hit && /\b(sor|test et|sina|dene)\b/.test(n)) return withWord('quiz_word');
+      if (hit && /\b(ne demek|anlami|nedir|ogret|turkcesi)/.test(n)) return withWord('define');
+      var whole = findWord(text);
+      if (whole && whole.exact) return { type: 'define', word: whole.word };
+      if (cm.length) {
+        var c = { type: 'command', commands: cm };
+        if (hit && hit.exact) c.word = hit.word;
+        return c;
+      }
+      return { type: 'unknown' };
+    }
+
+    // --- Event log (mk_mentor_log), flags (mk_mentor_flags), streak ---
+    var LOG_KEY = 'mk_mentor_log', FLAGS_KEY = 'mk_mentor_flags', KEEP_DAYS = 60;
+    var curModule = 'oxford', sess = { sid: null, streakWrong: 0, nudges: 0, armed: true };
+
+    function readJSON(key) { try { return JSON.parse(deps.store.get(key)); } catch (e) { return null; } }
+    function isObj(o) { return o && typeof o === 'object' && !Array.isArray(o); }
+    function readLog() { var l = readJSON(LOG_KEY); return isObj(l) && l.v === 1 && isObj(l.d) ? l : { v: 1, d: {} }; }
+    function readFlags() { var f = readJSON(FLAGS_KEY); return isObj(f) ? f : {}; }
+    function shiftDay(ymd, n) { // UTC arithmetic: timezone-safe
+      var p = ymd.split('-');
+      return new Date(Date.UTC(+p[0], +p[1] - 1, +p[2] + n)).toISOString().slice(0, 10);
+    }
+    function dayOf(log, ymd) {
+      var e = isObj(log.d[ymd]) ? log.d[ymd] : (log.d[ymd] = {});
+      ['a', 'c', 's', 'r'].forEach(function (k) { if (typeof e[k] !== 'number') e[k] = 0; });
+      if (!isObj(e.x)) e.x = {};
+      return e;
+    }
+    function writeLog(log) {
+      var cut = shiftDay(deps.today(), -(KEEP_DAYS - 1));
+      Object.keys(log.d).forEach(function (d) { if (d < cut) delete log.d[d]; });
+      deps.store.set(LOG_KEY, JSON.stringify(log));
+    }
+
+    function recordAnswer(wordId, correct, ctx, sid) {
+      var log = readLog(), e = dayOf(log, deps.today());
+      e.a++; if (correct) e.c++;
+      e.s = 1;
+      if (ctx !== 'levelup') {
+        var x = Array.isArray(e.x[wordId]) ? e.x[wordId] : (e.x[wordId] = [0, 0]);
+        x[correct ? 0 : 1]++;
+      }
+      writeLog(log);
+      if (ctx !== 'quiz') return null;
+      sid = sid == null ? '' : sid;
+      if (sess.sid !== sid) sess = { sid: sid, streakWrong: 0, nudges: 0, armed: true };
+      if (correct) { sess.streakWrong = 0; sess.armed = true; return null; }
+      if (++sess.streakWrong >= 3 && sess.armed && sess.nudges < 2) {
+        sess.nudges++; sess.armed = false;
+        return { nudge: t('nudge3', curModule) };
+      }
+      return null;
+    }
+    function recordStudy() { var log = readLog(); dayOf(log, deps.today()).s = 1; writeLog(log); }
+    function writeFlags(f) { deps.store.set(FLAGS_KEY, JSON.stringify(f)); }
+    function recordRecovered() {
+      var log = readLog(); dayOf(log, deps.today()).r++; writeLog(log);
+      var f = readFlags();
+      if (!f.firstRecovery && !f.pendingRecovery) { f.pendingRecovery = true; writeFlags(f); }
+    }
+
+    function backfill(user) {
+      if (user && user.module) curModule = user.module;
+      var flags = readFlags();
+      if (flags.backfilled || !user) return;
+      var log = readLog();
+      function mark(d) { if (typeof d === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(d)) dayOf(log, d).s = 1; }
+      Object.keys(user.srs || {}).forEach(function (id) { mark(user.srs[id] && user.srs[id].lastReview); });
+      Object.keys(user.mistakes || {}).forEach(function (id) { mark(user.mistakes[id] && user.mistakes[id].lastWrongDate); });
+      (user.activityDays || []).forEach(mark);
+      writeLog(log);
+      // daha önce kurtarılmış yanlışı olan kullanıcıya "ilk kurtarma" kutlanmaz
+      if (Object.keys(user.mistakes || {}).some(function (id) { return user.mistakes[id] && user.mistakes[id].cleared; })) flags.firstRecovery = true;
+      flags.backfilled = true;
+      deps.store.set(FLAGS_KEY, JSON.stringify(flags));
+    }
+
+    function studiedDays() {
+      var d = readLog().d;
+      return new Set(Object.keys(d).filter(function (k) { return isObj(d[k]) && d[k].s === 1; }));
+    }
+    function streak() {
+      var days = studiedDays(), day = deps.today(), n = 0;
+      if (!days.has(day)) day = shiftDay(day, -1);
+      while (days.has(day)) { n++; day = shiftDay(day, -1); }
+      return n;
+    }
+    function dayStats(from, to) {
+      var out = { answered: 0, correct: 0, recovered: 0, byWord: {} }, d = readLog().d;
+      Object.keys(d).forEach(function (k) {
+        if (k < from || k > to || !isObj(d[k])) return;
+        var e = dayOf({ d: d }, k);
+        out.answered += e.a; out.correct += e.c; out.recovered += e.r;
+        Object.keys(e.x).forEach(function (id) {
+          var v = e.x[id], o = out.byWord[id] || (out.byWord[id] = [0, 0]);
+          if (Array.isArray(v)) { o[0] += v[0] || 0; o[1] += v[1] || 0; }
+        });
+      });
+      return out;
+    }
+
+    // --- Coach ---
+    function setUser(u) { if (u && u.module) curModule = u.module; return curModule; }
+    var ACTION = { review: 'srs-quiz', new: 'continue-daily', mistakes: 'mistakes-quiz' };
+    var COST = { review: 0.5, new: 1, mistakes: 0.5 };
+
+    function plan(user) {
+      var mod = setUser(user), items = [], mins = 0;
+      [['review', user.dueCount], ['new', user.todayNewCount], ['mistakes', user.activeMistakes]].forEach(function (p) {
+        var n = +p[1] || 0;
+        if (n > 0) { items.push({ kind: p[0], count: n, actionId: ACTION[p[0]] }); mins += n * COST[p[0]]; }
+      });
+      var minutes = Math.ceil(mins);
+      if (!items.length) return { items: items, minutes: 0, text: t('planEmpty', mod) };
+      var list = items.map(function (i) { return t('plan' + i.kind.charAt(0).toUpperCase() + i.kind.slice(1), mod, { n: i.count }); }).join(', ');
+      return { items: items, minutes: minutes, text: t('plan', mod, { list: list, min: minutes }) };
+    }
+
+    // group key/label of a word per module: maarif cat, yds cat's parenthesised kind, oxford cefr + pos
+    function groupOf(w, mod) {
+      var m = /\((.*)\)\s*$/.exec(w.cat || ''), inner = m ? m[1] : (w.cat || '');
+      if (mod === 'oxford') { var k = (w.cefr || '?') + ' ' + (POS_TR[w.pos] || 'diğer'); return { key: k, label: k }; }
+      if (mod !== 'maarif') return { key: inner, label: inner };
+      // maarif tone has no CEFR/grammar terms: use the whole cat when the paren part is a level, generic label if still technical
+      var label = /\b[abc][12]\b/i.test(inner) ? (w.cat || '').replace(/\s*\(.*\)\s*$/, '') : inner;
+      return { key: w.cat, label: TECH.test(label) ? 'Bazı kelimeler' : label };
+    }
+    function pickGroup(counts, minTotal, minRate, overall) { // counts: key -> {label, wrong, total, ids}
+      var best = null;
+      Object.keys(counts).forEach(function (k) {
+        var g = counts[k], rate = g.wrong / g.total;
+        if (g.total < minTotal || rate < minRate || (overall > 0 && rate < 1.5 * overall)) return;
+        if (!best || rate > best.rate || (rate === best.rate && g.total > best.g.total)) best = { g: g, rate: rate };
+      });
+      return best && { key: best.g.key, label: best.g.label, wrong: best.g.wrong, total: best.g.total, wordIds: best.g.ids.slice(0, 20) };
+    }
+    function bump(counts, w, mod, wrong, right) {
+      var g = groupOf(w, mod), c = counts[g.key] || (counts[g.key] = { key: g.key, label: g.label, wrong: 0, total: 0, ids: [] });
+      c.wrong += wrong; c.total += wrong + right;
+      if (wrong) c.ids.push(w.id);
+    }
+
+    function poolSet(mod) { return new Set((deps.modulePool(mod) || []).map(function (w) { return w.id; })); }
+
+    function weakSpot(user, days) {
+      var mod = setUser(user), pool = poolSet(mod), today = deps.today(), counts = {}, ov = 0, tot = 0;
+      var st = dayStats(shiftDay(today, -((days || 7) - 1)), today);
+      Object.keys(st.byWord).forEach(function (id) {
+        var w = wordById(+id), v = st.byWord[id];
+        if (!w || !pool.has(w.id)) return;
+        bump(counts, w, mod, v[1], v[0]); ov += v[1]; tot += v[0] + v[1];
+      });
+      var g = pickGroup(counts, 5, 0.4, tot ? ov / tot : 0);
+      if (g) return g;
+      counts = {};
+      Object.keys(user.mistakes || {}).forEach(function (id) {
+        var m = user.mistakes[id], w = wordById(+id);
+        if (w && pool.has(w.id) && m && !m.cleared) bump(counts, w, mod, 1, 0);
+      });
+      var big = null;
+      Object.keys(counts).forEach(function (k) {
+        if (counts[k].wrong >= 3 && (!big || counts[k].wrong > big.wrong)) big = counts[k];
+      });
+      return big && { key: big.key, label: big.label, wrong: big.wrong, total: big.wrong, wordIds: big.ids.slice(0, 20) };
+    }
+
+    function weeklyReport(user) {
+      var mod = setUser(user), today = deps.today(), from = shiftDay(today, -6);
+      var st = dayStats(from, today), days = 0;
+      studiedDays().forEach(function (d) { if (d >= from && d <= today) days++; });
+      var ws = weakSpot(user), weak = ws ? ws.label : null;
+      var acc = st.answered ? st.correct / st.answered : 0;
+      var stars = !st.answered ? 0 : acc >= 0.9 ? 3 : acc >= 0.7 ? 2 : 1;
+      var text;
+      if (!st.answered) text = t('reportEmpty', mod);
+      else {
+        text = t('report', mod, { days: days, answered: st.answered, pct: Math.round(acc * 100), stars: '★★★☆☆☆'.slice(3 - stars, 6 - stars) });
+        if (st.recovered) text += ' ' + t('recoveredLine', mod, { n: st.recovered });
+        if (ws) text += ' ' + t('weakLine', mod, ws);
+      }
+      return { daysStudied: days, answered: st.answered, correct: st.correct, newLearned: null, recovered: st.recovered, weak: weak, stars: stars, text: text };
+    }
+
+    function quizEnd(user, r) {
+      var mod = setUser(user), pool = poolSet(mod), total = r.total || 0, wrong = r.wrongIds || [], parts = [];
+      parts.push(total && r.correct / total >= 0.7 ? t('quizPass', mod) : t('quizTry', mod));
+      var action = null;
+      if (wrong.length) {
+        parts.push(t('quizRetry', mod));
+        var counts = {}, best = null;
+        wrong.forEach(function (id) { var w = wordById(id); if (w && pool.has(w.id)) bump(counts, w, mod, 1, 0); });
+        Object.keys(counts).forEach(function (k) { if (counts[k].wrong >= 2 && (!best || counts[k].wrong > best.wrong)) best = counts[k]; });
+        if (best) parts.push(t('weakLine', mod, { label: best.label, wrong: best.wrong, total: wrong.length }));
+        action = { label: t('quizAction', mod), actionId: 'mentor-quiz', wordIds: wrong.slice() };
+      }
+      return { text: parts.join(' '), action: action };
+    }
+
+    function milestones(user) {
+      var mod = setUser(user), out = [], f = readFlags(), dirty = false;
+      var pool = new Set((deps.modulePool(mod) || []).map(function (w) { return w.id; }));
+      var n = 0; (user.learned || new Set()).forEach(function (id) { if (pool.has(id)) n++; });
+      var ms = isObj(f.ms) ? f.ms : (f.ms = {}), seeded = isObj(f.seeded) ? f.seeded : (f.seeded = {});
+      var done = Array.isArray(ms[mod]) ? ms[mod] : (ms[mod] = []);
+      THRESHOLDS.forEach(function (th) {
+        if (n < th || done.indexOf(th) >= 0) return;
+        done.push(th); dirty = true;
+        if (seeded[mod]) out.push(t('msLearned', mod, { n: th }));
+      });
+      if (!seeded[mod]) { seeded[mod] = true; dirty = true; }
+      var sk = streak(), seen = Array.isArray(f.streak), sdone = seen ? f.streak : (f.streak = []);
+      STREAKS.forEach(function (th) {
+        if (sk < th || sdone.indexOf(th) >= 0) return;
+        sdone.push(th); dirty = true;
+        if (seen) out.push(t('msStreak', mod, { n: th }));
+      });
+      if (!seen) dirty = true;
+      if (f.pendingRecovery) { out.push(t('msRecovery', mod)); delete f.pendingRecovery; f.firstRecovery = true; dirty = true; }
+      if (dirty) writeFlags(f);
+      return out;
+    }
+
+    function missedToday() { // studied yesterday, not today
+      var d = studiedDays(), today = deps.today();
+      return !d.has(today) && d.has(shiftDay(today, -1));
+    }
+    function reminder(user) {
+      var mod = setUser(user), f = readFlags(), today = deps.today();
+      if (deps.hour() < 18 || !missedToday() || f.reminded === today) return null;
+      f.reminded = today; writeFlags(f);
+      return t('reminder', mod);
+    }
+    function badgeCount(user) {
+      return ((user.dueCount || 0) > 0 ? 1 : 0) + ((user.activeMistakes || 0) > 0 ? 1 : 0) + (deps.hour() >= 18 && missedToday() ? 1 : 0);
+    }
+
+    // --- Teacher: word card, 3-question mini quiz, filtered list ---
+    var POS_NORM = { noun: 'noun', isim: 'noun', verb: 'verb', fiil: 'verb', adjective: 'adjective', 'sıfat': 'adjective', adverb: 'adverb', zarf: 'adverb' };
+    function posOf(w) { return POS_NORM[w.pos] || 'other'; }
+    function modOf(w) { return w.isMaarif ? 'maarif' : w.isYds ? 'yds' : 'oxford'; }
+
+    function ydsNums(w) { // 6 integers with n0 = n1+n2+n3+n4, else null
+      var a = String(w.ydsStats || '').trim().split(/\s+/);
+      if (a.length !== 6 || !a.every(function (x) { return /^\d+$/.test(x); })) return null;
+      var n = a.map(Number);
+      return n[0] === n[1] + n[2] + n[3] + n[4] ? n : null;
+    }
+
+    function wordCard(wordId, user) {
+      var w = wordById(wordId);
+      if (!w) return null;
+      var n = ydsNums(w), mis = user && user.mistakes && user.mistakes[w.id], srs = user && user.srs && user.srs[w.id];
+      var yds = null;
+      if (n || w.ydsStats || w.ydsExample) {
+        yds = { count: n ? n[0] : null, exams: n ? n[5] : null,
+          samples: String(w.ydsExample || '').split(/\s+(?=\d{4}\s)/).filter(function (x) { return x.indexOf('·') > 0; }).slice(0, 4) };
+      }
+      var status = mis && !mis.cleared ? 'mistake' : srs && srs.state === 'mastered' ? 'mastered'
+        : srs || (user && user.learned && user.learned.has(w.id)) ? 'learning' : 'new';
+      return { id: w.id, en: w.en, tr: w.tr, ipa: w.phonetic || '', definition: w.definition || '', example: w.example || '', yds: yds, status: status };
+    }
+
+    function miniQuiz(wordId) {
+      var w = wordById(wordId), rand = deps.rand || Math.random;
+      if (!w) return [];
+      function shuffle(a) { a = a.slice(); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(rand() * (i + 1)), x = a[i]; a[i] = a[j]; a[j] = x; } return a; }
+      function shortTr(v) { return String(v.tr || '').split(';')[0].trim(); }
+      function toks(v) { return String(v.tr || '').split(/[;,]/).map(normalize).filter(Boolean); }
+      var myToks = new Set(toks(w));
+      var pool = (deps.modulePool(modOf(w)) || []).filter(function (v) { return v && v.en; }), myTr = normalize(w.tr);
+      var levels = [
+        pool.filter(function (v) { return posOf(v) === posOf(w) && v.cefr === w.cefr; }),
+        pool.filter(function (v) { return posOf(v) === posOf(w); }),
+        pool, words
+      ];
+      // field: 'tr' or 'en'; used: normalized option texts already taken (correct answer first); never mutates after return
+      function distractors(field, used) {
+        var out = [];
+        for (var l = 0; l < levels.length && out.length < 3; l++) {
+          shuffle(levels[l]).some(function (v) {
+            var txt = field === 'tr' ? shortTr(v) : v.en, nt = normalize(txt);
+            if (v.id === w.id || !nt || used.has(nt) || normalize(v.tr) === myTr || toks(v).some(function (x) { return myToks.has(x); })) return false; // R6 + shared meaning token = second correct answer
+            used.add(nt); out.push(txt);
+            return out.length >= 3;
+          });
+        }
+        return out;
+      }
+      function opts(correct, field, used) {
+        used.add(normalize(correct));
+        return shuffle([{ text: correct, correct: true }].concat(distractors(field, used).map(function (x) { return { text: x, correct: false }; })));
+      }
+      var usedEn = new Set([normalize(w.en)]);
+      var qs = [
+        { type: 'meaning', prompt: w.en, options: opts(shortTr(w), 'tr', new Set()) },
+        { type: 'reverse', prompt: shortTr(w), options: opts(w.en, 'en', usedEn) }
+      ];
+      var re = null;
+      try { re = new RegExp('\\b' + String(w.en).replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '[a-z]*\\b', 'ig'); } catch (e) { re = null; }
+      var cloze = re && w.example && re.test(w.example) ? w.example.replace(re, '_____') : null;
+      if (cloze && !new RegExp(String(w.en).replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'i').test(cloze)) {
+        qs.push({ type: 'cloze', prompt: cloze, options: opts(w.en, 'en', new Set([normalize(w.en)])) });
+      } else {
+        var def = w.definition && normalize(w.definition) !== myTr ? w.definition : '‘' + shortTr(w) + '’ anlamına gelen kelime hangisi?';
+        qs.push({ type: 'definition', prompt: def, options: opts(w.en, 'en', usedEn) }); // shares usedEn: differs from reverse
+      }
+      return qs;
+    }
+
+    function list(filter, user) {
+      var f = filter || {}, mod = f.module || (user && user.module) || curModule;
+      if (f.unit != null && (mod !== 'maarif' || !deps.unitOf)) return [];
+      var out = (deps.modulePool(mod) || []).filter(function (w) {
+        if (f.pos && posOf(w) !== f.pos) return false;
+        if (f.cefr && String(w.cefr).toUpperCase() !== String(f.cefr).toUpperCase()) return false;
+        if (f.catKey && groupOf(w, mod).key !== f.catKey) return false;
+        if (f.unit != null) { var u = deps.unitOf(w.id); if (!u || u.unitNum !== f.unit) return false; }
+        return true;
+      });
+      if (f.sort === 'yds') {
+        out = out.map(function (w, i) { var n = ydsNums(w); return { w: w, i: i, c: n ? n[0] : -1 }; })
+          .sort(function (a, b) { return b.c - a.c || a.i - b.i; }).map(function (x) { return x.w; });
+      }
+      return out.slice(0, 20);
+    }
+
+    return { wordCard: wordCard, miniQuiz: miniQuiz, list: list, plan: plan, weakSpot: weakSpot, weeklyReport: weeklyReport, quizEnd: quizEnd, milestones: milestones, reminder: reminder, badgeCount: badgeCount,
+      normalize: normalize, t: t, findWord: findWord, wordById: wordById, matchCommands: matchCommands, parse: parse, lookup: lookup,
+      recordAnswer: recordAnswer, recordStudy: recordStudy, recordRecovered: recordRecovered, backfill: backfill,
+      studiedDays: studiedDays, streak: streak, dayStats: dayStats,
+      get module() { return curModule; }, set module(m) { curModule = m; } };
+  }
+
+  return { createBrain: createBrain, TEXT: TEXT };
+});
 
 </script>
 <script>
@@ -10766,6 +11442,8 @@ if (typeof module !== 'undefined' && module.exports) {
   // VERİ YEDEKLEME, GERİ YÜKLEME VE SIFIRLAMA
   // ==========================================================================
 
+  function readJSONKey(k) { try { return JSON.parse(localStorage.getItem(k)); } catch (e) { return null; } }
+
   function exportProgress() {
     try {
       const payload = {
@@ -10788,7 +11466,9 @@ if (typeof module !== 'undefined' && module.exports) {
           mistakes: STATE.userData.mistakes,
           notebooks: STATE.userData.notebooks,
           notebookDailyCount: STATE.userData.notebookDailyCount,
-          notebookDay: STATE.userData.notebookDay
+          notebookDay: STATE.userData.notebookDay,
+          mentorLog: readJSONKey('mk_mentor_log'),
+          mentorFlags: readJSONKey('mk_mentor_flags')
         },
         currentDay: STATE.currentDay,
         activeModule: STATE.activeModule,
@@ -10835,6 +11515,10 @@ if (typeof module !== 'undefined' && module.exports) {
         STATE.userData.notebooks = ud.notebooks && typeof ud.notebooks === 'object' ? ud.notebooks : {};
         STATE.userData.notebookDailyCount = typeof ud.notebookDailyCount === 'number' ? ud.notebookDailyCount : null;
         STATE.userData.notebookDay = ud.notebookDay && typeof ud.notebookDay === 'object' ? ud.notebookDay : null;
+        // Mentor günlüğü/bayrakları: yedekte yoksa silinir ki Mentor içe aktarılan ilerlemeden yeniden kurulsun
+        [['mk_mentor_log', ud.mentorLog], ['mk_mentor_flags', ud.mentorFlags]].forEach(([k, v]) => {
+          try { if (v && typeof v === 'object') localStorage.setItem(k, JSON.stringify(v)); else localStorage.removeItem(k); } catch (_) {}
+        });
 
         if (data.settings) {
           if (data.settings.accent) STATE.settings.accent = data.settings.accent;
@@ -10862,7 +11546,7 @@ if (typeof module !== 'undefined' && module.exports) {
   function resetProgress() {
     if (!confirm('Tüm öğrenme ilerlemeniz, hata defteriniz ve istatistikleriniz silinecek.\nBu işlem GERİ ALINAMAZ. Devam etmek istiyor musunuz?')) return;
     if (!confirm('Emin misiniz? Bu işlemi geri alamazsınız.')) return;
-    const keysToRemove = ['mk_learned', 'mk_review', 'mk_starred', 'mk_stats', 'mk_activity_log', 'mk_srs', 'mk_mistakes', 'mk_notebooks', 'mk_notebook_daily', 'mk_notebook_day', 'mk_current_day', 'mk_current_day_date', 'mk_schema_version'];
+    const keysToRemove = ['mk_learned', 'mk_review', 'mk_starred', 'mk_stats', 'mk_activity_log', 'mk_srs', 'mk_mistakes', 'mk_notebooks', 'mk_notebook_daily', 'mk_notebook_day', 'mk_current_day', 'mk_current_day_date', 'mk_schema_version', 'mk_mentor_log', 'mk_mentor_flags'];
     keysToRemove.forEach(k => { try { localStorage.removeItem(k); } catch (_) {} });
     _showToast('Tüm ilerleme sıfırlandı. Sayfa yenileniyor...', 'success');
     setTimeout(() => location.reload(), 1000);
@@ -10999,6 +11683,7 @@ if (typeof module !== 'undefined' && module.exports) {
     }
     saveUserData();
     updateWordCardDOM(wordId);
+    if (STATE.userData.learned.has(wordId)) Buddy.onLearned();
   }
 
   function toggleReview(wordId) {
@@ -11225,6 +11910,7 @@ if (typeof module !== 'undefined' && module.exports) {
     }
     rec.lastReview = today;
     saveUserData();
+    Buddy.onStudy(); // defter kartı puanlaması günü "çalışıldı" sayar; SRS/yanlışlara dokunmaz
     // Oturumdaki kartı kümeden düşür; küme bitince renderFlashcardView tamamlanma ekranını gösterir (sarmalamaz).
     if (Array.isArray(STATE.filteredFlashcards)) {
       STATE.filteredFlashcards = STATE.filteredFlashcards.filter(w => w.id !== wordId);
@@ -11751,11 +12437,44 @@ if (typeof module !== 'undefined' && module.exports) {
         'KURTARMA KAMPI • HATA DEFTERİ',
         `KURTARILDI: [${wName}] 2 kez üst üste doğru bilinerek Hata Defterinden temizlendi!`
       );
+      Buddy.onRecovered();
     }
 
     saveUserData();
     return { cleared: justCleared, mistake };
   }
+
+  /**
+   * Mentor mini testi (aynı kelimeye 3 soru) tek bir tekrar sayılır (spec §9.1).
+   * learned'de olmayan kelime bu yoldan ASLA learned'e girmez (tekrarlanan 3/3 dahil): doğruysa SRS kaydı
+   * "learning" olarak yazılır/tazelenir; yanlışsa calculateSRS(…,1) (learned'e eklemez) + Hata Defteri.
+   */
+  function applyMentorQuizResult(wordId, allCorrect) {
+    wordId = parseInt(wordId, 10);
+    if (allCorrect && !STATE.userData.learned.has(wordId)) {
+      // calculateSRS(id,4) learned'e ekleyeceği için kullanılmaz; kayıt elle "learning", yarın tekrar
+      STATE.userData.srs[wordId] = Object.assign({ repetitions: 0, easeFactor: 2.5, streak: 0 }, STATE.userData.srs[wordId],
+        { interval: 1, lastReview: getTodayDateString(), nextReview: getTodayDateString(1), state: 'learning' });
+      recordMistakeSuccess(wordId);
+    } else if (allCorrect) {
+      calculateSRS(wordId, 4);
+      recordMistakeSuccess(wordId);
+    } else {
+      calculateSRS(wordId, 1);
+      recordMistake(wordId, 'mentor');
+    }
+    try { Buddy.brain().recordAnswer(wordId, allCorrect, 'mentor'); } catch (e) { console.warn('[Mentor]', e); }
+    saveUserData();
+  }
+
+  function startMentorQuiz(wordIds) {
+    STATE.mentorQuizIds = Array.isArray(wordIds) ? wordIds : [];
+    STATE.quizState.active = false;
+    switchView('quiz');
+    startQuiz('mentor_set');
+  }
+
+  function getMentorStudiedDays() { return Buddy.studiedDays(); }
 
   /**
    * Bugün aralıklı tekrarı gelmiş kelimeleri listeler
@@ -13943,11 +14662,10 @@ if (typeof module !== 'undefined' && module.exports) {
       if (meta && meta.unitNum) unitChip = `Tema ${meta.unitNum} · ${meta.unitTitleTr || meta.unitTitle} · Gün ${dayNum}`;
     }
 
-    // Haftalık şerit: etkinlik kaydındaki günler dolu gösterilir.
-    // shortcut: activityLog son 8 kaydı tutuyor, yoğun haftada eski günler boş görünebilir; gerçek gün geçmişi eklenirse ona bağla.
+    // Haftalık şerit: Mentor günlüğündeki çalışılan günler dolu gösterilir (Mentor serisiyle aynı kaynak).
     const pad2 = n => String(n).padStart(2, '0');
     const isoDay = d => `${d.getFullYear()}-${pad2(d.getMonth() + 1)}-${pad2(d.getDate())}`;
-    const activeDays = new Set((STATE.userData.activityLog || []).map(a => String(a.date || '').slice(0, 10)));
+    const activeDays = getMentorStudiedDays();
     const today = new Date();
     const monday = new Date(today);
     monday.setDate(today.getDate() - ((today.getDay() + 6) % 7));
@@ -15113,10 +15831,10 @@ if (typeof module !== 'undefined' && module.exports) {
         );
         saveUserData();
 
-        // Mentor başarılı testi (≥%70) bir kez kutlar
-        if (typeof Buddy !== 'undefined' && Buddy.react && accuracy >= 70) {
-          setTimeout(() => Buddy.react('quizPass'), 700);
-        }
+        // Mentor test sonu: kutlama + zorlanılan grup + "Yanlışları çalış" (quizPass'in yerine)
+        const mentorSummary = { sid: qState.mentorSid, total: totalQ, correct: qState.score, wrongIds: qState.mentorWrong || [] };
+        // 700 ms içinde yeni test/kart çalışması başladıysa konuşmaz (çalışma sırasında düğmeli balon yok)
+        setTimeout(() => { if (!STATE.quizState.active && STATE.currentView !== 'flashcard') Buddy.onQuizEnd(mentorSummary); }, 700);
       }
 
       let statusCode = '[ OTURUM TAMAMLANDI ]';
@@ -17115,6 +17833,7 @@ if (typeof module !== 'undefined' && module.exports) {
 
   function startQuiz(forcedSource = null) {
     cancelQuizSpeaking();
+    Buddy.quiet();
     const modeSelect = document.getElementById('quiz-mode-select');
     const sourceSelect = document.getElementById('quiz-source-select');
     const countSelect = document.getElementById('quiz-count-select');
@@ -17122,7 +17841,7 @@ if (typeof module !== 'undefined' && module.exports) {
 
     const mode = modeSelect ? modeSelect.value : 'en-tr';
     const source = forcedSource || (sourceSelect ? sourceSelect.value : 'daily');
-    if (sourceSelect && forcedSource) sourceSelect.value = forcedSource;
+    if (sourceSelect && forcedSource && forcedSource !== 'mentor_set') sourceSelect.value = forcedSource;
     const countVal = countSelect ? countSelect.value : '10';
     const levelVal = levelSelect ? levelSelect.value : 'all';
 
@@ -17159,6 +17878,9 @@ if (typeof module !== 'undefined' && module.exports) {
         alert('Hata Defteriniz şu an tertemiz! Zayıf nokta bulunmuyor.');
         return;
       }
+    } else if (source === 'mentor_set') {
+      const ids = STATE.mentorQuizIds || [];
+      pool = WORDS_DATA.filter(w => ids.includes(w.id));
     } else if (source === 'review') {
       pool = WORDS_DATA.filter(w => STATE.userData.review.has(w.id));
     } else if (source === 'maarif') {
@@ -17177,7 +17899,7 @@ if (typeof module !== 'undefined' && module.exports) {
       pool = WORDS_DATA;
     }
 
-    if (levelVal !== 'all') {
+    if (levelVal !== 'all' && source !== 'mentor_set') { // Mentor'un verdiği kelimeler aynen sorulur
       pool = pool.filter(w => w.cefr === levelVal);
     }
 
@@ -17186,13 +17908,13 @@ if (typeof module !== 'undefined' && module.exports) {
       return;
     }
 
-    if (pool.length < 4 && source !== 'srs_due' && source !== 'mistakes') {
+    if (pool.length < 4 && source !== 'srs_due' && source !== 'mistakes' && source !== 'mentor_set') {
       alert('Seçilen kriterlerde yeterli kelime (en az 4) bulunamadı. Lütfen tüm kelimeleri seçin.');
       return;
     }
 
     const shuffled = shuffleArray(pool);
-    const qCount = countVal === 'all' ? shuffled.length : Math.min(parseInt(countVal, 10), shuffled.length);
+    const qCount = countVal === 'all' || source === 'mentor_set' ? shuffled.length : Math.min(parseInt(countVal, 10), shuffled.length);
     const selectedTargets = shuffled.slice(0, qCount);
     const questions = selectedTargets.map(target => {
       const distractors = pickDistractors(target, 3, pool);
@@ -17260,6 +17982,7 @@ if (typeof module !== 'undefined' && module.exports) {
     });
 
     announceStatus(selectedOpt.isCorrect ? 'Doğru cevap' : 'Yanlış cevap. Doğru seçenek vurgulandı');
+    Buddy.onAnswer(currentQ.targetWord.id, selectedOpt.isCorrect, STATE.quizState.source === 'notebook_levelup' ? 'levelup' : 'quiz');
 
     if (selectedOpt.isCorrect) {
       STATE.quizState.score++;
@@ -17525,6 +18248,7 @@ if (typeof module !== 'undefined' && module.exports) {
 
     const feedbackSlot = document.getElementById('quiz-speaking-feedback');
     const isPassing = evalResult.score >= 70;
+    Buddy.onAnswer(targetWord.id, isPassing, STATE.quizState.source === 'notebook_levelup' ? 'levelup' : 'quiz');
 
     if (isPassing) {
       STATE.quizState.answered = true;
@@ -17644,6 +18368,7 @@ if (typeof module !== 'undefined' && module.exports) {
     wordId = parseInt(wordId, 10);
     const wordObj = WORDS_DATA.find(w => w.id === wordId);
     const srsRec = calculateSRS(wordId, quality);
+    Buddy.onStudy(); // kart öz değerlendirmesi günü "çalışıldı" sayar, doğru/yanlış sayılmaz
 
     if (quality < 3) {
       recordMistake(wordId, 'flashcard');
@@ -17844,6 +18569,7 @@ if (typeof module !== 'undefined' && module.exports) {
       STATE.userData.notebookDailyCount = null;
       STATE.userData.notebookDay = null;
       STATE.currentDay = 1;
+      ['mk_mentor_log', 'mk_mentor_flags'].forEach(k => { try { localStorage.removeItem(k); } catch (_) {} });
       saveUserData();
       updateUI();
     }
@@ -18119,7 +18845,7 @@ if (typeof module !== 'undefined' && module.exports) {
     const FR = { rest: 'assets/mentor-rest.png', blink: 'assets/mentor-blink.png', smile: 'assets/mentor-smile.png', talk: 'assets/mentor-talk.png' };
     const SEEN_KEY = 'mk_buddy_seen', TIP_KEY = 'mk_buddy_tips';
     let root, face, badge, buddyBtn, ping, bubble, bText, bActs, spot, hole;
-    let conciergePanel = null, cgInput = null, cgSug = null, cgStatus = null, cgList = null, cgBuilt = false, cgActive = -1;
+    let conciergePanel = null, cgInput = null, cgRemind = null, cgPlan = null, cgView = null, cgStatus = null, cgList = null, cgBuilt = false, cgActive = -1, cgDebounce = null, mq = null;
     let base = 'rest', talking = false, talkI = null, hideT = null, blinkT = null, built = false, ti = 0;
     const reduce = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -18140,38 +18866,27 @@ if (typeof module !== 'undefined' && module.exports) {
 
     function el(tag, cls, text) { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
 
-    // --- Concierge beyni: metin normalleştirme + kelime arama indeksi ---
-    const TR_MAP = { 'İ': 'i', 'I': 'i', 'ı': 'i', 'Ş': 's', 'ş': 's', 'Ğ': 'g', 'ğ': 'g', 'Ü': 'u', 'ü': 'u', 'Ö': 'o', 'ö': 'o', 'Ç': 'c', 'ç': 'c' };
-    function normalize(str) {
-      return String(str == null ? '' : str)
-        .replace(/[İIıŞşĞğÜüÖöÇç]/g, function (ch) { return TR_MAP[ch] || ch; })
-        .toLowerCase()
-        .replace(/[^a-z0-9\s]+/g, ' ')
-        .replace(/\s+/g, ' ')
-        .trim();
-    }
-    let wordIndex = null;
-    function wordSet() {
-      if (!wordIndex) {
-        wordIndex = new Set();
-        try { (WORDS_DATA || []).forEach(function (w) { if (w && w.en) wordIndex.add(normalize(w.en)); }); } catch (e) {}
+    // --- Concierge beyni: normalize / kelime arama / komut puanlama mentor.js'e delege edilir ---
+    let _brain = null;
+    function brain() {
+      if (!_brain) {
+        _brain = MENTOR.createBrain({
+          words: WORDS_DATA,
+          store: { get: function (k) { try { return localStorage.getItem(k); } catch (e) { return null; } }, set: function (k, v) { try { localStorage.setItem(k, v); } catch (e) {} } },
+          today: function () { return getTodayDateString(); },
+          hour: function () { return new Date().getHours(); },
+          commands: MENTOR_COMMANDS.map(function (c) { return { id: c.id, label: c.label, keywords: c.keywords, type: c.type, help: c.help }; }),
+          modulePool: function (mod) { return mod === 'maarif' ? getActiveGradePool() : WORDS_DATA.filter(mod === 'yds' ? isYDSWord : isOxfordWord); },
+          unitOf: function (id) { const m = gradeWordMeta(id); return m ? { unitNum: m.unitNum, unitTitleTr: m.unitTitleTr } : null; }
+        });
       }
-      return wordIndex;
+      return _brain;
     }
-    // Sözlük araması yalnızca komut-tetikleyici token'lar düşüldükten sonra kalan
-    // gerçek sözcükler için yapılır (spec §5.1): "quiz", "test" gibi komut kelimeleri
-    // körlemesine sözlüğe yönlendirilmez.
+    function normalize(str) { return brain().normalize(str); }
+    // Sözlük araması yalnızca komut-tetikleyici token'lar düşüldükten sonra kalan gerçek sözcükler için (spec §5.1).
     function resolveWordLookup(query) {
-      const norm = normalize(query);
-      if (!norm) return null;
-      const set = wordSet();
-      const cmdToks = allCommandTokens();
-      const remaining = norm.split(' ').filter(function (t) { return t && !cmdToks.has(t); });
-      if (!remaining.length) return null;
-      const phrase = remaining.join(' ');
-      if (set.has(phrase)) return { word: phrase };
-      for (let i = 0; i < remaining.length; i++) { if (set.has(remaining[i])) return { word: remaining[i] }; }
-      return null;
+      const r = brain().lookup(query, true);
+      return r && r.exact ? { word: normalize(r.word.en) } : null;
     }
 
     // --- Komut kataloğu: her 'run' yalnızca var olan bir APP fonksiyonunu çağırır ---
@@ -18267,41 +18982,12 @@ if (typeof module !== 'undefined' && module.exports) {
       return out.slice(0, 4);
     }
 
-    function cmdTokenSet(cmd) {
-      const set = new Set();
-      normalize(cmd.label).split(' ').forEach(function (t) { if (t) set.add(t); });
-      (cmd.keywords || []).forEach(function (k) { const n = normalize(k); if (n) set.add(n); });
-      return set;
-    }
-
-    let _allCmdToks = null;
-    function allCommandTokens() {
-      if (!_allCmdToks) {
-        _allCmdToks = new Set();
-        MENTOR_COMMANDS.forEach(function (cmd) { cmdTokenSet(cmd).forEach(function (t) { _allCmdToks.add(t); }); });
-      }
-      return _allCmdToks;
-    }
-
     function matchCommands(query) {
-      const qNorm = normalize(query);
-      if (!qNorm) return [];
-      const qTokens = qNorm.split(' ').filter(Boolean);
-      if (!qTokens.length) return [];
-      const scored = [];
-      MENTOR_COMMANDS.forEach(function (cmd) {
-        const toks = cmdTokenSet(cmd);
-        let score = 0;
-        qTokens.forEach(function (qt) {
-          if (toks.has(qt)) { score += 2; return; }
-          let sub = false;
-          toks.forEach(function (ct) { if (ct && (ct.indexOf(qt) >= 0 || qt.indexOf(ct) >= 0)) sub = true; });
-          if (sub) score += 1;
-        });
-        if (score > 0) scored.push({ id: cmd.id, label: cmd.label, type: cmd.type, score: score, run: cmd.run, help: cmd.help });
+      const byId = {}; MENTOR_COMMANDS.forEach(function (c) { byId[c.id] = c; });
+      let top = brain().matchCommands(query).map(function (m) {
+        const cmd = byId[m.id];
+        return { id: cmd.id, label: cmd.label, type: cmd.type, score: m.score, run: cmd.run, help: cmd.help };
       });
-      scored.sort(function (a, b) { return b.score - a.score; });
-      let top = scored.slice(0, 6);
       const wl = resolveWordLookup(query);
       if (wl) {
         const w = wl.word;
@@ -18345,16 +19031,85 @@ if (typeof module !== 'undefined' && module.exports) {
       base = 'smile'; setFace('smile');
       bText.textContent = text; bActs.innerHTML = '';
       (acts || []).forEach(a => { const b = el('button', 'lb-btn' + (a.pri ? ' lb-pri' : ''), a.label); b.type = 'button'; b.onclick = a.on; bActs.appendChild(b); });
+      bubble.classList.toggle('is-nudge', !!opts.nudge);
       bubble.classList.add('is-on'); talk(true);
       clearTimeout(hideT);
       const sp = Math.min(4200, 1100 + text.length * 45);
       setTimeout(() => talk(false), sp);
-      if (!opts.sticky) hideT = setTimeout(hide, sp + 3000);
+      if (!opts.sticky) hideT = setTimeout(function () { // balon zamanlayıcısı açık paneli asla kapatmaz
+        if (conciergePanel && conciergePanel.classList.contains('is-on')) { bubble.classList.remove('is-on'); talk(false); } else hide();
+      }, opts.nudge ? 3500 : sp + 3000);
+    }
+    // Test/kart sırasında: düğmesiz, × gizli, odak almayan, 3,5 sn'de kaybolan kısa balon.
+    function nudge(text) { if (text) say(text, [], { nudge: true }); }
+
+    // --- Mentor beyni olay kancaları: hiçbiri bir test/kart akışını bozamaz (hatalar yutulur) ---
+    function safe(fn) { try { return fn(brain()); } catch (e) { console.warn('[Mentor]', e); return null; } }
+    function mod() { return ['maarif', 'yds', 'oxford'].indexOf(STATE.activeModule) >= 0 ? STATE.activeModule : 'oxford'; }
+    function snap() {
+      let srs = {}, mis = {};
+      try { srs = getSRSStats() || srs; } catch (e) {}
+      try { mis = getMistakeStats() || mis; } catch (e) {}
+      const { targetPool, batchSize } = _activeModuleTargetAndBatch(), start = (STATE.currentDay - 1) * batchSize;
+      const todayNewCount = targetPool.slice(start, start + batchSize).filter(w => !STATE.userData.learned.has(w.id)).length;
+      return { module: mod(), learned: STATE.userData.learned, srs: STATE.userData.srs, mistakes: STATE.userData.mistakes,
+        dueCount: srs.dueCount || 0, activeMistakes: mis.activeMistakes || 0, todayNewCount: todayNewCount };
+    }
+    // Quiz cevabı (ctx 'quiz' | 'levelup'): oturum kimliği ve yanlışlar quizState'te tutulur.
+    function onAnswer(wordId, correct, ctx) {
+      safe(function (b) {
+        const qs = STATE.quizState;
+        if (qs.mentorSid == null) qs.mentorSid = Date.now();
+        const wrong = qs.mentorWrong = qs.mentorWrong || [];
+        // seviye testi yanlışları zayıf nokta/"Yanlışları çalış"a girmez (spec §9.4); tekrar denemeler çift saymaz
+        if (!correct && ctx === 'quiz' && wrong.indexOf(wordId) < 0) wrong.push(wordId);
+        b.module = mod();
+        const r = b.recordAnswer(wordId, correct, ctx, qs.mentorSid);
+        if (r && r.nudge) nudge(r.nudge);
+      });
+      refreshPing();
+    }
+    // Yükseltme öncesi geçmiş (SRS, yanlışlar, etkinlik kaydı) yalnızca ilk çalıştırmada günlüğe aktarılır.
+    function backfill(b) {
+      b.backfill({ module: mod(), srs: STATE.userData.srs, mistakes: STATE.userData.mistakes,
+        activityDays: (STATE.userData.activityLog || []).map(a => String(a.date || '').slice(0, 10)) });
+    }
+    // Ana sayfa şeridi Buddy.init'ten önce çizilebilir: önce backfill (idempotent).
+    function studiedDays() { return safe(function (b) { backfill(b); return b.studiedDays(); }) || new Set(); }
+    // Yeni test/kart çalışması başlarken düğmeli balon kapanır (kısa teşvik balonları kalır).
+    function quiet() { if (bubble && bubble.classList.contains('is-on') && !bubble.classList.contains('is-nudge')) hide(); }
+    function onStudy() { safe(function (b) { b.recordStudy(); }); refreshPing(); }
+    function onRecovered() { safe(function (b) { b.recordRecovered(); }); }
+    function onLearned() {
+      safe(function (b) { b.recordStudy(); const ms = b.milestones(snap()); if (ms.length) nudge(ms.join(' ')); });
+    }
+    function onQuizEnd(summary) {
+      safe(function (b) {
+        const u = snap(), r = b.quizEnd(u, summary), ms = b.milestones(u);
+        const acts = r.action
+          ? [{ label: r.action.label, pri: true, on: () => { hide(); runAction(r.action.actionId, r.action); } }, { label: 'Kapat', on: hide }]
+          : [{ label: 'Devam', pri: true, on: hide }];
+        if (summary.total && summary.correct / summary.total >= 0.7) happy();
+        say(ms.concat(r.text).join(' '), acts);
+      });
+      refreshPing();
+    }
+    function runAction(actionId, payload) {
+      if (actionId === 'mentor-quiz') return startMentorQuiz((payload && payload.wordIds) || []);
+      const cmd = MENTOR_COMMANDS.find(c => c.id === actionId);
+      if (cmd) return cmd.run();
+      console.warn('[Mentor] bilinmeyen eylem: ' + actionId);
+    }
+    function refreshPing() {
+      if (!ping) return;
+      const n = safe(function (b) { return b.badgeCount(snap()); }) || 0;
+      ping.textContent = String(n); ping.style.display = n ? '' : 'none';
     }
     function hide() {
       if (bubble) bubble.classList.remove('is-on');
       if (conciergePanel) conciergePanel.classList.remove('is-on');
-      talk(false); base = 'rest'; setFace('rest'); endTour();
+      clearTimeout(cgDebounce); mq = null; // yarım kalan mini test hiçbir şey yazmaz
+      talk(false); base = 'rest'; setFace('rest'); endTour(); refreshPing();
     }
 
     function open() { openConcierge(); }
@@ -18369,7 +19124,7 @@ if (typeof module !== 'undefined' && module.exports) {
       conciergePanel.setAttribute('aria-label', 'Mentor — yardım ve komutlar');
       const x = el('button', 'lb-x', '×'); x.type = 'button'; x.setAttribute('aria-label', 'Kapat'); x.onclick = hide;
       const name = el('div', 'lb-name', 'Mentor');
-      cgSug = el('div', 'lb-cg-sug');
+      cgRemind = el('p', 'lb-cg-remind'); cgPlan = el('div', 'lb-plan'); cgView = el('div', 'lb-cg-view');
       cgInput = document.createElement('input'); cgInput.className = 'lb-cg-input'; cgInput.type = 'text';
       cgInput.setAttribute('placeholder', 'Ne yapmak istersin?');
       cgInput.setAttribute('aria-label', 'Mentor komut arama');
@@ -18379,27 +19134,208 @@ if (typeof module !== 'undefined' && module.exports) {
       cgInput.setAttribute('aria-controls', 'lb-cg-listbox');
       cgStatus = el('div', 'lb-cg-status'); cgStatus.setAttribute('role', 'status'); cgStatus.setAttribute('aria-live', 'polite');
       cgList = el('div', 'lb-cg-list'); cgList.setAttribute('id', 'lb-cg-listbox'); cgList.setAttribute('role', 'listbox'); cgList.setAttribute('aria-label', 'Öneriler ve komutlar');
-      conciergePanel.appendChild(x); conciergePanel.appendChild(name);
-      conciergePanel.appendChild(cgSug); conciergePanel.appendChild(cgInput); conciergePanel.appendChild(cgStatus); conciergePanel.appendChild(cgList);
+      [x, name, cgRemind, cgPlan, cgInput, cgStatus, cgList, cgView].forEach(n => conciergePanel.appendChild(n));
       root.appendChild(conciergePanel);
-      cgInput.addEventListener('input', function () { renderList(cgInput.value); });
+      cgInput.addEventListener('input', function () {
+        clearTimeout(cgDebounce);
+        const q = cgInput.value.trim();
+        if (!q) { clearView(); showList(true); renderList(''); return; }
+        cgDebounce = setTimeout(function () { runQuery(q, false); }, 300);
+      });
       cgInput.addEventListener('keydown', onCgKey);
+      conciergePanel.addEventListener('keydown', function (e) { if (e && e.key === 'Escape' && e.target !== cgInput) escClose(e); });
     }
 
-    function renderSug() {
-      if (!cgSug) return;
-      cgSug.innerHTML = '';
-      let sg = [];
-      try { sg = buildSuggestions() || []; } catch (e) {}
-      sg.forEach(function (s, i) {
-        const chip = el('button', 'lb-cg-chip'); chip.type = 'button';
-        chip.setAttribute('data-sg', String(i));
-        chip.appendChild(el('span', 'lb-cg-chip-t', s.text));
-        chip.appendChild(el('span', 'lb-cg-chip-a', s.actionLabel));
-        chip.onclick = function () { runAndClose(s.run); };
-        cgSug.appendChild(chip);
+    const PLAN_LBL = { review: 'Tekrar', new: 'Yeni kelime', mistakes: 'Yanlış' };
+    function renderPlan() {
+      cgPlan.innerHTML = '';
+      const p = brain().plan(snap());
+      if (p.items.length) {
+        p.items.forEach(function (it) {
+          const row = el('div', 'lb-plan-row');
+          row.appendChild(el('span', 'lb-plan-n', String(it.count)));
+          row.appendChild(el('span', 'lb-plan-l', PLAN_LBL[it.kind] || it.kind));
+          const go = el('button', 'lb-btn lb-pri', 'Başlat'); go.type = 'button';
+          go.setAttribute('aria-label', it.count + ' ' + (PLAN_LBL[it.kind] || '') + ' başlat');
+          go.addEventListener('click', function () { runAndClose(function () { runAction(it.actionId); }); });
+          row.appendChild(go); cgPlan.appendChild(row);
+        });
+        cgPlan.appendChild(el('p', 'lb-plan-text', p.text));
+      } else {
+        cgPlan.appendChild(el('p', 'lb-plan-text', p.text));
+        let sg = []; try { sg = buildSuggestions() || []; } catch (e) {}
+        const c = sg.find(function (s) { return s.id === 'sg-cross'; });
+        if (c) {
+          const chip = el('button', 'lb-cg-chip'); chip.type = 'button'; chip.setAttribute('data-sg', '0');
+          chip.appendChild(el('span', 'lb-cg-chip-t', c.text)); chip.appendChild(el('span', 'lb-cg-chip-a', c.actionLabel));
+          chip.addEventListener('click', function () { runAndClose(c.run); });
+          cgPlan.appendChild(chip);
+        }
+      }
+      const quick = el('div', 'lb-plan-quick');
+      [['Karnem', { type: 'report' }], ['Nerede zorlanıyorum?', { type: 'weak' }]].forEach(function (q) {
+        quick.appendChild(btn(q[0], 'lb-mini', function () { showIntent(q[1]); }));
       });
+      cgPlan.appendChild(quick);
     }
+
+    // ---- Görünümler: kart, mini test, karne, liste ----
+    function clearView() { if (cgView) cgView.innerHTML = ''; mq = null; }
+    function showList(on) { cgList.style.display = on ? '' : 'none'; cgInput.setAttribute('aria-expanded', on ? 'true' : 'false'); }
+    function shortTr(w) { return String(w.tr || '').split(';')[0].trim(); }
+    function btn(label, cls, on) { const b = el('button', cls, label); b.type = 'button'; b.addEventListener('click', on); return b; }
+
+    const STATUS_LBL = { new: 'Yeni', learning: 'Öğreniyorsun', mastered: 'Ustalaştın', mistake: 'Tekrar edilecek' };
+    function renderCard(id) {
+      const c = brain().wordCard(id, snap()), w = brain().wordById(id);
+      if (!c) return;
+      clearView(); showList(false); setStatus('');
+      const card = el('div', 'lb-card');
+      const head = el('div', 'lb-card-head');
+      head.appendChild(el('h3', 'lb-card-en', c.en));
+      if (c.ipa) head.appendChild(el('span', 'lb-card-ipa', c.ipa.replace(/\s+/g, ' ').trim()));
+      head.appendChild(el('span', 'lb-card-st is-' + c.status, STATUS_LBL[c.status]));
+      card.appendChild(head);
+      card.appendChild(el('p', 'lb-card-tr', c.tr));
+      if (c.definition) card.appendChild(el('p', 'lb-card-def', c.definition));
+      if (c.example) card.appendChild(el('p', 'lb-card-ex', c.example));
+      if (c.yds && w && w.isYds) { // YDS satırı yalnızca YDS kelimelerinde
+        const y = el('div', 'lb-card-yds');
+        if (c.yds.count != null) y.appendChild(el('p', 'lb-card-ydsl', 'YDS’de ' + c.yds.count + ' kez çıktı · ' + c.yds.exams + ' sınavda'));
+        if (c.yds.samples.length) y.appendChild(el('p', 'lb-card-ydsh', 'Örnek sorular'));
+        c.yds.samples.forEach(function (sm) { y.appendChild(el('p', 'lb-card-ydss', sm)); });
+        if (y.children.length) card.appendChild(y);
+      }
+      const acts = el('div', 'lb-card-acts');
+      acts.appendChild(btn('Dinle', 'lb-btn lb-pri', function () { try { speakWord(c.en); } catch (e) {} }));
+      acts.appendChild(btn('Beni sına', 'lb-btn', function () { startMq(id); }));
+      const nb = btn('Defterime ekle', 'lb-btn', function () {
+        try { enrollNotebookWord(id); } catch (e) { console.warn('[Mentor]', e); return; }
+        nb.textContent = 'Defterde'; nb.disabled = true; setStatus('Defterine eklendi.');
+      });
+      acts.appendChild(nb);
+      const fav = btn('Favori', 'lb-btn', function () {
+        toggleStarred(id); fav.setAttribute('aria-pressed', String(STATE.userData.starred.has(id)));
+      });
+      fav.setAttribute('aria-pressed', String(STATE.userData.starred.has(id)));
+      acts.appendChild(fav);
+      acts.appendChild(btn('Sözlükte aç', 'lb-btn', function () { runAndClose(function () { switchView('directory'); searchDirectory(c.en); }); }));
+      card.appendChild(acts); cgView.appendChild(card);
+    }
+
+    function startMq(id) {
+      const qs = brain().miniQuiz(id);
+      if (!qs.length) return;
+      clearView(); showList(false);
+      mq = { id: id, qs: qs, i: 0, ok: 0, busy: false };
+      renderMq();
+    }
+    function renderMq() {
+      const s = mq; if (!s) return;
+      cgView.innerHTML = '';
+      const q = s.qs[s.i], box = el('div', 'lb-mq');
+      box.setAttribute('role', 'group'); box.setAttribute('aria-label', 'Mini test');
+      box.appendChild(el('div', 'lb-mq-prog', (s.i + 1) + '/' + s.qs.length));
+      box.appendChild(el('p', 'lb-mq-q', q.prompt));
+      const opts = el('div', 'lb-mq-opts'), bs = [];
+      q.options.forEach(function (o) {
+        const b = btn(o.text, 'lb-mq-opt', function () { answerMq(s, b, o, bs, q); });
+        bs.push(b); opts.appendChild(b);
+      });
+      box.appendChild(opts); cgView.appendChild(box);
+      setStatus('Soru ' + (s.i + 1) + '/' + s.qs.length);
+      if (bs[0] && bs[0].focus) bs[0].focus();
+    }
+    function answerMq(s, b, o, bs, q) {
+      if (mq !== s || s.busy) return;
+      s.busy = true; if (o.correct) s.ok++;
+      bs.forEach(function (x, i) {
+        x.disabled = true;
+        const right = q.options[i].correct, mine = x === b;
+        if (right || mine) { // renge ek olarak glif + erişilebilir ad
+          const t = (right ? '✓ ' : '✗ ') + q.options[i].text;
+          x.textContent = t; x.setAttribute('aria-label', (right ? 'Doğru: ' : 'Yanlış: ') + q.options[i].text);
+          x.classList.add(right ? 'is-right' : 'is-wrong');
+        }
+      });
+      setStatus(o.correct ? 'Doğru!' : 'Yanlış. Doğru cevap: ' + q.options.find(function (z) { return z.correct; }).text);
+      setTimeout(function () {
+        if (mq !== s) return; // panel kapandı / başka görünüme geçildi
+        if (++s.i < s.qs.length) { s.busy = false; renderMq(); } else finishMq(s);
+      }, 700);
+    }
+    function finishMq(s) {
+      const all = s.ok === s.qs.length;
+      try { applyMentorQuizResult(s.id, all); } catch (e) { console.warn('[Mentor]', e); }
+      refreshPing(); mq = null;
+      const txt = brain().t(all ? 'mqDone' : 'mqMiss', mod(), { ok: s.ok });
+      cgView.innerHTML = '';
+      const box = el('div', 'lb-mq');
+      box.appendChild(el('p', 'lb-mq-done', txt));
+      const acts = el('div', 'lb-card-acts');
+      acts.appendChild(btn('Tekrar', 'lb-btn lb-pri', function () { startMq(s.id); }));
+      acts.appendChild(btn('Kapat', 'lb-btn', hide));
+      box.appendChild(acts); cgView.appendChild(box);
+      setStatus(txt);
+    }
+
+    function renderReport() {
+      const r = brain().weeklyReport(snap());
+      clearView(); showList(false); setStatus('');
+      const box = el('div', 'lb-report');
+      box.appendChild(el('p', 'lb-report-t', r.text));
+      cgView.appendChild(box);
+    }
+    function renderWeak() {
+      const u = snap(), ws = brain().weakSpot(u);
+      clearView(); showList(false); setStatus('');
+      if (!ws) { setStatus('Şu an belirgin bir zayıf noktan görünmüyor. Böyle devam!'); return; }
+      const box = el('div', 'lb-report');
+      box.appendChild(el('p', 'lb-report-t', brain().t('weakLine', u.module, ws)));
+      box.appendChild(btn('Bu kelimeleri çalış', 'lb-btn lb-pri', function () { runAndClose(function () { startMentorQuiz(ws.wordIds); }); }));
+      cgView.appendChild(box);
+    }
+    function renderListView(filter) {
+      const u = snap(), rows = brain().list(filter, u);
+      clearView(); showList(false); setStatus('');
+      if (!rows.length) { setStatus(filter && filter.unit != null ? brain().t('listUnitUnsupported', u.module) : 'Bu filtreyle kelime bulunamadı.'); return; }
+      const box = el('div', 'lb-listv'); box.setAttribute('role', 'group'); box.setAttribute('aria-label', 'Kelime listesi');
+      rows.forEach(function (w) {
+        const r = btn('', 'lb-listv-row', function () { renderCard(w.id); });
+        r.appendChild(el('span', 'lb-listv-en', w.en)); r.appendChild(el('span', 'lb-listv-tr', shortTr(w)));
+        box.appendChild(r);
+      });
+      cgView.appendChild(box);
+    }
+    function renderDidYouMean(w) {
+      clearView(); showList(true); cgList.innerHTML = ''; cgActive = -1; cgInput.removeAttribute('aria-activedescendant');
+      setStatus('Bunu mu demek istedin?');
+      cgList.appendChild(optionEl({ label: w.en, type: 'action', pick: function () { renderCard(w.id); } }, 0));
+    }
+
+    // Niyete göre görünümü seç. command/unknown mevcut listbox davranışını korur.
+    function showIntent(intent, query) {
+      cgBuild(); const q = (query != null ? query : (cgInput && cgInput.value) || '').trim();
+      intent = intent || { type: 'unknown' };
+      clearView(); setStatus('');
+      switch (intent.type) {
+        case 'define': if (intent.word) return renderCard(intent.word.id); if (intent.didYouMean) return renderDidYouMean(intent.didYouMean); break;
+        case 'quiz_word': if (intent.word) return startMq(intent.word.id); if (intent.didYouMean) return renderDidYouMean(intent.didYouMean); break;
+        case 'plan': showList(false); renderPlan(); return setStatus(brain().plan(snap()).text);
+        case 'report': return renderReport();
+        case 'weak': return renderWeak();
+        case 'list': return renderListView(intent.filter);
+        case 'unknown': { const h = q && brain().lookup(q, true); if (h && !h.exact) return renderDidYouMean(h.word); }
+      }
+      showList(true); renderList(q);
+    }
+    function runQuery(q, enter) {
+      clearTimeout(cgDebounce);
+      const intent = brain().parse(q);
+      showIntent(intent, q);
+      if (enter && intent.type === 'command') { const f = cgList.querySelector('[role="option"]'); if (f) f.click(); }
+    }
+    function escClose(e) { hide(); if (e && e.preventDefault) e.preventDefault(); if (buddyBtn && buddyBtn.focus) buddyBtn.focus(); }
 
     function optionEl(it, idx) {
       const o = el('button', 'lb-cg-opt' + (it.type === 'guide' ? ' is-guide' : '')); o.type = 'button';
@@ -18408,7 +19344,7 @@ if (typeof module !== 'undefined' && module.exports) {
       o.setAttribute('aria-selected', 'false');
       o.appendChild(el('span', 'lb-cg-opt-l', it.label));
       if (it.type === 'guide') o.appendChild(el('span', 'lb-cg-opt-badge', 'rehber'));
-      o.onclick = function () { selectItem(it); };
+      o.addEventListener('click', function () { if (it.pick) it.pick(); else selectItem(it); });
       return o;
     }
 
@@ -18436,9 +19372,8 @@ if (typeof module !== 'undefined' && module.exports) {
         setStatus(it.help || '');
         cgList.innerHTML = ''; cgActive = -1;
         if (cgInput) cgInput.removeAttribute('aria-activedescendant');
-        const go = optionEl({ label: 'Götür beni', type: 'action', run: it.run }, 0);
+        const go = optionEl({ label: 'Götür beni', type: 'action', run: it.run, pick: function () { runAndClose(it.run); } }, 0);
         go.classList.add('lb-cg-go');
-        go.onclick = function () { runAndClose(it.run); };
         cgList.appendChild(go);
       } else {
         runAndClose(it.run);
@@ -18451,10 +19386,16 @@ if (typeof module !== 'undefined' && module.exports) {
       if (!cgList) return;
       const opts = cgList.querySelectorAll('[role="option"]');
       const key = e && e.key;
-      if (key === 'Escape') { hide(); if (e.preventDefault) e.preventDefault(); return; }
+      if (key === 'Escape') { escClose(e); return; }
+      if (cgList.style.display === 'none') { if (key === 'Enter') { const q = cgInput.value.trim(); if (q) runQuery(q, true); if (e.preventDefault) e.preventDefault(); } return; }
       if (key === 'ArrowDown') { cgActive = Math.min(opts.length - 1, cgActive + 1); focusOpt(opts); if (e.preventDefault) e.preventDefault(); }
       else if (key === 'ArrowUp') { cgActive = Math.max(0, cgActive - 1); focusOpt(opts); if (e.preventDefault) e.preventDefault(); }
-      else if (key === 'Enter') { const t = opts[cgActive < 0 ? 0 : cgActive]; if (t && t.click) t.click(); if (e.preventDefault) e.preventDefault(); }
+      else if (key === 'Enter') {
+        const q = cgInput.value.trim();
+        if (cgActive < 0 && q) runQuery(q, true);
+        else { const t = opts[cgActive < 0 ? 0 : cgActive]; if (t && t.click) t.click(); }
+        if (e.preventDefault) e.preventDefault();
+      }
     }
     function focusOpt(opts) {
       let activeId = '';
@@ -18468,13 +19409,15 @@ if (typeof module !== 'undefined' && module.exports) {
     }
 
     function openConcierge() {
-      cgBuild();
+      cgBuild(); clearTimeout(hideT);
       if (ping) ping.style.display = 'none';
       if (bubble && bubble.classList.contains('is-on')) { bubble.classList.remove('is-on'); talk(false); }
       base = 'smile'; setFace('smile');
       if (cgInput) cgInput.value = '';
-      setStatus('');
-      renderSug(); renderList('');
+      setStatus(''); clearView(); showList(true);
+      const rem = safe(function (b) { return b.reminder(snap()); });
+      cgRemind.textContent = rem || ''; cgRemind.style.display = rem ? '' : 'none';
+      renderPlan(); renderList('');
       conciergePanel.classList.add('is-on');
       // Odak, hareket tercihinden bağımsız olarak kutuya taşınır (klavye/SR erişimi).
       if (cgInput && cgInput.focus) { try { cgInput.focus(); } catch (e) {} }
@@ -18508,20 +19451,30 @@ if (typeof module !== 'undefined' && module.exports) {
 
     function init() {
       build();
+      // Mevcut kullanıcının geçmişi ve geçilmiş eşikleri sessizce tohumlanır (kutlama seli olmaz).
+      // İlk çalıştırmada geçilmiş eşikler sessizce tohumlanır; sonraki açılışlarda arada geçilenler gösterilir.
+      const ms = safe(function (b) { backfill(b); return b.milestones(snap()); }) || [];
+      refreshPing();
+      if (ms.length && seen()) setTimeout(() => nudge(ms.join(' ')), 900);
       if (!seen()) {
         setTimeout(() => say('Merhaba, ben Mentor. Learnish’te sana yol göstereyim mi? Kısa bir tur atabiliriz.', [{ label: 'Turu başlat', pri: true, on: startTour }, { label: 'Şimdi değil', on: () => { markSeen(); hide(); } }], { sticky: true }), 900);
-      } else if (ping) { ping.style.display = 'none'; }
+      }
     }
     function onView(viewName) {
+      if (viewName === 'quiz' || viewName === 'flashcard') quiet();
       if (!built || !seen()) return;
       if (bubble.classList.contains('is-on')) return;
       let tips = {}; try { tips = JSON.parse(localStorage.getItem(TIP_KEY) || '{}'); } catch (e) {}
       if (tips[viewName] || !TIPS[viewName]) return;
       tips[viewName] = 1; try { localStorage.setItem(TIP_KEY, JSON.stringify(tips)); } catch (e) {}
-      setTimeout(() => { if (!bubble.classList.contains('is-on')) say(TIPS[viewName], [{ label: 'Anladım', pri: true, on: hide }]); }, 650);
+      // Test ve kart ekranında düğmesiz (çalışmayı bölmez), diğerlerinde "Anladım"
+      const study = viewName === 'quiz' || viewName === 'flashcard';
+      const acts = study ? [] : [{ label: 'Anladım', pri: true, on: hide }];
+      setTimeout(() => { if (!bubble.classList.contains('is-on')) say(TIPS[viewName], acts, { nudge: study }); }, 650);
     }
 
-    return { init, onView, open, startTour, pronounce, react, say, hide, normalize, resolveWordLookup, getCommands, matchCommands, buildSuggestions, openConcierge };
+    return { init, onView, open, startTour, pronounce, react, say, hide, normalize, resolveWordLookup, getCommands, matchCommands, brain, buildSuggestions, openConcierge, showIntent,
+      snap, nudge, quiet, studiedDays, onAnswer, onStudy, onRecovered, onLearned, onQuizEnd, runAction };
   })();
 
   // ==========================================================================
@@ -18711,6 +19664,9 @@ if (typeof module !== 'undefined' && module.exports) {
     copyFeedbackToClipboard,
     getState: () => STATE,
     buddy: Buddy,
+    applyMentorQuizResult,
+    startMentorQuiz,
+    getMentorStudiedDays,
     debugAdvanceDay,
     debugResetDate
   };
