@@ -3804,6 +3804,22 @@ registerTest(2, 'Gramer', 'test_grammar_oxford_all_share_yds_empty_state', () =>
   assert(/hazırlan/i.test(ydsHtml), 'yds boş durumu "hazırlanıyor" metnini göstermeli');
   assert(/hazırlan/i.test(oxfordHtml), 'oxford yds ile aynı boş durumu paylaşmalı');
 });
+registerTest(2, 'Gramer', 'test_grammar_module_switch_rerenders_without_explicit_switchview', () => {
+  // Önceki test yds->oxford geçişinde zaten boş olan iki ekranı karşılaştırıyordu; bu da hâlâ
+  // geçerli, ama switchModule -> updateUI -> renderGrammarView zincirini gerçekten sınamıyordu.
+  // Burada maarif'te gerçek içerik gösteren açık bir gramer ekranından başlıyoruz, switchView'ı
+  // tekrar çağırmadan sadece switchModule ile modülü değiştiriyoruz ve ekranın kendiliğinden
+  // boş duruma yeniden çizildiğini doğruluyoruz.
+  const env = createFreshAppEnvironment({ initialStorage: { learnish_active_module: 'maarif', learnish_selected_grade: '5' } });
+  env.APP.switchView('grammar');
+  const maarifHtml = env.document.getElementById('view-grammar').innerHTML;
+  assert(/Okul Yaşamı/.test(maarifHtml), 'maarif gramer listesi gerçek Ünite 1 içeriğini göstermeli');
+
+  env.APP.switchModule('yds'); // switchView('grammar') kasıtlı olarak tekrar çağrılmıyor
+  const ydsHtml = env.document.getElementById('view-grammar').innerHTML;
+  assert(/hazırlan/i.test(ydsHtml), 'switchModule, açık gramer görünümünü switchView çağrılmadan boş duruma yeniden çizmeli');
+  assert(!/Okul Yaşamı/.test(ydsHtml), 'modül değişince eski maarif içeriği ekranda kalmamalı');
+});
 registerTest(2, 'Gramer', 'test_grammar_quiz_session_untouched_while_open', () => {
   const env = createFreshAppEnvironment();
   env.APP.startDailyQuiz();
@@ -3829,6 +3845,11 @@ registerTest(2, 'Gramer', 'test_grammar_export_import_reset_include_progress', (
   env2.sandbox.FileReader = class { readAsText() { this.onload({ target: { result: JSON.stringify(payload) } }); } };
   env2.APP.handleImportFile({ files: [{}], value: 'x' });
   assertDeepEqual(JSON.parse(env2.localStorage.getItem('mk_grammar_progress')), progress, 'geri yükleme mk_grammar_progress yazmalı');
+
+  // İstatistik ekranındaki ayrı sıfırlama yolu (resetAllProgress) da aynı anahtarı silmeli.
+  // sandbox'ın confirm() mock'u true döner (tests/e2e_test_runner.js:451).
+  env2.APP.resetAllProgress();
+  assertEqual(env2.localStorage.getItem('mk_grammar_progress'), null, 'resetAllProgress mk_grammar_progress anahtarını silmeli');
 });
 
 // ============================================================================

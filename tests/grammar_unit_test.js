@@ -68,6 +68,32 @@ test('buildPracticeSession item bankasını döner, deterministik karıştırma'
   const session = e.buildPracticeSession(1);
   assert.equal(session.length, 4); assert.deepEqual(session.map(i=>i.id).sort(), [1,2,3,4]);
 });
+test('buildPracticeSession şıkları da karıştırır, GRAMMAR_ITEMS mutasyona uğramaz', () => {
+  const items = [1, 2, 3].map(i => ({
+    id: i, grammarPointId: 1, prompt: 'p' + i,
+    options: [{ text: 'a' + i, correct: true }, { text: 'b' + i, correct: false }, { text: 'c' + i, correct: false }],
+    explanationTr: 'e' + i
+  }));
+  // rand() == 0 sabit: Fisher-Yates her adımda dizinin ilk elemanıyla takas eder — deterministik
+  // ama kimlik (no-op) değil, [a,b,c] -> [b,c,a] gibi gerçek bir türetme üretir.
+  const e = createEngine({ points: [P()], items, store: mkStore(), today: () => '2026-12-05', rand: () => 0 });
+  const session = e.buildPracticeSession(1);
+
+  let reordered = false;
+  session.forEach((sessionItem) => {
+    const original = items.find(it => it.id === sessionItem.id);
+    assert.notEqual(sessionItem, original, 'oturum öğesi orijinalin kopyası olmalı, aynısı değil');
+    assert.notEqual(sessionItem.options, original.options, 'options dizisi kopya olmalı');
+    // Her şıkkın text/correct çifti aynen bulunmalı — kaybolma/çoğalma yok, sadece sıra değişebilir.
+    const normalize = (opts) => opts.map(o => `${o.text}|${o.correct}`).sort();
+    assert.deepEqual(normalize(sessionItem.options), normalize(original.options), 'şık içerikleri korunmalı');
+    if (JSON.stringify(sessionItem.options) !== JSON.stringify(original.options)) reordered = true;
+  });
+  assert.ok(reordered, 'en az bir öğede şık sırası orijinalden farklı olmalı');
+
+  // deps.items (GRAMMAR_ITEMS'ın yerine geçen test verisi) ve iç options dizileri okunur, asla yazılmaz.
+  assert.deepEqual(items.map(it => it.options.map(o => o.text)), [['a1', 'b1', 'c1'], ['a2', 'b2', 'c2'], ['a3', 'b3', 'c3']]);
+});
 
 test('5. sınıf Ünite 1-3: 16 kayıt, alanlar dolu', () => {
   const pts = GRAMMAR_POINTS.filter(p => p.module === 'maarif' && p.grade === 5 && [1,2,3].includes(p.unitNum));
@@ -125,4 +151,12 @@ test('5. sınıf toplam 31 yapı, tüm id\'ler tekil', () => {
   assert.equal(pts5.length, 31);
   const ids = GRAMMAR_POINTS.map(p => p.id);
   assert.equal(new Set(ids).size, ids.length, 'GRAMMAR_POINTS id tekrarı var');
+});
+test('veri bütünlüğü: her item geçerli bir grammarPointId\'ye bağlı, item id\'leri tekil', () => {
+  const pointIds = new Set(GRAMMAR_POINTS.map(p => p.id));
+  GRAMMAR_ITEMS.forEach(it => {
+    assert.ok(pointIds.has(it.grammarPointId), `item ${it.id} var olmayan grammarPointId ${it.grammarPointId}'ye işaret ediyor`);
+  });
+  const itemIds = GRAMMAR_ITEMS.map(it => it.id);
+  assert.equal(new Set(itemIds).size, itemIds.length, 'GRAMMAR_ITEMS id tekrarı var');
 });
