@@ -294,7 +294,9 @@ staticDbSandbox.globalThis = staticDbSandbox;
 
 const rawCurriculumCode = fs.readFileSync(CURRICULUM_DATA_PATH, 'utf8');
 const rawWordsCode = fs.readFileSync(WORDS_DATA_PATH, 'utf8');
+const rawGrammarDataCode = fs.readFileSync(path.join(PROJECT_ROOT, 'grammar-data.js'), 'utf8');
 const rawMentorCode = fs.readFileSync(path.join(PROJECT_ROOT, 'mentor.js'), 'utf8');
+const rawGrammarCode = fs.readFileSync(path.join(PROJECT_ROOT, 'grammar.js'), 'utf8');
 const rawAppJsCode = fs.readFileSync(APP_JS_PATH, 'utf8');
 const rawIndexHtml = fs.readFileSync(INDEX_HTML_PATH, 'utf8');
 const rawAppCss = fs.readFileSync(APP_CSS_PATH, 'utf8');
@@ -534,9 +536,14 @@ function createFreshAppEnvironment(options = {}) {
   sandbox.global = sandbox;
   sandbox.globalThis = sandbox;
 
-  // Evaluate mentor.js (brain) then app.js in sandbox
+  // Evaluate grammar-data.js, mentor.js (brain), grammar.js, then app.js in sandbox
+  vm.runInNewContext(rawGrammarDataCode, sandbox);
+  windowMock.GRAMMAR_POINTS = sandbox.GRAMMAR_POINTS;
+  windowMock.GRAMMAR_ITEMS = sandbox.GRAMMAR_ITEMS;
   vm.runInNewContext(rawMentorCode, sandbox);
   windowMock.MENTOR = sandbox.MENTOR;
+  vm.runInNewContext(rawGrammarCode, sandbox);
+  windowMock.GRAMMAR = sandbox.GRAMMAR;
   vm.runInNewContext(rawAppJsCode, sandbox);
 
   // Trigger DOMContentLoaded
