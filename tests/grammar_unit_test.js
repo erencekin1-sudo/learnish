@@ -94,3 +94,35 @@ test('her Ünite 1-3 noktasının geçerli bir alıştırma bankası var', () =>
     });
   });
 });
+
+test('5. sınıf Ünite 4-8: 15 kayıt, alanlar dolu', () => {
+  const pts = GRAMMAR_POINTS.filter(p => p.module === 'maarif' && p.grade === 5 && [4,5,6,7,8].includes(p.unitNum));
+  assert.equal(pts.length, 15);
+  pts.forEach(p => {
+    assert.ok(p.titleTr && p.titleTr.trim(), p.id);
+    assert.ok(p.explanationTr && p.explanationTr.trim(), p.id);
+    assert.ok(p.examples.length >= 2 && p.examples.length <= 3, p.id);
+    p.examples.forEach(ex => { assert.ok(ex.en.trim()); assert.ok(ex.tr.trim()); });
+  });
+});
+test('her Ünite 4-8 noktasının geçerli bir alıştırma bankası var', () => {
+  const ids = new Set(GRAMMAR_POINTS.filter(p => p.module === 'maarif' && p.grade === 5 && [4,5,6,7,8].includes(p.unitNum)).map(p => p.id));
+  ids.forEach(id => {
+    const items = GRAMMAR_ITEMS.filter(it => it.grammarPointId === id);
+    assert.ok(items.length >= 3 && items.length <= 5, id);
+    items.forEach(it => {
+      assert.ok(it.prompt.trim());
+      assert.ok(it.explanationTr.trim());
+      assert.equal(it.options.filter(o => o.correct).length, 1, id + '/' + it.id);
+      assert.ok(it.options.length >= 3, id + '/' + it.id);
+      const norm = it.options.map(o => o.text.trim().toLowerCase());
+      assert.equal(new Set(norm).size, norm.length, id + '/' + it.id + ' tekrarsız şık');
+    });
+  });
+});
+test('5. sınıf toplam 31 yapı, tüm id\'ler tekil', () => {
+  const pts5 = GRAMMAR_POINTS.filter(p => p.grade === 5);
+  assert.equal(pts5.length, 31);
+  const ids = GRAMMAR_POINTS.map(p => p.id);
+  assert.equal(new Set(ids).size, ids.length, 'GRAMMAR_POINTS id tekrarı var');
+});

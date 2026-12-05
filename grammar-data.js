@@ -246,6 +246,241 @@ const GRAMMAR_POINTS = [
       { en: 'His eyes are brown.', tr: 'Onun (erkek) gözleri kahverengi.' },
       { en: 'Her scarf is red.', tr: 'Onun (kız) atkısı kırmızı.' }
     ]
+  },
+
+  // ---------- ÜNİTE 4: Aile Yaşamı, Rutinler & Hobiler ----------
+  {
+    id: 517,
+    module: 'maarif',
+    grade: 5,
+    unitNum: 4,
+    unitTitleTr: 'Aile Yaşamı, Rutinler & Hobiler',
+    titleEn: 'Present Progressive Tense',
+    titleTr: 'Şimdiki Zaman (Present Progressive): am/is/are + -ing',
+    explanationTr: 'Şimdiki zamanı, şu anda yapılmakta olan bir eylemi anlatmak için kullanırız: "am/is/are + fiil-ing". Hobilerimizi ve o an ne yaptığımızı anlatırken çok kullanışlıdır: "I am playing the guitar now."',
+    examples: [
+      { en: 'I am playing the guitar now.', tr: 'Şu anda gitar çalıyorum.' },
+      { en: 'My brother is fishing at the lake.', tr: 'Kardeşim gölde balık tutuyor.' },
+      { en: 'We are having a picnic at the beach today.', tr: 'Bugün sahilde piknik yapıyoruz.' }
+    ]
+  },
+  {
+    id: 518,
+    module: 'maarif',
+    grade: 5,
+    unitNum: 4,
+    unitTitleTr: 'Aile Yaşamı, Rutinler & Hobiler',
+    titleEn: 'Present Progressive vs Present Simple',
+    titleTr: 'Şimdiki Zaman mı, Geniş Zaman mı?',
+    explanationTr: 'Şu anda, tam bu dakika olan bir şey için şimdiki zamanı ("is cycling now"), her zaman tekrarlanan bir alışkanlık için geniş zamanı ("cycles every Sunday") kullanırız. Cümledeki "now", "at the moment" gibi kelimeler şimdiki zamanı; "every day", "always" gibi kelimeler geniş zamanı işaret eder.',
+    examples: [
+      { en: 'She usually plays board games, but now she is dancing.', tr: 'O genelde kutu oyunları oynar ama şu anda dans ediyor.' },
+      { en: 'My family goes camping every summer.', tr: 'Ailem her yaz kampa gider.' },
+      { en: 'Look! Dad is cooking a barbecue at the moment.', tr: 'Bak! Babam şu anda barbekü pişiriyor.' }
+    ]
+  },
+  {
+    id: 519,
+    module: 'maarif',
+    grade: 5,
+    unitNum: 4,
+    unitTitleTr: 'Aile Yaşamı, Rutinler & Hobiler',
+    titleEn: 'Question tags (Present Progressive)',
+    titleTr: 'Soru Ekleri: Şimdiki Zamanda Onay Sorma',
+    explanationTr: 'Şimdiki zamanda bir şeyi onaylatmak için cümlenin sonuna kısa bir soru eki ekleriz. Cümle olumluysa ek olumsuz, cümle olumsuzsa ek olumlu olur: "You are swimming, aren\'t you?"',
+    examples: [
+      { en: 'You are swimming in the pool, aren\'t you?', tr: 'Havuzda yüzüyorsun, değil mi?' },
+      { en: 'He isn\'t taking photographs now, is he?', tr: 'O şu anda fotoğraf çekmiyor, değil mi?' },
+      { en: 'They are playing football at the festival, aren\'t they?', tr: 'Onlar festivalde futbol oynuyorlar, değil mi?' }
+    ]
+  },
+
+  // ---------- ÜNİTE 5: Mahalle ve Şehirde Yaşam, Mekanlar ----------
+  {
+    id: 520,
+    module: 'maarif',
+    grade: 5,
+    unitNum: 5,
+    unitTitleTr: 'Mahalle ve Şehirde Yaşam, Mekanlar',
+    titleEn: 'Comparatives of Adjectives (regular/irregular)',
+    titleTr: 'Sıfatların Karşılaştırma Hâli (Comparatives)',
+    explanationTr: 'İki kişi, yer veya şeyi karşılaştırırken sıfatlara "-er" ekleriz veya uzun sıfatlardan önce "more" koyarız: "taller", "more modern". Bazı sıfatlar kuralsızdır: "good → better". İki şeyi karşılaştırırken "than" kelimesini kullanırız.',
+    examples: [
+      { en: 'The tower is taller than the mosque.', tr: 'Kule, camiden daha uzun.' },
+      { en: 'This flat is more modern than that old castle.', tr: 'Bu daire, o eski kaleden daha modern.' },
+      { en: 'The art gallery is better than the crowded shop.', tr: 'Sanat galerisi, kalabalık dükkândan daha iyi.' }
+    ]
+  },
+  {
+    id: 521,
+    module: 'maarif',
+    grade: 5,
+    unitNum: 5,
+    unitTitleTr: 'Mahalle ve Şehirde Yaşam, Mekanlar',
+    titleEn: "Possessive 's",
+    titleTr: "İyelik Takısı: 's",
+    explanationTr: 'Bir şeyin kime ait olduğunu veya bir ilişkiyi göstermek için ismin sonuna kesme işareti ve "s" ekleriz: "Ali\'s flat" (Ali\'nin dairesi). Çoğul isimlerde yalnızca kesme işareti kullanılır: "the neighbours\' garden".',
+    examples: [
+      { en: "Ali's flat is near the sports centre.", tr: 'Ali\'nin dairesi spor merkezinin yanında.' },
+      { en: "My neighbour's balcony has a lot of flowers.", tr: 'Komşumun balkonunda çok çiçek var.' },
+      { en: "The town's museum is very old.", tr: 'Kasabanın müzesi çok eski.' }
+    ]
+  },
+  {
+    id: 522,
+    module: 'maarif',
+    grade: 5,
+    unitNum: 5,
+    unitTitleTr: 'Mahalle ve Şehirde Yaşam, Mekanlar',
+    titleEn: 'Present Simple Tense',
+    titleTr: 'Geniş Zaman: Mahalle ve Şehir Hayatı',
+    explanationTr: 'Geniş zamanı, şehrimizdeki alışılmış, her zaman doğru olan durumları anlatmak için kullanırız: "The bus stops at the corner." "He/she/it" ile fiile "-s" ekleriz.',
+    examples: [
+      { en: 'The bus stops at the corner every morning.', tr: 'Otobüs her sabah köşede duruyor.' },
+      { en: 'My family lives in a quiet flat near the coast.', tr: 'Ailem sahile yakın sessiz bir dairede yaşıyor.' },
+      { en: 'She walks to the art gallery on Sundays.', tr: 'O, pazar günleri sanat galerisine yürüyerek gidiyor.' }
+    ]
+  },
+  {
+    id: 523,
+    module: 'maarif',
+    grade: 5,
+    unitNum: 5,
+    unitTitleTr: 'Mahalle ve Şehirde Yaşam, Mekanlar',
+    titleEn: 'There is / There are',
+    titleTr: 'There is / There are: Evde ve Mahallede',
+    explanationTr: '"There is" tekil nesneler için, "there are" çoğul nesneler için bir yerde bulunan şeyleri söylerken kullanılır. Evdeki ve mahalledeki eşyaları ve mekânları anlatırken çok kullanışlıdır.',
+    examples: [
+      { en: 'There is a sofa in the living room.', tr: 'Oturma odasında bir kanepe var.' },
+      { en: 'There are two shops on the corner.', tr: 'Köşede iki dükkân var.' },
+      { en: 'There is a tall tower near the square.', tr: 'Meydanın yanında uzun bir kule var.' }
+    ]
+  },
+
+  // ---------- ÜNİTE 6: Dünyada Yaşam & Kültür, Restoran ----------
+  {
+    id: 524,
+    module: 'maarif',
+    grade: 5,
+    unitNum: 6,
+    unitTitleTr: 'Dünyada Yaşam & Kültür, Restoran',
+    titleEn: 'Modal "Can" (permission)',
+    titleTr: '"Can" ile İzin İsteme ve Verme',
+    explanationTr: 'Restoranda veya bir yerde izin istemek ya da izin vermek için "can" kullanırız: "Can I have the menu, please?" Bu kullanımda güç veya yetenek değil, izin söz konusudur.',
+    examples: [
+      { en: 'Can I have some soup, please?', tr: 'Biraz çorba alabilir miyim, lütfen?' },
+      { en: "Can't you give me a fork? Mine is dirty.", tr: 'Bana bir çatal verebilir misin? Benimki kirli.' },
+      { en: 'You can order the dessert now.', tr: 'Şimdi tatlı sipariş edebilirsin.' }
+    ]
+  },
+  {
+    id: 525,
+    module: 'maarif',
+    grade: 5,
+    unitNum: 6,
+    unitTitleTr: 'Dünyada Yaşam & Kültür, Restoran',
+    titleEn: 'Modal "Have got / Has got"',
+    titleTr: '"Have got / Has got": Sahip Olma',
+    explanationTr: 'Bir şeye sahip olduğumuzu söylemek için "have got" (I/you/we/they ile) veya "has got" (he/she/it ile) kullanırız. Restoranda ne olduğunu anlatırken çok kullanışlıdır: "This restaurant has got a great chef."',
+    examples: [
+      { en: 'This restaurant has got a great chef.', tr: 'Bu restoranın harika bir şefi var.' },
+      { en: 'We have got a table for four people.', tr: 'Dört kişilik bir masamız var.' },
+      { en: "They haven't got any bread left.", tr: 'Onların hiç ekmeği kalmamış.' }
+    ]
+  },
+  {
+    id: 526,
+    module: 'maarif',
+    grade: 5,
+    unitNum: 6,
+    unitTitleTr: 'Dünyada Yaşam & Kültür, Restoran',
+    titleEn: 'Countable and Uncountable Nouns',
+    titleTr: 'Sayılabilen ve Sayılamayan İsimler',
+    explanationTr: 'Sayılabilen isimler tek tek sayılabilir ve çoğul olabilir: "one biscuit, two biscuits". Sayılamayan isimler tek bir bütün olarak düşünülür ve çoğul yapılmaz: "sugar, bread, soup". Miktarını söylerken "some/a lot of" gibi kelimeler kullanırız.',
+    examples: [
+      { en: 'There is some sugar in the jar.', tr: 'Kavanozda biraz şeker var.' },
+      { en: 'I would like two biscuits, please.', tr: 'İki bisküvi istiyorum, lütfen.' },
+      { en: 'We need a lot of bread for the soup.', tr: 'Çorba için çok ekmeğe ihtiyacımız var.' }
+    ]
+  },
+
+  // ---------- ÜNİTE 7: Doğada Yaşam & Vahşi Hayvanlar ----------
+  {
+    id: 527,
+    module: 'maarif',
+    grade: 5,
+    unitNum: 7,
+    unitTitleTr: 'Doğada Yaşam & Vahşi Hayvanlar',
+    titleEn: 'Modal "Can" (ability)',
+    titleTr: '"Can" ile Yetenek Anlatma',
+    explanationTr: 'Bir hayvanın veya kişinin bir şeyi yapabilme yeteneğini anlatmak için "can" kullanırız: "A cheetah can run very fast." Bu kullanımda izin değil, güç veya beceri söz konusudur.',
+    examples: [
+      { en: 'A cheetah can run very fast.', tr: 'Bir çita çok hızlı koşabilir.' },
+      { en: 'Penguins can\'t fly, but they can swim well.', tr: 'Penguenler uçamaz ama iyi yüzebilirler.' },
+      { en: 'Gorillas can climb trees easily.', tr: 'Goriller ağaçlara kolayca tırmanabilir.' }
+    ]
+  },
+  {
+    id: 528,
+    module: 'maarif',
+    grade: 5,
+    unitNum: 7,
+    unitTitleTr: 'Doğada Yaşam & Vahşi Hayvanlar',
+    titleEn: 'Modal "Must" (external obligation)',
+    titleTr: '"Must": Kuraldan Gelen Zorunluluk',
+    explanationTr: 'Bir kuraldan veya dış bir güçten gelen zorunluluğu anlatmak için "must" kullanırız: "Visitors must stay away from the wolves." Bu, kişinin kendi isteği değil, bir kuralın gerektirdiği bir şeydir.',
+    examples: [
+      { en: 'Visitors must stay away from the wild animals.', tr: 'Ziyaretçiler vahşi hayvanlardan uzak durmalı.' },
+      { en: 'You must close the gate in the national park.', tr: 'Milli parkta kapıyı kapatmalısın.' },
+      { en: 'We must not feed the bears in the forest.', tr: 'Ormandaki ayıları beslememeliyiz.' }
+    ]
+  },
+  {
+    id: 529,
+    module: 'maarif',
+    grade: 5,
+    unitNum: 7,
+    unitTitleTr: 'Doğada Yaşam & Vahşi Hayvanlar',
+    titleEn: 'Wh- questions (where)',
+    titleTr: 'Wh- Soruları: Where',
+    explanationTr: '"Where" bir şeyin veya bir hayvanın bulunduğu yeri sormak için kullanılır. Vahşi hayvanların yaşadığı yerleri konuşurken çok işimize yarar.',
+    examples: [
+      { en: 'Where do lions live?', tr: 'Aslanlar nerede yaşar?' },
+      { en: 'Where is the crocodile hiding?', tr: 'Timsah nerede saklanıyor?' },
+      { en: 'Where can we see wild elephants?', tr: 'Vahşi filleri nerede görebiliriz?' }
+    ]
+  },
+  {
+    id: 530,
+    module: 'maarif',
+    grade: 5,
+    unitNum: 7,
+    unitTitleTr: 'Doğada Yaşam & Vahşi Hayvanlar',
+    titleEn: 'Comparative and Superlative Adjectives',
+    titleTr: 'Üstünlük ve En Üstünlük Sıfatları (Comparative & Superlative)',
+    explanationTr: 'İki hayvanı karşılaştırırken "-er" veya "more" ile üstünlük hâlini kullanırız: "faster". Üç veya daha fazla şeyi karşılaştırırken, en üstün olanı anlatmak için "-est" veya "the most" ile en üstünlük hâlini kullanırız: "the fastest". En üstünlük hâlinden önce her zaman "the" gelir.',
+    examples: [
+      { en: 'A tiger is faster than a bear.', tr: 'Bir kaplan bir ayıdan daha hızlıdır.' },
+      { en: 'The cheetah is the fastest animal in the national park.', tr: 'Çita, milli parktaki en hızlı hayvandır.' },
+      { en: 'The elephant is the biggest animal in the jungle.', tr: 'Fil, ormandaki en büyük hayvandır.' }
+    ]
+  },
+
+  // ---------- ÜNİTE 8: Evrende Yaşam, Gezegenler & Tatil ----------
+  {
+    id: 531,
+    module: 'maarif',
+    grade: 5,
+    unitNum: 8,
+    unitTitleTr: 'Evrende Yaşam, Gezegenler & Tatil',
+    titleEn: 'Be Going to (future plans)',
+    titleTr: '"Be Going to": Planlanan Gelecek',
+    explanationTr: 'Önceden planladığımız veya yapmaya niyetli olduğumuz gelecekteki eylemleri anlatmak için "am/is/are going to + fiil" kalıbını kullanırız. Tatil planlarımızı anlatırken çok kullanışlıdır: "We are going to visit the island."',
+    examples: [
+      { en: 'We are going to visit the island next summer.', tr: 'Gelecek yaz adayı ziyaret edeceğiz.' },
+      { en: 'My family is going to pack the bags for the trip tonight.', tr: 'Ailem gece gezi için bavulları paketleyecek.' },
+      { en: 'I am going to explore the desert on holiday.', tr: 'Tatilde çölü keşfedeceğim.' }
+    ]
   }
 ];
 
@@ -360,7 +595,112 @@ const GRAMMAR_ITEMS = [
   { id: 51602, grammarPointId: 516, prompt: '_____ eyes are brown. (He)', options: [ { text: 'Her', correct: false }, { text: 'His', correct: true }, { text: 'He', correct: false }, { text: 'Hers', correct: false } ], explanationTr: '"He" için iyelik sıfatı "his"tir.' },
   { id: 51603, grammarPointId: 516, prompt: '_____ scarf is red. (She)', options: [ { text: 'His', correct: false }, { text: 'Her', correct: true }, { text: 'She', correct: false }, { text: 'Hers', correct: false } ], explanationTr: '"She" için iyelik sıfatı "her"dir.' },
   { id: 51604, grammarPointId: 516, prompt: 'We love _____ school.', options: [ { text: 'our', correct: true }, { text: 'us', correct: false }, { text: 'ours', correct: false }, { text: 'we', correct: false } ], explanationTr: '"We" için iyelik sıfatı "our"dur.' },
-  { id: 51605, grammarPointId: 516, prompt: '"Onların üniformaları mavi." cümlesinin İngilizcesi hangisidir?', options: [ { text: 'Their uniforms are blue.', correct: true }, { text: 'They uniforms are blue.', correct: false }, { text: 'Them uniforms are blue.', correct: false }, { text: 'Theirs uniforms are blue.', correct: false } ], explanationTr: '"They" için iyelik sıfatı "their"dir.' }
+  { id: 51605, grammarPointId: 516, prompt: '"Onların üniformaları mavi." cümlesinin İngilizcesi hangisidir?', options: [ { text: 'Their uniforms are blue.', correct: true }, { text: 'They uniforms are blue.', correct: false }, { text: 'Them uniforms are blue.', correct: false }, { text: 'Theirs uniforms are blue.', correct: false } ], explanationTr: '"They" için iyelik sıfatı "their"dir.' },
+
+  // ---------- 517: Present Progressive Tense ----------
+  { id: 51701, grammarPointId: 517, prompt: 'Look! My brother _____ (fish) at the lake now.', options: [ { text: 'is fishing', correct: true }, { text: 'fishes', correct: false }, { text: 'fish', correct: false }, { text: 'are fishing', correct: false } ], explanationTr: '"Now" şu anda olan bir eylemi gösterir; tekil özne "my brother" ile "is fishing" kullanılır.' },
+  { id: 51702, grammarPointId: 517, prompt: 'We _____ a picnic at the beach at the moment.', options: [ { text: 'are having', correct: true }, { text: 'have', correct: false }, { text: 'having', correct: false }, { text: 'is having', correct: false } ], explanationTr: '"At the moment" şu anı gösterir; "we" ile "are having" kullanılır.' },
+  { id: 51703, grammarPointId: 517, prompt: 'I _____ the guitar now.', options: [ { text: 'am playing', correct: true }, { text: 'play', correct: false }, { text: 'plays', correct: false }, { text: 'is playing', correct: false } ], explanationTr: '"I" ile şimdiki zamanda "am playing" kullanılır.' },
+  { id: 51704, grammarPointId: 517, prompt: '"O (kız) şu anda bisiklet sürüyor." cümlesinin İngilizcesi hangisidir?', options: [ { text: 'She is riding a bicycle now.', correct: true }, { text: 'She rides a bicycle now.', correct: false }, { text: 'She are riding a bicycle now.', correct: false }, { text: 'She riding a bicycle now.', correct: false } ], explanationTr: '"She" ile şimdiki zamanda "is riding" kullanılır, "am/are" değil.' },
+  { id: 51705, grammarPointId: 517, prompt: 'Look! The children _____ (swim) in the sea now.', options: [ { text: 'are swimming', correct: true }, { text: 'are swiming', correct: false }, { text: 'are swims', correct: false }, { text: 'swim', correct: false } ], explanationTr: '"Swim" fiiline "-ing" eklerken son harf ikilenir: "swimming".' },
+
+  // ---------- 518: Present Progressive vs Present Simple ----------
+  { id: 51801, grammarPointId: 518, prompt: 'My father always cooks dinner, but today Mum _____ (cook) dinner.', options: [ { text: 'is cooking', correct: true }, { text: 'cooks', correct: false }, { text: 'cook', correct: false }, { text: 'are cooking', correct: false } ], explanationTr: '"Today" bugüne özel, geçici bir durumu gösterir; bu yüzden şimdiki zaman "is cooking" kullanılır.' },
+  { id: 51802, grammarPointId: 518, prompt: 'We _____ (go) camping every summer.', options: [ { text: 'go', correct: true }, { text: 'are going', correct: false }, { text: 'goes', correct: false }, { text: 'going', correct: false } ], explanationTr: '"Every summer" alışılmış bir durumu gösterir; bu yüzden geniş zaman "go" kullanılır.' },
+  { id: 51803, grammarPointId: 518, prompt: 'Listen! Someone _____ (play) the piano in the next room right now.', options: [ { text: 'is playing', correct: true }, { text: 'plays', correct: false }, { text: 'play', correct: false }, { text: 'are playing', correct: false } ], explanationTr: '"Right now" şu anı gösterir ve "someone" tekildir; bu yüzden "is playing" kullanılır.' },
+  { id: 51804, grammarPointId: 518, prompt: '"Genelde kutu oyunu oynarım ama şu anda dans ediyorum." cümlesinin İngilizcesi hangisidir?', options: [ { text: 'I usually play board games, but now I am dancing.', correct: true }, { text: 'I usually play board games, but now I dance.', correct: false }, { text: 'I am usually playing board games, but now I dance.', correct: false }, { text: 'I usually am playing board games, but now I am dancing.', correct: false } ], explanationTr: '"Usually" ile geniş zaman, "now" ile şimdiki zaman kullanılır.' },
+  { id: 51805, grammarPointId: 518, prompt: "Dad doesn't usually ride a bicycle, but he _____ (ride) one to the festival today.", options: [ { text: 'is riding', correct: true }, { text: 'rides', correct: false }, { text: 'ride', correct: false }, { text: 'are riding', correct: false } ], explanationTr: '"Doesn\'t usually... but today" geçici, o anlık bir durumu gösterir; bu yüzden "is riding" kullanılır.' },
+
+  // ---------- 519: Question tags (Present Progressive) ----------
+  { id: 51901, grammarPointId: 519, prompt: 'You are swimming in the pool, _____?', options: [ { text: "aren't you", correct: true }, { text: 'are you', correct: false }, { text: "isn't you", correct: false }, { text: "don't you", correct: false } ], explanationTr: 'Cümle olumlu olduğu için soru eki olumsuz olur: "aren\'t you?"' },
+  { id: 51902, grammarPointId: 519, prompt: 'He is taking photographs at the museum, _____?', options: [ { text: "isn't he", correct: true }, { text: 'is he', correct: false }, { text: "doesn't he", correct: false }, { text: "aren't he", correct: false } ], explanationTr: '"He is" olumlu cümlesinin soru eki "isn\'t he?" olur.' },
+  { id: 51903, grammarPointId: 519, prompt: "They aren't playing football now, _____?", options: [ { text: 'are they', correct: true }, { text: "aren't they", correct: false }, { text: 'do they', correct: false }, { text: 'is they', correct: false } ], explanationTr: 'Cümle olumsuz olduğu için soru eki olumlu olur: "are they?"' },
+  { id: 51904, grammarPointId: 519, prompt: '"Sen dans ediyorsun, değil mi?" cümlesinin İngilizcesi hangisidir?', options: [ { text: "You are dancing, aren't you?", correct: true }, { text: 'You are dancing, are you?', correct: false }, { text: "You dance, aren't you?", correct: false }, { text: "You are dancing, don't you?", correct: false } ], explanationTr: 'Şimdiki zamanda soru eki "to be" fiiliyle kurulur: "aren\'t you?"' },
+  { id: 51905, grammarPointId: 519, prompt: 'We are having a picnic, _____?', options: [ { text: "aren't we", correct: true }, { text: 'are we', correct: false }, { text: "isn't we", correct: false }, { text: "don't we", correct: false } ], explanationTr: '"We are" olumlu cümlesinin soru eki "aren\'t we?" olur.' },
+
+  // ---------- 520: Comparatives of Adjectives ----------
+  { id: 52001, grammarPointId: 520, prompt: 'The tower is _____ than the old mosque. (tall)', options: [ { text: 'taller', correct: true }, { text: 'more tall', correct: false }, { text: 'tallest', correct: false }, { text: 'tall', correct: false } ], explanationTr: 'Kısa sıfatlara karşılaştırma yaparken "-er" ekleriz: "taller".' },
+  { id: 52002, grammarPointId: 520, prompt: 'This street is _____ than that narrow one. (wide)', options: [ { text: 'wider', correct: true }, { text: 'more wide', correct: false }, { text: 'widest', correct: false }, { text: 'wide', correct: false } ], explanationTr: '"Wide" kısa bir sıfattır, karşılaştırma için "-er" alır: "wider".' },
+  { id: 52003, grammarPointId: 520, prompt: 'The new shop is _____ than the ancient castle. (modern)', options: [ { text: 'more modern', correct: true }, { text: 'moderner', correct: false }, { text: 'modernest', correct: false }, { text: 'modern', correct: false } ], explanationTr: 'Uzun sıfatlarda karşılaştırma için önüne "more" koyarız: "more modern".' },
+  { id: 52004, grammarPointId: 520, prompt: 'My neighbourhood is _____ than the city centre. (good)', options: [ { text: 'better', correct: true }, { text: 'gooder', correct: false }, { text: 'more good', correct: false }, { text: 'best', correct: false } ], explanationTr: '"Good" kuralsız bir sıfattır, karşılaştırma hâli "better"dir.' },
+  { id: 52005, grammarPointId: 520, prompt: '"Bu meydan, o parktan daha kalabalık." cümlesinin İngilizcesi hangisidir? (crowded)', options: [ { text: 'This square is more crowded than that park.', correct: true }, { text: 'This square is crowdeder than that park.', correct: false }, { text: 'This square is the most crowded than that park.', correct: false }, { text: 'This square is crowded than that park.', correct: false } ], explanationTr: '"Crowded" uzun bir sıfattır, karşılaştırma için "more crowded" kullanılır.' },
+
+  // ---------- 521: Possessive 's ----------
+  { id: 52101, grammarPointId: 521, prompt: '"Ali\'nin dairesi büyük." cümlesinin İngilizcesi hangisidir?', options: [ { text: "Ali's flat is big.", correct: true }, { text: 'Alis flat is big.', correct: false }, { text: 'Ali is flat big.', correct: false }, { text: 'The Ali flat is big.', correct: false } ], explanationTr: 'Sahiplik için ismin sonuna kesme işareti ve "s" ekleriz: "Ali\'s".' },
+  { id: 52102, grammarPointId: 521, prompt: 'My _____ balcony has a lot of flowers. (neighbour)', options: [ { text: "neighbour's", correct: true }, { text: 'neighbours', correct: false }, { text: "neighbors's", correct: false }, { text: 'neighbour is', correct: false } ], explanationTr: 'Tekil bir komşudan bahsederken "neighbour\'s" kullanılır.' },
+  { id: 52103, grammarPointId: 521, prompt: 'The _____ museum is very old. (town)', options: [ { text: "town's", correct: true }, { text: 'towns', correct: false }, { text: 'town', correct: false }, { text: "towns'", correct: false } ], explanationTr: 'Tekil "town" kelimesine iyelik eklerken "town\'s" kullanılır.' },
+  { id: 52104, grammarPointId: 521, prompt: 'Hangi cümle çoğul iyelik takısı açısından doğru yazılmıştır?', options: [ { text: "The neighbours' garden is nice.", correct: true }, { text: "The neighbour's' garden is nice.", correct: false }, { text: "The neighbours's garden is nice.", correct: false }, { text: 'The neighbour garden is nice.', correct: false } ], explanationTr: 'Çoğul isimlerde sadece kesme işareti eklenir: "neighbours\'".' },
+  { id: 52105, grammarPointId: 521, prompt: '_____ bedroom is next to the kitchen. (my sister - tek kız kardeş)', options: [ { text: "My sister's", correct: true }, { text: 'My sisters', correct: false }, { text: 'My sister is', correct: false }, { text: "My sisters'", correct: false } ], explanationTr: 'Tek bir kız kardeşten bahsedildiği için tekil iyelik takısı "sister\'s" kullanılır.' },
+
+  // ---------- 522: Present Simple Tense ----------
+  { id: 52201, grammarPointId: 522, prompt: 'The bus _____ (stop) at the corner every morning.', options: [ { text: 'stops', correct: true }, { text: 'stop', correct: false }, { text: 'stopping', correct: false }, { text: 'stopped', correct: false } ], explanationTr: '"The bus" tekil özne olduğu için fiile "-s" ekleriz: "stops".' },
+  { id: 52202, grammarPointId: 522, prompt: 'My family _____ (live) in a quiet flat near the coast.', options: [ { text: 'lives', correct: true }, { text: 'live', correct: false }, { text: 'living', correct: false }, { text: 'lived', correct: false } ], explanationTr: '"My family" tekil bir özne olarak kabul edilir, fiile "-s" eklenir.' },
+  { id: 52203, grammarPointId: 522, prompt: 'She _____ (walk) to the art gallery on Sundays.', options: [ { text: 'walks', correct: true }, { text: 'walk', correct: false }, { text: 'walking', correct: false }, { text: 'walked', correct: false } ], explanationTr: '"She" ile fiile "-s" ekleriz: "walks".' },
+  { id: 52204, grammarPointId: 522, prompt: '"Çocuklar her gün parkta oynar." cümlesinin İngilizcesi hangisidir?', options: [ { text: 'The children play in the park every day.', correct: true }, { text: 'The children plays in the park every day.', correct: false }, { text: 'The children playing in the park every day.', correct: false }, { text: 'The children are play in the park every day.', correct: false } ], explanationTr: '"The children" çoğul özne olduğu için fiile "-s" eklenmez.' },
+  { id: 52205, grammarPointId: 522, prompt: 'My neighbours _____ (go) to the gym every week.', options: [ { text: 'go', correct: true }, { text: 'goes', correct: false }, { text: 'going', correct: false }, { text: 'went', correct: false } ], explanationTr: 'Çoğul özne "my neighbours" ile fiile "-s" eklenmez.' },
+
+  // ---------- 523: There is / There are ----------
+  { id: 52301, grammarPointId: 523, prompt: 'There _____ a sofa in the living room.', options: [ { text: 'is', correct: true }, { text: 'are', correct: false }, { text: 'am', correct: false }, { text: 'be', correct: false } ], explanationTr: 'Tekil bir eşya için "there is" kullanılır.' },
+  { id: 52302, grammarPointId: 523, prompt: 'There _____ two shops on the corner.', options: [ { text: 'are', correct: true }, { text: 'is', correct: false }, { text: 'has', correct: false }, { text: 'be', correct: false } ], explanationTr: 'Çoğul nesneler için "there are" kullanılır.' },
+  { id: 52303, grammarPointId: 523, prompt: '"Mutfakta bir buzdolabı var." cümlesinin İngilizcesi hangisidir?', options: [ { text: 'There is a fridge in the kitchen.', correct: true }, { text: 'There are a fridge in the kitchen.', correct: false }, { text: 'It is a fridge in the kitchen.', correct: false }, { text: 'There has a fridge in the kitchen.', correct: false } ], explanationTr: 'Tekil bir eşya için "there is" kullanılır.' },
+  { id: 52304, grammarPointId: 523, prompt: 'There _____ five flats in this building.', options: [ { text: 'are', correct: true }, { text: 'is', correct: false }, { text: 'was', correct: false }, { text: 'am', correct: false } ], explanationTr: '"Five flats" çoğul olduğu için "there are" kullanılır.' },
+  { id: 52305, grammarPointId: 523, prompt: 'Is there a garden behind the flat?', options: [ { text: 'Yes, there is.', correct: true }, { text: 'Yes, there are.', correct: false }, { text: 'Yes, it is.', correct: false }, { text: 'Yes, there do.', correct: false } ], explanationTr: '"Is there...?" sorusuna "Yes, there is." şeklinde cevap veririz.' },
+
+  // ---------- 524: Modal "Can" (permission) ----------
+  { id: 52401, grammarPointId: 524, prompt: '_____ I have the menu, please? (izin isteme)', options: [ { text: 'Can', correct: true }, { text: 'Must', correct: false }, { text: 'Do', correct: false }, { text: 'Are', correct: false } ], explanationTr: 'Bir restoranda izin isterken "can" kullanılır: "Can I have...?"' },
+  { id: 52402, grammarPointId: 524, prompt: 'Waiter, _____ I order the soup now? (izin isteme)', options: [ { text: 'can', correct: true }, { text: 'must', correct: false }, { text: 'does', correct: false }, { text: 'am', correct: false } ], explanationTr: 'Garsondan izin isterken "can" kullanılır.' },
+  { id: 52403, grammarPointId: 524, prompt: '"Bir çatal alabilir miyim, lütfen?" cümlesinin İngilizcesi hangisidir?', options: [ { text: 'Can I have a fork, please?', correct: true }, { text: 'Do I have a fork, please?', correct: false }, { text: 'Am I have a fork, please?', correct: false }, { text: 'Must I have a fork, please?', correct: false } ], explanationTr: 'Nazikçe izin isterken "Can I have...?" kalıbı kullanılır.' },
+  { id: 52404, grammarPointId: 524, prompt: 'Mum says, "Yes, _____ have a dessert." (izin verme)', options: [ { text: 'you can', correct: true }, { text: 'you must', correct: false }, { text: 'you do', correct: false }, { text: 'you are', correct: false } ], explanationTr: 'İzin verirken "you can" kullanılır.' },
+  { id: 52405, grammarPointId: 524, prompt: 'A: Can we book a table for tonight? B: Yes, you _____.', options: [ { text: 'can', correct: true }, { text: 'must', correct: false }, { text: 'do', correct: false }, { text: 'are', correct: false } ], explanationTr: '"Can" ile sorulan izin sorusuna "Yes, you can." şeklinde cevap veririz.' },
+
+  // ---------- 525: Modal "Have got / Has got" ----------
+  { id: 52501, grammarPointId: 525, prompt: 'This restaurant _____ a great chef. (it)', options: [ { text: 'has got', correct: true }, { text: 'have got', correct: false }, { text: 'has get', correct: false }, { text: 'have get', correct: false } ], explanationTr: '"It" ile "has got" kullanılır.' },
+  { id: 52502, grammarPointId: 525, prompt: 'We _____ a table for four people. (we)', options: [ { text: 'have got', correct: true }, { text: 'has got', correct: false }, { text: 'haves got', correct: false }, { text: 'have gets', correct: false } ], explanationTr: '"We" ile "have got" kullanılır.' },
+  { id: 52503, grammarPointId: 525, prompt: "They _____ any bread left. (olumsuz)", options: [ { text: "haven't got", correct: true }, { text: "hasn't got", correct: false }, { text: "don't got", correct: false }, { text: 'not have got', correct: false } ], explanationTr: '"They" ile olumsuz hâl "haven\'t got" şeklindedir.' },
+  { id: 52504, grammarPointId: 525, prompt: '"Onun (kız) güzel bir mutfağı var." cümlesinin İngilizcesi hangisidir?', options: [ { text: 'She has got a nice kitchen.', correct: true }, { text: 'She have got a nice kitchen.', correct: false }, { text: 'She has get a nice kitchen.', correct: false }, { text: 'She is got a nice kitchen.', correct: false } ], explanationTr: '"She" ile "has got" kullanılır.' },
+  { id: 52505, grammarPointId: 525, prompt: 'A: Has the chef got a new recipe? B: Yes, he _____.', options: [ { text: 'has', correct: true }, { text: 'have', correct: false }, { text: 'does', correct: false }, { text: 'is', correct: false } ], explanationTr: '"Has...got?" sorusuna "Yes, he has." şeklinde cevap veririz.' },
+
+  // ---------- 526: Countable and Uncountable Nouns ----------
+  { id: 52601, grammarPointId: 526, prompt: 'There is _____ sugar in the jar.', options: [ { text: 'some', correct: true }, { text: 'a', correct: false }, { text: 'two', correct: false }, { text: 'many', correct: false } ], explanationTr: '"Sugar" sayılamayan bir isimdir, önüne "some" gelir, "a/two/many" ile kullanılmaz.' },
+  { id: 52602, grammarPointId: 526, prompt: 'I would like _____ biscuits, please.', options: [ { text: 'two', correct: true }, { text: 'much', correct: false }, { text: 'a', correct: false }, { text: 'little', correct: false } ], explanationTr: '"Biscuit" sayılabilen bir isimdir ve çoğul hâlde sayı ile kullanılabilir: "two biscuits".' },
+  { id: 52603, grammarPointId: 526, prompt: '_____ sugar do we need for the recipe?', options: [ { text: 'How much', correct: true }, { text: 'How many', correct: false }, { text: 'How', correct: false }, { text: 'What', correct: false } ], explanationTr: 'Sayılamayan isimlerin miktarını sorarken "How much" kullanılır.' },
+  { id: 52604, grammarPointId: 526, prompt: '_____ tomatoes are in the salad?', options: [ { text: 'How many', correct: true }, { text: 'How much', correct: false }, { text: 'How', correct: false }, { text: 'What', correct: false } ], explanationTr: 'Sayılabilen çoğul isimlerin miktarını sorarken "How many" kullanılır.' },
+  { id: 52605, grammarPointId: 526, prompt: 'Hangi kelime sayılamayan (uncountable) bir isimdir?', options: [ { text: 'bread', correct: true }, { text: 'biscuit', correct: false }, { text: 'plate', correct: false }, { text: 'tomato', correct: false } ], explanationTr: '"Bread" tek tek sayılamayan bir isimdir; "biscuit, plate, tomato" sayılabilir.' },
+
+  // ---------- 527: Modal "Can" (ability) ----------
+  { id: 52701, grammarPointId: 527, prompt: 'A cheetah _____ run very fast. (yetenek)', options: [ { text: 'can', correct: true }, { text: 'must', correct: false }, { text: 'does', correct: false }, { text: 'is', correct: false } ], explanationTr: 'Bir hayvanın yeteneğini anlatırken "can" kullanılır.' },
+  { id: 52702, grammarPointId: 527, prompt: "Penguins _____ fly, but they can swim well. (olumsuz yetenek)", options: [ { text: "can't", correct: true }, { text: "mustn't", correct: false }, { text: "don't", correct: false }, { text: "aren't", correct: false } ], explanationTr: 'Penguenlerin uçamama yeteneği için "can\'t" kullanılır.' },
+  { id: 52703, grammarPointId: 527, prompt: '"Goriller ağaçlara tırmanabilir." cümlesinin İngilizcesi hangisidir?', options: [ { text: 'Gorillas can climb trees.', correct: true }, { text: 'Gorillas must climb trees.', correct: false }, { text: 'Gorillas climbs trees.', correct: false }, { text: 'Gorillas are climb trees.', correct: false } ], explanationTr: 'Yetenek anlatırken "can" kullanılır, fiil yalın hâlde kalır.' },
+  { id: 52704, grammarPointId: 527, prompt: "Sharks _____ swim fast, but they can't breathe on land.", options: [ { text: 'can', correct: true }, { text: 'must', correct: false }, { text: 'do', correct: false }, { text: 'are', correct: false } ], explanationTr: 'Köpekbalıklarının yüzme yeteneği için "can" kullanılır.' },
+  { id: 52705, grammarPointId: 527, prompt: 'Hangi cümle bir yeteneği anlatır?', options: [ { text: 'Elephants can swim in rivers.', correct: true }, { text: 'Visitors must stay away from lions.', correct: false }, { text: 'Where do zebras live?', correct: false }, { text: 'Tigers are bigger than cats.', correct: false } ], explanationTr: '"Can swim" fillerin yapabildiği bir şeyi, yani yeteneği anlatır.' },
+
+  // ---------- 528: Modal "Must" (external obligation) ----------
+  { id: 52801, grammarPointId: 528, prompt: 'Visitors _____ stay away from the wild animals. (park kuralı)', options: [ { text: 'must', correct: true }, { text: 'can', correct: false }, { text: 'do', correct: false }, { text: 'are', correct: false } ], explanationTr: 'Bir kuraldan gelen zorunluluk için "must" kullanılır.' },
+  { id: 52802, grammarPointId: 528, prompt: 'You _____ not feed the bears in the forest. It is a park rule.', options: [ { text: 'must', correct: true }, { text: 'can', correct: false }, { text: 'do', correct: false }, { text: 'are', correct: false } ], explanationTr: 'Park kuralından gelen bir zorunluluk için "must not" kullanılır.' },
+  { id: 52803, grammarPointId: 528, prompt: '"Ziyaretçiler kapıyı kapatmalı (kural)." cümlesinin İngilizcesi hangisidir?', options: [ { text: 'Visitors must close the gate.', correct: true }, { text: 'Visitors can close the gate.', correct: false }, { text: 'Visitors closes the gate.', correct: false }, { text: 'Visitors are close the gate.', correct: false } ], explanationTr: 'Bir kuraldan gelen zorunluluk için "must" kullanılır.' },
+  { id: 52804, grammarPointId: 528, prompt: 'According to the park rules, tourists _____ keep a safe distance from the crocodiles.', options: [ { text: 'must', correct: true }, { text: 'can', correct: false }, { text: 'do', correct: false }, { text: 'is', correct: false } ], explanationTr: '"According to the rules" bir kuraldan gelen zorunluluğu gösterir; "must" kullanılır.' },
+  { id: 52805, grammarPointId: 528, prompt: 'Hangi cümle bir kuraldan gelen zorunluluğu anlatır?', options: [ { text: 'All visitors must wear a helmet in the national park.', correct: true }, { text: 'A giraffe can run fast.', correct: false }, { text: 'Where do eagles live?', correct: false }, { text: 'The lion is stronger than the wolf.', correct: false } ], explanationTr: '"Must wear" bir kuraldan gelen zorunluluğu anlatır.' },
+
+  // ---------- 529: Wh- questions (where) ----------
+  { id: 52901, grammarPointId: 529, prompt: '_____ do lions live?', options: [ { text: 'Where', correct: true }, { text: 'What', correct: false }, { text: 'Who', correct: false }, { text: 'When', correct: false } ], explanationTr: 'Bir yeri sorduğumuz için "where" kullanılır.' },
+  { id: 52902, grammarPointId: 529, prompt: '_____ is the crocodile hiding?', options: [ { text: 'Where', correct: true }, { text: 'What', correct: false }, { text: 'Who', correct: false }, { text: 'Why', correct: false } ], explanationTr: 'Timsahın saklandığı yeri sorduğumuz için "where" kullanılır.' },
+  { id: 52903, grammarPointId: 529, prompt: '"Vahşi filleri nerede görebiliriz?" sorusunun İngilizcesi hangisidir?', options: [ { text: 'Where can we see wild elephants?', correct: true }, { text: 'What can we see wild elephants?', correct: false }, { text: 'Who can we see wild elephants?', correct: false }, { text: 'When can we see wild elephants?', correct: false } ], explanationTr: '"Nerede" sorusu için "where" kullanılır.' },
+  { id: 52904, grammarPointId: 529, prompt: '_____ does the gorilla sleep at night?', options: [ { text: 'Where', correct: true }, { text: 'What', correct: false }, { text: 'Which', correct: false }, { text: 'Who', correct: false } ], explanationTr: 'Gorilin uyuduğu yeri sorduğumuz için "where" kullanılır.' },
+  { id: 52905, grammarPointId: 529, prompt: 'A: _____ is the national park? B: It is next to the river.', options: [ { text: 'Where', correct: true }, { text: 'What', correct: false }, { text: 'Who', correct: false }, { text: 'Which', correct: false } ], explanationTr: 'Cevap bir yer bildirdiği için soru "where" ile sorulmuştur.' },
+
+  // ---------- 530: Comparative and Superlative Adjectives ----------
+  { id: 53001, grammarPointId: 530, prompt: 'A tiger is _____ than a bear. (fast)', options: [ { text: 'faster', correct: true }, { text: 'fastest', correct: false }, { text: 'more fast', correct: false }, { text: 'fast', correct: false } ], explanationTr: 'İki hayvanı karşılaştırırken üstünlük hâli kullanılır: "faster".' },
+  { id: 53002, grammarPointId: 530, prompt: 'The cheetah is _____ animal in the national park. (fast)', options: [ { text: 'the fastest', correct: true }, { text: 'faster', correct: false }, { text: 'the more fast', correct: false }, { text: 'fastest', correct: false } ], explanationTr: 'Milli parktaki tüm hayvanlar arasında en hızlısı için en üstünlük hâli ve "the" kullanılır: "the fastest".' },
+  { id: 53003, grammarPointId: 530, prompt: 'The elephant is _____ animal in the jungle. (big)', options: [ { text: 'the biggest', correct: true }, { text: 'bigger', correct: false }, { text: 'the most big', correct: false }, { text: 'biggest', correct: false } ], explanationTr: 'Ormandaki en büyük hayvan için en üstünlük hâli "the biggest" kullanılır.' },
+  { id: 53004, grammarPointId: 530, prompt: '"Bir kaplan bir kurttan daha güçlüdür." cümlesinin İngilizcesi hangisidir? (strong)', options: [ { text: 'A tiger is stronger than a wolf.', correct: true }, { text: 'A tiger is the strongest than a wolf.', correct: false }, { text: 'A tiger is more strong than a wolf.', correct: false }, { text: 'A tiger is strong than a wolf.', correct: false } ], explanationTr: 'İki hayvan karşılaştırıldığı için üstünlük hâli "stronger" kullanılır.' },
+  { id: 53005, grammarPointId: 530, prompt: 'Hangi cümle üç ya da daha fazla hayvanı karşılaştırır (en üstünlük)?', options: [ { text: 'The giraffe is the tallest animal in the savanna.', correct: true }, { text: 'A giraffe is taller than a zebra.', correct: false }, { text: 'The giraffe can run fast.', correct: false }, { text: 'Giraffes live in Africa.', correct: false } ], explanationTr: '"The tallest" ve "in the savanna" tüm hayvanlar arasında en uzun olanı gösterir.' },
+
+  // ---------- 531: Be Going to (future plans) ----------
+  { id: 53101, grammarPointId: 531, prompt: 'We _____ (visit) the island next summer.', options: [ { text: 'are going to visit', correct: true }, { text: 'go to visit', correct: false }, { text: 'are go to visit', correct: false }, { text: 'going to visit', correct: false } ], explanationTr: '"We" ile planlanan gelecek için "are going to visit" kullanılır.' },
+  { id: 53102, grammarPointId: 531, prompt: 'My family _____ (pack) the bags for the trip tonight.', options: [ { text: 'is going to pack', correct: true }, { text: 'are going to pack', correct: false }, { text: 'is go to pack', correct: false }, { text: 'going to pack', correct: false } ], explanationTr: '"My family" tekil özne gibi kabul edilir, bu yüzden "is going to pack" kullanılır.' },
+  { id: 53103, grammarPointId: 531, prompt: 'I _____ (explore) the desert on holiday.', options: [ { text: 'am going to explore', correct: true }, { text: 'is going to explore', correct: false }, { text: 'going to explore', correct: false }, { text: 'am go to explore', correct: false } ], explanationTr: '"I" ile planlanan gelecek için "am going to explore" kullanılır.' },
+  { id: 53104, grammarPointId: 531, prompt: '"Onlar gelecek hafta gezegenler müzesini ziyaret edecekler." cümlesinin İngilizcesi hangisidir?', options: [ { text: 'They are going to visit the planets museum next week.', correct: true }, { text: 'They going to visit the planets museum next week.', correct: false }, { text: 'They are go to visit the planets museum next week.', correct: false }, { text: 'They is going to visit the planets museum next week.', correct: false } ], explanationTr: '"They" ile "are going to visit" kullanılır; "to be" fiili atlanamaz.' },
+  { id: 53105, grammarPointId: 531, prompt: 'Look at the map! We _____ (travel) to a new island tomorrow.', options: [ { text: 'are going to travel', correct: true }, { text: 'travels', correct: false }, { text: 'going to travel', correct: false }, { text: 'is going to travel', correct: false } ], explanationTr: 'Haritaya bakarak önceden planlanan bir gelecek eylemi için "are going to travel" kullanılır.' }
 ];
 
 if (typeof window !== 'undefined') {
