@@ -1,0 +1,618 @@
+[
+  {
+    "grade": 5,
+    "unitNum": 1,
+    "unitTitleTr": "Okul Yaşamı, Kulüpler & Ülkeler",
+    "titleEn": "the Simple Present Tense (do you like + ing)",
+    "purposeEn": "Asking preferences about activities"
+  },
+  {
+    "grade": 5,
+    "unitNum": 1,
+    "unitTitleTr": "Okul Yaşamı, Kulüpler & Ülkeler",
+    "titleEn": "Modals “Mustn’t & Can’t” (prohibition)",
+    "purposeEn": "Expressing obligations or rules"
+  },
+  {
+    "grade": 5,
+    "unitNum": 1,
+    "unitTitleTr": "Okul Yaşamı, Kulüpler & Ülkeler",
+    "titleEn": "“To Be Present”",
+    "purposeEn": "Expressing a state, a condition, an identity or a location"
+  },
+  {
+    "grade": 5,
+    "unitNum": 1,
+    "unitTitleTr": "Okul Yaşamı, Kulüpler & Ülkeler",
+    "titleEn": "“a, an, the”",
+    "purposeEn": "Referring to a specific or non-specific noun"
+  },
+  {
+    "grade": 5,
+    "unitNum": 1,
+    "unitTitleTr": "Okul Yaşamı, Kulüpler & Ülkeler",
+    "titleEn": "Personal Pronouns",
+    "purposeEn": "Indicating who is involved in the action, possession, or other relationships in a sentence"
+  },
+  {
+    "grade": 5,
+    "unitNum": 1,
+    "unitTitleTr": "Okul Yaşamı, Kulüpler & Ülkeler",
+    "titleEn": "Imperatives",
+    "purposeEn": "Giving commands"
+  },
+  {
+    "grade": 5,
+    "unitNum": 1,
+    "unitTitleTr": "Okul Yaşamı, Kulüpler & Ülkeler",
+    "titleEn": "“Wh- questions (who, what)”",
+    "purposeEn": "Asking about people, things, actions, time and ideas"
+  },
+  {
+    "grade": 5,
+    "unitNum": 2,
+    "unitTitleTr": "Sınıf Yaşamı, Dersler & Ders Programı",
+    "titleEn": "the Simple Present Tense",
+    "purposeEn": "Describing the responsibilities of different roles in the classroom and daily routines and study routines in a classroom"
+  },
+  {
+    "grade": 5,
+    "unitNum": 2,
+    "unitTitleTr": "Sınıf Yaşamı, Dersler & Ders Programı",
+    "titleEn": "“There is/There are”",
+    "purposeEn": "Expressing the presence of something or somebody"
+  },
+  {
+    "grade": 5,
+    "unitNum": 2,
+    "unitTitleTr": "Sınıf Yaşamı, Dersler & Ders Programı",
+    "titleEn": "Object Pronouns",
+    "purposeEn": "Replacing nouns that receive the action in a sentence"
+  },
+  {
+    "grade": 5,
+    "unitNum": 2,
+    "unitTitleTr": "Sınıf Yaşamı, Dersler & Ders Programı",
+    "titleEn": "“To Be” for time (What time is it?)",
+    "purposeEn": "Telling the time"
+  },
+  {
+    "grade": 5,
+    "unitNum": 2,
+    "unitTitleTr": "Sınıf Yaşamı, Dersler & Ders Programı",
+    "titleEn": "“Wh- questions” (What time..?)",
+    "purposeEn": "Asking about time of actions"
+  },
+  {
+    "grade": 5,
+    "unitNum": 3,
+    "unitTitleTr": "Kişisel Yaşam, Rutinler & Sağlık",
+    "titleEn": "The Simple Present Tense",
+    "purposeEn": "Describing daily routines or habits"
+  },
+  {
+    "grade": 5,
+    "unitNum": 3,
+    "unitTitleTr": "Kişisel Yaşam, Rutinler & Sağlık",
+    "titleEn": "Question Tags for the Simple Present Tense",
+    "purposeEn": "Checking or confirming general truths, actions or habits"
+  },
+  {
+    "grade": 5,
+    "unitNum": 3,
+    "unitTitleTr": "Kişisel Yaşam, Rutinler & Sağlık",
+    "titleEn": "Adverbs of Frequency (How often)",
+    "purposeEn": "Expressing the frequency of actions or events"
+  },
+  {
+    "grade": 5,
+    "unitNum": 3,
+    "unitTitleTr": "Kişisel Yaşam, Rutinler & Sağlık",
+    "titleEn": "Possessive Adjectives",
+    "purposeEn": "Showing ownership in relation to nouns"
+  },
+  {
+    "grade": 5,
+    "unitNum": 4,
+    "unitTitleTr": "Aile Yaşamı, Rutinler & Hobiler",
+    "titleEn": "the Present Progressive Tense",
+    "purposeEn": "Expressing actions or events that are happening at the moment of speaking, temporary actions, or planned future actions"
+  },
+  {
+    "grade": 5,
+    "unitNum": 4,
+    "unitTitleTr": "Aile Yaşamı, Rutinler & Hobiler",
+    "titleEn": "the Present Progressive Tense vs Present Simple Tense",
+    "purposeEn": "Contrasting ongoing or temporary actions (Present Progressive) with habitual actions, general truths, or permanent states (Present Simple)"
+  },
+  {
+    "grade": 5,
+    "unitNum": 4,
+    "unitTitleTr": "Aile Yaşamı, Rutinler & Hobiler",
+    "titleEn": "question tags for Present Progressive Tense",
+    "purposeEn": "Confirming or checking ongoing actions that match the tense, tone, or polarity of the statement"
+  },
+  {
+    "grade": 5,
+    "unitNum": 5,
+    "unitTitleTr": "Mahalle ve Şehirde Yaşam, Mekanlar",
+    "titleEn": "“Comparatives of Adjectives (regular-irregular)”",
+    "purposeEn": "Expressing comparisons between two people, objects, or ideas"
+  },
+  {
+    "grade": 5,
+    "unitNum": 5,
+    "unitTitleTr": "Mahalle ve Şehirde Yaşam, Mekanlar",
+    "titleEn": "“Possessive ‘s”",
+    "purposeEn": "Indicating ownership or relationship"
+  },
+  {
+    "grade": 5,
+    "unitNum": 5,
+    "unitTitleTr": "Mahalle ve Şehirde Yaşam, Mekanlar",
+    "titleEn": "the Present Simple Tense",
+    "purposeEn": "Expressing habitual actions, general truths, and permanent states"
+  },
+  {
+    "grade": 5,
+    "unitNum": 5,
+    "unitTitleTr": "Mahalle ve Şehirde Yaşam, Mekanlar",
+    "titleEn": "“There is/There are”",
+    "purposeEn": "Indicating existence or location"
+  },
+  {
+    "grade": 5,
+    "unitNum": 6,
+    "unitTitleTr": "Dünyada Yaşam & Kültür, Restoran",
+    "titleEn": "Modal “Can” for Permission",
+    "purposeEn": "Asking or giving permission"
+  },
+  {
+    "grade": 5,
+    "unitNum": 6,
+    "unitTitleTr": "Dünyada Yaşam & Kültür, Restoran",
+    "titleEn": "Modal “Have got/Has got”",
+    "purposeEn": "Expressing possession"
+  },
+  {
+    "grade": 5,
+    "unitNum": 6,
+    "unitTitleTr": "Dünyada Yaşam & Kültür, Restoran",
+    "titleEn": "Countable and Uncountable nouns",
+    "purposeEn": "Expressing the amount of quantity of nouns"
+  },
+  {
+    "grade": 5,
+    "unitNum": 7,
+    "unitTitleTr": "Doğada Yaşam & Vahşi Hayvanlar",
+    "titleEn": "Modal “Can” for Capability and Ability",
+    "purposeEn": "Expressing the ability of animals or people to to do something (to perform an action"
+  },
+  {
+    "grade": 5,
+    "unitNum": 7,
+    "unitTitleTr": "Doğada Yaşam & Vahşi Hayvanlar",
+    "titleEn": "Modal “Must” for External Obligation",
+    "purposeEn": "Expressing an obligation or necessity arising from external circumstances or rules"
+  },
+  {
+    "grade": 5,
+    "unitNum": 7,
+    "unitTitleTr": "Doğada Yaşam & Vahşi Hayvanlar",
+    "titleEn": "“Wh- questions” (where)",
+    "purposeEn": "Asking about the location or place where an action occurs or something exists"
+  },
+  {
+    "grade": 5,
+    "unitNum": 7,
+    "unitTitleTr": "Doğada Yaşam & Vahşi Hayvanlar",
+    "titleEn": "Comparative and Superlative Adjectives",
+    "purposeEn": "Comparing characteristics of animals, things, an/ord people"
+  },
+  {
+    "grade": 5,
+    "unitNum": 8,
+    "unitTitleTr": "Evrende Yaşam, Gezegenler & Tatil",
+    "titleEn": "“Be Going to Future Tense” for plans",
+    "purposeEn": "Expressing actions and/or events that have already planned and/or likely to happen in the future"
+  },
+  {
+    "grade": 6,
+    "unitNum": 6,
+    "unitTitleTr": "Dünyada Yaşam, Kültür & Ülkeler",
+    "titleEn": "The Simple Past Tense",
+    "purposeEn": "Expressing actions, events, or situations that started and finished at a specific time in the past"
+  },
+  {
+    "grade": 6,
+    "unitNum": 6,
+    "unitTitleTr": "Dünyada Yaşam, Kültür & Ülkeler",
+    "titleEn": "question tags for The Simple Past Tense (regular verbs)",
+    "purposeEn": "Confirming information or asking for agreement about past actions"
+  },
+  {
+    "grade": 9,
+    "unitNum": 1,
+    "unitTitleTr": "Okul Yaşamı & Ülkeler",
+    "titleEn": "“To be” in the Simple Present Tense (am, is, are)",
+    "purposeEn": "Introducing home countries, nationalities, languages, capitals, and historical places/ activities in capitals and/or home countries in English in the present time"
+  },
+  {
+    "grade": 9,
+    "unitNum": 1,
+    "unitTitleTr": "Okul Yaşamı & Ülkeler",
+    "titleEn": "“Can”",
+    "purposeEn": "Describing possibility and opportunity: Describing (language) ability"
+  },
+  {
+    "grade": 9,
+    "unitNum": 2,
+    "unitTitleTr": "Sınıf Yaşamı & Arkadaşlık",
+    "titleEn": "the Simple Present Tense",
+    "purposeEn": "Describing daily and study routines, habits, and activities"
+  },
+  {
+    "grade": 9,
+    "unitNum": 3,
+    "unitTitleTr": "Kişisel Yaşam: Dış Görünüş & Kişilik",
+    "titleEn": "the Simple Present Tense",
+    "purposeEn": "Describing people’s physical appearances, being in present, describing people’s personalities"
+  },
+  {
+    "grade": 9,
+    "unitNum": 3,
+    "unitTitleTr": "Kişisel Yaşam: Dış Görünüş & Kişilik",
+    "titleEn": "“too & enough”",
+    "purposeEn": "“Too” indicates degrees (Too means more than necessary. “Enough” indicates the right amount of something)"
+  },
+  {
+    "grade": 9,
+    "unitNum": 4,
+    "unitTitleTr": "Aile Yaşamı",
+    "titleEn": "the Simple Present Tense",
+    "purposeEn": "Asking and answering about family members’ and other people’s jobs, describing work activities, identifying workplaces"
+  },
+  {
+    "grade": 9,
+    "unitNum": 4,
+    "unitTitleTr": "Aile Yaşamı",
+    "titleEn": "the prepositions of place",
+    "purposeEn": "Describing where people work"
+  },
+  {
+    "grade": 9,
+    "unitNum": 5,
+    "unitTitleTr": "Ev ve Mahallede Yaşam",
+    "titleEn": "the Simple Present Tense",
+    "purposeEn": "Asking and answering about types of houses (What kind of a house is it? It’s/is a cottage.) Asking and answering about where people live in terms of house types"
+  },
+  {
+    "grade": 9,
+    "unitNum": 5,
+    "unitTitleTr": "Ev ve Mahallede Yaşam",
+    "titleEn": "the Present Progressive Tense",
+    "purposeEn": "Describing present activities in the house. What is s/he doing now? S/he’s/is having breakfast in the kitchen now.)"
+  },
+  {
+    "grade": 9,
+    "unitNum": 7,
+    "unitTitleTr": "Dünyada ve Doğada Yaşam",
+    "titleEn": "the Simple Present Tense",
+    "purposeEn": "Describing facts, situations, and conditions in the past"
+  },
+  {
+    "grade": 9,
+    "unitNum": 7,
+    "unitTitleTr": "Dünyada ve Doğada Yaşam",
+    "titleEn": "the Simple Past Tense “Verb to be (Was/were)”",
+    "purposeEn": "Asking and answering for information at a specific time in the past"
+  },
+  {
+    "grade": 9,
+    "unitNum": 7,
+    "unitTitleTr": "Dünyada ve Doğada Yaşam",
+    "titleEn": "the Simple Past Tense “There was/There were”",
+    "purposeEn": "Asking and answering about factual information and questioning the existence of things, people, and animals at a specific time in the past"
+  },
+  {
+    "grade": 9,
+    "unitNum": 7,
+    "unitTitleTr": "Dünyada ve Doğada Yaşam",
+    "titleEn": "the modal “Should”",
+    "purposeEn": "Describing advice, recommendation (and expectation), describing obligation (and expectation)"
+  },
+  {
+    "grade": 9,
+    "unitNum": 8,
+    "unitTitleTr": "Evrende Yaşam & Gelecek",
+    "titleEn": "the Simple Present Tense",
+    "purposeEn": "Describing events and happenings (in films)"
+  },
+  {
+    "grade": 9,
+    "unitNum": 8,
+    "unitTitleTr": "Evrende Yaşam & Gelecek",
+    "titleEn": "the Simple Future Tense",
+    "purposeEn": "Describing predictions, expressing what speakers believe and expect, explaining speakers’ opinions or guesses about the future, describing advice, recommendations (and expectations)"
+  },
+  {
+    "grade": 10,
+    "unitNum": 1,
+    "unitTitleTr": "Okul Yaşamı & Eğitim",
+    "titleEn": "the Simple Present Tense",
+    "purposeEn": "Describing regular and extracurricular activities; describing routines, activities and events"
+  },
+  {
+    "grade": 10,
+    "unitNum": 1,
+    "unitTitleTr": "Okul Yaşamı & Eğitim",
+    "titleEn": "the Present Progressive Tense",
+    "purposeEn": "Describing temporary actions or actions happening now"
+  },
+  {
+    "grade": 10,
+    "unitNum": 1,
+    "unitTitleTr": "Okul Yaşamı & Eğitim",
+    "titleEn": "The Simple Present Tense vs The Present Progressive Tense",
+    "purposeEn": "Contrasting what usually happens with what is happening now"
+  },
+  {
+    "grade": 10,
+    "unitNum": 1,
+    "unitTitleTr": "Okul Yaşamı & Eğitim",
+    "titleEn": "Nothing, Something, Anything",
+    "purposeEn": "Discussing opportunities and availability of resources at different contexts"
+  },
+  {
+    "grade": 10,
+    "unitNum": 1,
+    "unitTitleTr": "Okul Yaşamı & Eğitim",
+    "titleEn": "Question Tags for The Simple Present Tense & The Present Progressive Tense",
+    "purposeEn": "Confirming or clarifying facts about different situations"
+  },
+  {
+    "grade": 10,
+    "unitNum": 1,
+    "unitTitleTr": "Okul Yaşamı & Eğitim",
+    "titleEn": "Adverbs of Frequency",
+    "purposeEn": "Expressing how often certain activities or routines take place"
+  },
+  {
+    "grade": 10,
+    "unitNum": 1,
+    "unitTitleTr": "Okul Yaşamı & Eğitim",
+    "titleEn": "Questions",
+    "purposeEn": "who, where, when, how, why, what kind of, what…like: Gathering information about different types of schools and their activities; exploring student experiences, facilities, and events"
+  },
+  {
+    "grade": 10,
+    "unitNum": 1,
+    "unitTitleTr": "Okul Yaşamı & Eğitim",
+    "titleEn": "Pronouns",
+    "purposeEn": "Something, Anything, Nothing: Discussing emotional states and facilities related to schools; sharing information about school-related problems or solutions"
+  },
+  {
+    "grade": 10,
+    "unitNum": 1,
+    "unitTitleTr": "Okul Yaşamı & Eğitim",
+    "titleEn": "\"Must/Can’t\" for deduction",
+    "purposeEn": "Making logical assumptions about school environments, activities, or students’ feelings"
+  },
+  {
+    "grade": 10,
+    "unitNum": 1,
+    "unitTitleTr": "Okul Yaşamı & Eğitim",
+    "titleEn": "Object Pronouns",
+    "purposeEn": "Referring to students, teachers, or facilities in different school contexts"
+  },
+  {
+    "grade": 10,
+    "unitNum": 2,
+    "unitTitleTr": "Sınıf Yaşamı & Öğrenme",
+    "titleEn": "the Simple Future Tense",
+    "purposeEn": "Making predictions, decisions, promises, or offers made at the moment of speaking; predicting upcoming events"
+  },
+  {
+    "grade": 10,
+    "unitNum": 2,
+    "unitTitleTr": "Sınıf Yaşamı & Öğrenme",
+    "titleEn": "“Be Going to” Future Tense",
+    "purposeEn": "Describing plans, intentions, or events based on evidence or prior decisions; describing planned activities and personal learning"
+  },
+  {
+    "grade": 10,
+    "unitNum": 2,
+    "unitTitleTr": "Sınıf Yaşamı & Öğrenme",
+    "titleEn": "the Simple Future Tense vs. Be going to",
+    "purposeEn": "Expressing the difference between immediate and planned future actions and events"
+  },
+  {
+    "grade": 10,
+    "unitNum": 2,
+    "unitTitleTr": "Sınıf Yaşamı & Öğrenme",
+    "titleEn": "“Question Tags”",
+    "purposeEn": "Confirming or clarifying information in a polite or engaging way; inviting agreement or discussion from the listener"
+  },
+  {
+    "grade": 10,
+    "unitNum": 2,
+    "unitTitleTr": "Sınıf Yaşamı & Öğrenme",
+    "titleEn": "Modal “Should & ought to” for obligation",
+    "purposeEn": "Giving advice or making recommendations about what is the right or responsible action to take"
+  },
+  {
+    "grade": 10,
+    "unitNum": 2,
+    "unitTitleTr": "Sınıf Yaşamı & Öğrenme",
+    "titleEn": "Modals “Must-have to” for prohibition and obligation",
+    "purposeEn": ""
+  },
+  {
+    "grade": 10,
+    "unitNum": 2,
+    "unitTitleTr": "Sınıf Yaşamı & Öğrenme",
+    "titleEn": "Modal “Must”",
+    "purposeEn": "Expressing strong necessity, rules, or personal obligations"
+  },
+  {
+    "grade": 10,
+    "unitNum": 2,
+    "unitTitleTr": "Sınıf Yaşamı & Öğrenme",
+    "titleEn": "Model “Have to”",
+    "purposeEn": "Indicating external obligations or requirements; setting rules"
+  },
+  {
+    "grade": 10,
+    "unitNum": 2,
+    "unitTitleTr": "Sınıf Yaşamı & Öğrenme",
+    "titleEn": "“Reflexive Pronouns”",
+    "purposeEn": "Referring to actions where the subject and the object are the same; emphasising that someone performed an action without help"
+  },
+  {
+    "grade": 10,
+    "unitNum": 2,
+    "unitTitleTr": "Sınıf Yaşamı & Öğrenme",
+    "titleEn": "Modal “Can” for polite requests, permission, probability, and possibility",
+    "purposeEn": "Polite Requests: Asking for something in a kind way; making requests in classroom interactions. Permission: Requesting or granting the right to do something. Probability: Indicating likelihood of an event. Possibility: Expressing potential outcomes or abilities"
+  },
+  {
+    "grade": 10,
+    "unitNum": 2,
+    "unitTitleTr": "Sınıf Yaşamı & Öğrenme",
+    "titleEn": "Modal “Might” for polite requests and probability",
+    "purposeEn": "Polite Requests: Asking in a formal or less direct way. Probability: Expressing uncertainty or potential likelihood of events"
+  },
+  {
+    "grade": 10,
+    "unitNum": 2,
+    "unitTitleTr": "Sınıf Yaşamı & Öğrenme",
+    "titleEn": "“Possessive Pronouns”",
+    "purposeEn": "Indicating ownership or relationships between people or things; replacing nouns to avoid repetition"
+  },
+  {
+    "grade": 10,
+    "unitNum": 2,
+    "unitTitleTr": "Sınıf Yaşamı & Öğrenme",
+    "titleEn": "“Possessive (‘s)”",
+    "purposeEn": "Showing ownership or belonging; indicating relationships, associations, or attributes"
+  },
+  {
+    "grade": 10,
+    "unitNum": 3,
+    "unitTitleTr": "Kişisel Yaşam & İyi Oluş",
+    "titleEn": "the Simple Present vs. the Present Progressive for Future",
+    "purposeEn": "Expressing scheduled or timetabled future events (Simple Present); expressing current intentions, ongoing plans, or arrangements for the near future. (Present Progressive). Use of All Future Tenses (Mixed) (revisional): Expressing various degrees of certainty, intention, probability, and aspirations about future actions, events, and plans"
+  },
+  {
+    "grade": 10,
+    "unitNum": 3,
+    "unitTitleTr": "Kişisel Yaşam & İyi Oluş",
+    "titleEn": "modal “Should” for Advice",
+    "purposeEn": "Giving suggestions, advice, and recommendations about what is right or appropriate"
+  },
+  {
+    "grade": 10,
+    "unitNum": 3,
+    "unitTitleTr": "Kişisel Yaşam & İyi Oluş",
+    "titleEn": "modal “Can” for Ability",
+    "purposeEn": "Expressing past abilities, hypothetical situations, and future possibilities"
+  },
+  {
+    "grade": 10,
+    "unitNum": 3,
+    "unitTitleTr": "Kişisel Yaşam & İyi Oluş",
+    "titleEn": "modal “Could” for Ability",
+    "purposeEn": "Expressing present or future abilities, skills or possibilities"
+  },
+  {
+    "grade": 10,
+    "unitNum": 3,
+    "unitTitleTr": "Kişisel Yaşam & İyi Oluş",
+    "titleEn": "Adjectives (Regular, -ing ending, -ed ending)",
+    "purposeEn": "Describing characteristics, emotions, and states (regular adjectives); describing ongoing actions or experiences (adjectives with -ing endings); describing feelings or states resulting from experiences (adjectives with -ed endings)"
+  },
+  {
+    "grade": 10,
+    "unitNum": 3,
+    "unitTitleTr": "Kişisel Yaşam & İyi Oluş",
+    "titleEn": "Comparative Adjectives (Regular, Irregular)",
+    "purposeEn": "Comparing two things in terms of greater or lesser degree"
+  },
+  {
+    "grade": 10,
+    "unitNum": 3,
+    "unitTitleTr": "Kişisel Yaşam & İyi Oluş",
+    "titleEn": "“As…as, Same…as, Like, Alike”",
+    "purposeEn": "Expressing similarity, comparison, and likeness between objects, actions, or people; describing similarities in personal habits"
+  },
+  {
+    "grade": 10,
+    "unitNum": 4,
+    "unitTitleTr": "Aile Yaşamı & Ev",
+    "titleEn": "the Simple Past Tense (to be",
+    "purposeEn": "was/were, there was/were) Regular,irregularverbs:Describingactions,statesand/oreventsthathappenedandwerecompletedinthepast"
+  },
+  {
+    "grade": 10,
+    "unitNum": 4,
+    "unitTitleTr": "Aile Yaşamı & Ev",
+    "titleEn": "“Question Tags” with the Simple Past Tense",
+    "purposeEn": "Seeking information about people, actions, or events, whether they happened in the past"
+  },
+  {
+    "grade": 10,
+    "unitNum": 4,
+    "unitTitleTr": "Aile Yaşamı & Ev",
+    "titleEn": "Modal “Could” for ability (in the past)",
+    "purposeEn": "Expressing past or present abilities, skills, and/or possibilities"
+  },
+  {
+    "grade": 10,
+    "unitNum": 4,
+    "unitTitleTr": "Aile Yaşamı & Ev",
+    "titleEn": "“Used to”",
+    "purposeEn": "Describing habits, or states that were true in the past but are no longer the case"
+  },
+  {
+    "grade": 10,
+    "unitNum": 6,
+    "unitTitleTr": "Dünyada Yaşam & Kültür",
+    "titleEn": "the Present Perfect Tense",
+    "purposeEn": "Describing actions that began in the past and continue into the present and describing an action that happened recently and has an impact on the present"
+  },
+  {
+    "grade": 10,
+    "unitNum": 6,
+    "unitTitleTr": "Dünyada Yaşam & Kültür",
+    "titleEn": "the “Question Tags”",
+    "purposeEn": "Confirming information, encouraging agreement, seeking reassurance"
+  },
+  {
+    "grade": 10,
+    "unitNum": 6,
+    "unitTitleTr": "Dünyada Yaşam & Kültür",
+    "titleEn": "Countable Nouns and Uncountable Nouns",
+    "purposeEn": "Describing an unspecified amount and uncertainty or absence, and expressing large quantities"
+  },
+  {
+    "grade": 10,
+    "unitNum": 6,
+    "unitTitleTr": "Dünyada Yaşam & Kültür",
+    "titleEn": "Modals “Need, Needn’t” for obligation",
+    "purposeEn": "Describing that something is required or necessary or is not necessary or obligatory"
+  },
+  {
+    "grade": 10,
+    "unitNum": 7,
+    "unitTitleTr": "Doğada Yaşam & Küresel Sorunlar",
+    "titleEn": "Defining Relative clauses (that, which, who)",
+    "purposeEn": "Referring to people, objects or thingsto provide essential information"
+  },
+  {
+    "grade": 10,
+    "unitNum": 7,
+    "unitTitleTr": "Doğada Yaşam & Küresel Sorunlar",
+    "titleEn": "connecting words (so…)",
+    "purposeEn": "Expressing cause and effect; explaining consequences"
+  }
+]

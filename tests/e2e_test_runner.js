@@ -211,11 +211,18 @@ class MockElement {
     if (selector.startsWith('#')) return this.id === selector.slice(1);
     if (selector.startsWith('.')) return this.classList.contains(selector.slice(1));
     if (selector.includes('[')) {
-      const m = selector.match(/\[([a-zA-Z0-9_-]+)=?["']?([^"']*)?["']?\]/);
+      // Supports [attr], [attr="val"]/[attr='val'] (exact) and [attr*="val"]/[attr*='val'] (substring);
+      // the quoted-value alternation lets the value itself contain the other quote character
+      // (e.g. an onclick handler's single-quoted string argument inside a double-quoted selector value).
+      const m = selector.match(/\[([a-zA-Z0-9_-]+)(\*=|=)?(?:"([^"]*)"|'([^']*)')?\]/);
       if (m) {
         const attr = m[1];
-        const val = m[2];
-        return val ? this.getAttribute(attr) === val : this.hasAttribute(attr);
+        const op = m[2];
+        const val = m[3] !== undefined ? m[3] : m[4];
+        if (!op) return this.hasAttribute(attr);
+        const actual = this.getAttribute(attr);
+        if (actual == null) return false;
+        return op === '*=' ? actual.includes(val) : actual === val;
       }
     }
     return this.tagName.toLowerCase() === selector.toLowerCase();
@@ -253,14 +260,18 @@ class MockElement {
       const dataViewMatch = attrsStr.match(/data-view=[\"']([^\"']+)[\"']/);
       const dataModuleMatch = attrsStr.match(/data-module=[\"']([^\"']+)[\"']/);
       const valueMatch = attrsStr.match(/value=[\"']([^\"']+)[\"']/);
+      // onclick values routinely hold single-quoted JS string args (e.g. switchView('grammar')),
+      // so this is matched against double quotes specifically rather than the generic [^"'] pattern above.
+      const onclickMatch = attrsStr.match(/onclick="([^"]*)"/);
       const id = idMatch ? idMatch[1] : '';
       const cls = classMatch ? classMatch[1] : '';
-      
+
       const child = new MockElement(tag, id, cls, self._registry);
       child.parentElement = self;
       if (dataViewMatch) child.setAttribute('data-view', dataViewMatch[1]);
       if (dataModuleMatch) child.setAttribute('data-module', dataModuleMatch[1]);
       if (valueMatch) child.value = valueMatch[1];
+      if (onclickMatch) child.setAttribute('onclick', onclickMatch[1]);
 
       if (tag.toLowerCase() === 'select' && inner) {
         const optRegex = /<option[^>]*value=[\"']([^\"']+)[\"'][^>]*>/g;
@@ -294,7 +305,9 @@ staticDbSandbox.globalThis = staticDbSandbox;
 
 const rawCurriculumCode = fs.readFileSync(CURRICULUM_DATA_PATH, 'utf8');
 const rawWordsCode = fs.readFileSync(WORDS_DATA_PATH, 'utf8');
+const rawGrammarDataCode = fs.readFileSync(path.join(PROJECT_ROOT, 'grammar-data.js'), 'utf8');
 const rawMentorCode = fs.readFileSync(path.join(PROJECT_ROOT, 'mentor.js'), 'utf8');
+const rawGrammarCode = fs.readFileSync(path.join(PROJECT_ROOT, 'grammar.js'), 'utf8');
 const rawAppJsCode = fs.readFileSync(APP_JS_PATH, 'utf8');
 const rawIndexHtml = fs.readFileSync(INDEX_HTML_PATH, 'utf8');
 const rawAppCss = fs.readFileSync(APP_CSS_PATH, 'utf8');
@@ -358,6 +371,26 @@ function createFreshAppEnvironment(options = {}) {
 
   const domListeners = {};
 
+  // allElements only models the static index.html scaffold plus elements created via
+  // document.createElement; a container's dynamically-assigned `el.innerHTML = '<big template>'`
+  // (the common app.js view-render pattern) is parsed just one level deep (see MockElement's
+  // innerHTML setter above), so a deeply-nested node inside it is never instantiated as its own
+  // MockElement. For an attribute selector (e.g. finding a button by its onclick handler) that
+  // would otherwise need to reach inside such a template, fall back to a textual scan of every
+  // container's raw assigned HTML. This only returns a presence marker (truthy stub), sufficient
+  // for existence checks; it never attempts to reconstruct the matched element itself.
+  function findInDynamicHtml(sel) {
+    const m = sel.match(/^\[([a-zA-Z0-9_-]+)(\*=|=)?(?:"([^"]*)"|'([^']*)')?\]$/);
+    if (!m || !m[2]) return null; // only attribute selectors with an explicit operator+value are supported here
+    const attr = m[1], op = m[2], val = m[3] !== undefined ? m[3] : m[4];
+    const escaped = val.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    const valueRe = new RegExp(attr + '=["\']' + (op === '*=' ? '[^"\']*' + escaped + '[^"\']*' : escaped) + '["\']');
+    for (const el of allElements) {
+      if (el._innerHTML && valueRe.test(el._innerHTML)) return { __dynamicHtmlMatch: true, tagName: 'UNKNOWN' };
+    }
+    return null;
+  }
+
   const documentMock = {
     documentElement: docElement,
     head: headElement,
@@ -371,10 +404,13 @@ function createFreshAppEnvironment(options = {}) {
       for (const el of allElements) {
         if (el.matches(sel)) return el;
       }
-      return null;
+      return findInDynamicHtml(sel);
     },
     querySelectorAll: (sel) => {
-      return allElements.filter(el => el.matches(sel));
+      const found = allElements.filter(el => el.matches(sel));
+      if (found.length) return found;
+      const dyn = findInDynamicHtml(sel);
+      return dyn ? [dyn] : [];
     },
     createElement: (tag) => {
       const el = new MockElement(tag, '', '', elementRegistry);
@@ -534,9 +570,14 @@ function createFreshAppEnvironment(options = {}) {
   sandbox.global = sandbox;
   sandbox.globalThis = sandbox;
 
-  // Evaluate mentor.js (brain) then app.js in sandbox
+  // Evaluate grammar-data.js, mentor.js (brain), grammar.js, then app.js in sandbox
+  vm.runInNewContext(rawGrammarDataCode, sandbox);
+  windowMock.GRAMMAR_POINTS = sandbox.GRAMMAR_POINTS;
+  windowMock.GRAMMAR_ITEMS = sandbox.GRAMMAR_ITEMS;
   vm.runInNewContext(rawMentorCode, sandbox);
   windowMock.MENTOR = sandbox.MENTOR;
+  vm.runInNewContext(rawGrammarCode, sandbox);
+  windowMock.GRAMMAR = sandbox.GRAMMAR;
   vm.runInNewContext(rawAppJsCode, sandbox);
 
   // Trigger DOMContentLoaded
@@ -3697,6 +3738,118 @@ registerTest(3, 'Mentor 2.0', 'test_mentor2_new_study_hides_buttoned_bubble', ()
   env.APP.buddy.nudge('Hata yapmak doğal.');
   env.APP.startQuiz();
   assert(lbEl(env, 'lb-bubble').classList.contains('is-on'), 'kısa teşvik balonu kapanmamalı');
+});
+
+// ============================================================================
+// 7.Y GRAMER (Task 6: Ana Sayfa kutucuğu, liste/ders/pratik ekranları, dışa/içe aktarma)
+// ============================================================================
+
+registerTest(2, 'Gramer', 'test_grammar_home_tile_navigates_no_nav_active', () => {
+  const env = createFreshAppEnvironment();
+  const tile = env.document.querySelector('[onclick*="switchView(\'grammar\')"]');
+  assert(tile, 'Ana Sayfa\'da Gramer kutucuğu bulunmalı');
+  env.APP.switchView('grammar');
+  assertEqual(env.document.getElementById('view-grammar').classList.contains('active'), true, 'view-grammar aktif olmalı');
+  assertEqual([...env.document.querySelectorAll('.nav-btn')].some(b => b.classList.contains('active')), false, 'hiçbir nav-btn aktif olmamalı');
+});
+registerTest(3, 'Gramer', 'test_grammar_list_groups_by_unit_real_content', () => {
+  const env = createFreshAppEnvironment(); env.APP.switchView('grammar');
+  const html = env.document.getElementById('view-grammar').innerHTML;
+  assert(/Okul Yaşamı/.test(html), 'Ünite 1 başlığı görünmeli');
+});
+registerTest(3, 'Gramer', 'test_grammar_lesson_and_practice_isolated_from_quiz_srs', () => {
+  const env = createFreshAppEnvironment(); env.APP.switchView('grammar');
+  const firstId = env.sandbox.GRAMMAR_POINTS.find(p => p.grade === 5).id;
+  env.APP.openGrammarPoint(firstId); env.APP.startGrammarPractice();
+  env.APP.answerGrammarPractice(0); // hangi şık doğru olursa olsun
+  assertEqual(env.APP.getState().quizState.active, false, 'kelime quiz oturumu başlatılmamalı');
+  assertEqual(env.localStorage.getItem('mk_mistakes'), null, 'mk_mistakes\'e yazılmamalı');
+  assertEqual(env.localStorage.getItem('mk_srs'), null, 'mk_srs\'e yazılmamalı');
+  assert(env.localStorage.getItem('mk_grammar_progress'), 'mk_grammar_progress\'e yazılmalı');
+});
+registerTest(3, 'Gramer', 'test_grammar_mastery_persists_and_is_one_way', () => {
+  // Her startGrammarPractice() çağrısı practiceIdx'i 0'a sıfırlar; bu test yalnızca her
+  // oturumun ilk sorusunu cevaplar, böylece "kısa gecikmeyle practiceIdx++" ekran geçişinin
+  // zamanlamasına bağlı kalmaz — recordAnswer'ın her çağrıda hemen (eş zamanlı) tetiklendiğini varsayar.
+  const env = createFreshAppEnvironment();
+  const id = env.sandbox.GRAMMAR_POINTS.find(p => p.grade === 5).id;
+  env.APP.switchView('grammar'); env.APP.openGrammarPoint(id);
+  for (let i = 0; i < 3; i++) {
+    env.APP.startGrammarPractice();
+    const item = env.APP.getState().grammarView.practiceItems[0];
+    env.APP.answerGrammarPractice(item.options.findIndex(o => o.correct));
+  }
+  let progress = JSON.parse(env.localStorage.getItem('mk_grammar_progress'))[id];
+  assertEqual(progress.mastered, true, 'üç ardışık doğru cevaptan sonra pekişmeli');
+  env.APP.startGrammarPractice();
+  const item = env.APP.getState().grammarView.practiceItems[0];
+  env.APP.answerGrammarPractice(item.options.findIndex(o => !o.correct));
+  progress = JSON.parse(env.localStorage.getItem('mk_grammar_progress'))[id];
+  assertEqual(progress.mastered, true, 'pekişmiş rozet yanlış cevapla geri dönmemeli (tek yönlü)');
+});
+registerTest(3, 'Gramer', 'test_grammar_local_grade_does_not_hijack_global_state', () => {
+  const env = createFreshAppEnvironment({ initialStorage: { learnish_selected_grade: '5', learnish_active_module: 'maarif' } });
+  env.APP.switchView('grammar'); env.APP.switchGrammarGrade(9);
+  assertEqual(env.APP.getState().selectedGrade, 5, 'global selectedGrade değişmemeli');
+  assertEqual(env.APP.getState().activeModule, 'maarif', 'global activeModule değişmemeli');
+  assertEqual(env.localStorage.getItem('learnish_selected_grade'), '5', 'kalıcı global sınıf anahtarı değişmemeli');
+  assertEqual(env.localStorage.getItem('learnish_active_module'), 'maarif', 'kalıcı global modül anahtarı değişmemeli');
+});
+registerTest(2, 'Gramer', 'test_grammar_oxford_all_share_yds_empty_state', () => {
+  const env = createFreshAppEnvironment({ initialStorage: { learnish_active_module: 'yds' } });
+  env.APP.switchView('grammar');
+  const ydsHtml = env.document.getElementById('view-grammar').innerHTML;
+  env.APP.switchModule('oxford'); env.APP.switchView('grammar');
+  const oxfordHtml = env.document.getElementById('view-grammar').innerHTML;
+  assert(/hazırlan/i.test(ydsHtml), 'yds boş durumu "hazırlanıyor" metnini göstermeli');
+  assert(/hazırlan/i.test(oxfordHtml), 'oxford yds ile aynı boş durumu paylaşmalı');
+});
+registerTest(2, 'Gramer', 'test_grammar_module_switch_rerenders_without_explicit_switchview', () => {
+  // Önceki test yds->oxford geçişinde zaten boş olan iki ekranı karşılaştırıyordu; bu da hâlâ
+  // geçerli, ama switchModule -> updateUI -> renderGrammarView zincirini gerçekten sınamıyordu.
+  // Burada maarif'te gerçek içerik gösteren açık bir gramer ekranından başlıyoruz, switchView'ı
+  // tekrar çağırmadan sadece switchModule ile modülü değiştiriyoruz ve ekranın kendiliğinden
+  // boş duruma yeniden çizildiğini doğruluyoruz.
+  const env = createFreshAppEnvironment({ initialStorage: { learnish_active_module: 'maarif', learnish_selected_grade: '5' } });
+  env.APP.switchView('grammar');
+  const maarifHtml = env.document.getElementById('view-grammar').innerHTML;
+  assert(/Okul Yaşamı/.test(maarifHtml), 'maarif gramer listesi gerçek Ünite 1 içeriğini göstermeli');
+
+  env.APP.switchModule('yds'); // switchView('grammar') kasıtlı olarak tekrar çağrılmıyor
+  const ydsHtml = env.document.getElementById('view-grammar').innerHTML;
+  assert(/hazırlan/i.test(ydsHtml), 'switchModule, açık gramer görünümünü switchView çağrılmadan boş duruma yeniden çizmeli');
+  assert(!/Okul Yaşamı/.test(ydsHtml), 'modül değişince eski maarif içeriği ekranda kalmamalı');
+});
+registerTest(2, 'Gramer', 'test_grammar_quiz_session_untouched_while_open', () => {
+  const env = createFreshAppEnvironment();
+  env.APP.startDailyQuiz();
+  const before = JSON.stringify(env.APP.getState().quizState);
+  env.APP.switchView('grammar'); env.APP.switchView('quiz');
+  assertEqual(JSON.stringify(env.APP.getState().quizState), before, 'Gramer\'e girip çıkmak yarım kalan quiz oturumunu bozmamalı');
+});
+registerTest(2, 'Gramer', 'test_grammar_export_import_reset_include_progress', () => {
+  // test_mentor2_export_import_reset_include_mentor_keys (app.js:1809/1858/1908) ile aynı kalıp.
+  const env = createFreshAppEnvironment();
+  const progress = { 501: { attempts: 1, correct: 1, consecutiveCorrect: 1, mastered: false, lastSeen: '2026-12-05' } };
+  env.localStorage.setItem('mk_grammar_progress', JSON.stringify(progress));
+  let parts = null;
+  env.sandbox.Blob = class { constructor(p) { parts = p; } };
+  env.APP.exportProgress();
+  assert(parts, 'yedek oluşturulmalı');
+  const payload = JSON.parse(parts[0]);
+  assertDeepEqual(payload.userData.grammarProgress, progress, 'yedek grammarProgress içermeli');
+  env.APP.resetProgress(); // sandbox'ın confirm() mock'u true döner (tests/e2e_test_runner.js:451)
+  assertEqual(env.localStorage.getItem('mk_grammar_progress'), null, 'sıfırlama mk_grammar_progress anahtarını silmeli');
+
+  const env2 = createFreshAppEnvironment();
+  env2.sandbox.FileReader = class { readAsText() { this.onload({ target: { result: JSON.stringify(payload) } }); } };
+  env2.APP.handleImportFile({ files: [{}], value: 'x' });
+  assertDeepEqual(JSON.parse(env2.localStorage.getItem('mk_grammar_progress')), progress, 'geri yükleme mk_grammar_progress yazmalı');
+
+  // İstatistik ekranındaki ayrı sıfırlama yolu (resetAllProgress) da aynı anahtarı silmeli.
+  // sandbox'ın confirm() mock'u true döner (tests/e2e_test_runner.js:451).
+  env2.APP.resetAllProgress();
+  assertEqual(env2.localStorage.getItem('mk_grammar_progress'), null, 'resetAllProgress mk_grammar_progress anahtarını silmeli');
 });
 
 // ============================================================================

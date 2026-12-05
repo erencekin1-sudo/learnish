@@ -12,6 +12,7 @@ import json
 import base64
 import argparse
 import zipfile
+import subprocess
 import unicodedata
 import xml.etree.ElementTree as ET
 
@@ -1137,6 +1138,71 @@ def append_dictionary_expansion():
     log(f"✅ {len(base_pool)} mevcut kayıt birebir korundu, +{len(appended)} yeni sözlük kaydı eklendi.")
     write_word_database(base_pool + appended)
 
+def extract_grammar_candidates():
+    """MEB müfredatının 5/6/9/10. sınıf ünitelerinden gramer noktası adaylarını çıkarır.
+    curriculum-data.js bir Node modülü olduğundan (IIFE + module.exports) burada Node'a
+    shell out edilerek CURRICULUM_DATA okunur; bölme/ayrıştırma işi Python'da yapılır."""
+    log("curriculum-data.js'den MEB gramer adayları çıkarılıyor (5/6/9/10. sınıflar)...")
+    curriculum_path = os.path.join(BASE_DIR, 'curriculum-data.js')
+    if not os.path.exists(curriculum_path):
+        raise FileNotFoundError(f"curriculum-data.js bulunamadı: {curriculum_path}")
+
+    node_script = """
+const data = require(process.argv[1]);
+const grades = [5, 6, 9, 10];
+const out = [];
+for (const g of grades) {
+  const gradeData = data.CURRICULUM_DATA[g];
+  if (!gradeData) continue;
+  for (const unit of gradeData.units) {
+    out.push({
+      grade: g,
+      unitNum: unit.unitNum,
+      unitTitleTr: unit.titleTr,
+      functions: unit.functions || ''
+    });
+  }
+}
+process.stdout.write(JSON.stringify(out));
+"""
+    result = subprocess.run(
+        ['node', '-e', node_script, curriculum_path],
+        capture_output=True, text=True, check=True
+    )
+    units = json.loads(result.stdout)
+
+    candidates = []
+    for unit in units:
+        parts = unit['functions'].split('-Use of ')
+        # İlk parça ayraçtan önceki metin (ya da ayraç hiç yoksa tüm metin) — aday değildir.
+        parts = parts[1:]
+        for part in parts:
+            part = part.strip()
+            if not part:
+                continue
+            titleEn, _, purposeEn = part.partition(':')
+            titleEn = titleEn.strip()
+            purposeEn = purposeEn.strip()
+            if purposeEn.endswith('.'):
+                purposeEn = purposeEn[:-1]
+            candidates.append({
+                'grade': unit['grade'],
+                'unitNum': unit['unitNum'],
+                'unitTitleTr': unit['unitTitleTr'],
+                'titleEn': titleEn,
+                'purposeEn': purposeEn
+            })
+
+    belgeler_dir = os.path.join(BASE_DIR, 'belgeler')
+    if not os.path.exists(belgeler_dir):
+        os.makedirs(belgeler_dir)
+    output_path = os.path.join(belgeler_dir, 'grammar_candidates_meb.json')
+    with open(output_path, 'w', encoding='utf-8') as f:
+        json.dump(candidates, f, ensure_ascii=False, indent=2)
+
+    log(f"✅ {len(candidates)} gramer adayı belgeler/grammar_candidates_meb.json'a yazıldı.")
+    return candidates
+
 def inline_asset_base64(html_str, filename, mime_type):
     """Inlines local binary assets as Base64 Data URIs for standalone offline robustness."""
     file_path = os.path.join(BASE_DIR, filename)
@@ -1180,6 +1246,10 @@ def bundle_single_file(words_js=None, output_path=SINGLE_HTML_PATH, write_to_dis
         app_js = f.read()
     with open(os.path.join(BASE_DIR, 'mentor.js'), 'r', encoding='utf-8') as f:
         mentor_js = f.read()
+    with open(os.path.join(BASE_DIR, 'grammar-data.js'), 'r', encoding='utf-8') as f:
+        grammar_data_js = f.read()
+    with open(os.path.join(BASE_DIR, 'grammar.js'), 'r', encoding='utf-8') as f:
+        grammar_js = f.read()
 
     curriculum_js = ''
     if os.path.exists(curriculum_path):
@@ -1204,13 +1274,15 @@ def bundle_single_file(words_js=None, output_path=SINGLE_HTML_PATH, write_to_dis
     script_pattern = re.compile(
         r'<script\s+src=["\']curriculum-data\.js.*?["\']>\s*</script>\s*'
         r'<script\s+src=["\']words-data\.js.*?["\']>\s*</script>\s*'
+        r'<script\s+src=["\']grammar-data\.js.*?["\']>\s*</script>\s*'
         r'<script\s+src=["\']mentor\.js.*?["\']>\s*</script>\s*'
+        r'<script\s+src=["\']grammar\.js.*?["\']>\s*</script>\s*'
         r'<script\s+src=["\']app\.js.*?["\']>\s*</script>'
     )
     if not script_pattern.search(bundle_html):
-        raise RuntimeError("Paketleme Hatası: index.html içinde modüler <script> etiketleri (curriculum, words, mentor, app) bulunamadı!")
+        raise RuntimeError("Paketleme Hatası: index.html içinde modüler <script> etiketleri (curriculum, words, grammar-data, mentor, grammar, app) bulunamadı!")
     bundle_html, script_count = script_pattern.subn(
-        lambda _: f'<script>\n{curriculum_js}\n</script>\n<script>\n{words_js}\n</script>\n<script>\n{mentor_js}\n</script>\n<script>\n{app_js}\n</script>',
+        lambda _: f'<script>\n{curriculum_js}\n</script>\n<script>\n{words_js}\n</script>\n<script>\n{grammar_data_js}\n</script>\n<script>\n{mentor_js}\n</script>\n<script>\n{grammar_js}\n</script>\n<script>\n{app_js}\n</script>',
         bundle_html,
         count=1
     )
@@ -1235,6 +1307,10 @@ def bundle_single_file(words_js=None, output_path=SINGLE_HTML_PATH, write_to_dis
         raise AssertionError("Geçersizlik Kontrolü Başarısız: Pakette harici mentor.js scripti kaldı!")
     if re.search(r'<script\s+[^>]*src=["\']curriculum-data\.js', bundle_html):
         raise AssertionError("Geçersizlik Kontrolü Başarısız: Pakette harici curriculum-data.js scripti kaldı!")
+    if re.search(r'<script\s+[^>]*src=["\']grammar-data\.js', bundle_html):
+        raise AssertionError("Geçersizlik Kontrolü Başarısız: Pakette harici grammar-data.js scripti kaldı!")
+    if re.search(r'<script\s+[^>]*src=["\']grammar\.js', bundle_html):
+        raise AssertionError("Geçersizlik Kontrolü Başarısız: Pakette harici grammar.js scripti kaldı!")
 
     if '<style>' not in bundle_html or '</style>' not in bundle_html:
         raise AssertionError("Geçersizlik Kontrolü Başarısız: Pakette <style> bloğu eksik!")
@@ -1253,7 +1329,7 @@ def stamp_asset_versions():
     """index.html'deki ?v= etiketlerini ve service-worker önbellek adını dosya içeriğinden türetir.
     Sabit etiketler yüzünden Vercel'in 7 günlük önbelleği eski app.css/app.js/words-data.js sunabiliyordu."""
     import hashlib
-    assets = ['app.css', 'app.js', 'mentor.js', 'words-data.js', 'curriculum-data.js']
+    assets = ['app.css', 'app.js', 'mentor.js', 'words-data.js', 'curriculum-data.js', 'grammar-data.js', 'grammar.js']
     digests = {}
     for name in assets:
         path = os.path.join(BASE_DIR, name)
@@ -1306,6 +1382,10 @@ def check_bundle_sync():
         app_js = f.read()
     with open(os.path.join(BASE_DIR, 'mentor.js'), 'r', encoding='utf-8') as f:
         mentor_js = f.read()
+    with open(os.path.join(BASE_DIR, 'grammar-data.js'), 'r', encoding='utf-8') as f:
+        grammar_data_js = f.read()
+    with open(os.path.join(BASE_DIR, 'grammar.js'), 'r', encoding='utf-8') as f:
+        grammar_js = f.read()
     curriculum_path = os.path.join(BASE_DIR, 'curriculum-data.js')
     curriculum_js = ''
     if os.path.exists(curriculum_path):
@@ -1319,7 +1399,9 @@ def check_bundle_sync():
         ("app.js içeriği pakette mevcut", app_js in existing_bundle),
         ("curriculum-data.js içeriği pakette mevcut", curriculum_js in existing_bundle),
         ("words-data.js içeriği pakette mevcut", words_js in existing_bundle),
+        ("grammar-data.js içeriği pakette mevcut", grammar_data_js in existing_bundle),
         ("mentor.js içeriği pakette mevcut", mentor_js in existing_bundle),
+        ("grammar.js içeriği pakette mevcut", grammar_js in existing_bundle),
         ("Harici app.css linki yok", re.search(r'<link\s+[^>]*href=["\']app\.css', existing_bundle) is None),
         ("Harici app.js scripti yok", re.search(r'<script\s+[^>]*src=["\']app\.js', existing_bundle) is None),
         ("Birebir bayt eşitliği", existing_bundle == expected_bundle)
@@ -1348,6 +1430,7 @@ def main():
     parser.add_argument('--all', '--rebuild-db', action='store_true', help="Tam veritabanı ETL ve tek dosya derlemesi")
     parser.add_argument('--append-extra-yds', action='store_true', help="Mevcut 9.186 kelimeyi bozmadan ek YDS/YÖKDİL kaynaklarını havuza ekler")
     parser.add_argument('--append-dictionary', action='store_true', help="Mevcut 9.994 kelimeyi bozmadan belgeler/dictionary_expansion.json kaynaklarını ekler")
+    parser.add_argument('--extract-grammar-candidates', action='store_true', help="curriculum-data.js'den 5/6/9/10. sınıf gramer adaylarını belgeler/grammar_candidates_meb.json'a çıkarır")
 
     args = parser.parse_args()
 
@@ -1363,6 +1446,9 @@ def main():
         sys.exit(0)
     elif args.append_dictionary:
         append_dictionary_expansion()
+        sys.exit(0)
+    elif args.extract_grammar_candidates:
+        extract_grammar_candidates()
         sys.exit(0)
     else:
         # Default behavior: full database extraction and bundling

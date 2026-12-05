@@ -8064,6 +8064,52 @@ html { scrollbar-color: var(--dp-color-sand) transparent; }
   .desktop-nav-bar::-webkit-scrollbar { display: none; }
 }
 
+/* ==========================================================================
+   GRAMER (Task 6/7) — design-token radii applied in Task 7 visual polish pass
+   ========================================================================== */
+.gv-empty { display: flex; flex-direction: column; align-items: center; gap: 10px; padding: 48px 20px; text-align: center; color: var(--dp-color-ink-muted); }
+.gv-empty-icon { color: var(--dp-color-ink-subtle); }
+.gv-empty h3 { color: var(--dp-color-ink); margin: 0; }
+.gv-empty p { margin: 0; max-width: 420px; }
+
+.gv-list-header { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px; margin-bottom: 14px; }
+.gv-list-header h2 { margin: 0; color: var(--dp-color-ink); }
+.gv-grade-switcher { display: flex; gap: 6px; flex-wrap: wrap; }
+.gv-grade-btn { padding: 6px 12px; border-radius: var(--dp-radius-pill); border: 1px solid var(--dp-color-border); background: var(--dp-color-surface); color: var(--dp-color-ink); cursor: pointer; }
+.gv-grade-btn.active { background: var(--dp-color-accent); color: #fff; border-color: var(--dp-color-accent); }
+
+.gv-unit { margin-bottom: 20px; }
+.gv-unit-title { color: var(--dp-color-ink); margin: 0 0 10px; }
+.gv-point-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 10px; }
+.gv-point-card { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; padding: 14px; border: 1px solid var(--dp-color-border); border-radius: var(--dp-radius-nested); background: var(--dp-color-surface); cursor: pointer; text-align: left; }
+.gv-point-card:hover { border-color: var(--dp-color-accent); }
+.gv-point-title { font-weight: 700; color: var(--dp-color-ink); }
+.gv-mastered-badge { display: inline-flex; align-items: center; gap: 4px; font-size: 12px; font-weight: 700; color: var(--dp-ink-green); }
+
+.gv-lesson, .gv-practice { max-width: 640px; margin: 0 auto; padding: 8px 0 24px; }
+.gv-back-btn { background: none; border: none; color: var(--dp-color-ink-muted); cursor: pointer; padding: 4px 0; margin-bottom: 12px; font-size: 14px; }
+.gv-lesson-title { color: var(--dp-color-ink); margin: 0 0 10px; }
+.gv-lesson-explanation { color: var(--dp-color-ink-muted); line-height: 1.6; margin-bottom: 16px; }
+.gv-example-list { list-style: none; margin: 0 0 20px; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+.gv-example { display: flex; flex-direction: column; gap: 2px; padding: 10px 12px; background: var(--dp-color-sage-bg); border-radius: var(--dp-radius-bento); }
+.gv-example-en { font-weight: 700; color: var(--dp-color-ink); }
+.gv-example-tr { color: var(--dp-color-ink-muted); font-size: 14px; }
+.gv-practice-btn { display: inline-flex; align-items: center; gap: 8px; padding: 12px 20px; border: none; border-radius: var(--dp-radius-pill); background: var(--dp-color-accent); color: #fff; font-weight: 700; cursor: pointer; }
+
+.gv-practice-progress { color: var(--dp-color-ink-muted); font-size: 13px; margin-bottom: 8px; }
+.gv-practice-prompt { color: var(--dp-color-ink); margin: 0 0 16px; }
+.gv-option-list { display: flex; flex-direction: column; gap: 8px; }
+.gv-option { padding: 12px 14px; border: 1px solid var(--dp-color-border); border-radius: var(--dp-radius-bento); background: var(--dp-color-surface); text-align: left; cursor: pointer; color: var(--dp-color-ink); }
+.gv-option:disabled { cursor: default; }
+.gv-option-correct { border-color: var(--dp-ink-green); background: rgba(4, 120, 87, 0.10); }
+.gv-option-incorrect { border-color: var(--dp-color-red); background: var(--dp-color-red-light); }
+.gv-feedback-explanation { margin-top: 14px; padding: 10px 12px; border-radius: var(--dp-radius-bento); color: var(--dp-color-ink-muted); }
+.gv-feedback-correct { background: rgba(4, 120, 87, 0.10); }
+.gv-feedback-incorrect { background: var(--dp-color-red-light); }
+.gv-practice-summary { text-align: center; }
+.gv-practice-score { font-weight: 700; color: var(--dp-color-ink); margin: 4px 0 0; }
+.gv-practice-actions { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; margin-top: 16px; }
+
 </style>
 </head>
 <body>
@@ -8187,6 +8233,8 @@ html { scrollbar-color: var(--dp-color-sand) transparent; }
       <section id="view-notebooks" class="view-section" aria-labelledby="tab-notebooks">
         <!-- Rendered by app.js (renderNotebooksView) -->
       </section>
+
+      <section id="view-grammar" class="view-section" aria-label="Gramer"><!-- Rendered by app.js --></section>
 
     </main>
 
@@ -9019,6 +9067,725 @@ if (typeof module !== 'undefined' && module.exports) {
 
 </script>
 <script>
+// Gramer bölümü veri dosyası: 5. sınıf Maarif gramer yapıları (GRAMMAR_POINTS)
+// ve bu yapılara bağlı alıştırma bankası (GRAMMAR_ITEMS), Türkçe açıklamalı.
+
+const GRAMMAR_POINTS = [
+  // ---------- ÜNİTE 1: Okul Yaşamı, Kulüpler & Ülkeler ----------
+  {
+    id: 501,
+    module: 'maarif',
+    grade: 5,
+    unitNum: 1,
+    unitTitleTr: 'Okul Yaşamı, Kulüpler & Ülkeler',
+    titleEn: 'Simple Present Tense (do you like + ing)',
+    titleTr: 'Tercih Sorma: Do you like + -ing?',
+    explanationTr: 'Birine bir etkinliği sevip sevmediğini sormak için "Do you like + fiil-ing?" kalıbını kullanırız. Cevap verirken de "Yes, I do." veya "No, I don\'t." deriz. Kulüplerdeki etkinlikleri konuşurken çok işimize yarar!',
+    examples: [
+      { en: 'Do you like painting?', tr: 'Resim yapmayı sever misin?' },
+      { en: 'Yes, I do. I like the art club.', tr: 'Evet, severim. Resim kulübünü severim.' },
+      { en: 'Do you like playing chess?', tr: 'Satranç oynamayı sever misin?' }
+    ]
+  },
+  {
+    id: 502,
+    module: 'maarif',
+    grade: 5,
+    unitNum: 1,
+    unitTitleTr: 'Okul Yaşamı, Kulüpler & Ülkeler',
+    titleEn: 'Modals "Mustn\'t & Can\'t" (prohibition)',
+    titleTr: 'Yasaklar: Mustn\'t & Can\'t',
+    explanationTr: '"Mustn\'t" ve "can\'t" bir şeyin yasak olduğunu, yapılmaması gerektiğini söylemek için kullanılır. Okul kurallarını anlatırken çok kullanışlıdır: "You mustn\'t shout in the library." gibi.',
+    examples: [
+      { en: 'You mustn\'t shout in the library.', tr: 'Kütüphanede bağırmamalısın.' },
+      { en: 'You can\'t run in the lab.', tr: 'Laboratuvarda koşamazsın.' },
+      { en: 'Students mustn\'t make noise in the canteen.', tr: 'Öğrenciler kantinde gürültü yapmamalı.' }
+    ]
+  },
+  {
+    id: 503,
+    module: 'maarif',
+    grade: 5,
+    unitNum: 1,
+    unitTitleTr: 'Okul Yaşamı, Kulüpler & Ülkeler',
+    titleEn: 'To Be Present',
+    titleTr: '"To Be" Fiili (am / is / are)',
+    explanationTr: '"Am, is, are" kelimelerine "to be" fiili deriz. Bir kişinin kim olduğunu, nerede olduğunu veya nasıl olduğunu söylerken kullanırız. Örneğin bir ülkeden veya bir kulüpten bahsederken çok işimize yarar.',
+    examples: [
+      { en: 'I am in the science club.', tr: 'Ben bilim kulübündeyim.' },
+      { en: 'She is from Türkiye.', tr: 'O, Türkiye\'den.' },
+      { en: 'The coach is in the sports field.', tr: 'Antrenör spor sahasında.' }
+    ]
+  },
+  {
+    id: 504,
+    module: 'maarif',
+    grade: 5,
+    unitNum: 1,
+    unitTitleTr: 'Okul Yaşamı, Kulüpler & Ülkeler',
+    titleEn: 'a, an, the',
+    titleTr: 'Belirteçler: a, an, the',
+    explanationTr: '"A" ve "an" belirli olmayan, herhangi bir şey için kullanılır ("a" sessiz harfle başlayan kelimelerde, "an" sesli harfle başlayan kelimelerde). "The" ise belirli, hangisinden bahsettiğimiz bilinen bir şey için kullanılır.',
+    examples: [
+      { en: 'There is a notice board near the gate.', tr: 'Kapının yanında bir ilan panosu var.' },
+      { en: 'She is an assistant in the drama club.', tr: 'O, drama kulübünde bir asistan.' },
+      { en: 'The library is next to the canteen.', tr: 'Kütüphane kantinin yanında.' }
+    ]
+  },
+  {
+    id: 505,
+    module: 'maarif',
+    grade: 5,
+    unitNum: 1,
+    unitTitleTr: 'Okul Yaşamı, Kulüpler & Ülkeler',
+    titleEn: 'Personal Pronouns',
+    titleTr: 'Kişi Zamirleri (I, you, he, she, it, we, they)',
+    explanationTr: 'Kişi zamirleri, bir ismin yerine kullandığımız kısa kelimelerdir: "I, you, he, she, it, we, they". Aynı ismi tekrar tekrar söylemek yerine bu zamirleri kullanırız.',
+    examples: [
+      { en: 'He is the coach of the sports club.', tr: 'O (erkek), spor kulübünün antrenörü.' },
+      { en: 'We are in the chess club.', tr: 'Biz satranç kulübündeyiz.' },
+      { en: 'They are from Japan.', tr: 'Onlar Japonya\'dan.' }
+    ]
+  },
+  {
+    id: 506,
+    module: 'maarif',
+    grade: 5,
+    unitNum: 1,
+    unitTitleTr: 'Okul Yaşamı, Kulüpler & Ülkeler',
+    titleEn: 'Imperatives',
+    titleTr: 'Emir Cümleleri (Imperatives)',
+    explanationTr: 'Emir cümleleri birine bir şey yapmasını söylemek için kullanılır ve fiilin yalın haliyle başlar, özne yoktur. Olumsuz emir için başına "Don\'t" koyarız.',
+    examples: [
+      { en: 'Close the door, please.', tr: 'Kapıyı kapat, lütfen.' },
+      { en: 'Don\'t make noise in the library.', tr: 'Kütüphanede gürültü yapma.' },
+      { en: 'Line up at the gate.', tr: 'Kapıda sıraya girin.' }
+    ]
+  },
+  {
+    id: 507,
+    module: 'maarif',
+    grade: 5,
+    unitNum: 1,
+    unitTitleTr: 'Okul Yaşamı, Kulüpler & Ülkeler',
+    titleEn: 'Wh- questions (who, what)',
+    titleTr: 'Wh- Soruları: Who & What',
+    explanationTr: '"Who" bir kişiyi sorarken, "what" bir şeyi veya eylemi sorarken kullanılır. Kulüpler ve okul hakkında soru sorarken çok kullanırız.',
+    examples: [
+      { en: 'Who is the coach of the sports club?', tr: 'Spor kulübünün antrenörü kim?' },
+      { en: 'What is your favourite club?', tr: 'En sevdiğin kulüp hangisi?' },
+      { en: 'What do you do in the art club?', tr: 'Resim kulübünde ne yapıyorsun?' }
+    ]
+  },
+
+  // ---------- ÜNİTE 2: Sınıf Yaşamı, Dersler & Ders Programı ----------
+  {
+    id: 508,
+    module: 'maarif',
+    grade: 5,
+    unitNum: 2,
+    unitTitleTr: 'Sınıf Yaşamı, Dersler & Ders Programı',
+    titleEn: 'Simple Present Tense',
+    titleTr: 'Geniş Zaman: Günlük Rutinler',
+    explanationTr: 'Geniş zamanı, her zaman tekrar eden alışkanlıkları ve ders programındaki dersleri anlatmak için kullanırız. "He/she/it" ile fiile "-s" ekleriz: "She teaches maths."',
+    examples: [
+      { en: 'We have English on Monday.', tr: 'Pazartesi İngilizce dersimiz var.' },
+      { en: 'She teaches maths every day.', tr: 'O, her gün matematik öğretiyor.' },
+      { en: 'I bring my pencil case to school.', tr: 'Okula kalem kutumu getiriyorum.' }
+    ]
+  },
+  {
+    id: 509,
+    module: 'maarif',
+    grade: 5,
+    unitNum: 2,
+    unitTitleTr: 'Sınıf Yaşamı, Dersler & Ders Programı',
+    titleEn: 'There is / There are',
+    titleTr: 'There is / There are',
+    explanationTr: '"There is" tekil nesneler için, "there are" çoğul nesneler için bir yerde bulunan şeyleri söylerken kullanılır. Sınıftaki eşyaları anlatırken çok kullanışlıdır.',
+    examples: [
+      { en: 'There is a bookshelf in the classroom.', tr: 'Sınıfta bir kitaplık var.' },
+      { en: 'There are two posters on the board.', tr: 'Panoda iki poster var.' },
+      { en: 'There is a dictionary in my bag.', tr: 'Çantamda bir sözlük var.' }
+    ]
+  },
+  {
+    id: 510,
+    module: 'maarif',
+    grade: 5,
+    unitNum: 2,
+    unitTitleTr: 'Sınıf Yaşamı, Dersler & Ders Programı',
+    titleEn: 'Object Pronouns',
+    titleTr: 'Nesne Zamirleri (me, you, him, her, it, us, them)',
+    explanationTr: 'Nesne zamirleri, cümlede eylemi alan kişi ya da şeyin yerine kullanılır: "me, you, him, her, it, us, them". Örneğin "Can you lend me your eraser?" cümlesinde "me" nesne zamiridir.',
+    examples: [
+      { en: 'Can you lend me your eraser?', tr: 'Silgini bana ödünç verebilir misin?' },
+      { en: 'I can\'t find my notebook. Can you help me?', tr: 'Defterimi bulamıyorum. Bana yardım edebilir misin?' },
+      { en: 'The teacher asks us to raise a hand.', tr: 'Öğretmen bizden el kaldırmamızı istiyor.' }
+    ]
+  },
+  {
+    id: 511,
+    module: 'maarif',
+    grade: 5,
+    unitNum: 2,
+    unitTitleTr: 'Sınıf Yaşamı, Dersler & Ders Programı',
+    titleEn: 'To Be (zaman)',
+    titleTr: '"To Be" ile Saat Sorma: What time is it?',
+    explanationTr: 'Saati sorarken "What time is it?" deriz, cevap verirken de "to be" fiilini kullanırız: "It is half past nine." Ders programındaki saatleri anlatmak için çok kullanışlıdır.',
+    examples: [
+      { en: 'What time is it? It is nine o\'clock.', tr: 'Saat kaç? Saat dokuz.' },
+      { en: 'It is half past ten. Maths class starts.', tr: 'Saat on buçuk. Matematik dersi başlıyor.' },
+      { en: 'It is a quarter past eight.', tr: 'Saat sekizi çeyrek geçiyor.' }
+    ]
+  },
+  {
+    id: 512,
+    module: 'maarif',
+    grade: 5,
+    unitNum: 2,
+    unitTitleTr: 'Sınıf Yaşamı, Dersler & Ders Programı',
+    titleEn: 'Wh- questions (What time..?)',
+    titleTr: 'Wh- Soruları: What time..?',
+    explanationTr: '"What time..?" kalıbını bir etkinliğin saatini sormak için kullanırız. Ders programı ve teneffüs saatlerini konuşurken çok işimize yarar.',
+    examples: [
+      { en: 'What time does the lunch break start?', tr: 'Öğle yemeği teneffüsü ne zaman başlıyor?' },
+      { en: 'What time is the science lesson?', tr: 'Fen dersi saat kaçta?' },
+      { en: 'What time do you have art class?', tr: 'Resim dersin saat kaçta?' }
+    ]
+  },
+
+  // ---------- ÜNİTE 3: Kişisel Yaşam, Rutinler & Sağlık ----------
+  {
+    id: 513,
+    module: 'maarif',
+    grade: 5,
+    unitNum: 3,
+    unitTitleTr: 'Kişisel Yaşam, Rutinler & Sağlık',
+    titleEn: 'The Simple Present Tense',
+    titleTr: 'Geniş Zaman: Günlük Alışkanlıklar',
+    explanationTr: 'Geniş zamanı her gün tekrarlanan alışkanlıklarımızı anlatmak için kullanırız: giyinmek, kitap okumak, alışverişe gitmek gibi. "He/she/it" ile fiile "-s" ekleriz.',
+    examples: [
+      { en: 'I wear a jacket every winter.', tr: 'Her kış bir ceket giyerim.' },
+      { en: 'She reads a magazine after school.', tr: 'O, okuldan sonra bir dergi okur.' },
+      { en: 'We go shopping on Saturdays.', tr: 'Cumartesileri alışverişe gideriz.' }
+    ]
+  },
+  {
+    id: 514,
+    module: 'maarif',
+    grade: 5,
+    unitNum: 3,
+    unitTitleTr: 'Kişisel Yaşam, Rutinler & Sağlık',
+    titleEn: 'Question Tags (Simple Present)',
+    titleTr: 'Soru Ekleri (Question Tags)',
+    explanationTr: 'Soru eki, bir cümlenin sonuna eklenen kısa bir sorudur ve emin olduğumuz bir şeyi onaylatmak için kullanılır. Cümle olumluysa ek olumsuz, cümle olumsuzsa ek olumlu olur: "You like reading, don\'t you?"',
+    examples: [
+      { en: 'You like reading books, don\'t you?', tr: 'Kitap okumayı seviyorsun, değil mi?' },
+      { en: 'She doesn\'t wear glasses, does she?', tr: 'O gözlük takmıyor, değil mi?' },
+      { en: 'You go out every weekend, don\'t you?', tr: 'Her hafta sonu dışarı çıkıyorsun, değil mi?' }
+    ]
+  },
+  {
+    id: 515,
+    module: 'maarif',
+    grade: 5,
+    unitNum: 3,
+    unitTitleTr: 'Kişisel Yaşam, Rutinler & Sağlık',
+    titleEn: 'Adverbs of Frequency (How often)',
+    titleTr: 'Sıklık Zarfları (always, sometimes, never...)',
+    explanationTr: 'Sıklık zarfları bir şeyin ne kadar sık yapıldığını söyler: "always" (her zaman), "sometimes" (bazen), "rarely" (nadiren), "never" (hiçbir zaman). Genellikle fiilin önüne, "to be" fiilinin ise sonrasına gelirler.',
+    examples: [
+      { en: 'I always brush my teeth before bed.', tr: 'Yatmadan önce her zaman dişlerimi fırçalarım.' },
+      { en: 'She sometimes draws pictures at home.', tr: 'O, bazen evde resim çizer.' },
+      { en: 'He never travels by plane.', tr: 'O, hiçbir zaman uçakla seyahat etmez.' }
+    ]
+  },
+  {
+    id: 516,
+    module: 'maarif',
+    grade: 5,
+    unitNum: 3,
+    unitTitleTr: 'Kişisel Yaşam, Rutinler & Sağlık',
+    titleEn: 'Possessive Adjectives',
+    titleTr: 'İyelik Sıfatları (my, your, his, her...)',
+    explanationTr: 'İyelik sıfatları bir şeyin kime ait olduğunu gösterir: "my, your, his, her, its, our, their". Vücut bölümleri ve kıyafetlerden bahsederken çok kullanışlıdır.',
+    examples: [
+      { en: 'My hair is curly.', tr: 'Saçım kıvırcık.' },
+      { en: 'His eyes are brown.', tr: 'Onun (erkek) gözleri kahverengi.' },
+      { en: 'Her scarf is red.', tr: 'Onun (kız) atkısı kırmızı.' }
+    ]
+  },
+
+  // ---------- ÜNİTE 4: Aile Yaşamı, Rutinler & Hobiler ----------
+  {
+    id: 517,
+    module: 'maarif',
+    grade: 5,
+    unitNum: 4,
+    unitTitleTr: 'Aile Yaşamı, Rutinler & Hobiler',
+    titleEn: 'Present Progressive Tense',
+    titleTr: 'Şimdiki Zaman (Present Progressive): am/is/are + -ing',
+    explanationTr: 'Şimdiki zamanı, şu anda yapılmakta olan bir eylemi anlatmak için kullanırız: "am/is/are + fiil-ing". Hobilerimizi ve o an ne yaptığımızı anlatırken çok kullanışlıdır: "I am playing the guitar now."',
+    examples: [
+      { en: 'I am playing the guitar now.', tr: 'Şu anda gitar çalıyorum.' },
+      { en: 'My brother is fishing at the lake.', tr: 'Kardeşim gölde balık tutuyor.' },
+      { en: 'We are having a picnic at the beach today.', tr: 'Bugün sahilde piknik yapıyoruz.' }
+    ]
+  },
+  {
+    id: 518,
+    module: 'maarif',
+    grade: 5,
+    unitNum: 4,
+    unitTitleTr: 'Aile Yaşamı, Rutinler & Hobiler',
+    titleEn: 'Present Progressive vs Present Simple',
+    titleTr: 'Şimdiki Zaman mı, Geniş Zaman mı?',
+    explanationTr: 'Şu anda, tam bu dakika olan bir şey için şimdiki zamanı ("is cycling now"), her zaman tekrarlanan bir alışkanlık için geniş zamanı ("cycles every Sunday") kullanırız. Cümledeki "now", "at the moment" gibi kelimeler şimdiki zamanı; "every day", "always" gibi kelimeler geniş zamanı işaret eder.',
+    examples: [
+      { en: 'She usually plays board games, but now she is dancing.', tr: 'O genelde kutu oyunları oynar ama şu anda dans ediyor.' },
+      { en: 'My family goes camping every summer.', tr: 'Ailem her yaz kampa gider.' },
+      { en: 'Look! Dad is cooking a barbecue at the moment.', tr: 'Bak! Babam şu anda barbekü pişiriyor.' }
+    ]
+  },
+  {
+    id: 519,
+    module: 'maarif',
+    grade: 5,
+    unitNum: 4,
+    unitTitleTr: 'Aile Yaşamı, Rutinler & Hobiler',
+    titleEn: 'Question tags (Present Progressive)',
+    titleTr: 'Soru Ekleri: Şimdiki Zamanda Onay Sorma',
+    explanationTr: 'Şimdiki zamanda bir şeyi onaylatmak için cümlenin sonuna kısa bir soru eki ekleriz. Cümle olumluysa ek olumsuz, cümle olumsuzsa ek olumlu olur: "You are swimming, aren\'t you?"',
+    examples: [
+      { en: 'You are swimming in the pool, aren\'t you?', tr: 'Havuzda yüzüyorsun, değil mi?' },
+      { en: 'He isn\'t taking photographs now, is he?', tr: 'O şu anda fotoğraf çekmiyor, değil mi?' },
+      { en: 'They are playing football at the festival, aren\'t they?', tr: 'Onlar festivalde futbol oynuyorlar, değil mi?' }
+    ]
+  },
+
+  // ---------- ÜNİTE 5: Mahalle ve Şehirde Yaşam, Mekanlar ----------
+  {
+    id: 520,
+    module: 'maarif',
+    grade: 5,
+    unitNum: 5,
+    unitTitleTr: 'Mahalle ve Şehirde Yaşam, Mekanlar',
+    titleEn: 'Comparatives of Adjectives (regular/irregular)',
+    titleTr: 'Sıfatların Karşılaştırma Hâli (Comparatives)',
+    explanationTr: 'İki kişi, yer veya şeyi karşılaştırırken sıfatlara "-er" ekleriz veya uzun sıfatlardan önce "more" koyarız: "taller", "more modern". Bazı sıfatlar kuralsızdır: "good → better". İki şeyi karşılaştırırken "than" kelimesini kullanırız.',
+    examples: [
+      { en: 'The tower is taller than the mosque.', tr: 'Kule, camiden daha uzun.' },
+      { en: 'This flat is more modern than that old castle.', tr: 'Bu daire, o eski kaleden daha modern.' },
+      { en: 'The art gallery is better than the crowded shop.', tr: 'Sanat galerisi, kalabalık dükkândan daha iyi.' }
+    ]
+  },
+  {
+    id: 521,
+    module: 'maarif',
+    grade: 5,
+    unitNum: 5,
+    unitTitleTr: 'Mahalle ve Şehirde Yaşam, Mekanlar',
+    titleEn: "Possessive 's",
+    titleTr: "İyelik Takısı: 's",
+    explanationTr: 'Bir şeyin kime ait olduğunu veya bir ilişkiyi göstermek için ismin sonuna kesme işareti ve "s" ekleriz: "Ali\'s flat" (Ali\'nin dairesi). Çoğul isimlerde yalnızca kesme işareti kullanılır: "the neighbours\' garden".',
+    examples: [
+      { en: "Ali's flat is near the sports centre.", tr: 'Ali\'nin dairesi spor merkezinin yanında.' },
+      { en: "My neighbour's balcony has a lot of flowers.", tr: 'Komşumun balkonunda çok çiçek var.' },
+      { en: "The town's museum is very old.", tr: 'Kasabanın müzesi çok eski.' }
+    ]
+  },
+  {
+    id: 522,
+    module: 'maarif',
+    grade: 5,
+    unitNum: 5,
+    unitTitleTr: 'Mahalle ve Şehirde Yaşam, Mekanlar',
+    titleEn: 'Present Simple Tense',
+    titleTr: 'Geniş Zaman: Mahalle ve Şehir Hayatı',
+    explanationTr: 'Geniş zamanı, şehrimizdeki alışılmış, her zaman doğru olan durumları anlatmak için kullanırız: "The bus stops at the corner." "He/she/it" ile fiile "-s" ekleriz.',
+    examples: [
+      { en: 'The bus stops at the corner every morning.', tr: 'Otobüs her sabah köşede duruyor.' },
+      { en: 'My family lives in a quiet flat near the coast.', tr: 'Ailem sahile yakın sessiz bir dairede yaşıyor.' },
+      { en: 'She walks to the art gallery on Sundays.', tr: 'O, pazar günleri sanat galerisine yürüyerek gidiyor.' }
+    ]
+  },
+  {
+    id: 523,
+    module: 'maarif',
+    grade: 5,
+    unitNum: 5,
+    unitTitleTr: 'Mahalle ve Şehirde Yaşam, Mekanlar',
+    titleEn: 'There is / There are',
+    titleTr: 'There is / There are: Evde ve Mahallede',
+    explanationTr: '"There is" tekil nesneler için, "there are" çoğul nesneler için bir yerde bulunan şeyleri söylerken kullanılır. Evdeki ve mahalledeki eşyaları ve mekânları anlatırken çok kullanışlıdır.',
+    examples: [
+      { en: 'There is a sofa in the living room.', tr: 'Oturma odasında bir kanepe var.' },
+      { en: 'There are two shops on the corner.', tr: 'Köşede iki dükkân var.' },
+      { en: 'There is a tall tower near the square.', tr: 'Meydanın yanında uzun bir kule var.' }
+    ]
+  },
+
+  // ---------- ÜNİTE 6: Dünyada Yaşam & Kültür, Restoran ----------
+  {
+    id: 524,
+    module: 'maarif',
+    grade: 5,
+    unitNum: 6,
+    unitTitleTr: 'Dünyada Yaşam & Kültür, Restoran',
+    titleEn: 'Modal "Can" (permission)',
+    titleTr: '"Can" ile İzin İsteme ve Verme',
+    explanationTr: 'Restoranda veya bir yerde izin istemek ya da izin vermek için "can" kullanırız: "Can I have the menu, please?" Bu kullanımda güç veya yetenek değil, izin söz konusudur.',
+    examples: [
+      { en: 'Can I have some soup, please?', tr: 'Biraz çorba alabilir miyim, lütfen?' },
+      { en: "Can't you give me a fork? Mine is dirty.", tr: 'Bana bir çatal verebilir misin? Benimki kirli.' },
+      { en: 'You can order the dessert now.', tr: 'Şimdi tatlı sipariş edebilirsin.' }
+    ]
+  },
+  {
+    id: 525,
+    module: 'maarif',
+    grade: 5,
+    unitNum: 6,
+    unitTitleTr: 'Dünyada Yaşam & Kültür, Restoran',
+    titleEn: 'Modal "Have got / Has got"',
+    titleTr: '"Have got / Has got": Sahip Olma',
+    explanationTr: 'Bir şeye sahip olduğumuzu söylemek için "have got" (I/you/we/they ile) veya "has got" (he/she/it ile) kullanırız. Restoranda ne olduğunu anlatırken çok kullanışlıdır: "This restaurant has got a great chef."',
+    examples: [
+      { en: 'This restaurant has got a great chef.', tr: 'Bu restoranın harika bir şefi var.' },
+      { en: 'We have got a table for four people.', tr: 'Dört kişilik bir masamız var.' },
+      { en: "They haven't got any bread left.", tr: 'Onların hiç ekmeği kalmamış.' }
+    ]
+  },
+  {
+    id: 526,
+    module: 'maarif',
+    grade: 5,
+    unitNum: 6,
+    unitTitleTr: 'Dünyada Yaşam & Kültür, Restoran',
+    titleEn: 'Countable and Uncountable Nouns',
+    titleTr: 'Sayılabilen ve Sayılamayan İsimler',
+    explanationTr: 'Sayılabilen isimler tek tek sayılabilir ve çoğul olabilir: "one biscuit, two biscuits". Sayılamayan isimler tek bir bütün olarak düşünülür ve çoğul yapılmaz: "sugar, bread, soup". Miktarını söylerken "some/a lot of" gibi kelimeler kullanırız.',
+    examples: [
+      { en: 'There is some sugar in the jar.', tr: 'Kavanozda biraz şeker var.' },
+      { en: 'I would like two biscuits, please.', tr: 'İki bisküvi istiyorum, lütfen.' },
+      { en: 'We need a lot of bread for the soup.', tr: 'Çorba için çok ekmeğe ihtiyacımız var.' }
+    ]
+  },
+
+  // ---------- ÜNİTE 7: Doğada Yaşam & Vahşi Hayvanlar ----------
+  {
+    id: 527,
+    module: 'maarif',
+    grade: 5,
+    unitNum: 7,
+    unitTitleTr: 'Doğada Yaşam & Vahşi Hayvanlar',
+    titleEn: 'Modal "Can" (ability)',
+    titleTr: '"Can" ile Yetenek Anlatma',
+    explanationTr: 'Bir hayvanın veya kişinin bir şeyi yapabilme yeteneğini anlatmak için "can" kullanırız: "A cheetah can run very fast." Bu kullanımda izin değil, güç veya beceri söz konusudur.',
+    examples: [
+      { en: 'A cheetah can run very fast.', tr: 'Bir çita çok hızlı koşabilir.' },
+      { en: 'Penguins can\'t fly, but they can swim well.', tr: 'Penguenler uçamaz ama iyi yüzebilirler.' },
+      { en: 'Gorillas can climb trees easily.', tr: 'Goriller ağaçlara kolayca tırmanabilir.' }
+    ]
+  },
+  {
+    id: 528,
+    module: 'maarif',
+    grade: 5,
+    unitNum: 7,
+    unitTitleTr: 'Doğada Yaşam & Vahşi Hayvanlar',
+    titleEn: 'Modal "Must" (external obligation)',
+    titleTr: '"Must": Kuraldan Gelen Zorunluluk',
+    explanationTr: 'Bir kuraldan veya dış bir güçten gelen zorunluluğu anlatmak için "must" kullanırız: "Visitors must stay away from the wolves." Bu, kişinin kendi isteği değil, bir kuralın gerektirdiği bir şeydir.',
+    examples: [
+      { en: 'Visitors must stay away from the wild animals.', tr: 'Ziyaretçiler vahşi hayvanlardan uzak durmalı.' },
+      { en: 'You must close the gate in the national park.', tr: 'Milli parkta kapıyı kapatmalısın.' },
+      { en: 'We must not feed the bears in the forest.', tr: 'Ormandaki ayıları beslememeliyiz.' }
+    ]
+  },
+  {
+    id: 529,
+    module: 'maarif',
+    grade: 5,
+    unitNum: 7,
+    unitTitleTr: 'Doğada Yaşam & Vahşi Hayvanlar',
+    titleEn: 'Wh- questions (where)',
+    titleTr: 'Wh- Soruları: Where',
+    explanationTr: '"Where" bir şeyin veya bir hayvanın bulunduğu yeri sormak için kullanılır. Vahşi hayvanların yaşadığı yerleri konuşurken çok işimize yarar.',
+    examples: [
+      { en: 'Where do lions live?', tr: 'Aslanlar nerede yaşar?' },
+      { en: 'Where is the crocodile hiding?', tr: 'Timsah nerede saklanıyor?' },
+      { en: 'Where can we see wild elephants?', tr: 'Vahşi filleri nerede görebiliriz?' }
+    ]
+  },
+  {
+    id: 530,
+    module: 'maarif',
+    grade: 5,
+    unitNum: 7,
+    unitTitleTr: 'Doğada Yaşam & Vahşi Hayvanlar',
+    titleEn: 'Comparative and Superlative Adjectives',
+    titleTr: 'Üstünlük ve En Üstünlük Sıfatları (Comparative & Superlative)',
+    explanationTr: 'İki hayvanı karşılaştırırken "-er" veya "more" ile üstünlük hâlini kullanırız: "faster". Üç veya daha fazla şeyi karşılaştırırken, en üstün olanı anlatmak için "-est" veya "the most" ile en üstünlük hâlini kullanırız: "the fastest". En üstünlük hâlinden önce her zaman "the" gelir.',
+    examples: [
+      { en: 'A tiger is faster than a bear.', tr: 'Bir kaplan bir ayıdan daha hızlıdır.' },
+      { en: 'The cheetah is the fastest animal in the national park.', tr: 'Çita, milli parktaki en hızlı hayvandır.' },
+      { en: 'The elephant is the biggest animal in the jungle.', tr: 'Fil, ormandaki en büyük hayvandır.' }
+    ]
+  },
+
+  // ---------- ÜNİTE 8: Evrende Yaşam, Gezegenler & Tatil ----------
+  {
+    id: 531,
+    module: 'maarif',
+    grade: 5,
+    unitNum: 8,
+    unitTitleTr: 'Evrende Yaşam, Gezegenler & Tatil',
+    titleEn: 'Be Going to (future plans)',
+    titleTr: '"Be Going to": Planlanan Gelecek',
+    explanationTr: 'Önceden planladığımız veya yapmaya niyetli olduğumuz gelecekteki eylemleri anlatmak için "am/is/are going to + fiil" kalıbını kullanırız. Tatil planlarımızı anlatırken çok kullanışlıdır: "We are going to visit the island."',
+    examples: [
+      { en: 'We are going to visit the island next summer.', tr: 'Gelecek yaz adayı ziyaret edeceğiz.' },
+      { en: 'My family is going to pack the bags for the trip tonight.', tr: 'Ailem gece gezi için bavulları paketleyecek.' },
+      { en: 'I am going to explore the desert on holiday.', tr: 'Tatilde çölü keşfedeceğim.' }
+    ]
+  }
+];
+
+const GRAMMAR_ITEMS = [
+  // ---------- 501: Do you like + -ing? ----------
+  { id: 50101, grammarPointId: 501, prompt: '_____ you like playing chess?', options: [ { text: 'Do', correct: true }, { text: 'Does', correct: false }, { text: 'Are', correct: false }, { text: 'Is', correct: false } ], explanationTr: '"You" ile soru sorarken "do" kullanırız: "Do you like...?"' },
+  { id: 50102, grammarPointId: 501, prompt: 'Do you like _____ in the art club?', options: [ { text: 'paint', correct: false }, { text: 'painting', correct: true }, { text: 'painted', correct: false }, { text: 'paints', correct: false } ], explanationTr: '"Like" fiilinden sonra fiile "-ing" ekleriz: "like painting".' },
+  { id: 50103, grammarPointId: 501, prompt: 'Does she like solving puzzles? Yes, she _____.', options: [ { text: 'do', correct: false }, { text: 'does', correct: true }, { text: 'is', correct: false }, { text: 'likes', correct: false } ], explanationTr: '"Does" ile sorulan soruya "Yes, she does." şeklinde cevap veririz.' },
+  { id: 50104, grammarPointId: 501, prompt: '"Resim yapmayı sever misin?" cümlesinin İngilizcesi hangisidir?', options: [ { text: 'You like painting?', correct: false }, { text: 'Do you like painting?', correct: true }, { text: 'Do you liked painting?', correct: false }, { text: 'Are you like painting?', correct: false } ], explanationTr: 'Doğru soru kalıbı: "Do you like + fiil-ing?"' },
+  { id: 50105, grammarPointId: 501, prompt: 'Do your friends like playing football? No, they _____.', options: [ { text: "don't", correct: true }, { text: "doesn't", correct: false }, { text: 'not', correct: false }, { text: "isn't", correct: false } ], explanationTr: 'Çoğul özne için olumsuz kısa cevap "No, they don\'t." şeklindedir.' },
+
+  // ---------- 502: Mustn't & Can't ----------
+  { id: 50201, grammarPointId: 502, prompt: 'You _____ shout in the library.', options: [ { text: "mustn't", correct: true }, { text: 'must', correct: false }, { text: 'do', correct: false }, { text: 'are', correct: false } ], explanationTr: 'Bir şeyin yasak olduğunu söylerken "mustn\'t" kullanırız.' },
+  { id: 50202, grammarPointId: 502, prompt: 'Students _____ run in the lab. It is dangerous.', options: [ { text: 'can', correct: false }, { text: "can't", correct: true }, { text: 'do', correct: false }, { text: 'like', correct: false } ], explanationTr: 'Tehlikeli ve yasak bir davranış için "can\'t" kullanılır.' },
+  { id: 50203, grammarPointId: 502, prompt: '"Kantinde gürültü yapmamalısın." cümlesinin İngilizcesi hangisidir?', options: [ { text: 'You mustn\'t make noise in the canteen.', correct: true }, { text: 'You must make noise in the canteen.', correct: false }, { text: 'You don\'t make noise in the canteen.', correct: false }, { text: 'You can make noise in the canteen.', correct: false } ], explanationTr: 'Yasak anlatmak için "mustn\'t" doğru kalıptır.' },
+  { id: 50204, grammarPointId: 502, prompt: 'You _____ touch the equipment in the lab without the teacher.', options: [ { text: "can't", correct: true }, { text: 'can', correct: false }, { text: 'like', correct: false }, { text: 'do', correct: false } ], explanationTr: 'İzinsiz yapılamayacak bir şey için "can\'t" kullanılır.' },
+  { id: 50205, grammarPointId: 502, prompt: 'Hangisi bir yasağı ifade eder?', options: [ { text: 'I like the chess club.', correct: false }, { text: 'You mustn\'t be late for the lesson.', correct: true }, { text: 'She is in the drama club.', correct: false }, { text: 'They play football.', correct: false } ], explanationTr: '"Mustn\'t" bir kuralın yasak olduğunu anlatır.' },
+
+  // ---------- 503: To Be Present ----------
+  { id: 50301, grammarPointId: 503, prompt: 'I _____ in the science club.', options: [ { text: 'am', correct: true }, { text: 'is', correct: false }, { text: 'are', correct: false }, { text: 'be', correct: false } ], explanationTr: '"I" ile "to be" fiilinin doğru hali "am"dir.' },
+  { id: 50302, grammarPointId: 503, prompt: 'She _____ from Türkiye.', options: [ { text: 'am', correct: false }, { text: 'is', correct: true }, { text: 'are', correct: false }, { text: 'do', correct: false } ], explanationTr: '"She" ile "to be" fiilinin doğru hali "is"tir.' },
+  { id: 50303, grammarPointId: 503, prompt: 'The coach and the assistant _____ in the sports field.', options: [ { text: 'is', correct: false }, { text: 'am', correct: false }, { text: 'are', correct: true }, { text: 'be', correct: false } ], explanationTr: 'Çoğul özneler ile "to be" fiilinin doğru hali "are"dir.' },
+  { id: 50304, grammarPointId: 503, prompt: '"O, drama kulübünde." cümlesinin İngilizcesi hangisidir?', options: [ { text: 'He are in the drama club.', correct: false }, { text: 'He is in the drama club.', correct: true }, { text: 'He am in the drama club.', correct: false }, { text: 'He do in the drama club.', correct: false } ], explanationTr: '"He" ile "to be" fiilinin doğru hali "is"tir.' },
+  { id: 50305, grammarPointId: 503, prompt: 'We _____ in the conference hall now.', options: [ { text: 'is', correct: false }, { text: 'am', correct: false }, { text: 'are', correct: true }, { text: 'was', correct: false } ], explanationTr: '"We" ile "to be" fiilinin doğru hali "are"dir.' },
+
+  // ---------- 504: a, an, the ----------
+  { id: 50401, grammarPointId: 504, prompt: 'There is _____ notice board near the gate.', options: [ { text: 'a', correct: true }, { text: 'an', correct: false }, { text: 'the', correct: false }, { text: '(hiçbiri)', correct: false } ], explanationTr: '"Notice" sessiz harfle başladığı için "a" kullanılır.' },
+  { id: 50402, grammarPointId: 504, prompt: 'She is _____ assistant in the music club.', options: [ { text: 'a', correct: false }, { text: 'an', correct: true }, { text: 'the', correct: false }, { text: '(hiçbiri)', correct: false } ], explanationTr: '"Assistant" sesli harfle başladığı için "an" kullanılır.' },
+  { id: 50403, grammarPointId: 504, prompt: '_____ library in our school is big.', options: [ { text: 'A', correct: false }, { text: 'An', correct: false }, { text: 'The', correct: true }, { text: '(hiçbiri)', correct: false } ], explanationTr: 'Bahsedilen kütüphane belli, tek ve bilinen bir şey olduğu için "the" kullanılır.' },
+  { id: 50404, grammarPointId: 504, prompt: 'Hangi kelimenin önüne "an" gelir?', options: [ { text: 'school', correct: false }, { text: 'art club', correct: true }, { text: 'canteen', correct: false }, { text: 'secretary', correct: false } ], explanationTr: '"Art" sesli harfle (a) başladığı için önüne "an" gelir.' },
+  { id: 50405, grammarPointId: 504, prompt: 'There is _____ coach near the sports field.', options: [ { text: 'a', correct: true }, { text: 'an', correct: false }, { text: 'the', correct: false }, { text: 'is', correct: false } ], explanationTr: '"Coach" sessiz harfle başladığı ve belirsiz bir kişi olduğu için "a" kullanılır.' },
+
+  // ---------- 505: Personal Pronouns ----------
+  { id: 50501, grammarPointId: 505, prompt: 'Ahmet is my friend. _____ is in the chess club.', options: [ { text: 'He', correct: true }, { text: 'She', correct: false }, { text: 'It', correct: false }, { text: 'They', correct: false } ], explanationTr: 'Ahmet erkek bir kişi olduğu için yerine "he" kullanılır.' },
+  { id: 50502, grammarPointId: 505, prompt: 'My sister and I are in the music club. _____ sing every week.', options: [ { text: 'They', correct: false }, { text: 'We', correct: true }, { text: 'You', correct: false }, { text: 'He', correct: false } ], explanationTr: 'Kendisi ve bir başkasından bahsederken "we" kullanılır.' },
+  { id: 50503, grammarPointId: 505, prompt: 'Elif and Zeynep are from Canada. _____ are in the film club.', options: [ { text: 'He', correct: false }, { text: 'She', correct: false }, { text: 'They', correct: true }, { text: 'It', correct: false } ], explanationTr: 'Birden fazla kişiden bahsederken "they" kullanılır.' },
+  { id: 50504, grammarPointId: 505, prompt: '"O (kız) satranç kulübünde." cümlesinin doğru İngilizcesi nedir?', options: [ { text: 'He is in the chess club.', correct: false }, { text: 'They is in the chess club.', correct: false }, { text: 'She is in the chess club.', correct: true }, { text: 'It is in the chess club.', correct: false } ], explanationTr: 'Bir kız kişiden bahsederken "she" kullanılır.' },
+  { id: 50505, grammarPointId: 505, prompt: 'Bu kelebek çok güzel. _____ is yellow.', options: [ { text: 'He', correct: false }, { text: 'She', correct: false }, { text: 'It', correct: true }, { text: 'They', correct: false } ], explanationTr: 'Bir hayvan veya eşyadan bahsederken "it" kullanılır.' },
+
+  // ---------- 506: Imperatives ----------
+  { id: 50601, grammarPointId: 506, prompt: '_____ the door, please.', options: [ { text: 'Close', correct: true }, { text: 'Closing', correct: false }, { text: 'Closes', correct: false }, { text: 'To close', correct: false } ], explanationTr: 'Emir cümleleri fiilin yalın haliyle başlar: "Close the door."' },
+  { id: 50602, grammarPointId: 506, prompt: '"Kütüphanede gürültü yapma." cümlesinin İngilizcesi hangisidir?', options: [ { text: "Don't make noise in the library.", correct: true }, { text: 'You make noise in the library.', correct: false }, { text: 'Not make noise in the library.', correct: false }, { text: 'Making noise in the library.', correct: false } ], explanationTr: 'Olumsuz emir cümlesi "Don\'t" ile başlar.' },
+  { id: 50603, grammarPointId: 506, prompt: '_____ up at the gate, please.', options: [ { text: 'Lines', correct: false }, { text: 'Lining', correct: false }, { text: 'Line', correct: true }, { text: 'Lined', correct: false } ], explanationTr: 'Emir cümlesi için fiilin yalın hali kullanılır, "-s" eklenmez.' },
+  { id: 50604, grammarPointId: 506, prompt: 'Hangisi bir emir cümlesidir?', options: [ { text: 'She is in the art club.', correct: false }, { text: 'Open your notebook.', correct: true }, { text: 'Do you like drawing?', correct: false }, { text: 'They are from Italy.', correct: false } ], explanationTr: '"Open your notebook." özne olmadan fiille başlıyor, bu bir emir cümlesidir.' },
+  { id: 50605, grammarPointId: 506, prompt: '"Sessiz ol." cümlesinin İngilizcesi hangisidir?', options: [ { text: 'You are quiet.', correct: false }, { text: 'Be quiet.', correct: true }, { text: 'Being quiet.', correct: false }, { text: 'Quiet are you.', correct: false } ], explanationTr: '"Be" fiili de emir cümlesinde yalın halde kullanılır: "Be quiet."' },
+
+  // ---------- 507: Wh- questions (who, what) ----------
+  { id: 50701, grammarPointId: 507, prompt: '_____ is the coach of the sports club?', options: [ { text: 'What', correct: false }, { text: 'Who', correct: true }, { text: 'Where', correct: false }, { text: 'When', correct: false } ], explanationTr: 'Bir kişiyi sorduğumuz için "who" kullanılır.' },
+  { id: 50702, grammarPointId: 507, prompt: '_____ is your favourite club?', options: [ { text: 'Who', correct: false }, { text: 'What', correct: true }, { text: 'Whose', correct: false }, { text: 'Why', correct: false } ], explanationTr: 'Bir şeyi (kulübü) sorduğumuz için "what" kullanılır.' },
+  { id: 50703, grammarPointId: 507, prompt: '"Resim kulübünde ne yapıyorsun?" sorusunun İngilizcesi hangisidir?', options: [ { text: 'Who do you do in the art club?', correct: false }, { text: 'What do you do in the art club?', correct: true }, { text: 'What are you in the art club?', correct: false }, { text: 'Who are you in the art club?', correct: false } ], explanationTr: 'Yapılan eylemi sorduğumuz için "what" kullanılır.' },
+  { id: 50704, grammarPointId: 507, prompt: '_____ is in the music club with you?', options: [ { text: 'What', correct: false }, { text: 'Who', correct: true }, { text: 'Where', correct: false }, { text: 'How', correct: false } ], explanationTr: 'Bir kişiyi sorduğumuz için "who" kullanılır.' },
+  { id: 50705, grammarPointId: 507, prompt: 'A: _____ is the secretary? B: She is Mrs. Aslan.', options: [ { text: 'What', correct: false }, { text: 'Who', correct: true }, { text: 'Which', correct: false }, { text: 'Whose', correct: false } ], explanationTr: 'Sekreterin kim olduğunu soruyoruz, bu yüzden "who" kullanılır.' },
+
+  // ---------- 508: Simple Present Tense (classroom routines) ----------
+  { id: 50801, grammarPointId: 508, prompt: 'We _____ English on Monday.', options: [ { text: 'have', correct: true }, { text: 'has', correct: false }, { text: 'having', correct: false }, { text: 'to have', correct: false } ], explanationTr: '"We" ile fiile "-s" eklenmez: "We have".' },
+  { id: 50802, grammarPointId: 508, prompt: 'She _____ maths every day.', options: [ { text: 'teach', correct: false }, { text: 'teaches', correct: true }, { text: 'teaching', correct: false }, { text: 'teached', correct: false } ], explanationTr: '"She" ile fiile "-es" ekleriz: "teaches".' },
+  { id: 50803, grammarPointId: 508, prompt: 'I _____ my pencil case to school every day.', options: [ { text: 'bring', correct: true }, { text: 'brings', correct: false }, { text: 'bringing', correct: false }, { text: 'brought', correct: false } ], explanationTr: '"I" ile fiile "-s" eklenmez: "I bring".' },
+  { id: 50804, grammarPointId: 508, prompt: '"O (erkek) her gün sınıfı temizler." cümlesinin İngilizcesi hangisidir?', options: [ { text: 'He tidy the classroom every day.', correct: false }, { text: 'He tidies the classroom every day.', correct: true }, { text: 'He tidying the classroom every day.', correct: false }, { text: 'He to tidy the classroom every day.', correct: false } ], explanationTr: '"Tidy" kelimesi "y"den önce ünsüz olduğu için "-ies" ekiyle "tidies" olur.' },
+  { id: 50805, grammarPointId: 508, prompt: 'The students _____ their notebooks every morning.', options: [ { text: 'brings', correct: false }, { text: 'bring', correct: true }, { text: 'bringing', correct: false }, { text: 'to bring', correct: false } ], explanationTr: 'Çoğul özne "the students" ile fiile "-s" eklenmez.' },
+
+  // ---------- 509: There is / There are ----------
+  { id: 50901, grammarPointId: 509, prompt: 'There _____ a bookshelf in the classroom.', options: [ { text: 'is', correct: true }, { text: 'are', correct: false }, { text: 'am', correct: false }, { text: 'be', correct: false } ], explanationTr: 'Tekil bir nesne için "there is" kullanılır.' },
+  { id: 50902, grammarPointId: 509, prompt: 'There _____ two posters on the board.', options: [ { text: 'is', correct: false }, { text: 'are', correct: true }, { text: 'has', correct: false }, { text: 'be', correct: false } ], explanationTr: 'Çoğul nesneler için "there are" kullanılır.' },
+  { id: 50903, grammarPointId: 509, prompt: '"Çantamda bir sözlük var." cümlesinin İngilizcesi hangisidir?', options: [ { text: 'There is a dictionary in my bag.', correct: true }, { text: 'There are a dictionary in my bag.', correct: false }, { text: 'It is a dictionary in my bag.', correct: false }, { text: 'There has a dictionary in my bag.', correct: false } ], explanationTr: 'Tekil bir eşya için "there is" kullanılır.' },
+  { id: 50904, grammarPointId: 509, prompt: 'There _____ three erasers in the pencil case.', options: [ { text: 'is', correct: false }, { text: 'are', correct: true }, { text: 'was', correct: false }, { text: 'am', correct: false } ], explanationTr: '"Three erasers" çoğul olduğu için "there are" kullanılır.' },
+  { id: 50905, grammarPointId: 509, prompt: 'Is there a seat for me?', options: [ { text: 'Yes, there is.', correct: true }, { text: 'Yes, there are.', correct: false }, { text: 'Yes, it is.', correct: false }, { text: 'Yes, there do.', correct: false } ], explanationTr: '"Is there...?" sorusuna "Yes, there is." şeklinde cevap veririz.' },
+
+  // ---------- 510: Object Pronouns ----------
+  { id: 51001, grammarPointId: 510, prompt: 'Can you lend _____ your eraser?', options: [ { text: 'I', correct: false }, { text: 'me', correct: true }, { text: 'my', correct: false }, { text: 'mine', correct: false } ], explanationTr: 'Eylemi alan kişi olduğumuz için nesne zamiri "me" kullanılır.' },
+  { id: 51002, grammarPointId: 510, prompt: 'The teacher asks _____ to raise a hand.', options: [ { text: 'we', correct: false }, { text: 'us', correct: true }, { text: 'our', correct: false }, { text: 'ours', correct: false } ], explanationTr: '"We" nesne durumunda "us" olur.' },
+  { id: 51003, grammarPointId: 510, prompt: 'I can\'t find my book. Can you help _____?', options: [ { text: 'I', correct: false }, { text: 'me', correct: true }, { text: 'my', correct: false }, { text: 'he', correct: false } ], explanationTr: 'Yardım edilen kişi için nesne zamiri "me" kullanılır.' },
+  { id: 51004, grammarPointId: 510, prompt: '"Defterini ona ödünç verir misin?" cümlesinin İngilizcesi hangisidir?', options: [ { text: 'Can you lend your notebook to he?', correct: false }, { text: 'Can you lend your notebook to him?', correct: true }, { text: 'Can you lend your notebook to his?', correct: false }, { text: 'Can you lend your notebook to he is?', correct: false } ], explanationTr: '"He" nesne durumunda "him" olur.' },
+  { id: 51005, grammarPointId: 510, prompt: 'This dictionary is new. I bought _____ yesterday.', options: [ { text: 'it', correct: true }, { text: 'its', correct: false }, { text: 'is', correct: false }, { text: 'these', correct: false } ], explanationTr: 'Bir eşyadan bahsederken nesne zamiri "it" kullanılır.' },
+
+  // ---------- 511: To Be - saat ----------
+  { id: 51101, grammarPointId: 511, prompt: 'What time _____ it?', options: [ { text: 'am', correct: false }, { text: 'is', correct: true }, { text: 'are', correct: false }, { text: 'do', correct: false } ], explanationTr: 'Saat sorarken "it" özne olduğundan "is" kullanılır.' },
+  { id: 51102, grammarPointId: 511, prompt: '_____ nine o\'clock.', options: [ { text: 'It is', correct: true }, { text: 'It are', correct: false }, { text: 'It am', correct: false }, { text: 'It do', correct: false } ], explanationTr: 'Saati söylerken "It is + saat" kalıbı kullanılır.' },
+  { id: 51103, grammarPointId: 511, prompt: '"Saat on buçuk." cümlesinin İngilizcesi hangisidir?', options: [ { text: 'It is half past ten.', correct: true }, { text: 'It is ten half past.', correct: false }, { text: 'It is quarter past ten.', correct: false }, { text: 'It are half past ten.', correct: false } ], explanationTr: '"Buçuk" için "half past" kullanılır: "half past ten".' },
+  { id: 51104, grammarPointId: 511, prompt: '"Saat sekizi çeyrek geçiyor." cümlesinin İngilizcesi hangisidir?', options: [ { text: 'It is quarter past eight.', correct: true }, { text: 'It is quarter to eight.', correct: false }, { text: 'It is half past eight.', correct: false }, { text: 'It is eight o\'clock.', correct: false } ], explanationTr: '"Çeyrek geçiyor" için "quarter past" kullanılır.' },
+  { id: 51105, grammarPointId: 511, prompt: 'A: What time is it? B: It is _____ to five.', options: [ { text: 'quarter', correct: true }, { text: 'half', correct: false }, { text: 'minute', correct: false }, { text: 'o\'clock', correct: false } ], explanationTr: 'Beşe çeyrek kala demek için "quarter to five" deriz.' },
+
+  // ---------- 512: What time..? ----------
+  { id: 51201, grammarPointId: 512, prompt: '_____ does the lunch break start?', options: [ { text: 'What', correct: false }, { text: 'What time', correct: true }, { text: 'Who', correct: false }, { text: 'Where', correct: false } ], explanationTr: 'Bir etkinliğin saatini sorarken "What time" kullanılır.' },
+  { id: 51202, grammarPointId: 512, prompt: '"Fen dersi saat kaçta?" sorusunun İngilizcesi hangisidir?', options: [ { text: 'What time is the science lesson?', correct: true }, { text: 'What is the science lesson?', correct: false }, { text: 'Who is the science lesson?', correct: false }, { text: 'What time are the science lesson?', correct: false } ], explanationTr: 'Saat sorusu için "What time is...?" kalıbı kullanılır.' },
+  { id: 51203, grammarPointId: 512, prompt: 'A: What time do you have art class? B: _____ two o\'clock.', options: [ { text: 'In', correct: false }, { text: 'At', correct: true }, { text: 'On', correct: false }, { text: 'For', correct: false } ], explanationTr: 'Saat belirtirken "at" kullanılır: "at two o\'clock".' },
+  { id: 51204, grammarPointId: 512, prompt: '_____ does the break finish?', options: [ { text: 'What time', correct: true }, { text: 'Who', correct: false }, { text: 'Whose', correct: false }, { text: 'Which', correct: false } ], explanationTr: 'Teneffüsün bittiği saati sormak için "What time" kullanılır.' },
+  { id: 51205, grammarPointId: 512, prompt: 'What time do you have English? _____ ten o\'clock.', options: [ { text: 'At', correct: true }, { text: 'On', correct: false }, { text: 'In', correct: false }, { text: 'By', correct: false } ], explanationTr: 'Saat söylerken önüne "at" getiririz.' },
+
+  // ---------- 513: Simple Present Tense (daily habits) ----------
+  { id: 51301, grammarPointId: 513, prompt: 'I _____ a jacket every winter.', options: [ { text: 'wear', correct: true }, { text: 'wears', correct: false }, { text: 'wearing', correct: false }, { text: 'wore', correct: false } ], explanationTr: '"I" ile fiile "-s" eklenmez: "I wear".' },
+  { id: 51302, grammarPointId: 513, prompt: 'She _____ a magazine after school.', options: [ { text: 'read', correct: false }, { text: 'reads', correct: true }, { text: 'reading', correct: false }, { text: 'readed', correct: false } ], explanationTr: '"She" ile fiile "-s" ekleriz: "reads".' },
+  { id: 51303, grammarPointId: 513, prompt: 'We _____ shopping on Saturdays.', options: [ { text: 'go', correct: true }, { text: 'goes', correct: false }, { text: 'going', correct: false }, { text: 'went', correct: false } ], explanationTr: '"We" ile fiile "-s" eklenmez: "we go".' },
+  { id: 51304, grammarPointId: 513, prompt: '"O (erkek) her gün kitap okur." cümlesinin İngilizcesi hangisidir?', options: [ { text: 'He read a book every day.', correct: false }, { text: 'He reads a book every day.', correct: true }, { text: 'He reading a book every day.', correct: false }, { text: 'He is read a book every day.', correct: false } ], explanationTr: '"He" ile fiile "-s" ekleriz: "reads".' },
+  { id: 51305, grammarPointId: 513, prompt: 'My friends _____ video games at the weekend.', options: [ { text: 'plays', correct: false }, { text: 'play', correct: true }, { text: 'playing', correct: false }, { text: 'played', correct: false } ], explanationTr: 'Çoğul özne "my friends" ile fiile "-s" eklenmez.' },
+
+  // ---------- 514: Question Tags ----------
+  { id: 51401, grammarPointId: 514, prompt: 'You like reading books, _____?', options: [ { text: "don't you", correct: true }, { text: "do you", correct: false }, { text: "doesn't you", correct: false }, { text: 'are you', correct: false } ], explanationTr: 'Cümle olumlu olduğu için soru eki olumsuz olur: "don\'t you?"' },
+  { id: 51402, grammarPointId: 514, prompt: 'She doesn\'t wear glasses, _____?', options: [ { text: "does she", correct: true }, { text: "doesn't she", correct: false }, { text: "is she", correct: false }, { text: 'do she', correct: false } ], explanationTr: 'Cümle olumsuz olduğu için soru eki olumlu olur: "does she?"' },
+  { id: 51403, grammarPointId: 514, prompt: 'You go out every weekend, _____?', options: [ { text: "doesn't you", correct: false }, { text: "don't you", correct: true }, { text: "aren't you", correct: false }, { text: 'do not you', correct: false } ], explanationTr: 'Olumlu geniş zaman cümlesinin soru eki "don\'t you?" olur.' },
+  { id: 51404, grammarPointId: 514, prompt: 'He travels a lot, _____?', options: [ { text: "doesn't he", correct: true }, { text: "don't he", correct: false }, { text: "isn't he", correct: false }, { text: 'does he', correct: false } ], explanationTr: '"He" ile olumlu cümlenin soru eki "doesn\'t he?" olur.' },
+  { id: 51405, grammarPointId: 514, prompt: 'They don\'t play video games at school, _____?', options: [ { text: "do they", correct: true }, { text: "don't they", correct: false }, { text: "aren't they", correct: false }, { text: 'does they', correct: false } ], explanationTr: 'Cümle olumsuz olduğu için soru eki olumlu olur: "do they?"' },
+
+  // ---------- 515: Adverbs of Frequency ----------
+  { id: 51501, grammarPointId: 515, prompt: 'I brush my teeth every single night without missing a day. I _____ brush my teeth before bed.', options: [ { text: 'always', correct: true }, { text: 'never', correct: false }, { text: 'rarely', correct: false }, { text: 'sometimes', correct: false } ], explanationTr: 'Cümlede "her gece, hiç kaçırmadan" dendiği için "her zaman" anlamına gelen "always" doğru seçenektir.' },
+  { id: 51502, grammarPointId: 515, prompt: 'She _____ draws pictures at home.', options: [ { text: 'sometimes', correct: true }, { text: 'sometime', correct: false }, { text: 'some times', correct: false }, { text: 'time to time', correct: false } ], explanationTr: '"Bazen" anlamına gelen kelime "sometimes" şeklinde yazılır.' },
+  { id: 51503, grammarPointId: 515, prompt: 'He always travels by car or bus; he doesn\'t like planes at all. He _____ travels by plane.', options: [ { text: 'always', correct: false }, { text: 'never', correct: true }, { text: 'sometimes', correct: false }, { text: 'often', correct: false } ], explanationTr: 'Cümlede uçaklardan hiç hoşlanmadığı belirtildiği için "hiçbir zaman" anlamına gelen "never" doğru seçenektir.' },
+  { id: 51504, grammarPointId: 515, prompt: 'A: How often do you go out? B: I _____ go out.', options: [ { text: 'rare', correct: false }, { text: 'rarely', correct: true }, { text: 'rarity', correct: false }, { text: 'rarest', correct: false } ], explanationTr: '"Nadiren" anlamına gelen sıklık zarfı "rarely" şeklindedir.' },
+  { id: 51505, grammarPointId: 515, prompt: '"How often" sorusu neyi sorar?', options: [ { text: 'Bir eylemin kim yaptığını', correct: false }, { text: 'Bir eylemin ne sıklıkla yapıldığını', correct: true }, { text: 'Bir eylemin nerede yapıldığını', correct: false }, { text: 'Bir eylemin rengini', correct: false } ], explanationTr: '"How often" bir şeyin ne sıklıkla yapıldığını sormak için kullanılır.' },
+
+  // ---------- 516: Possessive Adjectives ----------
+  { id: 51601, grammarPointId: 516, prompt: '_____ hair is curly.', options: [ { text: 'I', correct: false }, { text: 'My', correct: true }, { text: 'Me', correct: false }, { text: 'Mine', correct: false } ], explanationTr: '"Benim" anlamında iyelik sıfatı "my"dır.' },
+  { id: 51602, grammarPointId: 516, prompt: '_____ eyes are brown. (He)', options: [ { text: 'Her', correct: false }, { text: 'His', correct: true }, { text: 'He', correct: false }, { text: 'Hers', correct: false } ], explanationTr: '"He" için iyelik sıfatı "his"tir.' },
+  { id: 51603, grammarPointId: 516, prompt: '_____ scarf is red. (She)', options: [ { text: 'His', correct: false }, { text: 'Her', correct: true }, { text: 'She', correct: false }, { text: 'Hers', correct: false } ], explanationTr: '"She" için iyelik sıfatı "her"dir.' },
+  { id: 51604, grammarPointId: 516, prompt: 'We love _____ school.', options: [ { text: 'our', correct: true }, { text: 'us', correct: false }, { text: 'ours', correct: false }, { text: 'we', correct: false } ], explanationTr: '"We" için iyelik sıfatı "our"dur.' },
+  { id: 51605, grammarPointId: 516, prompt: '"Onların üniformaları mavi." cümlesinin İngilizcesi hangisidir?', options: [ { text: 'Their uniforms are blue.', correct: true }, { text: 'They uniforms are blue.', correct: false }, { text: 'Them uniforms are blue.', correct: false }, { text: 'Theirs uniforms are blue.', correct: false } ], explanationTr: '"They" için iyelik sıfatı "their"dir.' },
+
+  // ---------- 517: Present Progressive Tense ----------
+  { id: 51701, grammarPointId: 517, prompt: 'Look! My brother _____ (fish) at the lake now.', options: [ { text: 'is fishing', correct: true }, { text: 'fishes', correct: false }, { text: 'fish', correct: false }, { text: 'are fishing', correct: false } ], explanationTr: '"Now" şu anda olan bir eylemi gösterir; tekil özne "my brother" ile "is fishing" kullanılır.' },
+  { id: 51702, grammarPointId: 517, prompt: 'We _____ a picnic at the beach at the moment.', options: [ { text: 'are having', correct: true }, { text: 'have', correct: false }, { text: 'having', correct: false }, { text: 'is having', correct: false } ], explanationTr: '"At the moment" şu anı gösterir; "we" ile "are having" kullanılır.' },
+  { id: 51703, grammarPointId: 517, prompt: 'I _____ the guitar now.', options: [ { text: 'am playing', correct: true }, { text: 'play', correct: false }, { text: 'plays', correct: false }, { text: 'is playing', correct: false } ], explanationTr: '"I" ile şimdiki zamanda "am playing" kullanılır.' },
+  { id: 51704, grammarPointId: 517, prompt: '"O (kız) şu anda bisiklet sürüyor." cümlesinin İngilizcesi hangisidir?', options: [ { text: 'She is riding a bicycle now.', correct: true }, { text: 'She rides a bicycle now.', correct: false }, { text: 'She are riding a bicycle now.', correct: false }, { text: 'She riding a bicycle now.', correct: false } ], explanationTr: '"She" ile şimdiki zamanda "is riding" kullanılır, "am/are" değil.' },
+  { id: 51705, grammarPointId: 517, prompt: 'Look! The children _____ (swim) in the sea now.', options: [ { text: 'are swimming', correct: true }, { text: 'are swiming', correct: false }, { text: 'are swims', correct: false }, { text: 'swim', correct: false } ], explanationTr: '"Swim" fiiline "-ing" eklerken son harf ikilenir: "swimming".' },
+
+  // ---------- 518: Present Progressive vs Present Simple ----------
+  { id: 51801, grammarPointId: 518, prompt: 'My father always cooks dinner, but today Mum _____ (cook) dinner.', options: [ { text: 'is cooking', correct: true }, { text: 'cooks', correct: false }, { text: 'cook', correct: false }, { text: 'are cooking', correct: false } ], explanationTr: '"Today" bugüne özel, geçici bir durumu gösterir; bu yüzden şimdiki zaman "is cooking" kullanılır.' },
+  { id: 51802, grammarPointId: 518, prompt: 'We _____ (go) camping every summer.', options: [ { text: 'go', correct: true }, { text: 'are going', correct: false }, { text: 'goes', correct: false }, { text: 'going', correct: false } ], explanationTr: '"Every summer" alışılmış bir durumu gösterir; bu yüzden geniş zaman "go" kullanılır.' },
+  { id: 51803, grammarPointId: 518, prompt: 'Listen! Someone _____ (play) the piano in the next room right now.', options: [ { text: 'is playing', correct: true }, { text: 'plays', correct: false }, { text: 'play', correct: false }, { text: 'are playing', correct: false } ], explanationTr: '"Right now" şu anı gösterir ve "someone" tekildir; bu yüzden "is playing" kullanılır.' },
+  { id: 51804, grammarPointId: 518, prompt: '"Genelde kutu oyunu oynarım ama şu anda dans ediyorum." cümlesinin İngilizcesi hangisidir?', options: [ { text: 'I usually play board games, but now I am dancing.', correct: true }, { text: 'I usually play board games, but now I dance.', correct: false }, { text: 'I am usually playing board games, but now I dance.', correct: false }, { text: 'I usually am playing board games, but now I am dancing.', correct: false } ], explanationTr: '"Usually" ile geniş zaman, "now" ile şimdiki zaman kullanılır.' },
+  { id: 51805, grammarPointId: 518, prompt: "Dad doesn't usually ride a bicycle, but he _____ (ride) one to the festival today.", options: [ { text: 'is riding', correct: true }, { text: 'rides', correct: false }, { text: 'ride', correct: false }, { text: 'are riding', correct: false } ], explanationTr: '"Doesn\'t usually... but today" geçici, o anlık bir durumu gösterir; bu yüzden "is riding" kullanılır.' },
+
+  // ---------- 519: Question tags (Present Progressive) ----------
+  { id: 51901, grammarPointId: 519, prompt: 'You are swimming in the pool, _____?', options: [ { text: "aren't you", correct: true }, { text: 'are you', correct: false }, { text: "isn't you", correct: false }, { text: "don't you", correct: false } ], explanationTr: 'Cümle olumlu olduğu için soru eki olumsuz olur: "aren\'t you?"' },
+  { id: 51902, grammarPointId: 519, prompt: 'He is taking photographs at the museum, _____?', options: [ { text: "isn't he", correct: true }, { text: 'is he', correct: false }, { text: "doesn't he", correct: false }, { text: "aren't he", correct: false } ], explanationTr: '"He is" olumlu cümlesinin soru eki "isn\'t he?" olur.' },
+  { id: 51903, grammarPointId: 519, prompt: "They aren't playing football now, _____?", options: [ { text: 'are they', correct: true }, { text: "aren't they", correct: false }, { text: 'do they', correct: false }, { text: 'is they', correct: false } ], explanationTr: 'Cümle olumsuz olduğu için soru eki olumlu olur: "are they?"' },
+  { id: 51904, grammarPointId: 519, prompt: '"Sen dans ediyorsun, değil mi?" cümlesinin İngilizcesi hangisidir?', options: [ { text: "You are dancing, aren't you?", correct: true }, { text: 'You are dancing, are you?', correct: false }, { text: "You dance, aren't you?", correct: false }, { text: "You are dancing, don't you?", correct: false } ], explanationTr: 'Şimdiki zamanda soru eki "to be" fiiliyle kurulur: "aren\'t you?"' },
+  { id: 51905, grammarPointId: 519, prompt: 'We are having a picnic, _____?', options: [ { text: "aren't we", correct: true }, { text: 'are we', correct: false }, { text: "isn't we", correct: false }, { text: "don't we", correct: false } ], explanationTr: '"We are" olumlu cümlesinin soru eki "aren\'t we?" olur.' },
+
+  // ---------- 520: Comparatives of Adjectives ----------
+  { id: 52001, grammarPointId: 520, prompt: 'The tower is _____ than the old mosque. (tall)', options: [ { text: 'taller', correct: true }, { text: 'more tall', correct: false }, { text: 'tallest', correct: false }, { text: 'tall', correct: false } ], explanationTr: 'Kısa sıfatlara karşılaştırma yaparken "-er" ekleriz: "taller".' },
+  { id: 52002, grammarPointId: 520, prompt: 'This street is _____ than that narrow one. (wide)', options: [ { text: 'wider', correct: true }, { text: 'more wide', correct: false }, { text: 'widest', correct: false }, { text: 'wide', correct: false } ], explanationTr: '"Wide" kısa bir sıfattır, karşılaştırma için "-er" alır: "wider".' },
+  { id: 52003, grammarPointId: 520, prompt: 'The new shop is _____ than the ancient castle. (modern)', options: [ { text: 'more modern', correct: true }, { text: 'moderner', correct: false }, { text: 'modernest', correct: false }, { text: 'modern', correct: false } ], explanationTr: 'Uzun sıfatlarda karşılaştırma için önüne "more" koyarız: "more modern".' },
+  { id: 52004, grammarPointId: 520, prompt: 'My neighbourhood is _____ than the city centre. (good)', options: [ { text: 'better', correct: true }, { text: 'gooder', correct: false }, { text: 'more good', correct: false }, { text: 'best', correct: false } ], explanationTr: '"Good" kuralsız bir sıfattır, karşılaştırma hâli "better"dir.' },
+  { id: 52005, grammarPointId: 520, prompt: '"Bu meydan, o parktan daha kalabalık." cümlesinin İngilizcesi hangisidir? (crowded)', options: [ { text: 'This square is more crowded than that park.', correct: true }, { text: 'This square is crowdeder than that park.', correct: false }, { text: 'This square is the most crowded than that park.', correct: false }, { text: 'This square is crowded than that park.', correct: false } ], explanationTr: '"Crowded" uzun bir sıfattır, karşılaştırma için "more crowded" kullanılır.' },
+
+  // ---------- 521: Possessive 's ----------
+  { id: 52101, grammarPointId: 521, prompt: '"Ali\'nin dairesi büyük." cümlesinin İngilizcesi hangisidir?', options: [ { text: "Ali's flat is big.", correct: true }, { text: 'Alis flat is big.', correct: false }, { text: 'Ali is flat big.', correct: false }, { text: 'The Ali flat is big.', correct: false } ], explanationTr: 'Sahiplik için ismin sonuna kesme işareti ve "s" ekleriz: "Ali\'s".' },
+  { id: 52102, grammarPointId: 521, prompt: 'My _____ balcony has a lot of flowers. (neighbour)', options: [ { text: "neighbour's", correct: true }, { text: 'neighbours', correct: false }, { text: "neighbors's", correct: false }, { text: 'neighbour is', correct: false } ], explanationTr: 'Tekil bir komşudan bahsederken "neighbour\'s" kullanılır.' },
+  { id: 52103, grammarPointId: 521, prompt: 'The _____ museum is very old. (town)', options: [ { text: "town's", correct: true }, { text: 'towns', correct: false }, { text: 'town', correct: false }, { text: "towns'", correct: false } ], explanationTr: 'Tekil "town" kelimesine iyelik eklerken "town\'s" kullanılır.' },
+  { id: 52104, grammarPointId: 521, prompt: 'Hangi cümle çoğul iyelik takısı açısından doğru yazılmıştır?', options: [ { text: "The neighbours' garden is nice.", correct: true }, { text: "The neighbour's' garden is nice.", correct: false }, { text: "The neighbours's garden is nice.", correct: false }, { text: 'The neighbour garden is nice.', correct: false } ], explanationTr: 'Çoğul isimlerde sadece kesme işareti eklenir: "neighbours\'".' },
+  { id: 52105, grammarPointId: 521, prompt: '_____ bedroom is next to the kitchen. (my sister - tek kız kardeş)', options: [ { text: "My sister's", correct: true }, { text: 'My sisters', correct: false }, { text: 'My sister is', correct: false }, { text: "My sisters'", correct: false } ], explanationTr: 'Tek bir kız kardeşten bahsedildiği için tekil iyelik takısı "sister\'s" kullanılır.' },
+
+  // ---------- 522: Present Simple Tense ----------
+  { id: 52201, grammarPointId: 522, prompt: 'The bus _____ (stop) at the corner every morning.', options: [ { text: 'stops', correct: true }, { text: 'stop', correct: false }, { text: 'stopping', correct: false }, { text: 'stopped', correct: false } ], explanationTr: '"The bus" tekil özne olduğu için fiile "-s" ekleriz: "stops".' },
+  { id: 52202, grammarPointId: 522, prompt: 'My family _____ (live) in a quiet flat near the coast.', options: [ { text: 'lives', correct: true }, { text: 'live', correct: false }, { text: 'living', correct: false }, { text: 'lived', correct: false } ], explanationTr: '"My family" tekil bir özne olarak kabul edilir, fiile "-s" eklenir.' },
+  { id: 52203, grammarPointId: 522, prompt: 'She _____ (walk) to the art gallery on Sundays.', options: [ { text: 'walks', correct: true }, { text: 'walk', correct: false }, { text: 'walking', correct: false }, { text: 'walked', correct: false } ], explanationTr: '"She" ile fiile "-s" ekleriz: "walks".' },
+  { id: 52204, grammarPointId: 522, prompt: '"Çocuklar her gün parkta oynar." cümlesinin İngilizcesi hangisidir?', options: [ { text: 'The children play in the park every day.', correct: true }, { text: 'The children plays in the park every day.', correct: false }, { text: 'The children playing in the park every day.', correct: false }, { text: 'The children are play in the park every day.', correct: false } ], explanationTr: '"The children" çoğul özne olduğu için fiile "-s" eklenmez.' },
+  { id: 52205, grammarPointId: 522, prompt: 'My neighbours _____ (go) to the gym every week.', options: [ { text: 'go', correct: true }, { text: 'goes', correct: false }, { text: 'going', correct: false }, { text: 'went', correct: false } ], explanationTr: 'Çoğul özne "my neighbours" ile fiile "-s" eklenmez.' },
+
+  // ---------- 523: There is / There are ----------
+  { id: 52301, grammarPointId: 523, prompt: 'There _____ a sofa in the living room.', options: [ { text: 'is', correct: true }, { text: 'are', correct: false }, { text: 'am', correct: false }, { text: 'be', correct: false } ], explanationTr: 'Tekil bir eşya için "there is" kullanılır.' },
+  { id: 52302, grammarPointId: 523, prompt: 'There _____ two shops on the corner.', options: [ { text: 'are', correct: true }, { text: 'is', correct: false }, { text: 'has', correct: false }, { text: 'be', correct: false } ], explanationTr: 'Çoğul nesneler için "there are" kullanılır.' },
+  { id: 52303, grammarPointId: 523, prompt: '"Mutfakta bir buzdolabı var." cümlesinin İngilizcesi hangisidir?', options: [ { text: 'There is a fridge in the kitchen.', correct: true }, { text: 'There are a fridge in the kitchen.', correct: false }, { text: 'It is a fridge in the kitchen.', correct: false }, { text: 'There has a fridge in the kitchen.', correct: false } ], explanationTr: 'Tekil bir eşya için "there is" kullanılır.' },
+  { id: 52304, grammarPointId: 523, prompt: 'There _____ five flats in this building.', options: [ { text: 'are', correct: true }, { text: 'is', correct: false }, { text: 'was', correct: false }, { text: 'am', correct: false } ], explanationTr: '"Five flats" çoğul olduğu için "there are" kullanılır.' },
+  { id: 52305, grammarPointId: 523, prompt: 'Is there a garden behind the flat?', options: [ { text: 'Yes, there is.', correct: true }, { text: 'Yes, there are.', correct: false }, { text: 'Yes, it is.', correct: false }, { text: 'Yes, there do.', correct: false } ], explanationTr: '"Is there...?" sorusuna "Yes, there is." şeklinde cevap veririz.' },
+
+  // ---------- 524: Modal "Can" (permission) ----------
+  { id: 52401, grammarPointId: 524, prompt: '_____ I have the menu, please? (izin isteme)', options: [ { text: 'Can', correct: true }, { text: 'Must', correct: false }, { text: 'Do', correct: false }, { text: 'Are', correct: false } ], explanationTr: 'Bir restoranda izin isterken "can" kullanılır: "Can I have...?"' },
+  { id: 52402, grammarPointId: 524, prompt: 'Waiter, _____ I order the soup now? (izin isteme)', options: [ { text: 'can', correct: true }, { text: 'must', correct: false }, { text: 'does', correct: false }, { text: 'am', correct: false } ], explanationTr: 'Garsondan izin isterken "can" kullanılır.' },
+  { id: 52403, grammarPointId: 524, prompt: '"Bir çatal alabilir miyim, lütfen?" cümlesinin İngilizcesi hangisidir?', options: [ { text: 'Can I have a fork, please?', correct: true }, { text: 'Do I have a fork, please?', correct: false }, { text: 'Am I have a fork, please?', correct: false }, { text: 'Must I have a fork, please?', correct: false } ], explanationTr: 'Nazikçe izin isterken "Can I have...?" kalıbı kullanılır.' },
+  { id: 52404, grammarPointId: 524, prompt: 'Mum says, "Yes, _____ have a dessert." (izin verme)', options: [ { text: 'you can', correct: true }, { text: 'you must', correct: false }, { text: 'you do', correct: false }, { text: 'you are', correct: false } ], explanationTr: 'İzin verirken "you can" kullanılır.' },
+  { id: 52405, grammarPointId: 524, prompt: 'A: Can we book a table for tonight? B: Yes, you _____.', options: [ { text: 'can', correct: true }, { text: 'must', correct: false }, { text: 'do', correct: false }, { text: 'are', correct: false } ], explanationTr: '"Can" ile sorulan izin sorusuna "Yes, you can." şeklinde cevap veririz.' },
+
+  // ---------- 525: Modal "Have got / Has got" ----------
+  { id: 52501, grammarPointId: 525, prompt: 'This restaurant _____ a great chef. (it)', options: [ { text: 'has got', correct: true }, { text: 'have got', correct: false }, { text: 'has get', correct: false }, { text: 'have get', correct: false } ], explanationTr: '"It" ile "has got" kullanılır.' },
+  { id: 52502, grammarPointId: 525, prompt: 'We _____ a table for four people. (we)', options: [ { text: 'have got', correct: true }, { text: 'has got', correct: false }, { text: 'haves got', correct: false }, { text: 'have gets', correct: false } ], explanationTr: '"We" ile "have got" kullanılır.' },
+  { id: 52503, grammarPointId: 525, prompt: "They _____ any bread left. (olumsuz)", options: [ { text: "haven't got", correct: true }, { text: "hasn't got", correct: false }, { text: "don't got", correct: false }, { text: 'not have got', correct: false } ], explanationTr: '"They" ile olumsuz hâl "haven\'t got" şeklindedir.' },
+  { id: 52504, grammarPointId: 525, prompt: '"Onun (kız) güzel bir mutfağı var." cümlesinin İngilizcesi hangisidir?', options: [ { text: 'She has got a nice kitchen.', correct: true }, { text: 'She have got a nice kitchen.', correct: false }, { text: 'She has get a nice kitchen.', correct: false }, { text: 'She is got a nice kitchen.', correct: false } ], explanationTr: '"She" ile "has got" kullanılır.' },
+  { id: 52505, grammarPointId: 525, prompt: 'A: Has the chef got a new recipe? B: Yes, he _____.', options: [ { text: 'has', correct: true }, { text: 'have', correct: false }, { text: 'does', correct: false }, { text: 'is', correct: false } ], explanationTr: '"Has...got?" sorusuna "Yes, he has." şeklinde cevap veririz.' },
+
+  // ---------- 526: Countable and Uncountable Nouns ----------
+  { id: 52601, grammarPointId: 526, prompt: 'There is _____ sugar in the jar.', options: [ { text: 'some', correct: true }, { text: 'a', correct: false }, { text: 'two', correct: false }, { text: 'many', correct: false } ], explanationTr: '"Sugar" sayılamayan bir isimdir, önüne "some" gelir, "a/two/many" ile kullanılmaz.' },
+  { id: 52602, grammarPointId: 526, prompt: 'I would like _____ biscuits, please.', options: [ { text: 'two', correct: true }, { text: 'much', correct: false }, { text: 'a', correct: false }, { text: 'little', correct: false } ], explanationTr: '"Biscuit" sayılabilen bir isimdir ve çoğul hâlde sayı ile kullanılabilir: "two biscuits".' },
+  { id: 52603, grammarPointId: 526, prompt: '_____ sugar do we need for the recipe?', options: [ { text: 'How much', correct: true }, { text: 'How many', correct: false }, { text: 'How', correct: false }, { text: 'What', correct: false } ], explanationTr: 'Sayılamayan isimlerin miktarını sorarken "How much" kullanılır.' },
+  { id: 52604, grammarPointId: 526, prompt: '_____ tomatoes are in the salad?', options: [ { text: 'How many', correct: true }, { text: 'How much', correct: false }, { text: 'How', correct: false }, { text: 'What', correct: false } ], explanationTr: 'Sayılabilen çoğul isimlerin miktarını sorarken "How many" kullanılır.' },
+  { id: 52605, grammarPointId: 526, prompt: 'Hangi kelime sayılamayan (uncountable) bir isimdir?', options: [ { text: 'bread', correct: true }, { text: 'biscuit', correct: false }, { text: 'plate', correct: false }, { text: 'tomato', correct: false } ], explanationTr: '"Bread" tek tek sayılamayan bir isimdir; "biscuit, plate, tomato" sayılabilir.' },
+
+  // ---------- 527: Modal "Can" (ability) ----------
+  { id: 52701, grammarPointId: 527, prompt: 'A cheetah _____ run very fast. (yetenek)', options: [ { text: 'can', correct: true }, { text: 'must', correct: false }, { text: 'does', correct: false }, { text: 'is', correct: false } ], explanationTr: 'Bir hayvanın yeteneğini anlatırken "can" kullanılır.' },
+  { id: 52702, grammarPointId: 527, prompt: "Penguins _____ fly, but they can swim well. (olumsuz yetenek)", options: [ { text: "can't", correct: true }, { text: "mustn't", correct: false }, { text: "doesn't", correct: false }, { text: "aren't", correct: false } ], explanationTr: 'Penguenlerin uçamama yeteneği için "can\'t" kullanılır. "Penguins" çoğul bir özne olduğu için tekil fiil hâli "doesn\'t" ile kullanılamaz.' },
+  { id: 52703, grammarPointId: 527, prompt: '"Goriller ağaçlara tırmanabilir." cümlesinin İngilizcesi hangisidir?', options: [ { text: 'Gorillas can climb trees.', correct: true }, { text: 'Gorillas must climb trees.', correct: false }, { text: 'Gorillas climbs trees.', correct: false }, { text: 'Gorillas are climb trees.', correct: false } ], explanationTr: 'Yetenek anlatırken "can" kullanılır, fiil yalın hâlde kalır.' },
+  { id: 52704, grammarPointId: 527, prompt: "Sharks _____ swim fast, but they can't breathe on land.", options: [ { text: 'can', correct: true }, { text: 'must', correct: false }, { text: 'do', correct: false }, { text: 'are', correct: false } ], explanationTr: 'Köpekbalıklarının yüzme yeteneği için "can" kullanılır.' },
+  { id: 52705, grammarPointId: 527, prompt: 'Hangi cümle bir yeteneği anlatır?', options: [ { text: 'Elephants can swim in rivers.', correct: true }, { text: 'Visitors must stay away from lions.', correct: false }, { text: 'Where do zebras live?', correct: false }, { text: 'Tigers are bigger than cats.', correct: false } ], explanationTr: '"Can swim" fillerin yapabildiği bir şeyi, yani yeteneği anlatır.' },
+
+  // ---------- 528: Modal "Must" (external obligation) ----------
+  { id: 52801, grammarPointId: 528, prompt: 'Visitors _____ stay away from the wild animals. (park kuralı)', options: [ { text: 'must', correct: true }, { text: 'can', correct: false }, { text: 'do', correct: false }, { text: 'are', correct: false } ], explanationTr: 'Bir kuraldan gelen zorunluluk için "must" kullanılır.' },
+  { id: 52802, grammarPointId: 528, prompt: 'You _____ not feed the bears in the forest. It is a park rule.', options: [ { text: 'must', correct: true }, { text: 'is', correct: false }, { text: 'am', correct: false }, { text: 'are', correct: false } ], explanationTr: 'Park kuralından gelen bir zorunluluk için "must not" kullanılır. "You" ile "is" asla kullanılmaz, bu seçenek hiçbir şekilde doğru bir cümle oluşturmaz.' },
+  { id: 52803, grammarPointId: 528, prompt: '"Ziyaretçiler kapıyı kapatmalı (kural)." cümlesinin İngilizcesi hangisidir?', options: [ { text: 'Visitors must close the gate.', correct: true }, { text: 'Visitors can close the gate.', correct: false }, { text: 'Visitors closes the gate.', correct: false }, { text: 'Visitors are close the gate.', correct: false } ], explanationTr: 'Bir kuraldan gelen zorunluluk için "must" kullanılır.' },
+  { id: 52804, grammarPointId: 528, prompt: 'According to the park rules, tourists _____ keep a safe distance from the crocodiles.', options: [ { text: 'must', correct: true }, { text: 'can', correct: false }, { text: 'do', correct: false }, { text: 'is', correct: false } ], explanationTr: '"According to the rules" bir kuraldan gelen zorunluluğu gösterir; "must" kullanılır.' },
+  { id: 52805, grammarPointId: 528, prompt: 'Hangi cümle bir kuraldan gelen zorunluluğu anlatır?', options: [ { text: 'All visitors must wear a helmet in the national park.', correct: true }, { text: 'A giraffe can run fast.', correct: false }, { text: 'Where do eagles live?', correct: false }, { text: 'The lion is stronger than the wolf.', correct: false } ], explanationTr: '"Must wear" bir kuraldan gelen zorunluluğu anlatır.' },
+
+  // ---------- 529: Wh- questions (where) ----------
+  { id: 52901, grammarPointId: 529, prompt: '_____ do lions live?', options: [ { text: 'Where', correct: true }, { text: 'What', correct: false }, { text: 'Who', correct: false }, { text: 'When', correct: false } ], explanationTr: 'Bir yeri sorduğumuz için "where" kullanılır.' },
+  { id: 52902, grammarPointId: 529, prompt: '_____ is the crocodile hiding?', options: [ { text: 'Where', correct: true }, { text: 'What', correct: false }, { text: 'Who', correct: false }, { text: 'Why', correct: false } ], explanationTr: 'Timsahın saklandığı yeri sorduğumuz için "where" kullanılır.' },
+  { id: 52903, grammarPointId: 529, prompt: '"Vahşi filleri nerede görebiliriz?" sorusunun İngilizcesi hangisidir?', options: [ { text: 'Where can we see wild elephants?', correct: true }, { text: 'What can we see wild elephants?', correct: false }, { text: 'Who can we see wild elephants?', correct: false }, { text: 'When can we see wild elephants?', correct: false } ], explanationTr: '"Nerede" sorusu için "where" kullanılır.' },
+  { id: 52904, grammarPointId: 529, prompt: '_____ does the gorilla sleep at night?', options: [ { text: 'Where', correct: true }, { text: 'What', correct: false }, { text: 'Which', correct: false }, { text: 'Who', correct: false } ], explanationTr: 'Gorilin uyuduğu yeri sorduğumuz için "where" kullanılır.' },
+  { id: 52905, grammarPointId: 529, prompt: 'A: _____ is the national park? B: It is next to the river.', options: [ { text: 'Where', correct: true }, { text: 'What', correct: false }, { text: 'Who', correct: false }, { text: 'Which', correct: false } ], explanationTr: 'Cevap bir yer bildirdiği için soru "where" ile sorulmuştur.' },
+
+  // ---------- 530: Comparative and Superlative Adjectives ----------
+  { id: 53001, grammarPointId: 530, prompt: 'A tiger is _____ than a bear. (fast)', options: [ { text: 'faster', correct: true }, { text: 'fastest', correct: false }, { text: 'more fast', correct: false }, { text: 'fast', correct: false } ], explanationTr: 'İki hayvanı karşılaştırırken üstünlük hâli kullanılır: "faster".' },
+  { id: 53002, grammarPointId: 530, prompt: 'The cheetah is _____ animal in the national park. (fast)', options: [ { text: 'the fastest', correct: true }, { text: 'faster', correct: false }, { text: 'the more fast', correct: false }, { text: 'fastest', correct: false } ], explanationTr: 'Milli parktaki tüm hayvanlar arasında en hızlısı için en üstünlük hâli ve "the" kullanılır: "the fastest".' },
+  { id: 53003, grammarPointId: 530, prompt: 'The elephant is _____ animal in the jungle. (big)', options: [ { text: 'the biggest', correct: true }, { text: 'bigger', correct: false }, { text: 'the most big', correct: false }, { text: 'biggest', correct: false } ], explanationTr: 'Ormandaki en büyük hayvan için en üstünlük hâli "the biggest" kullanılır.' },
+  { id: 53004, grammarPointId: 530, prompt: '"Bir kaplan bir kurttan daha güçlüdür." cümlesinin İngilizcesi hangisidir? (strong)', options: [ { text: 'A tiger is stronger than a wolf.', correct: true }, { text: 'A tiger is the strongest than a wolf.', correct: false }, { text: 'A tiger is more strong than a wolf.', correct: false }, { text: 'A tiger is strong than a wolf.', correct: false } ], explanationTr: 'İki hayvan karşılaştırıldığı için üstünlük hâli "stronger" kullanılır.' },
+  { id: 53005, grammarPointId: 530, prompt: 'Hangi cümle üç ya da daha fazla hayvanı karşılaştırır (en üstünlük)?', options: [ { text: 'The giraffe is the tallest animal in the savanna.', correct: true }, { text: 'A giraffe is taller than a zebra.', correct: false }, { text: 'The giraffe can run fast.', correct: false }, { text: 'Giraffes live in Africa.', correct: false } ], explanationTr: '"The tallest" ve "in the savanna" tüm hayvanlar arasında en uzun olanı gösterir.' },
+
+  // ---------- 531: Be Going to (future plans) ----------
+  { id: 53101, grammarPointId: 531, prompt: 'We _____ (visit) the island next summer.', options: [ { text: 'are going to visit', correct: true }, { text: 'go to visit', correct: false }, { text: 'are go to visit', correct: false }, { text: 'going to visit', correct: false } ], explanationTr: '"We" ile planlanan gelecek için "are going to visit" kullanılır.' },
+  { id: 53102, grammarPointId: 531, prompt: 'My family _____ (pack) the bags for the trip tonight.', options: [ { text: 'is going to pack', correct: true }, { text: 'are going to pack', correct: false }, { text: 'is go to pack', correct: false }, { text: 'going to pack', correct: false } ], explanationTr: '"My family" tekil özne gibi kabul edilir, bu yüzden "is going to pack" kullanılır.' },
+  { id: 53103, grammarPointId: 531, prompt: 'I _____ (explore) the desert on holiday.', options: [ { text: 'am going to explore', correct: true }, { text: 'is going to explore', correct: false }, { text: 'going to explore', correct: false }, { text: 'am go to explore', correct: false } ], explanationTr: '"I" ile planlanan gelecek için "am going to explore" kullanılır.' },
+  { id: 53104, grammarPointId: 531, prompt: '"Onlar gelecek hafta gezegenler müzesini ziyaret edecekler." cümlesinin İngilizcesi hangisidir?', options: [ { text: 'They are going to visit the planets museum next week.', correct: true }, { text: 'They going to visit the planets museum next week.', correct: false }, { text: 'They are go to visit the planets museum next week.', correct: false }, { text: 'They is going to visit the planets museum next week.', correct: false } ], explanationTr: '"They" ile "are going to visit" kullanılır; "to be" fiili atlanamaz.' },
+  { id: 53105, grammarPointId: 531, prompt: 'Look at the map! We _____ (travel) to a new island tomorrow.', options: [ { text: 'are going to travel', correct: true }, { text: 'travels', correct: false }, { text: 'going to travel', correct: false }, { text: 'is going to travel', correct: false } ], explanationTr: 'Haritaya bakarak önceden planlanan bir gelecek eylemi için "are going to travel" kullanılır.' }
+];
+
+if (typeof window !== 'undefined') {
+  window.GRAMMAR_POINTS = GRAMMAR_POINTS;
+  window.GRAMMAR_ITEMS = GRAMMAR_ITEMS;
+}
+if (typeof globalThis !== 'undefined') {
+  globalThis.GRAMMAR_POINTS = GRAMMAR_POINTS;
+  globalThis.GRAMMAR_ITEMS = GRAMMAR_ITEMS;
+}
+if (typeof module !== 'undefined' && module.exports) {
+  module.exports = { GRAMMAR_POINTS, GRAMMAR_ITEMS };
+}
+
+</script>
+<script>
 /* Learnish Mentor: DOM-free offline brain. Browser: window.MENTOR, Node: module.exports. */
 (function (root, factory) {
   var M = factory();
@@ -9636,6 +10403,155 @@ if (typeof module !== 'undefined' && module.exports) {
 
 </script>
 <script>
+/* Learnish Grammar: DOM-free offline brain. Browser: window.GRAMMAR, Node: module.exports. */
+(function (root, factory) {
+  var M = factory();
+  if (typeof module !== 'undefined' && module.exports) module.exports = M;
+  else root.GRAMMAR = M;
+})(this, function () {
+  'use strict';
+
+  function createEngine(deps) {
+    var points = (deps && deps.points) || [];
+
+    function availableGrades() {
+      var seen = {};
+      var grades = [];
+      points.forEach(function (p) {
+        if (p.module !== 'maarif') return;
+        if (!seen[p.grade]) { seen[p.grade] = true; grades.push(p.grade); }
+      });
+      return grades.sort(function (a, b) { return a - b; });
+    }
+
+    function hasContent(module) {
+      return points.some(function (p) { return p.module === module; });
+    }
+
+    function listUnits(grade) {
+      var order = [];
+      var byUnit = {};
+      points.forEach(function (p) {
+        if (p.module !== 'maarif' || p.grade !== grade) return;
+        if (!byUnit[p.unitNum]) {
+          byUnit[p.unitNum] = { unitNum: p.unitNum, unitTitleTr: p.unitTitleTr, points: [] };
+          order.push(p.unitNum);
+        }
+        byUnit[p.unitNum].points.push(p);
+      });
+      return order.map(function (n) { return byUnit[n]; });
+    }
+
+    function getPoint(id) {
+      for (var i = 0; i < points.length; i++) {
+        if (points[i].id === id) return points[i];
+      }
+      return null;
+    }
+
+    var PROGRESS_KEY = 'mk_grammar_progress';
+    var MASTERY_STREAK = 3;
+
+    function emptyProgress() {
+      return { attempts: 0, correct: 0, consecutiveCorrect: 0, mastered: false, lastSeen: null };
+    }
+
+    // Reads the whole { [pointId]: Progress } map from deps.store. Corrupt or
+    // missing data yields an empty map so the app never crashes on bad storage.
+    function readAll() {
+      var raw = null;
+      try { raw = deps.store.get(PROGRESS_KEY); } catch (err) { return {}; }
+      if (!raw) return {};
+      try {
+        var parsed = JSON.parse(raw);
+        return (parsed && typeof parsed === 'object') ? parsed : {};
+      } catch (err) {
+        return {};
+      }
+    }
+
+    function getProgress(pointId) {
+      var stored = readAll()[pointId];
+      if (!stored || typeof stored !== 'object') return emptyProgress();
+      var base = emptyProgress();
+      Object.keys(base).forEach(function (k) {
+        if (stored[k] !== undefined) base[k] = stored[k];
+      });
+      return base;
+    }
+
+    var rand = deps.rand || Math.random;
+
+    // Fisher-Yates shuffle, in place, over the array passed in. Callers always
+    // pass a fresh copy — this never touches deps.points/deps.items originals.
+    function shuffle(arr) {
+      for (var i = arr.length - 1; i > 0; i--) {
+        var j = Math.floor(rand() * (i + 1));
+        var tmp = arr[i]; arr[i] = arr[j]; arr[j] = tmp;
+      }
+      return arr;
+    }
+
+    function buildPracticeSession(pointId) {
+      var items = (deps.items || []).filter(function (it) {
+        return it.grammarPointId === pointId;
+      });
+      var bank = shuffle(items.slice());
+      // Each item is a shallow copy with its own shuffled options copy, so the
+      // static GRAMMAR_ITEMS entries (and their options arrays) are never mutated.
+      return bank.map(function (it) {
+        return Object.assign({}, it, { options: shuffle(it.options.slice()) });
+      });
+    }
+
+    function recordAnswer(pointId, correct) {
+      var all = readAll();
+      var prev = all[pointId];
+      var p = emptyProgress();
+      if (prev && typeof prev === 'object') {
+        Object.keys(p).forEach(function (k) {
+          if (prev[k] !== undefined) p[k] = prev[k];
+        });
+      }
+      var wasMastered = p.mastered === true;
+
+      p.attempts += 1;
+      if (correct) {
+        p.correct += 1;
+        p.consecutiveCorrect += 1;
+      } else {
+        p.consecutiveCorrect = 0;
+      }
+      p.lastSeen = deps.today();
+      // One-way rule: once mastered, it is never cleared.
+      p.mastered = wasMastered || p.consecutiveCorrect >= MASTERY_STREAK;
+
+      all[pointId] = p;
+      deps.store.set(PROGRESS_KEY, JSON.stringify(all));
+
+      return {
+        consecutiveCorrect: p.consecutiveCorrect,
+        mastered: p.mastered,
+        justMastered: !wasMastered && p.mastered
+      };
+    }
+
+    return {
+      availableGrades: availableGrades,
+      hasContent: hasContent,
+      listUnits: listUnits,
+      getPoint: getPoint,
+      buildPracticeSession: buildPracticeSession,
+      recordAnswer: recordAnswer,
+      getProgress: getProgress
+    };
+  }
+
+  return { createEngine: createEngine };
+});
+
+</script>
+<script>
 /**
  * ============================================================================
  * LEARNISH • SOPHISTICATED PLAYFUL SYSTEM
@@ -10131,6 +11047,8 @@ if (typeof module !== 'undefined' && module.exports) {
       pos: 'all' // 'all', 'verb', 'noun', 'adj_adv' (especially for YDS)
     },
     library: { letter: null, rendered: 0, bookId: null, searchOpen: false, filtersOpen: false, dirty: false },
+    // Gramer (Grammar) ekranı: oturum içi, kalıcı değil — kalıcı ilerleme grammarEngine() üzerinden mk_grammar_progress'e yazılır
+    grammarView: { grade: null, pointId: null, practiceItems: [], practiceIdx: 0 },
     settings: {
       accent: lsGet('mk_accent') || 'en-GB', // 'en-GB' or 'en-US'
       speed: parseFloat(lsGet('mk_speed') || '1.0') || 1.0,
@@ -11468,7 +12386,8 @@ if (typeof module !== 'undefined' && module.exports) {
           notebookDailyCount: STATE.userData.notebookDailyCount,
           notebookDay: STATE.userData.notebookDay,
           mentorLog: readJSONKey('mk_mentor_log'),
-          mentorFlags: readJSONKey('mk_mentor_flags')
+          mentorFlags: readJSONKey('mk_mentor_flags'),
+          grammarProgress: readJSONKey('mk_grammar_progress')
         },
         currentDay: STATE.currentDay,
         activeModule: STATE.activeModule,
@@ -11516,7 +12435,7 @@ if (typeof module !== 'undefined' && module.exports) {
         STATE.userData.notebookDailyCount = typeof ud.notebookDailyCount === 'number' ? ud.notebookDailyCount : null;
         STATE.userData.notebookDay = ud.notebookDay && typeof ud.notebookDay === 'object' ? ud.notebookDay : null;
         // Mentor günlüğü/bayrakları: yedekte yoksa silinir ki Mentor içe aktarılan ilerlemeden yeniden kurulsun
-        [['mk_mentor_log', ud.mentorLog], ['mk_mentor_flags', ud.mentorFlags]].forEach(([k, v]) => {
+        [['mk_mentor_log', ud.mentorLog], ['mk_mentor_flags', ud.mentorFlags], ['mk_grammar_progress', ud.grammarProgress]].forEach(([k, v]) => {
           try { if (v && typeof v === 'object') localStorage.setItem(k, JSON.stringify(v)); else localStorage.removeItem(k); } catch (_) {}
         });
 
@@ -11546,7 +12465,7 @@ if (typeof module !== 'undefined' && module.exports) {
   function resetProgress() {
     if (!confirm('Tüm öğrenme ilerlemeniz, hata defteriniz ve istatistikleriniz silinecek.\nBu işlem GERİ ALINAMAZ. Devam etmek istiyor musunuz?')) return;
     if (!confirm('Emin misiniz? Bu işlemi geri alamazsınız.')) return;
-    const keysToRemove = ['mk_learned', 'mk_review', 'mk_starred', 'mk_stats', 'mk_activity_log', 'mk_srs', 'mk_mistakes', 'mk_notebooks', 'mk_notebook_daily', 'mk_notebook_day', 'mk_current_day', 'mk_current_day_date', 'mk_schema_version', 'mk_mentor_log', 'mk_mentor_flags'];
+    const keysToRemove = ['mk_learned', 'mk_review', 'mk_starred', 'mk_stats', 'mk_activity_log', 'mk_srs', 'mk_mistakes', 'mk_notebooks', 'mk_notebook_daily', 'mk_notebook_day', 'mk_current_day', 'mk_current_day_date', 'mk_schema_version', 'mk_mentor_log', 'mk_mentor_flags', 'mk_grammar_progress'];
     keysToRemove.forEach(k => { try { localStorage.removeItem(k); } catch (_) {} });
     _showToast('Tüm ilerleme sıfırlandı. Sayfa yenileniyor...', 'success');
     setTimeout(() => location.reload(), 1000);
@@ -14747,6 +15666,7 @@ if (typeof module !== 'undefined' && module.exports) {
           <button type="button" class="home-qa-btn" onclick="window.APP.switchView('directory')">${renderIcon('search', 20)}<span>Sözlük</span></button>
           <button type="button" class="home-qa-btn" title="Telaffuz Koçu" onclick="window.APP.openSpeechCoach('pronunciation')">${renderIcon('mic', 20)}<span>Telaffuz</span></button>
           <button type="button" class="home-qa-btn" onclick="window.APP.openPdfStudio()">${renderIcon('printer', 20)}<span>PDF</span></button>
+          <button type="button" class="home-qa-btn" onclick="window.APP.switchView('grammar')">${renderIcon('bookOpen', 20)}<span>Gramer</span></button>
         </div>
       </section>
 
@@ -17745,7 +18665,8 @@ if (typeof module !== 'undefined' && module.exports) {
       quiz: 'KAZANIM SINAVI • TEST',
       directory: 'KELİME HAVUZU • ARAMA',
       stats: 'ÖĞRENİM TELEMETRİSİ • ANALİZ',
-      notebooks: 'RENKLİ DEFTERLER • KADEME'
+      notebooks: 'RENKLİ DEFTERLER • KADEME',
+      grammar: 'GRAMER • YAPILAR'
     };
     const activeModName = modTitles[STATE.activeModule] || 'MEB Müfredatı';
     if (labelEl) {
@@ -17760,6 +18681,7 @@ if (typeof module !== 'undefined' && module.exports) {
       else if (viewName === 'directory') titleEl.textContent = `Kelime Havuzu (${activeModName})`;
       else if (viewName === 'stats') titleEl.textContent = `İstatistik (${activeModName})`;
       else if (viewName === 'notebooks') titleEl.textContent = `Renkli Defterler (${activeModName})`;
+      else if (viewName === 'grammar') titleEl.textContent = `Gramer (${activeModName})`;
     }
 
     // Trigger Context Canopy ("İşte Buradasınız" Tülü & Haber Verici Çizgisi)
@@ -17772,6 +18694,7 @@ if (typeof module !== 'undefined' && module.exports) {
     if (viewName === 'directory') renderDirectoryView();
     if (viewName === 'stats') renderStatsView();
     if (viewName === 'notebooks') renderNotebooksView();
+    if (viewName === 'grammar') renderGrammarView();
 
     if (typeof Buddy !== 'undefined' && Buddy.onView) Buddy.onView(viewName);
   }
@@ -18569,7 +19492,7 @@ if (typeof module !== 'undefined' && module.exports) {
       STATE.userData.notebookDailyCount = null;
       STATE.userData.notebookDay = null;
       STATE.currentDay = 1;
-      ['mk_mentor_log', 'mk_mentor_flags'].forEach(k => { try { localStorage.removeItem(k); } catch (_) {} });
+      ['mk_mentor_log', 'mk_mentor_flags', 'mk_grammar_progress'].forEach(k => { try { localStorage.removeItem(k); } catch (_) {} });
       saveUserData();
       updateUI();
     }
@@ -18709,7 +19632,7 @@ if (typeof module !== 'undefined' && module.exports) {
     }
 
     // Hash routing — default landing page is #home (Kontrol Merkezi)
-    const validViews = ['home', 'daily', 'flashcard', 'quiz', 'directory', 'stats', 'notebooks'];
+    const validViews = ['home', 'daily', 'flashcard', 'quiz', 'directory', 'stats', 'notebooks', 'grammar'];
     const viewAliases = { 'word-list': 'directory', 'words': 'directory' };
     const resolveView = (h) => {
       const clean = (h || '').replace('#', '').trim();
@@ -18834,6 +19757,261 @@ if (typeof module !== 'undefined' && module.exports) {
       }
     }
     window.APP.applySwUpdate = applySwUpdate;
+  }
+
+  // ==========================================================================
+  // GRAMER (Task 6: Ana Sayfa kutucuğu, liste/ders/pratik ekranları)
+  // ==========================================================================
+  let _grammarEngine = null;
+  function grammarEngine() {
+    if (!_grammarEngine) {
+      _grammarEngine = GRAMMAR.createEngine({
+        points: GRAMMAR_POINTS,
+        items: GRAMMAR_ITEMS,
+        store: {
+          get: function (k) { try { return localStorage.getItem(k); } catch (e) { return null; } },
+          set: function (k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
+        },
+        today: function () { return getTodayDateString(); }
+      });
+    }
+    return _grammarEngine;
+  }
+
+  // Pratik ekranındaki son cevabın görsel geri bildirimi, bu oturumun pekişme sonucu/skoru ve
+  // bekleyen gecikmeli geçişi geçersizleştiren oturum jetonu — kalıcı değil, STATE.grammarView'ın
+  // resmi arayüzünü (brief'teki {grade, pointId, practiceItems, practiceIdx}) kirletmemek için
+  // ayrı modül değişkenlerinde tutulur.
+  let _grammarFeedback = null; // { optionIdx, correct } | null
+  let _grammarSessionOutcome = null; // 'justMastered' | 'alreadyMastered' | 'notMastered' | null
+  let _grammarSessionCorrect = 0; // bu pratik oturumundaki doğru cevap sayısı
+  // Her startGrammarPractice()/openGrammarPoint() çağrısında artar. answerGrammarPractice'in
+  // 1300ms'lik gecikmeli setTimeout'u bu jetonu yakalar; kullanıcı o süre içinde başka bir
+  // oturuma geçerse jeton uyuşmaz ve zamanlayıcı yeni/ilgisiz oturumu mutasyona uğratmadan çıkar.
+  let _grammarSessionToken = 0;
+
+  const GRAMMAR_EMPTY_HTML = `
+    <div class="gv-empty">
+      <div class="gv-empty-icon">${renderIcon('bookOpen', 32)}</div>
+      <h3>Gramer içerikleri hazırlanıyor</h3>
+      <p>Bu modül için gramer yapıları henüz eklenmedi. Gramer içeriği yakında burada olacak.</p>
+    </div>`;
+
+  // Oturum içi sınıf seçimini belirler: STATE.grammarView.grade geçerliyse onu, ilk kullanımda
+  // global seçili sınıf içerik listesindeyse ondan, yoksa listenin ilk elemanını kullanır.
+  function grammarCurrentGrade() {
+    const grades = grammarEngine().availableGrades();
+    if (!grades.length) return null;
+    if (STATE.grammarView.grade != null && grades.includes(STATE.grammarView.grade)) {
+      return STATE.grammarView.grade;
+    }
+    const initial = grades.includes(STATE.selectedGrade) ? STATE.selectedGrade : grades[0];
+    STATE.grammarView.grade = initial;
+    return initial;
+  }
+
+  function renderGrammarView() {
+    const container = document.getElementById('view-grammar');
+    if (!container) return;
+
+    const engine = grammarEngine();
+    const grades = engine.availableGrades();
+
+    // Boş durum: maarif dışı bir modül (yds/oxford/all) ya da hiçbir sınıfta içerik yoksa.
+    // Üçü de aynı metni paylaşır — ayrı ayrı "boş durum" metinleri yazılmaz.
+    if (STATE.activeModule !== 'maarif' || grades.length === 0) {
+      container.innerHTML = GRAMMAR_EMPTY_HTML;
+      return;
+    }
+
+    if (STATE.grammarView.pointId != null) {
+      const point = engine.getPoint(STATE.grammarView.pointId);
+      if (point) {
+        container.innerHTML = renderGrammarLessonHtml(point);
+        return;
+      }
+      // Nokta artık veri setinde yok — listeye dön
+      STATE.grammarView.pointId = null;
+    }
+
+    const grade = grammarCurrentGrade();
+    const units = grade != null ? engine.listUnits(grade) : [];
+    if (!units.length) {
+      container.innerHTML = GRAMMAR_EMPTY_HTML;
+      return;
+    }
+    container.innerHTML = renderGrammarListHtml(engine, units, grades, grade);
+  }
+
+  function renderGrammarListHtml(engine, units, grades, grade) {
+    // Bu plan sonunda tek sınıf olduğu için gizli kalır, ama gelecekteki sınıflar için hazır.
+    const gradeSwitcherHtml = grades.length > 1
+      ? `<div class="gv-grade-switcher">${grades.map(g => `<button type="button" class="gv-grade-btn ${g === grade ? 'active' : ''}" onclick="window.APP.switchGrammarGrade(${g})">${g}. Sınıf</button>`).join('')}</div>`
+      : '';
+
+    const unitsHtml = units.map(u => `
+      <section class="gv-unit">
+        <h3 class="gv-unit-title">Ünite ${u.unitNum}: ${u.unitTitleTr}</h3>
+        <div class="gv-point-grid">
+          ${u.points.map(p => {
+            const progress = engine.getProgress(p.id);
+            const masteredBadge = progress.mastered ? `<span class="gv-mastered-badge">${renderIcon('check', 12)} Pekişti</span>` : '';
+            return `<button type="button" class="gv-point-card" onclick="window.APP.openGrammarPoint(${p.id})"><span class="gv-point-title">${p.titleTr}</span>${masteredBadge}</button>`;
+          }).join('')}
+        </div>
+      </section>`).join('');
+
+    return `
+      <div class="gv-list">
+        <div class="gv-list-header">
+          <h2>Gramer Yapıları</h2>
+          ${gradeSwitcherHtml}
+        </div>
+        ${unitsHtml}
+      </div>`;
+  }
+
+  function renderGrammarLessonHtml(point) {
+    const gv = STATE.grammarView;
+    if (gv.practiceItems && gv.practiceItems.length) {
+      return renderGrammarPracticeHtml(point);
+    }
+
+    const examplesHtml = (point.examples || []).map(ex =>
+      `<li class="gv-example"><span class="gv-example-en">${ex.en}</span><span class="gv-example-tr">${ex.tr}</span></li>`
+    ).join('');
+
+    return `
+      <div class="gv-lesson">
+        <button type="button" class="gv-back-btn" onclick="window.APP.closeGrammarPractice()">&larr; Listeye Dön</button>
+        <h2 class="gv-lesson-title">${point.titleTr}</h2>
+        <p class="gv-lesson-explanation">${point.explanationTr}</p>
+        <ul class="gv-example-list">${examplesHtml}</ul>
+        <button type="button" class="gv-practice-btn" onclick="window.APP.startGrammarPractice()">${renderIcon('zap', 18)} Alıştır</button>
+      </div>`;
+  }
+
+  function renderGrammarPracticeHtml(point) {
+    const gv = STATE.grammarView;
+    if (gv.practiceIdx >= gv.practiceItems.length) {
+      // result.mastered tek yönlü bir bayraktır — zaten pekişmiş bir yapıda tamamen yanlış
+      // cevaplanan bir oturum da "true" kalır. Kutlama mesajı bu yüzden sadece bu oturumda
+      // justMastered olduğunda gösterilir; "zaten pekişmişti" ve "henüz pekişmedi" için ayrı,
+      // kutlama tonunda olmayan metinler kullanılır.
+      const summaryText = _grammarSessionOutcome === 'justMastered'
+        ? 'Tebrikler, bu yapı pekişti! Artık bu konuda ustalaştın.'
+        : _grammarSessionOutcome === 'alreadyMastered'
+          ? 'Bu yapıda zaten ustalaşmıştın — tekrar etmek güzel bir alıştırmaydı.'
+          : 'Harika iş çıkardın, devam et.';
+      const scoreText = `${_grammarSessionCorrect}/${gv.practiceItems.length} doğru`;
+      return `
+        <div class="gv-practice gv-practice-summary">
+          <h2 tabindex="-1">${renderIcon('sparkles', 20)} Alıştırma tamamlandı!</h2>
+          <p class="gv-practice-score">${scoreText}</p>
+          <p>${summaryText}</p>
+          <div class="gv-practice-actions">
+            <button type="button" class="gv-practice-btn" onclick="window.APP.startGrammarPractice()">${renderIcon('repeat', 16)} Tekrar Alıştır</button>
+            <button type="button" class="gv-back-btn" onclick="window.APP.closeGrammarPractice()">Listeye Dön</button>
+          </div>
+        </div>`;
+    }
+
+    const item = gv.practiceItems[gv.practiceIdx];
+    const fb = _grammarFeedback;
+    const optionsHtml = item.options.map((opt, idx) => {
+      let cls = 'gv-option';
+      if (fb) {
+        if (fb.optionIdx === idx) cls += fb.correct ? ' gv-option-correct' : ' gv-option-incorrect';
+        else if (opt.correct) cls += ' gv-option-correct';
+      }
+      return `<button type="button" class="${cls}" ${fb ? 'disabled' : ''} onclick="window.APP.answerGrammarPractice(${idx})">${opt.text}</button>`;
+    }).join('');
+
+    const feedbackHtml = fb
+      ? `<p class="gv-feedback-explanation ${fb.correct ? 'gv-feedback-correct' : 'gv-feedback-incorrect'}">${item.explanationTr}</p>`
+      : '';
+
+    return `
+      <div class="gv-practice">
+        <button type="button" class="gv-back-btn" onclick="window.APP.closeGrammarPractice()">&larr; Listeye Dön</button>
+        <p class="gv-practice-progress">${point.titleTr} &bull; ${gv.practiceIdx + 1}/${gv.practiceItems.length}</p>
+        <h3 class="gv-practice-prompt">${item.prompt}</h3>
+        <div class="gv-option-list">${optionsHtml}</div>
+        ${feedbackHtml}
+      </div>`;
+  }
+
+  // Yerel sınıf seçimi — asla switchGrade()'i çağırmaz, asla selectedGrade/activeModule/currentDay'a dokunmaz.
+  function switchGrammarGrade(grade) {
+    STATE.grammarView.grade = grade;
+    renderGrammarView();
+  }
+
+  function openGrammarPoint(id) {
+    STATE.grammarView.pointId = id;
+    STATE.grammarView.practiceItems = [];
+    STATE.grammarView.practiceIdx = 0;
+    _grammarFeedback = null;
+    _grammarSessionToken += 1;
+    renderGrammarView();
+  }
+
+  function startGrammarPractice() {
+    STATE.grammarView.practiceItems = grammarEngine().buildPracticeSession(STATE.grammarView.pointId);
+    STATE.grammarView.practiceIdx = 0;
+    _grammarFeedback = null;
+    _grammarSessionOutcome = null;
+    _grammarSessionCorrect = 0;
+    _grammarSessionToken += 1;
+    renderGrammarView();
+  }
+
+  // Pratik ekranı her cevapta/oturum sonunda innerHTML'i yeniden kurar; odağın <body>'ye
+  // düşmemesi için (bkz. refreshLibraryBook/lib-spread'daki aynı odak geri yükleme kalıbı) her
+  // yeniden çizimden sonra mantıklı bir hedefe taşınır: yeni soru için ilk şık, oturum sonunda
+  // özet başlığı, aradaki (şıklar devre dışıyken) geri bildirim karesinde ise "Listeye Dön".
+  function focusGrammarPracticeEl() {
+    const target = document.querySelector('#view-grammar .gv-practice-summary h2')
+      || document.querySelector('#view-grammar .gv-option:not([disabled])')
+      || document.querySelector('#view-grammar .gv-back-btn');
+    if (target) target.focus({ preventScroll: true });
+  }
+
+  function answerGrammarPractice(optionIdx) {
+    const gv = STATE.grammarView;
+    const item = gv.practiceItems[gv.practiceIdx];
+    if (!item || _grammarFeedback) return;
+
+    const correct = !!(item.options[optionIdx] && item.options[optionIdx].correct);
+    // engine.recordAnswer eş zamanlı çağrılır — ilerleme yazımı, görsel ekran geçişindeki
+    // gecikmeye bağlı kalmadan her çağrıda hemen gerçekleşir.
+    const result = grammarEngine().recordAnswer(gv.pointId, correct);
+    if (correct) _grammarSessionCorrect += 1;
+    _grammarFeedback = { optionIdx, correct };
+    _grammarSessionOutcome = result.justMastered ? 'justMastered' : (result.mastered ? 'alreadyMastered' : 'notMastered');
+    renderGrammarView();
+    focusGrammarPracticeEl();
+    announceStatus(`${correct ? 'Doğru cevap' : 'Yanlış cevap'}. ${item.explanationTr}`);
+
+    // Oturum jetonu: kullanıcı bu 1300ms içinde başka bir noktaya/oturuma geçerse (bkz. token
+    // artışları openGrammarPoint/startGrammarPractice'te), bu zamanlayıcı artık ilgisiz hale
+    // gelen eski oturumu mutasyona uğratmadan sessizce çıkar.
+    const token = _grammarSessionToken;
+    setTimeout(() => {
+      if (token !== _grammarSessionToken) return;
+      gv.practiceIdx += 1;
+      _grammarFeedback = null;
+      renderGrammarView();
+      focusGrammarPracticeEl();
+    }, 1300);
+  }
+
+  function closeGrammarPractice() {
+    STATE.grammarView.pointId = null;
+    STATE.grammarView.practiceItems = [];
+    STATE.grammarView.practiceIdx = 0;
+    _grammarFeedback = null;
+    renderGrammarView();
   }
 
   // Export to Global Scope
@@ -19618,6 +20796,11 @@ if (typeof module !== 'undefined' && module.exports) {
     resetAllProgress,
     switchView,
     switchModule,
+    switchGrammarGrade,
+    openGrammarPoint,
+    startGrammarPractice,
+    answerGrammarPractice,
+    closeGrammarPractice,
     speakCurrentWord,
     retestDebugWord,
     selectHeatmapUnit,
