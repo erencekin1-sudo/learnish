@@ -8067,6 +8067,13 @@ html { scrollbar-color: var(--dp-color-sand) transparent; }
 /* ==========================================================================
    GRAMER (Task 6/7) — design-token radii applied in Task 7 visual polish pass
    ========================================================================== */
+/* touch-action: manipulation, aksi halde pratik ekranındaki devre dışı/aktif geçişleri
+   sırasında hızlı art arda dokunma, mobil tarayıcının yerel çift-dokunma yakınlaştırma
+   (double-tap zoom) jestini tetikleyip ekranı beklenmedik şekilde uzaklaştırabiliyordu. */
+.gv-grade-btn, .gv-point-card, .gv-practice-btn, .gv-back-btn, .gv-option {
+  touch-action: manipulation;
+}
+
 .gv-empty { display: flex; flex-direction: column; align-items: center; gap: 10px; padding: 48px 20px; text-align: center; color: var(--dp-color-ink-muted); }
 .gv-empty-icon { color: var(--dp-color-ink-subtle); }
 .gv-empty h3 { color: var(--dp-color-ink); margin: 0; }
