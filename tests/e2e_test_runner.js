@@ -3852,6 +3852,203 @@ registerTest(2, 'Gramer', 'test_grammar_export_import_reset_include_progress', (
   assertEqual(env2.localStorage.getItem('mk_grammar_progress'), null, 'resetAllProgress mk_grammar_progress anahtarını silmeli');
 });
 
+// --- Gramer görsel yenileme (plan 2026-12-06) ---
+// Sahte DOM iç içe işaretlemeyi ve aria-*/data-* özniteliklerini ayrıştırmadığı için bu testler
+// çizilen HTML dizesi üzerinde çalışır (mevcut Gramer testleriyle aynı yaklaşım).
+function grammarPoints5(env) { return env.sandbox.GRAMMAR_POINTS.filter(p => p.grade === 5); }
+function grammarEnvWithProgress(progress) {
+  return createFreshAppEnvironment({ initialStorage: { mk_grammar_progress: JSON.stringify(progress) } });
+}
+function grammarProg(attempts, consecutiveCorrect, mastered) {
+  return { attempts, correct: attempts, consecutiveCorrect, mastered, lastSeen: null };
+}
+// Bir yapı kartının HTML'i: data-point-id="ID" başlangıcından kartın </button> kapanışına kadar.
+function grammarCardHtml(html, id) {
+  const start = html.indexOf(`data-point-id="${id}"`);
+  assert(start >= 0, `yapı kartı ${id} bulunamadı`);
+  const cardStart = html.lastIndexOf('<button', start);
+  return html.slice(cardStart, html.indexOf('</button>', start));
+}
+function countOf(str, needle) { return str.split(needle).length - 1; }
+function grammarContinueId(html) {
+  const m = html.match(/<button[^>]*class="gv-continue-btn[^"]*"[^>]*onclick="window\.APP\.openGrammarPoint\((\d+)\)"/);
+  return m ? Number(m[1]) : null;
+}
+
+registerTest(3, 'Gramer', 'test_grammar_list_hero_shows_mastered_count', () => {
+  const pts = grammarPoints5(createFreshAppEnvironment());
+  const prog = {};
+  prog[pts[0].id] = grammarProg(3, 3, true);
+  prog[pts[1].id] = grammarProg(4, 0, true);
+  const env = grammarEnvWithProgress(prog);
+  env.APP.switchView('grammar');
+  const html = env.document.getElementById('view-grammar').innerHTML;
+  assert(/class="gv-hero[ "]/.test(html), '.gv-hero kartı olmalı');
+  assert(html.includes(`2/${pts.length} pekişti`), 'hero pekişen/toplam sayısını göstermeli');
+});
+registerTest(3, 'Gramer', 'test_grammar_card_status_labels_and_ring', () => {
+  const pts = grammarPoints5(createFreshAppEnvironment());
+  const prog = {};
+  prog[pts[1].id] = grammarProg(2, 1, false);
+  prog[pts[2].id] = grammarProg(5, 0, true); // pekişti, sonra yanlış: sayaç 0 ama halka tam kalmalı
+  const env = grammarEnvWithProgress(prog);
+  env.APP.switchView('grammar');
+  const html = env.document.getElementById('view-grammar').innerHTML;
+  [[pts[0], 'Yeni', 0], [pts[1], '1/3', 1], [pts[2], 'Pekişti', 3]].forEach(([p, label, filled]) => {
+    const card = grammarCardHtml(html, p.id);
+    assert(/<svg[^>]*class="gv-ring[ "][^>]*aria-hidden="true"/.test(card), `${label}: halka aria-hidden SVG olmalı`);
+    assertEqual(countOf(card, 'gv-ring-seg'), 3, `${label}: tam 3 segment`);
+    assertEqual(countOf(card, 'is-filled'), filled, `${label}: dolu segment sayısı`);
+    const aria = (card.match(/aria-label="([^"]*)"/) || [])[1] || '';
+    assert(aria.includes(label), `${label}: kartın erişilebilir adı durumu içermeli`);
+    assert(card.includes(`>${label}<`) || card.includes(`> ${label}<`), `${label}: durum görünür metin olmalı`);
+  });
+});
+registerTest(3, 'Gramer', 'test_grammar_continue_target_selection', () => {
+  const pts = grammarPoints5(createFreshAppEnvironment());
+  const render = (prog) => {
+    const env = grammarEnvWithProgress(prog);
+    env.APP.switchView('grammar');
+    return env.document.getElementById('view-grammar').innerHTML;
+  };
+  assertEqual(grammarContinueId(render({})), pts[0].id, 'ilerleme yokken ilk yapıya gitmeli');
+  const partial = {};
+  partial[pts[0].id] = grammarProg(1, 0, false); // denenmiş ama seri 0: yarım sayılmaz
+  partial[pts[3].id] = grammarProg(2, 2, false);
+  assertEqual(grammarContinueId(render(partial)), pts[3].id, 'yarım kalmış yapı önce gelmeli');
+  const all = {};
+  pts.forEach(p => { all[p.id] = grammarProg(3, 3, true); });
+  const doneHtml = render(all);
+  assertEqual(grammarContinueId(doneHtml), null, 'hepsi pekiştiyse Devam et olmamalı');
+  assert(doneHtml.includes('Tümü pekişti'), 'hepsi pekiştiyse "Tümü pekişti" yazmalı');
+});
+
+registerTest(3, 'Gramer', 'test_grammar_lesson_header_shows_status', () => {
+  const pts = grammarPoints5(createFreshAppEnvironment());
+  const prog = {}; prog[pts[0].id] = grammarProg(2, 2, false);
+  const env = grammarEnvWithProgress(prog);
+  env.APP.switchView('grammar'); env.APP.openGrammarPoint(pts[0].id);
+  const html = env.document.getElementById('view-grammar').innerHTML;
+  const head = html.slice(html.indexOf('class="gv-lesson-head'), html.indexOf('class="gv-lesson-explanation'));
+  assert(head.length > 0 && /<svg[^>]*class="gv-ring[ "]/.test(head), 'ders başlığında halka olmalı');
+  assertEqual(countOf(head, 'is-filled'), 2, 'başlık halkası seriyi göstermeli');
+  assert(head.includes('2/3'), 'başlık durum metnini göstermeli');
+  assertEqual(countOf(html, 'class="gv-example"'), pts[0].examples.length, 'her örnek ayrı kart olmalı');
+  assert(html.includes('class="gv-practice-btn"'), 'Alıştır düğmesi olmalı');
+});
+
+function grammarStartPractice(env, id) {
+  env.APP.switchView('grammar'); env.APP.openGrammarPoint(id); env.APP.startGrammarPractice();
+  return env.APP.getState().grammarView.practiceItems;
+}
+function grammarHtml(env) { return env.document.getElementById('view-grammar').innerHTML; }
+
+registerTest(3, 'Gramer', 'test_grammar_practice_progress_segments', () => {
+  const env = createFreshAppEnvironment();
+  const items = grammarStartPractice(env, grammarPoints5(env)[0].id);
+  const html = grammarHtml(env);
+  const n = items.length;
+  assertEqual((html.match(/class="gv-step( [^"]*)?"/g) || []).length, n, 'her soru için bir segment');
+  assert(/class="gv-step is-current"/.test(html), 'ilk segment şu anki soru olmalı');
+  assert(new RegExp(`class="gv-steps"[^>]*aria-label="Soru 1/${n}"`).test(html), 'segment grubunun erişilebilir adı soru sırasını vermeli');
+});
+registerTest(3, 'Gramer', 'test_grammar_practice_option_marks', () => {
+  const env = createFreshAppEnvironment();
+  const id = grammarPoints5(env)[0].id;
+  let item = grammarStartPractice(env, id)[0];
+  const wi = item.options.findIndex(o => !o.correct);
+  const ci = item.options.findIndex(o => o.correct);
+  env.APP.answerGrammarPractice(wi);
+  let html = grammarHtml(env);
+  const opts = html.match(/<button[^>]*class="gv-option[^"]*"[^>]*>[\s\S]*?<\/button>/g) || [];
+  assertEqual(opts.length, item.options.length, 'tüm şıklar çizilmeli');
+  const markIcon = (o, icon) => new RegExp(`gv-option-mark" aria-hidden="true"><svg[^>]*data-icon="${icon}"`).test(o);
+  assert(opts[wi].includes('gv-option-incorrect') && markIcon(opts[wi], 'cross'), 'yanlış seçilen şık ✗ simgesi taşımalı');
+  assert(opts[ci].includes('gv-option-correct') && markIcon(opts[ci], 'check'), 'doğru şık ✓ simgesi taşımalı');
+  opts.forEach((o, i) => {
+    if (i !== wi && i !== ci) assert(o.includes('gv-option-dim') && o.includes('gv-option-mark" aria-hidden="true"></span>'), 'diğer şıklar soluk ve işaretsiz olmalı');
+  });
+  assert(/aria-label="[^"]*yanlış"/.test(opts[wi]), 'yanlış şıkkın erişilebilir adı "yanlış" demeli');
+  assert(/aria-label="[^"]*doğru cevap"/.test(opts[ci]), 'doğru şıkkın erişilebilir adı "doğru cevap" demeli');
+  assert(opts.every(o => /\sdisabled[\s>]/.test(o)), 'geri bildirimde şıklar devre dışı');
+  const fb = html.slice(html.indexOf('gv-feedback-title'));
+  assert(fb.includes('Yanlış — doğrusu:') && fb.includes(item.options[ci].text), 'yanlışta doğru cevap yazılmalı');
+
+  item = grammarStartPractice(env, id)[0];
+  env.APP.answerGrammarPractice(item.options.findIndex(o => o.correct));
+  html = grammarHtml(env);
+  assert(html.slice(html.indexOf('gv-feedback-title')).includes('Doğru!'), 'doğruda "Doğru!" yazmalı');
+});
+registerTest(3, 'Gramer', 'test_grammar_summary_ring_and_celebration', () => {
+  const env = createFreshAppEnvironment();
+  const id = grammarPoints5(env)[0].id;
+  for (let i = 0; i < 3; i++) {
+    const item = grammarStartPractice(env, id)[0];
+    env.APP.answerGrammarPractice(item.options.findIndex(o => o.correct));
+  }
+  const st = env.APP.getState().grammarView;
+  st.practiceIdx = st.practiceItems.length;
+  env.APP.switchView('grammar');
+  const html = grammarHtml(env);
+  assert(/class="gv-practice gv-practice-summary is-celebrate"/.test(html), 'pekiştiği oturumda kutlama sınıfı olmalı');
+  assert(/<svg[^>]*class="gv-ring gv-ring-mastered"/.test(html), 'özette pekişmiş halka olmalı');
+  assert(/<h2 tabindex="-1"/.test(html), 'odak hedefi başlık korunmalı');
+});
+
+registerTest(3, 'Gramer', 'test_grammar_celebration_survives_later_answers_in_session', () => {
+  // Gerçek akış: tek oturumda tüm sorular doğru; yapı 3. soruda pekişir, 4./5. sorular kutlamayı silmemeli.
+  const env = createFreshAppEnvironment();
+  const items = grammarStartPractice(env, grammarPoints5(env)[0].id);
+  for (let i = 0; i < items.length; i++) {
+    const flush = captureTimers(env, 1300);
+    const item = env.APP.getState().grammarView.practiceItems[env.APP.getState().grammarView.practiceIdx];
+    env.APP.answerGrammarPractice(item.options.findIndex(o => o.correct));
+    flush();
+  }
+  assert(items.length > 3, 'oturum pekişmeden sonra da soru içermeli');
+  assert(/class="gv-practice gv-practice-summary is-celebrate"/.test(grammarHtml(env)), 'pekiştiği oturumun özeti kutlama göstermeli');
+});
+registerTest(2, 'Gramer', 'test_grammar_status_and_mark_colors_meet_contrast', () => {
+  const css = fs.readFileSync(path.join(PROJECT_ROOT, 'app.css'), 'utf8');
+  const rule = (sel) => { const m = css.match(new RegExp(sel.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '\\s*\\{([^}]*)\\}')); return m ? m[1] : ''; };
+  assert(!/ink-subtle/.test(rule('.gv-status-new')), '"Yeni" etiketi ink-subtle (≈3.1:1) kullanmamalı');
+  assert(/color:\s*var\(--dp-color-surface\)/.test(rule('.gv-option-correct .gv-option-mark')), '✓ işareti koyu temada da okunmalı (surface rengi)');
+});
+
+registerTest(3, 'Gramer', 'test_grammar_lesson_and_practice_escape_data_text', () => {
+  const env = createFreshAppEnvironment();
+  const p = grammarPoints5(env)[0];
+  p.titleTr = 'A <b>kalın</b>';
+  const item = env.sandbox.GRAMMAR_ITEMS.find(i => i.grammarPointId === p.id);
+  item.options.forEach(o => { o.text = `${o.text} <i>`; });
+  env.APP.switchView('grammar'); env.APP.openGrammarPoint(p.id);
+  let html = grammarHtml(env);
+  assert(!html.includes('<b>kalın</b>') && html.includes('&lt;b&gt;kalın&lt;/b&gt;'), 'ders başlığı kaçışlı olmalı');
+  env.APP.startGrammarPractice();
+  const cur = env.APP.getState().grammarView.practiceItems[0];
+  env.APP.answerGrammarPractice(cur.options.findIndex(o => !o.correct));
+  html = grammarHtml(env);
+  assert(!html.includes('<b>kalın</b>'), 'alıştırma başlığı kaçışlı olmalı');
+  assert(!/<i>/.test(html), 'şık metni ve "doğrusu" metni kaçışlı olmalı');
+});
+registerTest(2, 'Gramer', 'test_grammar_practice_title_and_counter_separated', () => {
+  const env = createFreshAppEnvironment();
+  const items = grammarStartPractice(env, grammarPoints5(env)[0].id);
+  const html = grammarHtml(env);
+  assert(/class="gv-practice-name"/.test(html), 'yapı adı kendi öğesinde olmalı (küçülebilir)');
+  assert(new RegExp(`class="sr-only">, </span>1/${items.length}`).test(html), 'ekran okuyucu için ayraç olmalı');
+});
+registerTest(2, 'Gramer', 'test_grammar_css_minor_review_items', () => {
+  const css = fs.readFileSync(path.join(PROJECT_ROOT, 'app.css'), 'utf8');
+  const rule = (sel) => { const m = css.match(new RegExp(sel.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '\\s*\\{([^}]*)\\}')); return m ? m[1] : ''; };
+  assert(/\.gv-practice-btn:hover[^{]*\{\s*transform:\s*none/.test(css.slice(css.indexOf('@media (prefers-reduced-motion: reduce) {\n  .gv-list'))), 'azaltılmış harekette Alıştır hover kalkışı sıfırlanmalı');
+  assert(!/!important/.test(rule('.gv-feedback-title') + rule('.gv-practice-score')), 'özgüllük !important ile değil seçiciyle sağlanmalı');
+  assert(!/transition/.test(rule('.gv-ring-seg')), 'halka her çizimde baştan kurulduğu için geçiş tanımı olmamalı');
+  assert(/minmax\(min\(240px, 100%\), 1fr\)/.test(rule('.gv-point-grid')), 'ızgara dar kapta taşmamalı');
+  assert(/from\s*\{\s*stroke:\s*var\(--gv-ring-empty\)/.test(css), 'kutlama boş segment renginden (temaya göre) başlamalı');
+  assert(/\[data-theme="dark"\] \.gv-step\.is-done/.test(css), 'koyu temada cevaplanmış segment ayrışmalı');
+});
+
 // ============================================================================
 // 8. TEST EXECUTION & REPORTING
 // ============================================================================

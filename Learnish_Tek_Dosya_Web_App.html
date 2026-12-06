@@ -8067,48 +8067,175 @@ html { scrollbar-color: var(--dp-color-sand) transparent; }
 /* ==========================================================================
    GRAMER (Task 6/7) — design-token radii applied in Task 7 visual polish pass
    ========================================================================== */
+/* touch-action: manipulation, aksi halde pratik ekranındaki devre dışı/aktif geçişleri
+   sırasında hızlı art arda dokunma, mobil tarayıcının yerel çift-dokunma yakınlaştırma
+   (double-tap zoom) jestini tetikleyip ekranı beklenmedik şekilde uzaklaştırabiliyordu. */
+.gv-grade-btn, .gv-point-card, .gv-practice-btn, .gv-back-btn, .gv-option, .gv-continue-btn {
+  touch-action: manipulation;
+}
+
 .gv-empty { display: flex; flex-direction: column; align-items: center; gap: 10px; padding: 48px 20px; text-align: center; color: var(--dp-color-ink-muted); }
 .gv-empty-icon { color: var(--dp-color-ink-subtle); }
 .gv-empty h3 { color: var(--dp-color-ink); margin: 0; }
 .gv-empty p { margin: 0; max-width: 420px; }
 
-.gv-list-header { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px; margin-bottom: 14px; }
-.gv-list-header h2 { margin: 0; color: var(--dp-color-ink); }
+.gv-list { display: flex; flex-direction: column; gap: 28px; }
+
+/* Üst ilerleme kartı (DESIGN.md 2.3 Hero Card dili) */
+.gv-hero {
+  position: relative; overflow: hidden; isolation: isolate;
+  display: grid; grid-template-columns: 64px 1fr; column-gap: 16px; row-gap: 14px; align-items: center;
+  padding: 28px; border-radius: var(--dp-radius-card);
+  background: var(--dp-color-surface); box-shadow: var(--dp-shadow-soft-lg);
+}
+.gv-hero::before {
+  content: ''; position: absolute; z-index: -1; top: -70px; right: -60px; width: 220px; height: 220px;
+  border-radius: var(--dp-radius-circle); background: var(--dp-color-sage-bg);
+}
+.gv-hero-icon {
+  width: 64px; height: 64px; border-radius: var(--dp-radius-bento); display: grid; place-items: center;
+  background: var(--dp-color-sage-bg); color: var(--dp-color-ink);
+}
+.gv-hero-title { margin: 0; font-size: 24px; font-weight: 900; line-height: 1.15; color: var(--dp-color-ink); text-wrap: balance; }
+.gv-hero-count { grid-column: 1 / -1; margin: 0; font-size: 15px; color: var(--dp-color-ink-muted); font-variant-numeric: tabular-nums; }
+.gv-hero-count strong { color: var(--dp-color-ink); font-weight: 800; }
+.gv-hero-bar { grid-column: 1 / -1; height: 8px; border-radius: var(--dp-radius-pill); background: var(--dp-color-sage-bg); overflow: hidden; }
+.gv-hero-bar span { display: block; height: 100%; border-radius: inherit; background: var(--dp-ink-green); transition: width 0.25s cubic-bezier(0.4, 0, 0.2, 1); }
+.gv-continue-btn {
+  grid-column: 1 / -1; justify-self: start; display: inline-flex; align-items: center; gap: 10px;
+  min-height: 48px; padding: 12px 22px; border: none; border-radius: var(--dp-radius-pill);
+  background: var(--dp-color-red); color: #fff; font: inherit; font-weight: 800; text-align: left; cursor: pointer;
+  box-shadow: 0 10px 25px -4px var(--dp-color-red-shadow);
+  transition: background-color 0.25s cubic-bezier(0.4, 0, 0.2, 1), transform 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.gv-continue-btn:hover { background: var(--dp-color-red-hover); transform: translateY(-1px); }
+.gv-hero-done { grid-column: 1 / -1; margin: 0; display: inline-flex; align-items: center; gap: 8px; font-weight: 800; color: var(--dp-ink-green); }
+@media (max-width: 599px) {
+  .gv-hero { padding: 22px; border-radius: var(--dp-radius-nested); }
+  .gv-continue-btn { justify-self: stretch; justify-content: center; }
+}
+
 .gv-grade-switcher { display: flex; gap: 6px; flex-wrap: wrap; }
-.gv-grade-btn { padding: 6px 12px; border-radius: var(--dp-radius-pill); border: 1px solid var(--dp-color-border); background: var(--dp-color-surface); color: var(--dp-color-ink); cursor: pointer; }
-.gv-grade-btn.active { background: var(--dp-color-accent); color: #fff; border-color: var(--dp-color-accent); }
+.gv-grade-btn { min-height: 44px; padding: 8px 16px; border-radius: var(--dp-radius-pill); border: 1px solid var(--dp-color-border); background: var(--dp-color-surface); color: var(--dp-color-ink); font: inherit; font-weight: 700; cursor: pointer; }
+.gv-grade-btn.active { background: var(--dp-color-ink); color: var(--dp-color-surface); border-color: var(--dp-color-ink); }
 
-.gv-unit { margin-bottom: 20px; }
-.gv-unit-title { color: var(--dp-color-ink); margin: 0 0 10px; }
-.gv-point-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 10px; }
-.gv-point-card { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; padding: 14px; border: 1px solid var(--dp-color-border); border-radius: var(--dp-radius-nested); background: var(--dp-color-surface); cursor: pointer; text-align: left; }
-.gv-point-card:hover { border-color: var(--dp-color-accent); }
-.gv-point-title { font-weight: 700; color: var(--dp-color-ink); }
-.gv-mastered-badge { display: inline-flex; align-items: center; gap: 4px; font-size: 12px; font-weight: 700; color: var(--dp-ink-green); }
+.gv-unit-title { margin: 0 0 12px; font-size: 20px; font-weight: 800; color: var(--dp-color-ink); text-wrap: balance; }
+.gv-point-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(240px, 100%), 1fr)); gap: 12px; }
+.gv-point-card {
+  display: grid; grid-template-columns: 40px 1fr; gap: 14px; align-items: center;
+  min-height: 72px; padding: 14px 18px; border: 1px solid var(--dp-color-border); border-radius: var(--dp-radius-nested);
+  background: var(--dp-color-surface); font: inherit; text-align: left; cursor: pointer;
+  transition: border-color 0.25s cubic-bezier(0.4, 0, 0.2, 1), transform 0.25s cubic-bezier(0.4, 0, 0.2, 1), box-shadow 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.gv-point-card:hover { border-color: var(--dp-color-sage); transform: translateY(-1px); box-shadow: var(--dp-shadow-soft-sm); }
+.gv-point-card:focus-visible, .gv-continue-btn:focus-visible, .gv-grade-btn:focus-visible { outline: 2px solid var(--dp-color-ink); outline-offset: 3px; }
+.gv-point-text { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.gv-point-title { font-weight: 800; line-height: 1.3; color: var(--dp-color-ink); overflow-wrap: anywhere; }
+.gv-status { display: inline-flex; align-items: center; gap: 4px; font-size: 12px; font-weight: 700; letter-spacing: 0.02em; font-variant-numeric: tabular-nums; }
+.gv-status-new { color: var(--dp-color-ink-muted); }
+.gv-status-partial { color: var(--dp-color-ink-muted); }
+.gv-status-mastered { color: var(--dp-ink-green); }
 
-.gv-lesson, .gv-practice { max-width: 640px; margin: 0 auto; padding: 8px 0 24px; }
-.gv-back-btn { background: none; border: none; color: var(--dp-color-ink-muted); cursor: pointer; padding: 4px 0; margin-bottom: 12px; font-size: 14px; }
-.gv-lesson-title { color: var(--dp-color-ink); margin: 0 0 10px; }
-.gv-lesson-explanation { color: var(--dp-color-ink-muted); line-height: 1.6; margin-bottom: 16px; }
-.gv-example-list { list-style: none; margin: 0 0 20px; padding: 0; display: flex; flex-direction: column; gap: 8px; }
-.gv-example { display: flex; flex-direction: column; gap: 2px; padding: 10px 12px; background: var(--dp-color-sage-bg); border-radius: var(--dp-radius-bento); }
-.gv-example-en { font-weight: 700; color: var(--dp-color-ink); }
-.gv-example-tr { color: var(--dp-color-ink-muted); font-size: 14px; }
-.gv-practice-btn { display: inline-flex; align-items: center; gap: 8px; padding: 12px 20px; border: none; border-radius: var(--dp-radius-pill); background: var(--dp-color-accent); color: #fff; font-weight: 700; cursor: pointer; }
+/* 3 parçalı ilerleme halkası: yalnız dolma renklenir; boşalma anlık (her çizim baştan) */
+.gv-ring { flex: none; display: block; --gv-ring-empty: var(--dp-color-sage); }
+.gv-ring-seg { fill: none; stroke: var(--gv-ring-empty); stroke-width: 4; stroke-linecap: round; }
+.gv-ring-seg.is-filled { stroke: var(--dp-ink-green); }
+/* Koyu temada adaçayı ile açık yeşil benzer parlaklıkta; boş segmentler soluklaşır ki dolu olan seçilsin */
+[data-theme="dark"] .gv-ring { --gv-ring-empty: var(--dp-color-sage-border); }
+.gv-ring-check { fill: none; stroke: var(--dp-ink-green); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+@media (prefers-reduced-motion: reduce) {
+  .gv-list *, .gv-lesson *, .gv-practice *, .gv-practice { transition: none !important; animation: none !important; }
+  .gv-point-card:hover, .gv-continue-btn:hover, .gv-practice-btn:hover { transform: none; }
+}
 
-.gv-practice-progress { color: var(--dp-color-ink-muted); font-size: 13px; margin-bottom: 8px; }
-.gv-practice-prompt { color: var(--dp-color-ink); margin: 0 0 16px; }
-.gv-option-list { display: flex; flex-direction: column; gap: 8px; }
-.gv-option { padding: 12px 14px; border: 1px solid var(--dp-color-border); border-radius: var(--dp-radius-bento); background: var(--dp-color-surface); text-align: left; cursor: pointer; color: var(--dp-color-ink); }
+.gv-lesson, .gv-practice {
+  max-width: 680px; margin: 0 auto; padding: 32px;
+  border-radius: var(--dp-radius-card); background: var(--dp-color-surface); box-shadow: var(--dp-shadow-soft-lg);
+}
+@media (max-width: 599px) { .gv-lesson, .gv-practice { padding: 22px; border-radius: var(--dp-radius-nested); } }
+.gv-back-btn {
+  display: inline-flex; align-items: center; gap: 6px; min-height: 44px; margin: -10px 0 12px -4px; padding: 0 4px;
+  border: none; background: none; color: var(--dp-color-ink-muted); font: inherit; font-size: 14px; font-weight: 700; cursor: pointer;
+}
+.gv-back-btn:hover { color: var(--dp-color-ink); }
+.gv-lesson-head { display: grid; grid-template-columns: 48px 1fr; gap: 16px; align-items: center; margin-bottom: 18px; }
+.gv-lesson-title { margin: 0; font-size: 26px; font-weight: 900; line-height: 1.15; color: var(--dp-color-ink); text-wrap: balance; }
+.gv-lesson-explanation { max-width: 65ch; margin: 0 0 22px; font-size: 17px; line-height: 1.6; color: var(--dp-color-ink); }
+.gv-example-list { list-style: none; margin: 0 0 26px; padding: 0; display: flex; flex-direction: column; gap: 10px; }
+.gv-example { display: flex; flex-direction: column; gap: 4px; padding: 14px 18px; border-radius: var(--dp-radius-bento); background: var(--dp-color-sage-bg); }
+.gv-example-en { font-size: 16px; font-weight: 700; color: var(--dp-color-ink); }
+.gv-example-tr { font-size: 14px; color: var(--dp-color-ink-muted); }
+.gv-practice-btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 52px; padding: 12px 26px;
+  border: none; border-radius: var(--dp-radius-pill); background: var(--dp-color-red); color: #fff;
+  font: inherit; font-weight: 800; cursor: pointer; box-shadow: 0 10px 25px -4px var(--dp-color-red-shadow);
+  transition: background-color 0.25s cubic-bezier(0.4, 0, 0.2, 1), transform 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.gv-practice-btn:hover { background: var(--dp-color-red-hover); transform: translateY(-1px); }
+.gv-practice-btn:focus-visible, .gv-back-btn:focus-visible { outline: 2px solid var(--dp-color-ink); outline-offset: 3px; }
+@media (max-width: 599px) { .gv-lesson .gv-practice-btn { width: 100%; } }
+
+.gv-practice-top { display: flex; flex-direction: column; gap: 10px; margin-bottom: 22px; }
+.gv-practice-progress { display: flex; justify-content: space-between; gap: 12px; margin: 0; font-size: 13px; font-weight: 700; color: var(--dp-color-ink-muted); }
+.gv-practice-name { min-width: 0; overflow-wrap: anywhere; }
+.gv-practice-progress > span:last-child { flex: none; color: var(--dp-color-ink); font-variant-numeric: tabular-nums; }
+.gv-steps { display: flex; gap: 6px; }
+.gv-step { flex: 1; height: 6px; border-radius: var(--dp-radius-pill); background: var(--dp-color-sage-bg); transition: background-color 0.25s cubic-bezier(0.4, 0, 0.2, 1); }
+.gv-step.is-done { background: var(--dp-color-sage); }
+/* Koyu temada adaçayı ile krem "şu anki" segment benzer parlaklıkta; cevaplananlar yarı saydam */
+[data-theme="dark"] .gv-step.is-done { background: color-mix(in srgb, var(--dp-color-sage) 50%, transparent); }
+.gv-step.is-current { background: var(--dp-color-ink); }
+.gv-step.is-right { background: var(--dp-ink-green); }
+.gv-step.is-wrong { background: var(--dp-color-red); }
+.gv-practice-prompt { margin: 0 0 18px; font-size: 20px; font-weight: 800; line-height: 1.4; color: var(--dp-color-ink); text-wrap: pretty; }
+
+.gv-option-list { display: flex; flex-direction: column; gap: 10px; }
+.gv-option {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  min-height: 56px; padding: 12px 16px; border: 2px solid var(--dp-color-border); border-radius: var(--dp-radius-bento);
+  background: var(--dp-color-surface); color: var(--dp-color-ink); font: inherit; font-size: 16px; font-weight: 700; text-align: left; cursor: pointer;
+  transition: border-color 0.25s cubic-bezier(0.4, 0, 0.2, 1), background-color 0.25s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.gv-option:not(:disabled):hover { border-color: var(--dp-color-sage); background: var(--dp-color-surface-subtle); }
+.gv-option:focus-visible { outline: 2px solid var(--dp-color-ink); outline-offset: 3px; }
 .gv-option:disabled { cursor: default; }
+.gv-option-mark { flex: none; width: 28px; height: 28px; display: grid; place-items: center; border-radius: var(--dp-radius-circle); }
+.gv-option-mark:empty { visibility: hidden; }
 .gv-option-correct { border-color: var(--dp-ink-green); background: rgba(4, 120, 87, 0.10); }
-.gv-option-incorrect { border-color: var(--dp-color-red); background: var(--dp-color-red-light); }
-.gv-feedback-explanation { margin-top: 14px; padding: 10px 12px; border-radius: var(--dp-radius-bento); color: var(--dp-color-ink-muted); }
+.gv-option-correct .gv-option-mark { background: var(--dp-ink-green); color: var(--dp-color-surface); }
+.gv-option-incorrect { border-color: var(--dp-color-red); border-style: dashed; background: var(--dp-color-red-light); }
+.gv-option-incorrect .gv-option-mark { background: var(--dp-color-red); color: #fff; }
+.gv-option-correct .gv-option-mark, .gv-option-incorrect .gv-option-mark { animation: gv-mark-in 0.25s cubic-bezier(0.16, 1, 0.3, 1); }
+.gv-option-dim { opacity: 0.55; }
+@keyframes gv-mark-in { from { transform: scale(0.6); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+
+.gv-feedback-explanation { margin-top: 16px; padding: 14px 18px; border-radius: var(--dp-radius-bento); color: var(--dp-color-ink); }
+.gv-feedback-explanation p { margin: 0; line-height: 1.55; }
+.gv-feedback-explanation .gv-feedback-title { display: flex; align-items: center; gap: 6px; margin-bottom: 4px; font-weight: 800; }
 .gv-feedback-correct { background: rgba(4, 120, 87, 0.10); }
+.gv-feedback-correct .gv-feedback-title { color: var(--dp-ink-green); }
 .gv-feedback-incorrect { background: var(--dp-color-red-light); }
-.gv-practice-summary { text-align: center; }
-.gv-practice-score { font-weight: 700; color: var(--dp-color-ink); margin: 4px 0 0; }
-.gv-practice-actions { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; margin-top: 16px; }
+.gv-feedback-incorrect .gv-feedback-title { color: var(--dp-color-accent-ink); }
+
+.gv-practice-summary { display: flex; flex-direction: column; align-items: center; gap: 8px; text-align: center; }
+.gv-practice-summary h2 { margin: 8px 0 0; font-size: 24px; font-weight: 900; color: var(--dp-color-ink); }
+.gv-practice-summary h2:focus { outline: none; }
+.gv-practice-summary p { margin: 0; max-width: 46ch; color: var(--dp-color-ink-muted); }
+.gv-practice-summary .gv-practice-score { font-size: 18px; font-weight: 800; color: var(--dp-color-ink); font-variant-numeric: tabular-nums; }
+.gv-practice-actions { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; margin-top: 14px; }
+.gv-secondary-btn {
+  display: inline-flex; align-items: center; min-height: 52px; padding: 12px 24px;
+  border: 1px solid var(--dp-color-sage); border-radius: var(--dp-radius-pill); background: var(--dp-color-surface);
+  color: var(--dp-color-ink); font: inherit; font-weight: 800; cursor: pointer; touch-action: manipulation;
+}
+.gv-secondary-btn:hover { background: var(--dp-color-surface-subtle); }
+.gv-secondary-btn:focus-visible { outline: 2px solid var(--dp-color-ink); outline-offset: 3px; }
+/* Tek kutlama anı: pekiştiği oturumda halka segmentleri sırayla dolar */
+.is-celebrate .gv-ring-seg.is-filled { animation: gv-seg-fill 0.5s cubic-bezier(0.16, 1, 0.3, 1) both; }
+.is-celebrate .gv-ring-seg.is-filled:nth-child(2) { animation-delay: 0.12s; }
+.is-celebrate .gv-ring-seg.is-filled:nth-child(3) { animation-delay: 0.24s; }
+.is-celebrate .gv-ring-check { animation: gv-mark-in 0.3s cubic-bezier(0.16, 1, 0.3, 1) 0.4s both; transform-origin: center; transform-box: fill-box; }
+@keyframes gv-seg-fill { from { stroke: var(--gv-ring-empty); } to { stroke: var(--dp-ink-green); } }
 
 </style>
 </head>
@@ -19843,30 +19970,76 @@ if (typeof module !== 'undefined' && module.exports) {
     container.innerHTML = renderGrammarListHtml(engine, units, grades, grade);
   }
 
+  // Bir yapının ilerleme kaydını karttaki halka/etiket durumuna çevirir. `mastered` tek yönlüdür:
+  // pekişmiş bir yapı sonradan yanlış cevaplanıp seri sıfırlansa da halka tam dolu kalır.
+  function grammarPointStatus(progress) {
+    if (progress.mastered) return { kind: 'mastered', filled: 3, label: 'Pekişti' };
+    if (!progress.attempts) return { kind: 'new', filled: 0, label: 'Yeni' };
+    const filled = Math.min(progress.consecutiveCorrect || 0, 3);
+    return { kind: 'partial', filled, label: `${filled}/3` };
+  }
+
+  // 40×40 viewBox'ta 3 yay: her biri 120°'lik dilimin ortasında 112°, aralarında 8° boşluk.
+  const GRAMMAR_RING_PATHS = [0, 1, 2].map(i => {
+    const pt = deg => {
+      const r = deg * Math.PI / 180;
+      return `${(20 + 16 * Math.sin(r)).toFixed(2)} ${(20 - 16 * Math.cos(r)).toFixed(2)}`;
+    };
+    return `M ${pt(i * 120 + 4)} A 16 16 0 0 1 ${pt(i * 120 + 116)}`;
+  });
+
+  function renderGrammarRing(status, size) {
+    const segs = GRAMMAR_RING_PATHS.map((d, i) =>
+      `<path class="gv-ring-seg${i < status.filled ? ' is-filled' : ''}" d="${d}"/>`
+    ).join('');
+    const check = status.kind === 'mastered' ? '<polyline class="gv-ring-check" points="14 20.5 18.5 25 26.5 16"/>' : '';
+    return `<svg class="gv-ring gv-ring-${status.kind}" aria-hidden="true" width="${size}" height="${size}" viewBox="0 0 40 40" focusable="false">${segs}${check}</svg>`;
+  }
+
+  // "Devam et" hedefi: sırayla ilk yarım kalmış (serisi > 0) yapı, yoksa ilk pekişmemiş yapı.
+  function grammarContinueTarget(engine, units) {
+    const points = units.reduce((all, u) => all.concat(u.points), []);
+    const statusOf = p => grammarPointStatus(engine.getProgress(p.id));
+    return points.find(p => { const st = statusOf(p); return st.kind === 'partial' && st.filled > 0; })
+      || points.find(p => statusOf(p).kind !== 'mastered')
+      || null;
+  }
+
   function renderGrammarListHtml(engine, units, grades, grade) {
     // Bu plan sonunda tek sınıf olduğu için gizli kalır, ama gelecekteki sınıflar için hazır.
     const gradeSwitcherHtml = grades.length > 1
       ? `<div class="gv-grade-switcher">${grades.map(g => `<button type="button" class="gv-grade-btn ${g === grade ? 'active' : ''}" onclick="window.APP.switchGrammarGrade(${g})">${g}. Sınıf</button>`).join('')}</div>`
       : '';
 
+    const total = units.reduce((n, u) => n + u.points.length, 0);
+    const mastered = units.reduce((n, u) => n + u.points.filter(p => engine.getProgress(p.id).mastered).length, 0);
+    const target = grammarContinueTarget(engine, units);
+    const continueHtml = target
+      ? `<button type="button" class="gv-continue-btn" onclick="window.APP.openGrammarPoint(${target.id})">Devam et: ${escapeHtml(target.titleTr)} ${renderIcon('zap', 18)}</button>`
+      : `<p class="gv-hero-done">${renderIcon('sparkles', 18)} Tümü pekişti</p>`;
+
     const unitsHtml = units.map(u => `
       <section class="gv-unit">
-        <h3 class="gv-unit-title">Ünite ${u.unitNum}: ${u.unitTitleTr}</h3>
+        <h3 class="gv-unit-title">Ünite ${u.unitNum} · ${escapeHtml(u.unitTitleTr)}</h3>
         <div class="gv-point-grid">
           ${u.points.map(p => {
-            const progress = engine.getProgress(p.id);
-            const masteredBadge = progress.mastered ? `<span class="gv-mastered-badge">${renderIcon('check', 12)} Pekişti</span>` : '';
-            return `<button type="button" class="gv-point-card" onclick="window.APP.openGrammarPoint(${p.id})"><span class="gv-point-title">${p.titleTr}</span>${masteredBadge}</button>`;
+            const st = grammarPointStatus(engine.getProgress(p.id));
+            const mark = st.kind === 'mastered' ? `${renderIcon('check', 12)} ` : '';
+            return `<button type="button" class="gv-point-card" data-point-id="${p.id}" aria-label="${escapeHtml(p.titleTr)} — ${st.label}" onclick="window.APP.openGrammarPoint(${p.id})">${renderGrammarRing(st, 40)}<span class="gv-point-text"><span class="gv-point-title">${escapeHtml(p.titleTr)}</span><span class="gv-status gv-status-${st.kind}">${mark}${st.label}</span></span></button>`;
           }).join('')}
         </div>
       </section>`).join('');
 
     return `
       <div class="gv-list">
-        <div class="gv-list-header">
-          <h2>Gramer Yapıları</h2>
-          ${gradeSwitcherHtml}
+        <div class="gv-hero">
+          <div class="gv-hero-icon">${renderIcon('bookOpen', 28)}</div>
+          <h2 class="gv-hero-title">Gramer · ${grade}. Sınıf</h2>
+          <p class="gv-hero-count"><strong>${mastered}/${total} pekişti</strong></p>
+          <div class="gv-hero-bar" role="progressbar" aria-label="Pekişen yapılar" aria-valuemin="0" aria-valuemax="${total}" aria-valuenow="${mastered}"><span style="width:${total ? Math.round(mastered / total * 100) : 0}%"></span></div>
+          ${continueHtml}
         </div>
+        ${gradeSwitcherHtml}
         ${unitsHtml}
       </div>`;
   }
@@ -19877,6 +20050,7 @@ if (typeof module !== 'undefined' && module.exports) {
       return renderGrammarPracticeHtml(point);
     }
 
+    const st = grammarPointStatus(grammarEngine().getProgress(point.id));
     const examplesHtml = (point.examples || []).map(ex =>
       `<li class="gv-example"><span class="gv-example-en">${ex.en}</span><span class="gv-example-tr">${ex.tr}</span></li>`
     ).join('');
@@ -19884,7 +20058,13 @@ if (typeof module !== 'undefined' && module.exports) {
     return `
       <div class="gv-lesson">
         <button type="button" class="gv-back-btn" onclick="window.APP.closeGrammarPractice()">&larr; Listeye Dön</button>
-        <h2 class="gv-lesson-title">${point.titleTr}</h2>
+        <div class="gv-lesson-head">
+          ${renderGrammarRing(st, 48)}
+          <div class="gv-point-text">
+            <h2 class="gv-lesson-title">${escapeHtml(point.titleTr)}</h2>
+            <span class="gv-status gv-status-${st.kind}">${st.kind === 'mastered' ? `${renderIcon('check', 12)} ` : ''}${st.label}</span>
+          </div>
+        </div>
         <p class="gv-lesson-explanation">${point.explanationTr}</p>
         <ul class="gv-example-list">${examplesHtml}</ul>
         <button type="button" class="gv-practice-btn" onclick="window.APP.startGrammarPractice()">${renderIcon('zap', 18)} Alıştır</button>
@@ -19904,37 +20084,66 @@ if (typeof module !== 'undefined' && module.exports) {
           ? 'Bu yapıda zaten ustalaşmıştın — tekrar etmek güzel bir alıştırmaydı.'
           : 'Harika iş çıkardın, devam et.';
       const scoreText = `${_grammarSessionCorrect}/${gv.practiceItems.length} doğru`;
+      const celebrate = _grammarSessionOutcome === 'justMastered' ? ' is-celebrate' : '';
       return `
-        <div class="gv-practice gv-practice-summary">
-          <h2 tabindex="-1">${renderIcon('sparkles', 20)} Alıştırma tamamlandı!</h2>
+        <div class="gv-practice gv-practice-summary${celebrate}">
+          ${renderGrammarRing(grammarPointStatus(grammarEngine().getProgress(point.id)), 96)}
+          <h2 tabindex="-1">Alıştırma tamamlandı!</h2>
           <p class="gv-practice-score">${scoreText}</p>
           <p>${summaryText}</p>
           <div class="gv-practice-actions">
             <button type="button" class="gv-practice-btn" onclick="window.APP.startGrammarPractice()">${renderIcon('repeat', 16)} Tekrar Alıştır</button>
-            <button type="button" class="gv-back-btn" onclick="window.APP.closeGrammarPractice()">Listeye Dön</button>
+            <button type="button" class="gv-secondary-btn" onclick="window.APP.closeGrammarPractice()">Listeye Dön</button>
           </div>
         </div>`;
     }
 
     const item = gv.practiceItems[gv.practiceIdx];
     const fb = _grammarFeedback;
+    const n = gv.practiceItems.length;
+    // Soru başına doğru/yanlış geçmişi tutulmadığı için önceki segmentler nötr "cevaplandı" gösterilir.
+    const stepsHtml = gv.practiceItems.map((_, i) => {
+      let cls = 'gv-step';
+      if (i < gv.practiceIdx) cls += ' is-done';
+      else if (i === gv.practiceIdx) cls += fb ? (fb.correct ? ' is-right' : ' is-wrong') : ' is-current';
+      return `<span class="${cls}"></span>`;
+    }).join('');
+
+    const correctOpt = item.options.find(o => o.correct);
     const optionsHtml = item.options.map((opt, idx) => {
       let cls = 'gv-option';
+      let mark = '';
+      let aria = '';
       if (fb) {
-        if (fb.optionIdx === idx) cls += fb.correct ? ' gv-option-correct' : ' gv-option-incorrect';
-        else if (opt.correct) cls += ' gv-option-correct';
+        if (opt.correct) {
+          cls += ' gv-option-correct';
+          mark = renderIcon('check', 18);
+          aria = ` aria-label="${escapeHtml(opt.text)} — doğru cevap"`;
+        } else if (fb.optionIdx === idx) {
+          cls += ' gv-option-incorrect';
+          mark = renderIcon('cross', 18);
+          aria = ` aria-label="${escapeHtml(opt.text)} — senin cevabın, yanlış"`;
+        } else {
+          cls += ' gv-option-dim';
+        }
       }
-      return `<button type="button" class="${cls}" ${fb ? 'disabled' : ''} onclick="window.APP.answerGrammarPractice(${idx})">${opt.text}</button>`;
+      return `<button type="button" class="${cls}"${aria} ${fb ? 'disabled' : ''} onclick="window.APP.answerGrammarPractice(${idx})"><span class="gv-option-text">${escapeHtml(opt.text)}</span><span class="gv-option-mark" aria-hidden="true">${mark}</span></button>`;
     }).join('');
 
     const feedbackHtml = fb
-      ? `<p class="gv-feedback-explanation ${fb.correct ? 'gv-feedback-correct' : 'gv-feedback-incorrect'}">${item.explanationTr}</p>`
+      ? `<div class="gv-feedback-explanation ${fb.correct ? 'gv-feedback-correct' : 'gv-feedback-incorrect'}">
+          <p class="gv-feedback-title">${renderIcon(fb.correct ? 'check' : 'cross', 16)} ${fb.correct ? 'Doğru!' : `Yanlış — doğrusu: ${correctOpt ? escapeHtml(correctOpt.text) : ''}`}</p>
+          <p>${item.explanationTr}</p>
+        </div>`
       : '';
 
     return `
       <div class="gv-practice">
         <button type="button" class="gv-back-btn" onclick="window.APP.closeGrammarPractice()">&larr; Listeye Dön</button>
-        <p class="gv-practice-progress">${point.titleTr} &bull; ${gv.practiceIdx + 1}/${gv.practiceItems.length}</p>
+        <div class="gv-practice-top">
+          <p class="gv-practice-progress"><span class="gv-practice-name">${escapeHtml(point.titleTr)}</span><span><span class="sr-only">, </span>${gv.practiceIdx + 1}/${n}</span></p>
+          <div class="gv-steps" role="img" aria-label="Soru ${gv.practiceIdx + 1}/${n}">${stepsHtml}</div>
+        </div>
         <h3 class="gv-practice-prompt">${item.prompt}</h3>
         <div class="gv-option-list">${optionsHtml}</div>
         ${feedbackHtml}
@@ -19988,7 +20197,9 @@ if (typeof module !== 'undefined' && module.exports) {
     const result = grammarEngine().recordAnswer(gv.pointId, correct);
     if (correct) _grammarSessionCorrect += 1;
     _grammarFeedback = { optionIdx, correct };
-    _grammarSessionOutcome = result.justMastered ? 'justMastered' : (result.mastered ? 'alreadyMastered' : 'notMastered');
+    // Pekişme 5 soruluk oturumun ortasında olabilir; sonraki cevaplar kutlamayı silmez.
+    if (result.justMastered) _grammarSessionOutcome = 'justMastered';
+    else if (_grammarSessionOutcome !== 'justMastered') _grammarSessionOutcome = result.mastered ? 'alreadyMastered' : 'notMastered';
     renderGrammarView();
     focusGrammarPracticeEl();
     announceStatus(`${correct ? 'Doğru cevap' : 'Yanlış cevap'}. ${item.explanationTr}`);
