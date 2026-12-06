@@ -3962,8 +3962,12 @@ registerTest(3, 'Gramer', 'test_grammar_practice_option_marks', () => {
   let html = grammarHtml(env);
   const opts = html.match(/<button[^>]*class="gv-option[^"]*"[^>]*>[\s\S]*?<\/button>/g) || [];
   assertEqual(opts.length, item.options.length, 'tüm şıklar çizilmeli');
-  assert(opts[wi].includes('gv-option-incorrect') && opts[wi].includes('gv-option-mark'), 'yanlış seçilen şık ✗ işareti taşımalı');
-  assert(opts[ci].includes('gv-option-correct') && opts[ci].includes('gv-option-mark'), 'doğru şık ✓ işareti taşımalı');
+  const markIcon = (o, icon) => new RegExp(`gv-option-mark" aria-hidden="true"><svg[^>]*data-icon="${icon}"`).test(o);
+  assert(opts[wi].includes('gv-option-incorrect') && markIcon(opts[wi], 'cross'), 'yanlış seçilen şık ✗ simgesi taşımalı');
+  assert(opts[ci].includes('gv-option-correct') && markIcon(opts[ci], 'check'), 'doğru şık ✓ simgesi taşımalı');
+  opts.forEach((o, i) => {
+    if (i !== wi && i !== ci) assert(o.includes('gv-option-dim') && o.includes('gv-option-mark" aria-hidden="true"></span>'), 'diğer şıklar soluk ve işaretsiz olmalı');
+  });
   assert(/aria-label="[^"]*yanlış"/.test(opts[wi]), 'yanlış şıkkın erişilebilir adı "yanlış" demeli');
   assert(/aria-label="[^"]*doğru cevap"/.test(opts[ci]), 'doğru şıkkın erişilebilir adı "doğru cevap" demeli');
   assert(opts.every(o => /\sdisabled[\s>]/.test(o)), 'geri bildirimde şıklar devre dışı');
@@ -3989,6 +3993,26 @@ registerTest(3, 'Gramer', 'test_grammar_summary_ring_and_celebration', () => {
   assert(/class="gv-practice gv-practice-summary is-celebrate"/.test(html), 'pekiştiği oturumda kutlama sınıfı olmalı');
   assert(/<svg[^>]*class="gv-ring gv-ring-mastered"/.test(html), 'özette pekişmiş halka olmalı');
   assert(/<h2 tabindex="-1"/.test(html), 'odak hedefi başlık korunmalı');
+});
+
+registerTest(3, 'Gramer', 'test_grammar_celebration_survives_later_answers_in_session', () => {
+  // Gerçek akış: tek oturumda tüm sorular doğru; yapı 3. soruda pekişir, 4./5. sorular kutlamayı silmemeli.
+  const env = createFreshAppEnvironment();
+  const items = grammarStartPractice(env, grammarPoints5(env)[0].id);
+  for (let i = 0; i < items.length; i++) {
+    const flush = captureTimers(env, 1300);
+    const item = env.APP.getState().grammarView.practiceItems[env.APP.getState().grammarView.practiceIdx];
+    env.APP.answerGrammarPractice(item.options.findIndex(o => o.correct));
+    flush();
+  }
+  assert(items.length > 3, 'oturum pekişmeden sonra da soru içermeli');
+  assert(/class="gv-practice gv-practice-summary is-celebrate"/.test(grammarHtml(env)), 'pekiştiği oturumun özeti kutlama göstermeli');
+});
+registerTest(2, 'Gramer', 'test_grammar_status_and_mark_colors_meet_contrast', () => {
+  const css = fs.readFileSync(path.join(PROJECT_ROOT, 'app.css'), 'utf8');
+  const rule = (sel) => { const m = css.match(new RegExp(sel.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '\\s*\\{([^}]*)\\}')); return m ? m[1] : ''; };
+  assert(!/ink-subtle/.test(rule('.gv-status-new')), '"Yeni" etiketi ink-subtle (≈3.1:1) kullanmamalı');
+  assert(/color:\s*var\(--dp-color-surface\)/.test(rule('.gv-option-correct .gv-option-mark')), '✓ işareti koyu temada da okunmalı (surface rengi)');
 });
 
 // ============================================================================

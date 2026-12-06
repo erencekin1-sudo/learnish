@@ -8132,7 +8132,7 @@ html { scrollbar-color: var(--dp-color-sand) transparent; }
 .gv-point-text { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
 .gv-point-title { font-weight: 800; line-height: 1.3; color: var(--dp-color-ink); overflow-wrap: anywhere; }
 .gv-status { display: inline-flex; align-items: center; gap: 4px; font-size: 12px; font-weight: 700; letter-spacing: 0.02em; font-variant-numeric: tabular-nums; }
-.gv-status-new { color: var(--dp-color-ink-subtle); }
+.gv-status-new { color: var(--dp-color-ink-muted); }
 .gv-status-partial { color: var(--dp-color-ink-muted); }
 .gv-status-mastered { color: var(--dp-ink-green); }
 
@@ -8199,7 +8199,7 @@ html { scrollbar-color: var(--dp-color-sand) transparent; }
 .gv-option-mark { flex: none; width: 28px; height: 28px; display: grid; place-items: center; border-radius: var(--dp-radius-circle); }
 .gv-option-mark:empty { visibility: hidden; }
 .gv-option-correct { border-color: var(--dp-ink-green); background: rgba(4, 120, 87, 0.10); }
-.gv-option-correct .gv-option-mark { background: var(--dp-ink-green); color: #fff; }
+.gv-option-correct .gv-option-mark { background: var(--dp-ink-green); color: var(--dp-color-surface); }
 .gv-option-incorrect { border-color: var(--dp-color-red); border-style: dashed; background: var(--dp-color-red-light); }
 .gv-option-incorrect .gv-option-mark { background: var(--dp-color-red); color: #fff; }
 .gv-option-correct .gv-option-mark, .gv-option-incorrect .gv-option-mark { animation: gv-mark-in 0.25s cubic-bezier(0.16, 1, 0.3, 1); }
@@ -20194,7 +20194,9 @@ if (typeof module !== 'undefined' && module.exports) {
     const result = grammarEngine().recordAnswer(gv.pointId, correct);
     if (correct) _grammarSessionCorrect += 1;
     _grammarFeedback = { optionIdx, correct };
-    _grammarSessionOutcome = result.justMastered ? 'justMastered' : (result.mastered ? 'alreadyMastered' : 'notMastered');
+    // Pekişme 5 soruluk oturumun ortasında olabilir; sonraki cevaplar kutlamayı silmez.
+    if (result.justMastered) _grammarSessionOutcome = 'justMastered';
+    else if (_grammarSessionOutcome !== 'justMastered') _grammarSessionOutcome = result.mastered ? 'alreadyMastered' : 'notMastered';
     renderGrammarView();
     focusGrammarPracticeEl();
     announceStatus(`${correct ? 'Doğru cevap' : 'Yanlış cevap'}. ${item.explanationTr}`);

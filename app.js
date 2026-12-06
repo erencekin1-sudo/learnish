@@ -9516,7 +9516,9 @@
     const result = grammarEngine().recordAnswer(gv.pointId, correct);
     if (correct) _grammarSessionCorrect += 1;
     _grammarFeedback = { optionIdx, correct };
-    _grammarSessionOutcome = result.justMastered ? 'justMastered' : (result.mastered ? 'alreadyMastered' : 'notMastered');
+    // Pekişme 5 soruluk oturumun ortasında olabilir; sonraki cevaplar kutlamayı silmez.
+    if (result.justMastered) _grammarSessionOutcome = 'justMastered';
+    else if (_grammarSessionOutcome !== 'justMastered') _grammarSessionOutcome = result.mastered ? 'alreadyMastered' : 'notMastered';
     renderGrammarView();
     focusGrammarPracticeEl();
     announceStatus(`${correct ? 'Doğru cevap' : 'Yanlış cevap'}. ${item.explanationTr}`);
