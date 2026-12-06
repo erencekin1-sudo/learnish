@@ -4015,6 +4015,40 @@ registerTest(2, 'Gramer', 'test_grammar_status_and_mark_colors_meet_contrast', (
   assert(/color:\s*var\(--dp-color-surface\)/.test(rule('.gv-option-correct .gv-option-mark')), '✓ işareti koyu temada da okunmalı (surface rengi)');
 });
 
+registerTest(3, 'Gramer', 'test_grammar_lesson_and_practice_escape_data_text', () => {
+  const env = createFreshAppEnvironment();
+  const p = grammarPoints5(env)[0];
+  p.titleTr = 'A <b>kalın</b>';
+  const item = env.sandbox.GRAMMAR_ITEMS.find(i => i.grammarPointId === p.id);
+  item.options.forEach(o => { o.text = `${o.text} <i>`; });
+  env.APP.switchView('grammar'); env.APP.openGrammarPoint(p.id);
+  let html = grammarHtml(env);
+  assert(!html.includes('<b>kalın</b>') && html.includes('&lt;b&gt;kalın&lt;/b&gt;'), 'ders başlığı kaçışlı olmalı');
+  env.APP.startGrammarPractice();
+  const cur = env.APP.getState().grammarView.practiceItems[0];
+  env.APP.answerGrammarPractice(cur.options.findIndex(o => !o.correct));
+  html = grammarHtml(env);
+  assert(!html.includes('<b>kalın</b>'), 'alıştırma başlığı kaçışlı olmalı');
+  assert(!/<i>/.test(html), 'şık metni ve "doğrusu" metni kaçışlı olmalı');
+});
+registerTest(2, 'Gramer', 'test_grammar_practice_title_and_counter_separated', () => {
+  const env = createFreshAppEnvironment();
+  const items = grammarStartPractice(env, grammarPoints5(env)[0].id);
+  const html = grammarHtml(env);
+  assert(/class="gv-practice-name"/.test(html), 'yapı adı kendi öğesinde olmalı (küçülebilir)');
+  assert(new RegExp(`class="sr-only">, </span>1/${items.length}`).test(html), 'ekran okuyucu için ayraç olmalı');
+});
+registerTest(2, 'Gramer', 'test_grammar_css_minor_review_items', () => {
+  const css = fs.readFileSync(path.join(PROJECT_ROOT, 'app.css'), 'utf8');
+  const rule = (sel) => { const m = css.match(new RegExp(sel.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '\\s*\\{([^}]*)\\}')); return m ? m[1] : ''; };
+  assert(/\.gv-practice-btn:hover[^{]*\{\s*transform:\s*none/.test(css.slice(css.indexOf('@media (prefers-reduced-motion: reduce) {\n  .gv-list'))), 'azaltılmış harekette Alıştır hover kalkışı sıfırlanmalı');
+  assert(!/!important/.test(rule('.gv-feedback-title') + rule('.gv-practice-score')), 'özgüllük !important ile değil seçiciyle sağlanmalı');
+  assert(!/transition/.test(rule('.gv-ring-seg')), 'halka her çizimde baştan kurulduğu için geçiş tanımı olmamalı');
+  assert(/minmax\(min\(240px, 100%\), 1fr\)/.test(rule('.gv-point-grid')), 'ızgara dar kapta taşmamalı');
+  assert(/from\s*\{\s*stroke:\s*var\(--gv-ring-empty\)/.test(css), 'kutlama boş segment renginden (temaya göre) başlamalı');
+  assert(/\[data-theme="dark"\] \.gv-step\.is-done/.test(css), 'koyu temada cevaplanmış segment ayrışmalı');
+});
+
 // ============================================================================
 // 8. TEST EXECUTION & REPORTING
 // ============================================================================

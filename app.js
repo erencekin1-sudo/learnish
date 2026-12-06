@@ -9380,7 +9380,7 @@
         <div class="gv-lesson-head">
           ${renderGrammarRing(st, 48)}
           <div class="gv-point-text">
-            <h2 class="gv-lesson-title">${point.titleTr}</h2>
+            <h2 class="gv-lesson-title">${escapeHtml(point.titleTr)}</h2>
             <span class="gv-status gv-status-${st.kind}">${st.kind === 'mastered' ? `${renderIcon('check', 12)} ` : ''}${st.label}</span>
           </div>
         </div>
@@ -9446,12 +9446,12 @@
           cls += ' gv-option-dim';
         }
       }
-      return `<button type="button" class="${cls}"${aria} ${fb ? 'disabled' : ''} onclick="window.APP.answerGrammarPractice(${idx})"><span class="gv-option-text">${opt.text}</span><span class="gv-option-mark" aria-hidden="true">${mark}</span></button>`;
+      return `<button type="button" class="${cls}"${aria} ${fb ? 'disabled' : ''} onclick="window.APP.answerGrammarPractice(${idx})"><span class="gv-option-text">${escapeHtml(opt.text)}</span><span class="gv-option-mark" aria-hidden="true">${mark}</span></button>`;
     }).join('');
 
     const feedbackHtml = fb
       ? `<div class="gv-feedback-explanation ${fb.correct ? 'gv-feedback-correct' : 'gv-feedback-incorrect'}">
-          <p class="gv-feedback-title">${renderIcon(fb.correct ? 'check' : 'cross', 16)} ${fb.correct ? 'Doğru!' : `Yanlış — doğrusu: ${correctOpt ? correctOpt.text : ''}`}</p>
+          <p class="gv-feedback-title">${renderIcon(fb.correct ? 'check' : 'cross', 16)} ${fb.correct ? 'Doğru!' : `Yanlış — doğrusu: ${correctOpt ? escapeHtml(correctOpt.text) : ''}`}</p>
           <p>${item.explanationTr}</p>
         </div>`
       : '';
@@ -9460,7 +9460,7 @@
       <div class="gv-practice">
         <button type="button" class="gv-back-btn" onclick="window.APP.closeGrammarPractice()">&larr; Listeye Dön</button>
         <div class="gv-practice-top">
-          <p class="gv-practice-progress">${point.titleTr}<span>${gv.practiceIdx + 1}/${n}</span></p>
+          <p class="gv-practice-progress"><span class="gv-practice-name">${escapeHtml(point.titleTr)}</span><span><span class="sr-only">, </span>${gv.practiceIdx + 1}/${n}</span></p>
           <div class="gv-steps" role="img" aria-label="Soru ${gv.practiceIdx + 1}/${n}">${stepsHtml}</div>
         </div>
         <h3 class="gv-practice-prompt">${item.prompt}</h3>
