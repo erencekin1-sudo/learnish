@@ -9369,6 +9369,7 @@
       return renderGrammarPracticeHtml(point);
     }
 
+    const st = grammarPointStatus(grammarEngine().getProgress(point.id));
     const examplesHtml = (point.examples || []).map(ex =>
       `<li class="gv-example"><span class="gv-example-en">${ex.en}</span><span class="gv-example-tr">${ex.tr}</span></li>`
     ).join('');
@@ -9376,7 +9377,13 @@
     return `
       <div class="gv-lesson">
         <button type="button" class="gv-back-btn" onclick="window.APP.closeGrammarPractice()">&larr; Listeye Dön</button>
-        <h2 class="gv-lesson-title">${point.titleTr}</h2>
+        <div class="gv-lesson-head">
+          ${renderGrammarRing(st, 48)}
+          <div class="gv-point-text">
+            <h2 class="gv-lesson-title">${point.titleTr}</h2>
+            <span class="gv-status gv-status-${st.kind}">${st.kind === 'mastered' ? `${renderIcon('check', 12)} ` : ''}${st.label}</span>
+          </div>
+        </div>
         <p class="gv-lesson-explanation">${point.explanationTr}</p>
         <ul class="gv-example-list">${examplesHtml}</ul>
         <button type="button" class="gv-practice-btn" onclick="window.APP.startGrammarPractice()">${renderIcon('zap', 18)} Alıştır</button>

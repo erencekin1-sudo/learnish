@@ -3923,6 +3923,20 @@ registerTest(3, 'Gramer', 'test_grammar_continue_target_selection', () => {
   assert(doneHtml.includes('Tümü pekişti'), 'hepsi pekiştiyse "Tümü pekişti" yazmalı');
 });
 
+registerTest(3, 'Gramer', 'test_grammar_lesson_header_shows_status', () => {
+  const pts = grammarPoints5(createFreshAppEnvironment());
+  const prog = {}; prog[pts[0].id] = grammarProg(2, 2, false);
+  const env = grammarEnvWithProgress(prog);
+  env.APP.switchView('grammar'); env.APP.openGrammarPoint(pts[0].id);
+  const html = env.document.getElementById('view-grammar').innerHTML;
+  const head = html.slice(html.indexOf('class="gv-lesson-head'), html.indexOf('class="gv-lesson-explanation'));
+  assert(head.length > 0 && /<svg[^>]*class="gv-ring[ "]/.test(head), 'ders başlığında halka olmalı');
+  assertEqual(countOf(head, 'is-filled'), 2, 'başlık halkası seriyi göstermeli');
+  assert(head.includes('2/3'), 'başlık durum metnini göstermeli');
+  assertEqual(countOf(html, 'class="gv-example"'), pts[0].examples.length, 'her örnek ayrı kart olmalı');
+  assert(html.includes('class="gv-practice-btn"'), 'Alıştır düğmesi olmalı');
+});
+
 // ============================================================================
 // 8. TEST EXECUTION & REPORTING
 // ============================================================================
