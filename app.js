@@ -9289,30 +9289,76 @@
     container.innerHTML = renderGrammarListHtml(engine, units, grades, grade);
   }
 
+  // Bir yapının ilerleme kaydını karttaki halka/etiket durumuna çevirir. `mastered` tek yönlüdür:
+  // pekişmiş bir yapı sonradan yanlış cevaplanıp seri sıfırlansa da halka tam dolu kalır.
+  function grammarPointStatus(progress) {
+    if (progress.mastered) return { kind: 'mastered', filled: 3, label: 'Pekişti' };
+    if (!progress.attempts) return { kind: 'new', filled: 0, label: 'Yeni' };
+    const filled = Math.min(progress.consecutiveCorrect || 0, 3);
+    return { kind: 'partial', filled, label: `${filled}/3` };
+  }
+
+  // 40×40 viewBox'ta 3 yay: her biri 120°'lik dilimin ortasında 112°, aralarında 8° boşluk.
+  const GRAMMAR_RING_PATHS = [0, 1, 2].map(i => {
+    const pt = deg => {
+      const r = deg * Math.PI / 180;
+      return `${(20 + 16 * Math.sin(r)).toFixed(2)} ${(20 - 16 * Math.cos(r)).toFixed(2)}`;
+    };
+    return `M ${pt(i * 120 + 4)} A 16 16 0 0 1 ${pt(i * 120 + 116)}`;
+  });
+
+  function renderGrammarRing(status, size) {
+    const segs = GRAMMAR_RING_PATHS.map((d, i) =>
+      `<path class="gv-ring-seg${i < status.filled ? ' is-filled' : ''}" d="${d}"/>`
+    ).join('');
+    const check = status.kind === 'mastered' ? '<polyline class="gv-ring-check" points="14 20.5 18.5 25 26.5 16"/>' : '';
+    return `<svg class="gv-ring gv-ring-${status.kind}" aria-hidden="true" width="${size}" height="${size}" viewBox="0 0 40 40" focusable="false">${segs}${check}</svg>`;
+  }
+
+  // "Devam et" hedefi: sırayla ilk yarım kalmış (serisi > 0) yapı, yoksa ilk pekişmemiş yapı.
+  function grammarContinueTarget(engine, units) {
+    const points = units.reduce((all, u) => all.concat(u.points), []);
+    const statusOf = p => grammarPointStatus(engine.getProgress(p.id));
+    return points.find(p => { const st = statusOf(p); return st.kind === 'partial' && st.filled > 0; })
+      || points.find(p => statusOf(p).kind !== 'mastered')
+      || null;
+  }
+
   function renderGrammarListHtml(engine, units, grades, grade) {
     // Bu plan sonunda tek sınıf olduğu için gizli kalır, ama gelecekteki sınıflar için hazır.
     const gradeSwitcherHtml = grades.length > 1
       ? `<div class="gv-grade-switcher">${grades.map(g => `<button type="button" class="gv-grade-btn ${g === grade ? 'active' : ''}" onclick="window.APP.switchGrammarGrade(${g})">${g}. Sınıf</button>`).join('')}</div>`
       : '';
 
+    const total = units.reduce((n, u) => n + u.points.length, 0);
+    const mastered = units.reduce((n, u) => n + u.points.filter(p => engine.getProgress(p.id).mastered).length, 0);
+    const target = grammarContinueTarget(engine, units);
+    const continueHtml = target
+      ? `<button type="button" class="gv-continue-btn" onclick="window.APP.openGrammarPoint(${target.id})">Devam et: ${escapeHtml(target.titleTr)} ${renderIcon('zap', 18)}</button>`
+      : `<p class="gv-hero-done">${renderIcon('sparkles', 18)} Tümü pekişti</p>`;
+
     const unitsHtml = units.map(u => `
       <section class="gv-unit">
-        <h3 class="gv-unit-title">Ünite ${u.unitNum}: ${u.unitTitleTr}</h3>
+        <h3 class="gv-unit-title">Ünite ${u.unitNum} · ${escapeHtml(u.unitTitleTr)}</h3>
         <div class="gv-point-grid">
           ${u.points.map(p => {
-            const progress = engine.getProgress(p.id);
-            const masteredBadge = progress.mastered ? `<span class="gv-mastered-badge">${renderIcon('check', 12)} Pekişti</span>` : '';
-            return `<button type="button" class="gv-point-card" onclick="window.APP.openGrammarPoint(${p.id})"><span class="gv-point-title">${p.titleTr}</span>${masteredBadge}</button>`;
+            const st = grammarPointStatus(engine.getProgress(p.id));
+            const mark = st.kind === 'mastered' ? `${renderIcon('check', 12)} ` : '';
+            return `<button type="button" class="gv-point-card" data-point-id="${p.id}" aria-label="${escapeHtml(p.titleTr)} — ${st.label}" onclick="window.APP.openGrammarPoint(${p.id})">${renderGrammarRing(st, 40)}<span class="gv-point-text"><span class="gv-point-title">${escapeHtml(p.titleTr)}</span><span class="gv-status gv-status-${st.kind}">${mark}${st.label}</span></span></button>`;
           }).join('')}
         </div>
       </section>`).join('');
 
     return `
       <div class="gv-list">
-        <div class="gv-list-header">
-          <h2>Gramer Yapıları</h2>
-          ${gradeSwitcherHtml}
+        <div class="gv-hero">
+          <div class="gv-hero-icon">${renderIcon('bookOpen', 28)}</div>
+          <h2 class="gv-hero-title">Gramer · ${grade}. Sınıf</h2>
+          <p class="gv-hero-count"><strong>${mastered}/${total} pekişti</strong></p>
+          <div class="gv-hero-bar" role="progressbar" aria-label="Pekişen yapılar" aria-valuemin="0" aria-valuemax="${total}" aria-valuenow="${mastered}"><span style="width:${total ? Math.round(mastered / total * 100) : 0}%"></span></div>
+          ${continueHtml}
         </div>
+        ${gradeSwitcherHtml}
         ${unitsHtml}
       </div>`;
   }

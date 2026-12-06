@@ -3852,6 +3852,77 @@ registerTest(2, 'Gramer', 'test_grammar_export_import_reset_include_progress', (
   assertEqual(env2.localStorage.getItem('mk_grammar_progress'), null, 'resetAllProgress mk_grammar_progress anahtarını silmeli');
 });
 
+// --- Gramer görsel yenileme (plan 2026-12-06) ---
+// Sahte DOM iç içe işaretlemeyi ve aria-*/data-* özniteliklerini ayrıştırmadığı için bu testler
+// çizilen HTML dizesi üzerinde çalışır (mevcut Gramer testleriyle aynı yaklaşım).
+function grammarPoints5(env) { return env.sandbox.GRAMMAR_POINTS.filter(p => p.grade === 5); }
+function grammarEnvWithProgress(progress) {
+  return createFreshAppEnvironment({ initialStorage: { mk_grammar_progress: JSON.stringify(progress) } });
+}
+function grammarProg(attempts, consecutiveCorrect, mastered) {
+  return { attempts, correct: attempts, consecutiveCorrect, mastered, lastSeen: null };
+}
+// Bir yapı kartının HTML'i: data-point-id="ID" başlangıcından kartın </button> kapanışına kadar.
+function grammarCardHtml(html, id) {
+  const start = html.indexOf(`data-point-id="${id}"`);
+  assert(start >= 0, `yapı kartı ${id} bulunamadı`);
+  const cardStart = html.lastIndexOf('<button', start);
+  return html.slice(cardStart, html.indexOf('</button>', start));
+}
+function countOf(str, needle) { return str.split(needle).length - 1; }
+function grammarContinueId(html) {
+  const m = html.match(/<button[^>]*class="gv-continue-btn[^"]*"[^>]*onclick="window\.APP\.openGrammarPoint\((\d+)\)"/);
+  return m ? Number(m[1]) : null;
+}
+
+registerTest(3, 'Gramer', 'test_grammar_list_hero_shows_mastered_count', () => {
+  const pts = grammarPoints5(createFreshAppEnvironment());
+  const prog = {};
+  prog[pts[0].id] = grammarProg(3, 3, true);
+  prog[pts[1].id] = grammarProg(4, 0, true);
+  const env = grammarEnvWithProgress(prog);
+  env.APP.switchView('grammar');
+  const html = env.document.getElementById('view-grammar').innerHTML;
+  assert(/class="gv-hero[ "]/.test(html), '.gv-hero kartı olmalı');
+  assert(html.includes(`2/${pts.length} pekişti`), 'hero pekişen/toplam sayısını göstermeli');
+});
+registerTest(3, 'Gramer', 'test_grammar_card_status_labels_and_ring', () => {
+  const pts = grammarPoints5(createFreshAppEnvironment());
+  const prog = {};
+  prog[pts[1].id] = grammarProg(2, 1, false);
+  prog[pts[2].id] = grammarProg(5, 0, true); // pekişti, sonra yanlış: sayaç 0 ama halka tam kalmalı
+  const env = grammarEnvWithProgress(prog);
+  env.APP.switchView('grammar');
+  const html = env.document.getElementById('view-grammar').innerHTML;
+  [[pts[0], 'Yeni', 0], [pts[1], '1/3', 1], [pts[2], 'Pekişti', 3]].forEach(([p, label, filled]) => {
+    const card = grammarCardHtml(html, p.id);
+    assert(/<svg[^>]*class="gv-ring[ "][^>]*aria-hidden="true"/.test(card), `${label}: halka aria-hidden SVG olmalı`);
+    assertEqual(countOf(card, 'gv-ring-seg'), 3, `${label}: tam 3 segment`);
+    assertEqual(countOf(card, 'is-filled'), filled, `${label}: dolu segment sayısı`);
+    const aria = (card.match(/aria-label="([^"]*)"/) || [])[1] || '';
+    assert(aria.includes(label), `${label}: kartın erişilebilir adı durumu içermeli`);
+    assert(card.includes(`>${label}<`) || card.includes(`> ${label}<`), `${label}: durum görünür metin olmalı`);
+  });
+});
+registerTest(3, 'Gramer', 'test_grammar_continue_target_selection', () => {
+  const pts = grammarPoints5(createFreshAppEnvironment());
+  const render = (prog) => {
+    const env = grammarEnvWithProgress(prog);
+    env.APP.switchView('grammar');
+    return env.document.getElementById('view-grammar').innerHTML;
+  };
+  assertEqual(grammarContinueId(render({})), pts[0].id, 'ilerleme yokken ilk yapıya gitmeli');
+  const partial = {};
+  partial[pts[0].id] = grammarProg(1, 0, false); // denenmiş ama seri 0: yarım sayılmaz
+  partial[pts[3].id] = grammarProg(2, 2, false);
+  assertEqual(grammarContinueId(render(partial)), pts[3].id, 'yarım kalmış yapı önce gelmeli');
+  const all = {};
+  pts.forEach(p => { all[p.id] = grammarProg(3, 3, true); });
+  const doneHtml = render(all);
+  assertEqual(grammarContinueId(doneHtml), null, 'hepsi pekiştiyse Devam et olmamalı');
+  assert(doneHtml.includes('Tümü pekişti'), 'hepsi pekiştiyse "Tümü pekişti" yazmalı');
+});
+
 // ============================================================================
 // 8. TEST EXECUTION & REPORTING
 // ============================================================================
