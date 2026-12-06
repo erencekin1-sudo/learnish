@@ -9403,37 +9403,66 @@
           ? 'Bu yapıda zaten ustalaşmıştın — tekrar etmek güzel bir alıştırmaydı.'
           : 'Harika iş çıkardın, devam et.';
       const scoreText = `${_grammarSessionCorrect}/${gv.practiceItems.length} doğru`;
+      const celebrate = _grammarSessionOutcome === 'justMastered' ? ' is-celebrate' : '';
       return `
-        <div class="gv-practice gv-practice-summary">
-          <h2 tabindex="-1">${renderIcon('sparkles', 20)} Alıştırma tamamlandı!</h2>
+        <div class="gv-practice gv-practice-summary${celebrate}">
+          ${renderGrammarRing(grammarPointStatus(grammarEngine().getProgress(point.id)), 96)}
+          <h2 tabindex="-1">Alıştırma tamamlandı!</h2>
           <p class="gv-practice-score">${scoreText}</p>
           <p>${summaryText}</p>
           <div class="gv-practice-actions">
             <button type="button" class="gv-practice-btn" onclick="window.APP.startGrammarPractice()">${renderIcon('repeat', 16)} Tekrar Alıştır</button>
-            <button type="button" class="gv-back-btn" onclick="window.APP.closeGrammarPractice()">Listeye Dön</button>
+            <button type="button" class="gv-secondary-btn" onclick="window.APP.closeGrammarPractice()">Listeye Dön</button>
           </div>
         </div>`;
     }
 
     const item = gv.practiceItems[gv.practiceIdx];
     const fb = _grammarFeedback;
+    const n = gv.practiceItems.length;
+    // Soru başına doğru/yanlış geçmişi tutulmadığı için önceki segmentler nötr "cevaplandı" gösterilir.
+    const stepsHtml = gv.practiceItems.map((_, i) => {
+      let cls = 'gv-step';
+      if (i < gv.practiceIdx) cls += ' is-done';
+      else if (i === gv.practiceIdx) cls += fb ? (fb.correct ? ' is-right' : ' is-wrong') : ' is-current';
+      return `<span class="${cls}"></span>`;
+    }).join('');
+
+    const correctOpt = item.options.find(o => o.correct);
     const optionsHtml = item.options.map((opt, idx) => {
       let cls = 'gv-option';
+      let mark = '';
+      let aria = '';
       if (fb) {
-        if (fb.optionIdx === idx) cls += fb.correct ? ' gv-option-correct' : ' gv-option-incorrect';
-        else if (opt.correct) cls += ' gv-option-correct';
+        if (opt.correct) {
+          cls += ' gv-option-correct';
+          mark = renderIcon('check', 18);
+          aria = ` aria-label="${escapeHtml(opt.text)} — doğru cevap"`;
+        } else if (fb.optionIdx === idx) {
+          cls += ' gv-option-incorrect';
+          mark = renderIcon('cross', 18);
+          aria = ` aria-label="${escapeHtml(opt.text)} — senin cevabın, yanlış"`;
+        } else {
+          cls += ' gv-option-dim';
+        }
       }
-      return `<button type="button" class="${cls}" ${fb ? 'disabled' : ''} onclick="window.APP.answerGrammarPractice(${idx})">${opt.text}</button>`;
+      return `<button type="button" class="${cls}"${aria} ${fb ? 'disabled' : ''} onclick="window.APP.answerGrammarPractice(${idx})"><span class="gv-option-text">${opt.text}</span><span class="gv-option-mark" aria-hidden="true">${mark}</span></button>`;
     }).join('');
 
     const feedbackHtml = fb
-      ? `<p class="gv-feedback-explanation ${fb.correct ? 'gv-feedback-correct' : 'gv-feedback-incorrect'}">${item.explanationTr}</p>`
+      ? `<div class="gv-feedback-explanation ${fb.correct ? 'gv-feedback-correct' : 'gv-feedback-incorrect'}">
+          <p class="gv-feedback-title">${renderIcon(fb.correct ? 'check' : 'cross', 16)} ${fb.correct ? 'Doğru!' : `Yanlış — doğrusu: ${correctOpt ? correctOpt.text : ''}`}</p>
+          <p>${item.explanationTr}</p>
+        </div>`
       : '';
 
     return `
       <div class="gv-practice">
         <button type="button" class="gv-back-btn" onclick="window.APP.closeGrammarPractice()">&larr; Listeye Dön</button>
-        <p class="gv-practice-progress">${point.titleTr} &bull; ${gv.practiceIdx + 1}/${gv.practiceItems.length}</p>
+        <div class="gv-practice-top">
+          <p class="gv-practice-progress">${point.titleTr}<span>${gv.practiceIdx + 1}/${n}</span></p>
+          <div class="gv-steps" role="img" aria-label="Soru ${gv.practiceIdx + 1}/${n}">${stepsHtml}</div>
+        </div>
         <h3 class="gv-practice-prompt">${item.prompt}</h3>
         <div class="gv-option-list">${optionsHtml}</div>
         ${feedbackHtml}
