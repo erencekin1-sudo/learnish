@@ -8102,6 +8102,8 @@ html { scrollbar-color: var(--dp-color-sand) transparent; }
 .gv-ring { flex: none; display: block; }
 .gv-ring-seg { fill: none; stroke: var(--dp-color-sage); stroke-width: 4; stroke-linecap: round; transition: stroke 0.25s cubic-bezier(0.4, 0, 0.2, 1); }
 .gv-ring-seg.is-filled { stroke: var(--dp-ink-green); }
+/* Koyu temada adaçayı ile açık yeşil benzer parlaklıkta; boş segmentler soluklaşır ki dolu olan seçilsin */
+[data-theme="dark"] .gv-ring-seg:not(.is-filled) { stroke: var(--dp-color-sage-border); }
 .gv-ring-check { fill: none; stroke: var(--dp-ink-green); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
 @media (prefers-reduced-motion: reduce) {
   .gv-list *, .gv-lesson *, .gv-practice *, .gv-practice { transition: none !important; animation: none !important; }
