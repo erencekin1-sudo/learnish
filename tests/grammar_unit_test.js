@@ -101,7 +101,7 @@ test('5. sınıf Ünite 1-3: 16 kayıt, alanlar dolu', () => {
   pts.forEach(p => {
     assert.ok(p.titleTr && p.titleTr.trim(), p.id);
     assert.ok(p.explanationTr && p.explanationTr.trim(), p.id);
-    assert.ok(p.examples.length >= 2 && p.examples.length <= 3, p.id);
+    assert.ok(p.examples.length >= 2 && p.examples.length <= 6, p.id);
     p.examples.forEach(ex => { assert.ok(ex.en.trim()); assert.ok(ex.tr.trim()); });
   });
 });
@@ -127,7 +127,7 @@ test('5. sınıf Ünite 4-8: 15 kayıt, alanlar dolu', () => {
   pts.forEach(p => {
     assert.ok(p.titleTr && p.titleTr.trim(), p.id);
     assert.ok(p.explanationTr && p.explanationTr.trim(), p.id);
-    assert.ok(p.examples.length >= 2 && p.examples.length <= 3, p.id);
+    assert.ok(p.examples.length >= 2 && p.examples.length <= 6, p.id);
     p.examples.forEach(ex => { assert.ok(ex.en.trim()); assert.ok(ex.tr.trim()); });
   });
 });
@@ -145,6 +145,23 @@ test('her Ünite 4-8 noktasının geçerli bir alıştırma bankası var', () =>
       assert.equal(new Set(norm).size, norm.length, id + '/' + it.id + ' tekrarsız şık');
     });
   });
+});
+// Zengin ders alanlarının sözleşmesi (plan 2026-12-08). Şimdilik referans kayıt 503'te
+// doğrulanıyor; ünite içerikleri yazıldıkça kapsam genişler, Görev 7'de 31 kaydın tamamı.
+test('503 zengin ders alanları sözleşmeye uyuyor', () => {
+  const p = GRAMMAR_POINTS.find(x => x.id === 503);
+  assert.ok(p, '503 kaydı yok');
+  assert.ok(p.explanationTr.trim().length > 0, 'explanationTr dolu olmalı');
+  assert.ok(p.formTable && p.formTable.head.length >= 2, 'formTable en az 2 sütunlu olmalı');
+  assert.ok(p.formTable.rows.length >= 2, 'formTable en az 2 satır olmalı');
+  p.formTable.rows.forEach((row, i) => {
+    assert.equal(row.length, p.formTable.head.length, `503 formTable satır ${i} sütun sayısı head ile uyuşmalı`);
+    row.forEach(cell => assert.ok(String(cell).trim(), `503 formTable satır ${i} boş hücre`));
+  });
+  assert.ok(p.usageTr.length >= 2 && p.usageTr.length <= 4, 'usageTr 2-4 madde olmalı');
+  p.usageTr.forEach(u => { assert.ok(u.use.trim()); assert.ok(u.example.trim()); });
+  assert.equal(p.examples.length, 6, 'tam 6 örnek olmalı');
+  assert.ok(p.pitfallTr && p.pitfallTr.trim(), 'pitfallTr dolu olmalı');
 });
 test('5. sınıf toplam 31 yapı, tüm id\'ler tekil', () => {
   const pts5 = GRAMMAR_POINTS.filter(p => p.grade === 5);

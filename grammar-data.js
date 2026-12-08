@@ -41,12 +41,31 @@ const GRAMMAR_POINTS = [
     unitTitleTr: 'Okul Yaşamı, Kulüpler & Ülkeler',
     titleEn: 'To Be Present',
     titleTr: '"To Be" Fiili (am / is / are)',
-    explanationTr: '"Am, is, are" kelimelerine "to be" fiili deriz. Bir kişinin kim olduğunu, nerede olduğunu veya nasıl olduğunu söylerken kullanırız. Örneğin bir ülkeden veya bir kulüpten bahsederken çok işimize yarar.',
+    explanationTr: 'Cümlede "git, oku, yaz" gibi bir asıl fiil yokken cümleyi "am, is, are" kurar. Birinin kim olduğunu, nasıl olduğunu ya da nerede olduğunu söylerken kullanılır.',
+    formTable: {
+      head: ['Kişi', 'Kalıp', 'Örnek'],
+      rows: [
+        ['I', 'am', 'I am in the science club.'],
+        ['he / she / it', 'is', 'She is from Türkiye.'],
+        ['you / we / they', 'are', 'They are in the lab.'],
+        ['Olumsuz', 'am not / isn\'t / aren\'t', 'He isn\'t in the sports field.'],
+        ['Soru', 'Am / Is / Are + kişi …?', 'Are you in the art club?']
+      ]
+    },
+    usageTr: [
+      { use: 'be + isim: kim ya da ne olduğunu söyler', example: 'She is a secretary.' },
+      { use: 'be + sıfat: nasıl olduğunu söyler', example: 'The canteen is very noisy.' },
+      { use: 'be + yer: nerede olduğunu söyler', example: 'The coach is in the sports field.' }
+    ],
     examples: [
-      { en: 'I am in the science club.', tr: 'Ben bilim kulübündeyim.' },
+      { en: 'I am in the chess club.', tr: 'Ben satranç kulübündeyim.' },
       { en: 'She is from Türkiye.', tr: 'O, Türkiye\'den.' },
-      { en: 'The coach is in the sports field.', tr: 'Antrenör spor sahasında.' }
-    ]
+      { en: 'The secretary is in the office.', tr: 'Sekreter ofiste.' },
+      { en: 'We are ready for the match.', tr: 'Maça hazırız.' },
+      { en: 'The gate isn\'t open now.', tr: 'Kapı şu an açık değil.' },
+      { en: 'Are you in the drama club?', tr: 'Drama kulübünde misin?' }
+    ],
+    pitfallTr: '"I am go to school" denmez. "am / is / are" yanına ikinci bir fiil almaz: ya "I go to school." ya da "I am happy." dersin.'
   },
   {
     id: 504,

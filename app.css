@@ -8127,6 +8127,46 @@ html { scrollbar-color: var(--dp-color-sand) transparent; }
 .gv-example { display: flex; flex-direction: column; gap: 4px; padding: 14px 18px; border-radius: var(--dp-radius-bento); background: var(--dp-color-sage-bg); }
 .gv-example-en { font-size: 16px; font-weight: 700; color: var(--dp-color-ink); }
 .gv-example-tr { font-size: 14px; color: var(--dp-color-ink-muted); }
+
+/* Zengin ders bölümleri: Kalıp tablosu, Kullanım, Dikkat (plan 2026-12-08) */
+.gv-section-title {
+  margin: 0 0 10px; font-size: 12px; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase;
+  color: var(--dp-color-ink-muted);
+}
+.gv-form-wrap { margin: 0 0 24px; overflow-x: auto; }
+.gv-form-table { width: 100%; border-collapse: collapse; font-size: 15px; text-align: left; }
+.gv-form-table th, .gv-form-table td {
+  padding: 10px 12px; border-bottom: 1px solid var(--dp-color-sage-border); vertical-align: top;
+}
+.gv-form-table thead th {
+  font-size: 12px; letter-spacing: 0.04em; text-transform: uppercase;
+  color: var(--dp-color-ink-muted); background: var(--dp-color-sage-bg); border-bottom-color: var(--dp-color-sage);
+}
+.gv-form-table tbody td { color: var(--dp-color-ink-muted); line-height: 1.45; }
+.gv-form-table tbody td:first-child { font-weight: 700; color: var(--dp-color-ink); }
+.gv-form-table tbody tr:last-child td { border-bottom: none; }
+@media (max-width: 599px) {
+  .gv-form-table { font-size: 13px; }
+  .gv-form-table th, .gv-form-table td { padding: 8px 9px; }
+}
+.gv-usage-list {
+  list-style: none; margin: 0 0 24px; padding: 0;
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr)); gap: 10px;
+}
+.gv-usage-item {
+  display: flex; flex-direction: column; gap: 3px; padding: 12px 16px;
+  border-radius: var(--dp-radius-bento); border: 1px solid var(--dp-color-sage-border);
+}
+.gv-usage-use { font-size: 14px; font-weight: 800; color: var(--dp-color-ink); }
+.gv-usage-example { font-size: 14px; color: var(--dp-color-ink-muted); }
+/* Renk tek taşıyıcı değil: ikon ve "Dikkat" başlığı da uyarıyı taşır. */
+.gv-pitfall {
+  display: flex; align-items: flex-start; gap: 12px; margin: 0 0 26px; padding: 14px 18px;
+  border-radius: var(--dp-radius-bento); background: var(--dp-color-red-light);
+}
+.gv-pitfall-icon { flex: none; margin-top: 2px; color: var(--dp-color-accent-ink); }
+.gv-pitfall-body { font-size: 15px; line-height: 1.55; color: var(--dp-color-ink); }
+.gv-pitfall-title { color: var(--dp-color-accent-ink); }
 .gv-practice-btn {
   display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 52px; padding: 12px 26px;
   border: none; border-radius: var(--dp-radius-pill); background: var(--dp-color-red); color: #fff;

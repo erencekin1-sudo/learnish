@@ -9363,6 +9363,38 @@
       </div>`;
   }
 
+  // Zengin ders bölümleri (formTable / usageTr / pitfallTr) opsiyoneldir: verisi olmayan yapı
+  // — 6-12. sınıflar dahil — eski sade ders ekranını alır. Metinler escapeHtml'den geçer.
+  function grammarFormTableHtml(ft) {
+    if (!ft || !Array.isArray(ft.rows) || !ft.rows.length) return '';
+    const head = (ft.head || []).map(h => `<th scope="col">${escapeHtml(h)}</th>`).join('');
+    const body = ft.rows.map(row =>
+      `<tr>${(row || []).map(cell => `<td>${escapeHtml(cell)}</td>`).join('')}</tr>`
+    ).join('');
+    return `
+        <h3 class="gv-section-title">Kalıp</h3>
+        <div class="gv-form-wrap"><table class="gv-form-table"><thead><tr>${head}</tr></thead><tbody>${body}</tbody></table></div>`;
+  }
+
+  function grammarUsageHtml(usage) {
+    if (!Array.isArray(usage) || !usage.length) return '';
+    const items = usage.map(u =>
+      `<li class="gv-usage-item"><span class="gv-usage-use">${escapeHtml(u.use)}</span><span class="gv-usage-example">${escapeHtml(u.example)}</span></li>`
+    ).join('');
+    return `
+        <h3 class="gv-section-title">Kullanım</h3>
+        <ul class="gv-usage-list">${items}</ul>`;
+  }
+
+  function grammarPitfallHtml(text) {
+    if (!text || !String(text).trim()) return '';
+    return `
+        <div class="gv-pitfall">
+          ${renderIcon('alert', 18, 'gv-pitfall-icon')}
+          <div class="gv-pitfall-body"><strong class="gv-pitfall-title">Dikkat</strong> ${escapeHtml(text)}</div>
+        </div>`;
+  }
+
   function renderGrammarLessonHtml(point) {
     const gv = STATE.grammarView;
     if (gv.practiceItems && gv.practiceItems.length) {
@@ -9370,9 +9402,15 @@
     }
 
     const st = grammarPointStatus(grammarEngine().getProgress(point.id));
-    const examplesHtml = (point.examples || []).map(ex =>
+    const examples = point.examples || [];
+    const examplesHtml = examples.map(ex =>
       `<li class="gv-example"><span class="gv-example-en">${ex.en}</span><span class="gv-example-tr">${ex.tr}</span></li>`
     ).join('');
+    const examplesBlock = examples.length
+      ? `
+        <h3 class="gv-section-title">Örnekler</h3>
+        <ul class="gv-example-list">${examplesHtml}</ul>`
+      : '';
 
     return `
       <div class="gv-lesson">
@@ -9385,7 +9423,10 @@
           </div>
         </div>
         <p class="gv-lesson-explanation">${point.explanationTr}</p>
-        <ul class="gv-example-list">${examplesHtml}</ul>
+        ${grammarFormTableHtml(point.formTable)}
+        ${grammarUsageHtml(point.usageTr)}
+        ${examplesBlock}
+        ${grammarPitfallHtml(point.pitfallTr)}
         <button type="button" class="gv-practice-btn" onclick="window.APP.startGrammarPractice()">${renderIcon('zap', 18)} Alıştır</button>
       </div>`;
   }
