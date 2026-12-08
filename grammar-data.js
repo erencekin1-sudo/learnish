@@ -1791,6 +1791,174 @@ const GRAMMAR_POINTS = [
       { en: 'We waited on the platform until the tram arrived at the stop.', tr: 'Tramvay durağa gelene kadar peronda bekledik.' }
     ],
     pitfallTr: 'Saatle "at", günle "on", ayla "in" kullanılır: "at seven", "on Monday", "in May". Ulaşım aracıyla "by" gelir ama yürümek için "on foot" denir.'
+  },
+  {
+    id: 623,
+    module: 'maarif',
+    grade: 6,
+    unitNum: 6,
+    unitTitleTr: 'Dünyada Yaşam, Kültür & Ülkeler',
+    titleEn: 'Use of The Simple Past Tense',
+    titleTr: 'Geçmiş Zamanın Kullanımı',
+    explanationTr: 'Geçmişte başlayıp bitmiş işler için kullanılır. İş belirli bir zamana bağlanıyorsa — yesterday, last week, two years ago — bu zaman seçilir.',
+    formTable: {
+      head: ['Zaman ifadesi', 'Anlamı', 'Örnek'],
+      rows: [
+        ['yesterday', 'dün', 'We tasted the street food yesterday.'],
+        ['last night / last week', 'dün gece / geçen hafta', 'They celebrated the national day last week.'],
+        ['two days ago', 'iki gün önce', 'The competition started two days ago.'],
+        ['in 2019', '2019 yılında', 'My family visited Greece in 2019.'],
+        ['Olumsuz ve soru', 'didn\'t + yalın fiil · Did …?', 'We didn\'t try the dessert.']
+      ]
+    },
+    usageTr: [
+      { use: 'Bitmiş bir işi anlatmak', example: 'We tasted the traditional dumplings at the food stalls yesterday.' },
+      { use: 'İşi bir zamana bağlamak', example: 'They celebrated the national day in the capital last week.' },
+      { use: 'Geçmişi sormak', example: 'Did you try the spicy main course at the festival?' }
+    ],
+    examples: [
+      { en: 'We tasted the traditional dumplings at the food stalls yesterday.', tr: 'Dün yemek tezgâhlarında geleneksel mantıları tattık.' },
+      { en: 'They celebrated the national day in the capital last week.', tr: 'Geçen hafta millî bayramı başkentte kutladılar.' },
+      { en: 'My family visited Greece in 2019 and loved the local cuisine.', tr: 'Ailem 2019’da Yunanistan’ı ziyaret etti ve yerel mutfağı çok sevdi.' },
+      { en: 'We didn\'t try the dessert because the main course was very big.', tr: 'Ana yemek çok büyük olduğu için tatlıyı denemedik.' },
+      { en: 'Did you taste the street food in Italy last summer?', tr: 'Geçen yaz İtalya’da sokak yemeklerini tattın mı?' },
+      { en: 'The cooking competition started two days ago in the old market.', tr: 'Yemek yarışması iki gün önce eski pazarda başladı.' }
+    ],
+    pitfallTr: '"We didn\'t tasted the dessert" denmez. Cümlede "did" ya da "didn\'t" varsa asıl fiil yalın kalır: "We didn\'t taste the dessert."'
+  },
+  {
+    id: 624,
+    module: 'maarif',
+    grade: 6,
+    unitNum: 6,
+    unitTitleTr: 'Dünyada Yaşam, Kültür & Ülkeler',
+    titleEn: 'Question tags for The Simple Past Tense (regular verbs)',
+    titleTr: 'Soru Ekleri: Düzenli Fiillerle Geçmiş Zaman',
+    explanationTr: 'Geçmişte yapılmış bir işi karşındakine onaylatır. Cümlede düzenli bir fiilin "-ed" hâli varsa ek "didn\'t + zamir" olur.',
+    formTable: {
+      head: ['Cümle', 'Soru eki', 'Örnek'],
+      rows: [
+        ['Olumlu', 'didn\'t + zamir', 'They celebrated the national day, didn\'t they?'],
+        ['Olumsuz', 'did + zamir', 'She didn\'t taste the dessert, did she?'],
+        ['Özne zamire döner', 'isim yerine zamir', 'Your family visited Spain, didn\'t they?'],
+        ['Dikkat', 'ekteki fiil "-ed" almaz', 'You tasted it, didn\'t you?']
+      ]
+    },
+    usageTr: [
+      { use: 'Olumlu cümleyi onaylatmak', example: 'They celebrated the national day last week, didn\'t they?' },
+      { use: 'Olumsuz cümleyi sormak', example: 'She didn\'t taste the spicy dish, did she?' },
+      { use: 'İsmi zamire çevirmek', example: 'Your family visited Spain in 2019, didn\'t they?' }
+    ],
+    examples: [
+      { en: 'They celebrated the national day in the capital, didn\'t they?', tr: 'Millî bayramı başkentte kutladılar, değil mi?' },
+      { en: 'She didn\'t taste the spicy main course, did she?', tr: 'Baharatlı ana yemeği tatmadı, değil mi?' },
+      { en: 'Your family visited Spain two years ago, didn\'t they?', tr: 'Ailen iki yıl önce İspanya’yı ziyaret etti, değil mi?' },
+      { en: 'We tasted the homemade dessert at the market, didn\'t we?', tr: 'Pazarda ev yapımı tatlıyı tattık, değil mi?' },
+      { en: 'The cooking competition started on Monday, didn\'t it?', tr: 'Yemek yarışması pazartesi başladı, değil mi?' },
+      { en: 'They didn\'t try the dumplings because the stalls closed early, did they?', tr: 'Tezgâhlar erken kapandığı için mantıları denemediler, değil mi?' }
+    ],
+    pitfallTr: 'Soru ekindeki fiil tekrar edilmez ve "-ed" almaz: "They celebrated it, didn\'t they?" denir, "didn\'t they celebrated?" yanlıştır.'
+  },
+  {
+    id: 625,
+    module: 'maarif',
+    grade: 6,
+    unitNum: 7,
+    unitTitleTr: 'Doğada Yaşam & Çevre Sorunları',
+    titleEn: 'The Simple Past Tense (regular and irregular verbs)',
+    titleTr: 'Geçmiş Zaman: Düzenli ve Düzensiz Fiiller',
+    explanationTr: 'Geçmişte bitmiş işleri anlatır. Fiil düzenliyse "-ed" alır, düzensizse ezberlenmesi gereken ayrı bir biçimi vardır.',
+    formTable: {
+      head: ['Fiil türü', 'Geçmiş biçimi', 'Örnek'],
+      rows: [
+        ['Düzenli', 'fiil + -ed', 'People ignored the importance of recycling.'],
+        ['Sonu -e ile biten', 'yalnız -d', 'We reduced our plastic rubbish.'],
+        ['Sessiz harf + y', 'y → i + -ed', 'They carried the rubbish to the bin.'],
+        ['Düzensiz', 'ayrı biçim', 'go → went · take → took · make → made'],
+        ['Olumsuz ve soru', 'didn\'t / Did + yalın fiil', 'We didn\'t reduce the pollution.']
+      ]
+    },
+    usageTr: [
+      { use: 'Bitmiş bir işi anlatmak', example: 'People mostly ignored the importance of recycling in the past.' },
+      { use: 'Düzensiz fiil kullanmak', example: 'We went hiking in the forest and picked up the rubbish.' },
+      { use: 'Olumsuz söylemek', example: 'The factory didn\'t reduce its smoke last year.' }
+    ],
+    examples: [
+      { en: 'People mostly ignored the importance of recycling in the past.', tr: 'İnsanlar geçmişte geri dönüşümün önemini çoğunlukla göz ardı etti.' },
+      { en: 'We went hiking in the forest and picked up the plastic rubbish.', tr: 'Ormanda yürüyüşe gittik ve plastik çöpleri topladık.' },
+      { en: 'The factory reduced its smoke after the new energy project.', tr: 'Fabrika yeni enerji projesinden sonra dumanını azalttı.' },
+      { en: 'They didn\'t recycle the plastic because the bin was far away.', tr: 'Çöp kutusu uzak olduğu için plastiği geri dönüştürmediler.' },
+      { en: 'Did you plant a tree during the school project last spring?', tr: 'Geçen ilkbaharda okul projesinde ağaç diktin mi?' },
+      { en: 'The heat increased and destroyed many plants in the national park.', tr: 'Sıcaklık arttı ve millî parktaki birçok bitkiyi yok etti.' }
+    ],
+    pitfallTr: 'Olumsuz cümlede ve soruda fiil geçmiş biçimine girmez: "We didn\'t went" değil, "We didn\'t go" denir.'
+  },
+  {
+    id: 626,
+    module: 'maarif',
+    grade: 6,
+    unitNum: 7,
+    unitTitleTr: 'Doğada Yaşam & Çevre Sorunları',
+    titleEn: 'Question tags for The Simple Past Tense (irregular verbs)',
+    titleTr: 'Soru Ekleri: Düzensiz Fiillerle Geçmiş Zaman',
+    explanationTr: 'Düzensiz bir fiilin geçmiş biçimini taşıyan cümleyi onaylatır. Fiil düzensiz olsa da ek yine "didn\'t + zamir" olur.',
+    formTable: {
+      head: ['Cümle', 'Soru eki', 'Örnek'],
+      rows: [
+        ['Olumlu', 'didn\'t + zamir', 'We went hiking last weekend, didn\'t we?'],
+        ['Olumsuz', 'did + zamir', 'They didn\'t take the rubbish home, did they?'],
+        ['Fiil yalına döner', 'went → go · took → take', 'She took photos, didn\'t she?'],
+        ['Dikkat', 'ekte düzensiz biçim kullanılmaz', 'We went, didn\'t we?']
+      ]
+    },
+    usageTr: [
+      { use: 'Olumlu cümleyi onaylatmak', example: 'We went hiking in the forest, didn\'t we?' },
+      { use: 'Olumsuz cümleyi sormak', example: 'They didn\'t take the rubbish home, did they?' },
+      { use: 'Düzensiz fiili yalına çevirmek', example: 'She made a poster about pollution, didn\'t she?' }
+    ],
+    examples: [
+      { en: 'We went hiking in the forest last weekend, didn\'t we?', tr: 'Geçen hafta sonu ormanda yürüyüşe gittik, değil mi?' },
+      { en: 'They didn\'t take the plastic rubbish home, did they?', tr: 'Plastik çöpü eve götürmediler, değil mi?' },
+      { en: 'She made a poster about pollution for the project, didn\'t she?', tr: 'Proje için kirlilik hakkında bir afiş yaptı, değil mi?' },
+      { en: 'The heat destroyed the young plants in the park, didn\'t it?', tr: 'Sıcaklık parktaki genç bitkileri yok etti, değil mi?' },
+      { en: 'He didn\'t see the smoke because the camp was far away, did he?', tr: 'Kamp uzak olduğu için dumanı görmedi, değil mi?' },
+      { en: 'We saved a lot of energy last winter, didn\'t we?', tr: 'Geçen kış çok enerji tasarruf ettik, değil mi?' }
+    ],
+    pitfallTr: 'Soru ekinde düzensiz biçim kullanılmaz: "We went, didn\'t we?" denir; "didn\'t we went?" yanlıştır.'
+  },
+  {
+    id: 627,
+    module: 'maarif',
+    grade: 6,
+    unitNum: 7,
+    unitTitleTr: 'Doğada Yaşam & Çevre Sorunları',
+    titleEn: 'Must and have to for obligation',
+    titleTr: 'Zorunluluk: Must ve Have To',
+    explanationTr: 'Zorunluluğu anlatır. Zorunluluk konuşanın kendi kararıysa "must", dışarıdan bir kural ya da koşuldan geliyorsa "have to" seçilir.',
+    formTable: {
+      head: ['Yapı', 'Nereden gelir', 'Örnek'],
+      rows: [
+        ['must', 'konuşanın kendi kararı', 'We must reduce plastic rubbish.'],
+        ['have to', 'dış kural ya da koşul', 'We have to recycle at school.'],
+        ['he / she / it', 'has to', 'She has to take the bus to the camp.'],
+        ['Olumsuz', 'mustn\'t yasak · don\'t have to gerek yok', 'You mustn\'t drop rubbish here.'],
+        ['Soru', 'Do / Does + özne + have to …?', 'Do we have to bring reusable bottles?']
+      ]
+    },
+    usageTr: [
+      { use: 'Kendi kararını söylemek', example: 'We must reduce plastic rubbish to protect nature.' },
+      { use: 'Kuraldan gelen zorunluluğu söylemek', example: 'We have to recycle the paper at school.' },
+      { use: 'Yasağı söylemek', example: 'You mustn\'t drop rubbish in the national park.' }
+    ],
+    examples: [
+      { en: 'We must reduce plastic rubbish to protect life in the ocean.', tr: 'Okyanustaki yaşamı korumak için plastik çöpü azaltmalıyız.' },
+      { en: 'We have to recycle the paper at school because it is a rule.', tr: 'Okulda kâğıdı geri dönüştürmek zorundayız çünkü bu bir kural.' },
+      { en: 'You mustn\'t drop rubbish in the national park.', tr: 'Millî parkta çöp atmamalısın.' },
+      { en: 'She has to take the bus because the camp is far away.', tr: 'Kamp uzak olduğu için otobüse binmek zorunda.' },
+      { en: 'Do we have to bring reusable bottles for the hiking trip?', tr: 'Yürüyüş gezisi için yeniden kullanılabilir şişe getirmek zorunda mıyız?' },
+      { en: 'We don\'t have to buy new plastic, so we reuse the old one.', tr: 'Yeni plastik almak zorunda değiliz, bu yüzden eskisini yeniden kullanırız.' }
+    ],
+    pitfallTr: '"mustn\'t" ile "don\'t have to" aynı şey değildir: "You mustn\'t drop rubbish." yasaktır, "You don\'t have to come." ise gerekli değil demektir.'
   }
 ];
 
@@ -2120,7 +2288,32 @@ const GRAMMAR_ITEMS = [
   { id: 62202, grammarPointId: 622, prompt: 'The jazz concert started _____ seven in the evening.', options: [ { text: 'at', correct: true }, { text: 'on', correct: false }, { text: 'in', correct: false }, { text: 'by', correct: false } ], explanationTr: 'Saatle birlikte "at" kullanılır.' },
   { id: 62203, grammarPointId: 622, prompt: 'He travelled to the city park _____ car with his family.', options: [ { text: 'by', correct: true }, { text: 'with', correct: false }, { text: 'on', correct: false }, { text: 'in a', correct: false } ], explanationTr: 'Ulaşım aracıyla "by car, by tram" kalıbı kullanılır.' },
   { id: 62204, grammarPointId: 622, prompt: '"Alt geçit kalabalık olduğu için karşıdan karşıya yürüdü." cümlesinin İngilizcesi hangisidir?', options: [ { text: 'She walked across the road because the underpass was crowded.', correct: true }, { text: 'She walked on the road because the underpass was crowded.', correct: false }, { text: 'She walked across the road because the underpass were crowded.', correct: false }, { text: 'She walked into the road because the underpass was crowded.', correct: false } ], explanationTr: 'Bir yüzeyin bir yanından öbürüne geçmek "across" ile anlatılır.' },
-  { id: 62205, grammarPointId: 622, prompt: 'Yürüyerek gitmek nasıl söylenir?', options: [ { text: 'on foot', correct: true }, { text: 'by foot', correct: false }, { text: 'with foot', correct: false }, { text: 'in foot', correct: false } ], explanationTr: 'Diğer araçlarda "by" kullanılır ama yürümek için "on foot" denir.' }
+  { id: 62205, grammarPointId: 622, prompt: 'Yürüyerek gitmek nasıl söylenir?', options: [ { text: 'on foot', correct: true }, { text: 'by foot', correct: false }, { text: 'with foot', correct: false }, { text: 'in foot', correct: false } ], explanationTr: 'Diğer araçlarda "by" kullanılır ama yürümek için "on foot" denir.' },
+  { id: 62301, grammarPointId: 623, prompt: 'We _____ the street food at the stalls yesterday.', options: [ { text: 'tasted', correct: true }, { text: 'taste', correct: false }, { text: 'tastes', correct: false }, { text: 'are tasting', correct: false } ], explanationTr: '"Yesterday" bitmiş bir zamanı gösterir; düzenli fiil "-ed" alır.' },
+  { id: 62302, grammarPointId: 623, prompt: 'They _____ the national day in the capital last week.', options: [ { text: 'celebrated', correct: true }, { text: 'celebrate', correct: false }, { text: 'celebrates', correct: false }, { text: 'were celebrate', correct: false } ], explanationTr: '"Last week" geçmişte bitmiş bir zamandır.' },
+  { id: 62303, grammarPointId: 623, prompt: 'We _____ the dessert because the main course was very big.', options: [ { text: 'didn\'t try', correct: true }, { text: 'didn\'t tried', correct: false }, { text: 'not tried', correct: false }, { text: 'no try', correct: false } ], explanationTr: 'Olumsuzda "didn\'t" kullanılır ve fiil yalın kalır.' },
+  { id: 62304, grammarPointId: 623, prompt: '"Geçen yaz İtalya’da sokak yemeklerini tattın mı?" sorusunun İngilizcesi hangisidir?', options: [ { text: 'Did you taste the street food in Italy last summer?', correct: true }, { text: 'Did you tasted the street food in Italy last summer?', correct: false }, { text: 'Do you taste the street food in Italy last summer?', correct: false }, { text: 'Were you taste the street food in Italy last summer?', correct: false } ], explanationTr: '"Did" den sonra asıl fiil yalın kalır.' },
+  { id: 62305, grammarPointId: 623, prompt: 'Hangi zaman ifadesi geçmiş zamanla kullanılır?', options: [ { text: 'two days ago', correct: true }, { text: 'every day', correct: false }, { text: 'at the moment', correct: false }, { text: 'next week', correct: false } ], explanationTr: '"two days ago", "yesterday", "last week" bitmiş bir zamanı gösterir.' },
+  { id: 62401, grammarPointId: 624, prompt: 'They celebrated the national day in the capital, _____?', options: [ { text: 'didn\'t they', correct: true }, { text: 'did they', correct: false }, { text: 'don\'t they', correct: false }, { text: 'weren\'t they', correct: false } ], explanationTr: 'Olumlu geçmiş zaman cümlesinin eki "didn\'t + zamir" olur.' },
+  { id: 62402, grammarPointId: 624, prompt: 'She didn\'t taste the spicy main course, _____?', options: [ { text: 'did she', correct: true }, { text: 'didn\'t she', correct: false }, { text: 'was she', correct: false }, { text: 'does she', correct: false } ], explanationTr: 'Olumsuz cümlenin eki olumlu olur.' },
+  { id: 62403, grammarPointId: 624, prompt: 'Your family visited Spain two years ago, _____?', options: [ { text: 'didn\'t they', correct: true }, { text: 'didn\'t it', correct: false }, { text: 'did they', correct: false }, { text: 'weren\'t they', correct: false } ], explanationTr: '"Your family" yerine zamir "they" kullanılır ve ek olumsuz olur.' },
+  { id: 62404, grammarPointId: 624, prompt: '"Pazarda tatlıyı tattık, değil mi?" cümlesinin İngilizcesi hangisidir?', options: [ { text: 'We tasted the dessert at the market, didn\'t we?', correct: true }, { text: 'We tasted the dessert at the market, didn\'t we tasted?', correct: false }, { text: 'We tasted the dessert at the market, did we?', correct: false }, { text: 'We tasted the dessert at the market, don\'t we?', correct: false } ], explanationTr: 'Ekte fiil tekrar edilmez, yalnız "didn\'t + zamir" gelir.' },
+  { id: 62405, grammarPointId: 624, prompt: 'Geçmiş zaman soru ekinde fiil neden tekrar edilmez?', options: [ { text: 'Çünkü ekte yalnız yardımcı fiil ve zamir bulunur', correct: true }, { text: 'Çünkü fiil çok uzundur', correct: false }, { text: 'Çünkü ek her zaman olumludur', correct: false }, { text: 'Çünkü özne değişir', correct: false } ], explanationTr: '"They celebrated it, didn\'t they?" örneğinde olduğu gibi.' },
+  { id: 62501, grammarPointId: 625, prompt: 'People mostly _____ the importance of recycling in the past.', options: [ { text: 'ignored', correct: true }, { text: 'ignore', correct: false }, { text: 'ignores', correct: false }, { text: 'were ignore', correct: false } ], explanationTr: 'Düzenli fiil geçmişte "-ed" alır.' },
+  { id: 62502, grammarPointId: 625, prompt: 'We _____ hiking in the forest and picked up the rubbish.', options: [ { text: 'went', correct: true }, { text: 'goed', correct: false }, { text: 'go', correct: false }, { text: 'gone', correct: false } ], explanationTr: '"Go" düzensiz bir fiildir; geçmiş biçimi "went"tir.' },
+  { id: 62503, grammarPointId: 625, prompt: 'They _____ the plastic because the bin was far away.', options: [ { text: 'didn\'t recycle', correct: true }, { text: 'didn\'t recycled', correct: false }, { text: 'not recycled', correct: false }, { text: 'no recycle', correct: false } ], explanationTr: 'Olumsuzda "didn\'t" kullanılır ve fiil yalın kalır.' },
+  { id: 62504, grammarPointId: 625, prompt: '"Sıcaklık arttı ve birçok bitkiyi yok etti." cümlesinin İngilizcesi hangisidir?', options: [ { text: 'The heat increased and destroyed many plants.', correct: true }, { text: 'The heat increase and destroy many plants.', correct: false }, { text: 'The heat increased and destroy many plants.', correct: false }, { text: 'The heat was increase and destroyed many plants.', correct: false } ], explanationTr: 'Bağlaçla bağlanan iki fiil de geçmiş biçiminde olur.' },
+  { id: 62505, grammarPointId: 625, prompt: '"Take" fiilinin geçmiş biçimi hangisidir?', options: [ { text: 'took', correct: true }, { text: 'taked', correct: false }, { text: 'taken', correct: false }, { text: 'takes', correct: false } ], explanationTr: '"Take" düzensizdir; geçmiş biçimi "took"tur.' },
+  { id: 62601, grammarPointId: 626, prompt: 'We went hiking in the forest last weekend, _____?', options: [ { text: 'didn\'t we', correct: true }, { text: 'didn\'t we went', correct: false }, { text: 'did we', correct: false }, { text: 'weren\'t we', correct: false } ], explanationTr: 'Düzensiz fiil olsa da ek "didn\'t + zamir" olur.' },
+  { id: 62602, grammarPointId: 626, prompt: 'They didn\'t take the plastic rubbish home, _____?', options: [ { text: 'did they', correct: true }, { text: 'didn\'t they', correct: false }, { text: 'do they', correct: false }, { text: 'were they', correct: false } ], explanationTr: 'Olumsuz cümlenin eki olumlu olur.' },
+  { id: 62603, grammarPointId: 626, prompt: 'She made a poster about pollution, _____?', options: [ { text: 'didn\'t she', correct: true }, { text: 'didn\'t she made', correct: false }, { text: 'did she', correct: false }, { text: 'wasn\'t she', correct: false } ], explanationTr: 'Ekte fiilin düzensiz biçimi kullanılmaz.' },
+  { id: 62604, grammarPointId: 626, prompt: '"Geçen kış çok enerji tasarruf ettik, değil mi?" cümlesinin İngilizcesi hangisidir?', options: [ { text: 'We saved a lot of energy last winter, didn\'t we?', correct: true }, { text: 'We saved a lot of energy last winter, didn\'t we saved?', correct: false }, { text: 'We saved a lot of energy last winter, did we?', correct: false }, { text: 'We saved a lot of energy last winter, weren\'t we?', correct: false } ], explanationTr: 'Ek yalnız "didn\'t + zamir" biçimindedir.' },
+  { id: 62605, grammarPointId: 626, prompt: 'Düzensiz fiilli bir cümlenin soru eki nasıl kurulur?', options: [ { text: '"didn\'t + zamir" ile', correct: true }, { text: 'Fiilin düzensiz biçimi tekrarlanarak', correct: false }, { text: '"wasn\'t + zamir" ile', correct: false }, { text: '"don\'t + zamir" ile', correct: false } ], explanationTr: 'Fiil düzenli ya da düzensiz olsun, ek aynıdır.' },
+  { id: 62701, grammarPointId: 627, prompt: 'We _____ reduce plastic rubbish to protect life in the ocean.', options: [ { text: 'must', correct: true }, { text: 'musts', correct: false }, { text: 'must to', correct: false }, { text: 'have', correct: false } ], explanationTr: 'Konuşanın kendi kararından gelen zorunluluk için "must" kullanılır.' },
+  { id: 62702, grammarPointId: 627, prompt: 'We _____ recycle the paper at school because it is a rule.', options: [ { text: 'have to', correct: true }, { text: 'must to', correct: false }, { text: 'has to', correct: false }, { text: 'having to', correct: false } ], explanationTr: 'Dış bir kuraldan gelen zorunluluk için "have to" kullanılır.' },
+  { id: 62703, grammarPointId: 627, prompt: 'She _____ take the bus because the camp is far away.', options: [ { text: 'has to', correct: true }, { text: 'have to', correct: false }, { text: 'must to', correct: false }, { text: 'is have to', correct: false } ], explanationTr: 'Tekil özne ile "has to" kullanılır.' },
+  { id: 62704, grammarPointId: 627, prompt: '"Millî parkta çöp atmamalısın." cümlesinin İngilizcesi hangisidir?', options: [ { text: 'You mustn\'t drop rubbish in the national park.', correct: true }, { text: 'You don\'t have to drop rubbish in the national park.', correct: false }, { text: 'You mustn\'t to drop rubbish in the national park.', correct: false }, { text: 'You haven\'t drop rubbish in the national park.', correct: false } ], explanationTr: 'Yasak için "mustn\'t" kullanılır ve fiil yalın kalır.' },
+  { id: 62705, grammarPointId: 627, prompt: '"Mustn\'t" ile "don\'t have to" arasındaki fark nedir?', options: [ { text: '"mustn\'t" yasak, "don\'t have to" gerekli değil demektir', correct: true }, { text: 'İkisi de yasak demektir', correct: false }, { text: 'İkisi de gerekli değil demektir', correct: false }, { text: '"mustn\'t" yalnız sorularda kullanılır', correct: false } ], explanationTr: '"You mustn\'t drop rubbish." ile "You don\'t have to come." farklı şeyler söyler.' }
 ];
 
 if (typeof window !== 'undefined') {
