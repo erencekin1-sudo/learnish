@@ -1625,6 +1625,172 @@ const GRAMMAR_POINTS = [
       { en: 'We organise the family party ourselves every year in the garden.', tr: 'Aile partisini her yıl bahçede kendimiz düzenleriz.' }
     ],
     pitfallTr: '"I wash me" denmez. Eylemi yapan ile etkilenen aynı kişiyse nesne zamiri değil dönüşlü zamir gelir: "I wash myself."'
+  },
+  {
+    id: 618,
+    module: 'maarif',
+    grade: 6,
+    unitNum: 5,
+    unitTitleTr: 'Mahalle ve Şehirde Yaşam, Festivaller',
+    titleEn: 'The Simple Past Tense (was-were)',
+    titleTr: 'Geçmiş Zaman: was / were',
+    explanationTr: 'Geçmişte bitmiş bir durumu anlatır. Cümlede asıl fiil yoksa, yani kim, nerede ya da nasıl bilgisi veriliyorsa "was / were" seçilir.',
+    formTable: {
+      head: ['Özne', 'Kalıp', 'Örnek'],
+      rows: [
+        ['I / he / she / it', 'was', 'The train was late yesterday.'],
+        ['you / we / they', 'were', 'The guests were pleased with the meals.'],
+        ['Olumsuz', 'wasn\'t / weren\'t', 'The platform wasn\'t crowded last night.'],
+        ['Soru', 'Was / Were + özne …?', 'Was the festival good last weekend?'],
+        ['Kısa cevap', 'Yes, it was. / No, they weren\'t.', 'Yes, it was.']
+      ]
+    },
+    usageTr: [
+      { use: 'Geçmişteki durumu anlatmak', example: 'The train was late yesterday because of the rain.' },
+      { use: 'Geçmişteki duyguyu anlatmak', example: 'The audience were very pleased with the jazz musicians.' },
+      { use: 'Geçmişi sormak', example: 'Were there many people at the wedding last Saturday?' }
+    ],
+    examples: [
+      { en: 'The train was late yesterday because of the heavy rain.', tr: 'Dün yoğun yağmur yüzünden tren gecikti.' },
+      { en: 'The guests were very pleased with the meals at the wedding.', tr: 'Misafirler düğündeki yemeklerden çok memnun kaldı.' },
+      { en: 'The platform wasn\'t crowded when we arrived at the railway.', tr: 'Demiryoluna vardığımızda peron kalabalık değildi.' },
+      { en: 'Was the rock concert good, or was it too loud?', tr: 'Rock konseri iyi miydi, yoksa çok mu gürültülüydü?' },
+      { en: 'Yes, it was. The musicians were brilliant on the platform.', tr: 'Evet, iyiydi. Müzisyenler sahnede harikaydı.' },
+      { en: 'We weren\'t tired after the festival because we rested in the afternoon.', tr: 'Öğleden sonra dinlendiğimiz için festivalden sonra yorgun değildik.' }
+    ],
+    pitfallTr: '"was" ve "were" yanına ikinci bir fiil almaz. "The train was came late" denmez; ya "The train was late." ya da "The train came late." denir.'
+  },
+  {
+    id: 619,
+    module: 'maarif',
+    grade: 6,
+    unitNum: 5,
+    unitTitleTr: 'Mahalle ve Şehirde Yaşam, Festivaller',
+    titleEn: 'Wh- questions (why, when)',
+    titleTr: 'Why ve When Soruları',
+    explanationTr: 'Sebebi ve zamanı sorar: "why" nedenini, "when" zamanını ister. Cevapta "because" ya da bir zaman ifadesi kullanılır.',
+    formTable: {
+      head: ['Soru', 'Kalıp', 'Örnek'],
+      rows: [
+        ['Sebep', 'Why + did + özne + yalın fiil?', 'Why did they celebrate last night?'],
+        ['Zaman', 'When + did + özne + yalın fiil?', 'When did the lorry cross the overpass?'],
+        ['"to be" ile', 'Why / When + was / were + özne?', 'Why was the street so crowded?'],
+        ['Cevap', 'because … ya da zaman ifadesi', 'Because the festival started at seven.']
+      ]
+    },
+    usageTr: [
+      { use: 'Sebebi sormak', example: 'Why did the audience leave the concert early?' },
+      { use: 'Zamanı sormak', example: 'When did the tram pass the railway crossing?' },
+      { use: 'Cevap vermek', example: 'Because the musicians finished the last song.' }
+    ],
+    examples: [
+      { en: 'Why did they celebrate in the street last night?', tr: 'Dün gece neden sokakta kutlama yaptılar?' },
+      { en: 'Because the local festival started at seven in the evening.', tr: 'Çünkü yerel festival akşam yedide başladı.' },
+      { en: 'When did the lorry cross the overpass near the park?', tr: 'Kamyon parkın yanındaki üst geçitten ne zaman geçti?' },
+      { en: 'It crossed the overpass before the concert started.', tr: 'Konser başlamadan önce üst geçitten geçti.' },
+      { en: 'Why was the street so crowded after the wedding?', tr: 'Düğünden sonra sokak neden bu kadar kalabalıktı?' },
+      { en: 'When were the musicians on the platform, before or after the break?', tr: 'Müzisyenler sahnede ne zamandı, aradan önce mi sonra mı?' }
+    ],
+    pitfallTr: '"Why they celebrated?" denmez. Soru kelimesinden sonra "did" gelir ve asıl fiil yalın kalır: "Why did they celebrate?"'
+  },
+  {
+    id: 620,
+    module: 'maarif',
+    grade: 6,
+    unitNum: 5,
+    unitTitleTr: 'Mahalle ve Şehirde Yaşam, Festivaller',
+    titleEn: 'Gerunds and infinitives',
+    titleTr: 'Gerund ve Mastar: -ing mi, to mu?',
+    explanationTr: 'Bir fiilden sonra ikinci bir fiil geldiğinde onun biçimini belirler: bazı fiiller "-ing", bazıları "to + yalın fiil" ister.',
+    formTable: {
+      head: ['Birinci fiil', 'İkinci fiilin biçimi', 'Örnek'],
+      rows: [
+        ['enjoy, like, finish', 'fiil-ing', 'I enjoy listening to rock music.'],
+        ['plan, want, decide', 'to + yalın fiil', 'We planned to raise money.'],
+        ['start, begin', 'ikisi de olur', 'The audience started singing / to sing.'],
+        ['Edattan sonra', 'her zaman fiil-ing', 'She is good at playing the guitar.']
+      ]
+    },
+    usageTr: [
+      { use: 'Hoşlanılan işi söylemek', example: 'I enjoy listening to jazz at the local festival.' },
+      { use: 'Planı söylemek', example: 'We planned to raise money for the young musicians.' },
+      { use: 'Edattan sonra kullanmak', example: 'They are good at organising street festivals.' }
+    ],
+    examples: [
+      { en: 'I enjoy listening to rock music at the local festival.', tr: 'Yerel festivalde rock müzik dinlemekten keyif alırım.' },
+      { en: 'We planned to raise money for the young jazz musicians.', tr: 'Genç caz müzisyenleri için para toplamayı planladık.' },
+      { en: 'My sister finished practising the guitar before the concert started.', tr: 'Ablam konser başlamadan önce gitar çalışmayı bitirdi.' },
+      { en: 'They want to perform on the platform after the wedding.', tr: 'Düğünden sonra sahnede performans sergilemek istiyorlar.' },
+      { en: 'The audience started singing when the musicians played the last song.', tr: 'Müzisyenler son şarkıyı çalınca izleyiciler şarkı söylemeye başladı.' },
+      { en: 'She is very good at organising a street fair with her friends.', tr: 'Arkadaşlarıyla sokak şenliği düzenlemekte çok iyidir.' }
+    ],
+    pitfallTr: '"I enjoy to listen" denmez. "enjoy, like, finish" fiillerinden sonra "-ing", "plan, want, decide" fiillerinden sonra "to + yalın fiil" gelir.'
+  },
+  {
+    id: 621,
+    module: 'maarif',
+    grade: 6,
+    unitNum: 5,
+    unitTitleTr: 'Mahalle ve Şehirde Yaşam, Festivaller',
+    titleEn: 'Question tags for the Simple Past Tense (to be)',
+    titleTr: 'Soru Ekleri: Geçmiş Zamanda was / were',
+    explanationTr: 'Geçmişteki bir durumu karşındakine onaylatır. Cümlede "was / were" varsa ek de onlarla kurulur, "did" ile değil.',
+    formTable: {
+      head: ['Cümle', 'Soru eki', 'Örnek'],
+      rows: [
+        ['Olumlu (was)', 'wasn\'t + zamir', 'The festival was amazing, wasn\'t it?'],
+        ['Olumlu (were)', 'weren\'t + zamir', 'The guests were pleased, weren\'t they?'],
+        ['Olumsuz (wasn\'t)', 'was + zamir', 'The street wasn\'t crowded, was it?'],
+        ['Olumsuz (weren\'t)', 'were + zamir', 'There weren\'t many people, were there?']
+      ]
+    },
+    usageTr: [
+      { use: 'Olumlu cümleyi onaylatmak', example: 'The festival was amazing last night, wasn\'t it?' },
+      { use: 'Olumsuz cümleyi sormak', example: 'There weren\'t many people at the wedding, were there?' },
+      { use: '"There" ile kullanmak', example: 'There was a tram at the railway, wasn\'t there?' }
+    ],
+    examples: [
+      { en: 'The festival was amazing last night, wasn\'t it?', tr: 'Festival dün gece harikaydı, değil mi?' },
+      { en: 'The guests were pleased with the meals, weren\'t they?', tr: 'Misafirler yemeklerden memnundu, değil mi?' },
+      { en: 'The street wasn\'t crowded after the concert, was it?', tr: 'Konserden sonra sokak kalabalık değildi, değil mi?' },
+      { en: 'There weren\'t many people at the wedding, were there?', tr: 'Düğünde çok insan yoktu, değil mi?' },
+      { en: 'The musicians were on the platform at seven, weren\'t they?', tr: 'Müzisyenler yedide sahnedeydi, değil mi?' },
+      { en: 'The lorry wasn\'t near the railway crossing, was it?', tr: 'Kamyon demiryolu geçidinin yanında değildi, değil mi?' }
+    ],
+    pitfallTr: 'Soru eki cümledeki yardımcı fiille kurulur. "was / were" varsa ek "didn\'t it?" değil, "wasn\'t it?" ya da "weren\'t they?" olur.'
+  },
+  {
+    id: 622,
+    module: 'maarif',
+    grade: 6,
+    unitNum: 5,
+    unitTitleTr: 'Mahalle ve Şehirde Yaşam, Festivaller',
+    titleEn: 'Prepositions (place, time, phrases)',
+    titleTr: 'Edatlar: Yer, Zaman ve Ulaşım',
+    explanationTr: 'Bir şeyin yerini, zamanını ya da nasıl gidildiğini bağlar. Hangisinin seçileceğini anlatılan şeyin türü belirler.',
+    formTable: {
+      head: ['Tür', 'Edatlar', 'Örnek'],
+      rows: [
+        ['Yer', 'at, in, on, near, next to, between', 'The truck stopped near the railway crossing.'],
+        ['Hareket', 'into, through, across, onto, out of', 'She walked across the road.'],
+        ['Zaman', 'at (saat), on (gün), in (ay)', 'The concert started at seven.'],
+        ['Ulaşım', 'by car, by tram, on foot', 'He travelled to the city park by car.']
+      ]
+    },
+    usageTr: [
+      { use: 'Yer söylemek', example: 'The audience sat on the grass during the concert.' },
+      { use: 'Zaman söylemek', example: 'The jazz concert started at seven in the evening.' },
+      { use: 'Ulaşım söylemek', example: 'He travelled to the city park by car with his family.' }
+    ],
+    examples: [
+      { en: 'The truck stopped near the railway crossing before the tram passed.', tr: 'Tramvay geçmeden önce kamyon demiryolu geçidinin yanında durdu.' },
+      { en: 'The audience sat on the grass during the local concert.', tr: 'İzleyiciler yerel konser boyunca çimenlerin üstünde oturdu.' },
+      { en: 'The jazz concert started at seven in the evening.', tr: 'Caz konseri akşam yedide başladı.' },
+      { en: 'He travelled to the city park by car with his family.', tr: 'Şehir parkına ailesiyle arabayla gitti.' },
+      { en: 'She walked across the road because the underpass was crowded.', tr: 'Alt geçit kalabalık olduğu için karşıdan karşıya yürüyerek geçti.' },
+      { en: 'We waited on the platform until the tram arrived at the stop.', tr: 'Tramvay durağa gelene kadar peronda bekledik.' }
+    ],
+    pitfallTr: 'Saatle "at", günle "on", ayla "in" kullanılır: "at seven", "on Monday", "in May". Ulaşım aracıyla "by" gelir ama yürümek için "on foot" denir.'
   }
 ];
 
@@ -1929,7 +2095,32 @@ const GRAMMAR_ITEMS = [
   { id: 61702, grammarPointId: 617, prompt: 'I always tidy my youth room _____ before the guests arrive.', options: [ { text: 'myself', correct: true }, { text: 'me', correct: false }, { text: 'my', correct: false }, { text: 'mine', correct: false } ], explanationTr: 'Özne işi kendi kendine yaptığı için "myself" kullanılır.' },
   { id: 61703, grammarPointId: 617, prompt: 'The heating turns _____ off when the house is warm enough.', options: [ { text: 'itself', correct: true }, { text: 'it', correct: false }, { text: 'its', correct: false }, { text: 'himself', correct: false } ], explanationTr: 'Nesneler için dönüşlü zamir "itself"tir.' },
   { id: 61704, grammarPointId: 617, prompt: '"Aile partisini her yıl kendimiz düzenleriz." cümlesinin İngilizcesi hangisidir?', options: [ { text: 'We organise the family party ourselves every year.', correct: true }, { text: 'We organise the family party ourself every year.', correct: false }, { text: 'We organise the family party us every year.', correct: false }, { text: 'We organise the family party themselves every year.', correct: false } ], explanationTr: '"We" için dönüşlü zamir "ourselves"tir.' },
-  { id: 61705, grammarPointId: 617, prompt: 'Dönüşlü zamir ne zaman kullanılır?', options: [ { text: 'Eylemi yapan ile etkilenen aynı kişiyse', correct: true }, { text: 'Her zaman fiilden önce', correct: false }, { text: 'Sahiplik bildirirken', correct: false }, { text: 'Soru sorarken', correct: false } ], explanationTr: '"I wash myself." cümlesinde yıkayan da yıkanan da aynı kişidir.' }
+  { id: 61705, grammarPointId: 617, prompt: 'Dönüşlü zamir ne zaman kullanılır?', options: [ { text: 'Eylemi yapan ile etkilenen aynı kişiyse', correct: true }, { text: 'Her zaman fiilden önce', correct: false }, { text: 'Sahiplik bildirirken', correct: false }, { text: 'Soru sorarken', correct: false } ], explanationTr: '"I wash myself." cümlesinde yıkayan da yıkanan da aynı kişidir.' },
+  { id: 61801, grammarPointId: 618, prompt: 'The train _____ late yesterday because of the heavy rain.', options: [ { text: 'was', correct: true }, { text: 'were', correct: false }, { text: 'is', correct: false }, { text: 'did', correct: false } ], explanationTr: 'Tekil özne "the train" ile geçmiş zamanda "was" kullanılır.' },
+  { id: 61802, grammarPointId: 618, prompt: 'The guests _____ very pleased with the meals at the wedding.', options: [ { text: 'were', correct: true }, { text: 'was', correct: false }, { text: 'are', correct: false }, { text: 'did', correct: false } ], explanationTr: 'Çoğul özne "the guests" ile "were" kullanılır.' },
+  { id: 61803, grammarPointId: 618, prompt: 'The platform _____ crowded when we arrived at the railway.', options: [ { text: 'wasn\'t', correct: true }, { text: 'weren\'t', correct: false }, { text: 'didn\'t', correct: false }, { text: 'isn\'t', correct: false } ], explanationTr: 'Tekil özne ile olumsuz geçmiş "wasn\'t" biçimindedir.' },
+  { id: 61804, grammarPointId: 618, prompt: '"Dün gece peron kalabalık değildi." cümlesinin İngilizcesi hangisidir?', options: [ { text: 'The platform wasn\'t crowded last night.', correct: true }, { text: 'The platform weren\'t crowded last night.', correct: false }, { text: 'The platform didn\'t crowded last night.', correct: false }, { text: 'The platform wasn\'t crowd last night.', correct: false } ], explanationTr: 'Tekil özne ile "wasn\'t" kullanılır ve sıfat olduğu gibi kalır.' },
+  { id: 61805, grammarPointId: 618, prompt: 'Hangi cümle yanlıştır?', options: [ { text: 'The train was came late.', correct: true }, { text: 'The train was late.', correct: false }, { text: 'The train came late.', correct: false }, { text: 'The train was not late.', correct: false } ], explanationTr: '"was / were" yanına ikinci bir fiil almaz.' },
+  { id: 61901, grammarPointId: 619, prompt: '_____ did they celebrate in the street last night?', options: [ { text: 'Why', correct: true }, { text: 'Why did', correct: false }, { text: 'What for did', correct: false }, { text: 'Because', correct: false } ], explanationTr: 'Sebep sorulurken "why" kullanılır.' },
+  { id: 61902, grammarPointId: 619, prompt: '_____ did the lorry cross the overpass?', options: [ { text: 'When', correct: true }, { text: 'When was', correct: false }, { text: 'What time did it', correct: false }, { text: 'While', correct: false } ], explanationTr: 'Zaman sorulurken "when" kullanılır.' },
+  { id: 61903, grammarPointId: 619, prompt: 'Why _____ the street so crowded after the wedding?', options: [ { text: 'was', correct: true }, { text: 'did', correct: false }, { text: 'were', correct: false }, { text: 'is', correct: false } ], explanationTr: 'Cümlede asıl fiil yok; tekil özne ile "was" kullanılır.' },
+  { id: 61904, grammarPointId: 619, prompt: '"Festival neden erken bitti?" sorusunun İngilizcesi hangisidir?', options: [ { text: 'Why did the festival finish early?', correct: true }, { text: 'Why the festival finished early?', correct: false }, { text: 'Why did the festival finished early?', correct: false }, { text: 'Why was the festival finish early?', correct: false } ], explanationTr: '"Did" den sonra asıl fiil yalın kalır.' },
+  { id: 61905, grammarPointId: 619, prompt: '"Why" sorusunun cevabı genellikle hangi kelimeyle başlar?', options: [ { text: 'Because', correct: true }, { text: 'When', correct: false }, { text: 'Whose', correct: false }, { text: 'While', correct: false } ], explanationTr: 'Sebep bildiren cevaplar "because" ile başlar.' },
+  { id: 62001, grammarPointId: 620, prompt: 'I enjoy _____ to rock music at the local festival.', options: [ { text: 'listening', correct: true }, { text: 'to listen', correct: false }, { text: 'listen', correct: false }, { text: 'listened', correct: false } ], explanationTr: '"Enjoy" fiilinden sonra ikinci fiil "-ing" alır.' },
+  { id: 62002, grammarPointId: 620, prompt: 'We planned _____ money for the young musicians.', options: [ { text: 'to raise', correct: true }, { text: 'raising', correct: false }, { text: 'raise', correct: false }, { text: 'raised', correct: false } ], explanationTr: '"Plan" fiilinden sonra "to + yalın fiil" gelir.' },
+  { id: 62003, grammarPointId: 620, prompt: 'She is very good at _____ a street fair with her friends.', options: [ { text: 'organising', correct: true }, { text: 'organise', correct: false }, { text: 'to organise', correct: false }, { text: 'organised', correct: false } ], explanationTr: 'Edattan ("at") sonra fiil her zaman "-ing" alır.' },
+  { id: 62004, grammarPointId: 620, prompt: '"Gitar çalışmayı bitirdi." cümlesinin İngilizcesi hangisidir?', options: [ { text: 'She finished practising the guitar.', correct: true }, { text: 'She finished to practise the guitar.', correct: false }, { text: 'She finished practise the guitar.', correct: false }, { text: 'She finish practising the guitar.', correct: false } ], explanationTr: '"Finish" fiilinden sonra "-ing" gelir.' },
+  { id: 62005, grammarPointId: 620, prompt: 'Hangi fiilden sonra "to + yalın fiil" gelir?', options: [ { text: 'want', correct: true }, { text: 'enjoy', correct: false }, { text: 'finish', correct: false }, { text: 'be good at', correct: false } ], explanationTr: '"Want, plan, decide" fiillerinden sonra mastar gelir.' },
+  { id: 62101, grammarPointId: 621, prompt: 'The festival was amazing last night, _____?', options: [ { text: 'wasn\'t it', correct: true }, { text: 'didn\'t it', correct: false }, { text: 'isn\'t it', correct: false }, { text: 'weren\'t it', correct: false } ], explanationTr: 'Cümlede "was" olduğu için ek "wasn\'t it?" olur.' },
+  { id: 62102, grammarPointId: 621, prompt: 'The guests were pleased with the meals, _____?', options: [ { text: 'weren\'t they', correct: true }, { text: 'wasn\'t they', correct: false }, { text: 'didn\'t they', correct: false }, { text: 'aren\'t they', correct: false } ], explanationTr: 'Çoğul özne ve "were" ile ek "weren\'t they?" olur.' },
+  { id: 62103, grammarPointId: 621, prompt: 'There weren\'t many people at the wedding, _____?', options: [ { text: 'were there', correct: true }, { text: 'weren\'t there', correct: false }, { text: 'did there', correct: false }, { text: 'was there', correct: false } ], explanationTr: 'Olumsuz cümlenin eki olumlu olur ve "there" korunur.' },
+  { id: 62104, grammarPointId: 621, prompt: '"Sokak kalabalık değildi, değil mi?" cümlesinin İngilizcesi hangisidir?', options: [ { text: 'The street wasn\'t crowded, was it?', correct: true }, { text: 'The street wasn\'t crowded, wasn\'t it?', correct: false }, { text: 'The street didn\'t crowded, did it?', correct: false }, { text: 'The street wasn\'t crowded, did it?', correct: false } ], explanationTr: 'Olumsuz cümlenin soru eki olumlu olur ve aynı yardımcı fiili kullanır.' },
+  { id: 62105, grammarPointId: 621, prompt: 'Geçmiş zamanda "was / were" bulunan cümlenin soru eki neyle kurulur?', options: [ { text: '"was / were" ile', correct: true }, { text: '"did" ile', correct: false }, { text: '"have / has" ile', correct: false }, { text: '"do / does" ile', correct: false } ], explanationTr: 'Soru eki her zaman cümlenin kendi yardımcı fiilini kullanır.' },
+  { id: 62201, grammarPointId: 622, prompt: 'The truck stopped _____ the railway crossing.', options: [ { text: 'near', correct: true }, { text: 'in', correct: false }, { text: 'on', correct: false }, { text: 'into', correct: false } ], explanationTr: 'Bir şeyin yakınını anlatmak için "near" kullanılır.' },
+  { id: 62202, grammarPointId: 622, prompt: 'The jazz concert started _____ seven in the evening.', options: [ { text: 'at', correct: true }, { text: 'on', correct: false }, { text: 'in', correct: false }, { text: 'by', correct: false } ], explanationTr: 'Saatle birlikte "at" kullanılır.' },
+  { id: 62203, grammarPointId: 622, prompt: 'He travelled to the city park _____ car with his family.', options: [ { text: 'by', correct: true }, { text: 'with', correct: false }, { text: 'on', correct: false }, { text: 'in a', correct: false } ], explanationTr: 'Ulaşım aracıyla "by car, by tram" kalıbı kullanılır.' },
+  { id: 62204, grammarPointId: 622, prompt: '"Alt geçit kalabalık olduğu için karşıdan karşıya yürüdü." cümlesinin İngilizcesi hangisidir?', options: [ { text: 'She walked across the road because the underpass was crowded.', correct: true }, { text: 'She walked on the road because the underpass was crowded.', correct: false }, { text: 'She walked across the road because the underpass were crowded.', correct: false }, { text: 'She walked into the road because the underpass was crowded.', correct: false } ], explanationTr: 'Bir yüzeyin bir yanından öbürüne geçmek "across" ile anlatılır.' },
+  { id: 62205, grammarPointId: 622, prompt: 'Yürüyerek gitmek nasıl söylenir?', options: [ { text: 'on foot', correct: true }, { text: 'by foot', correct: false }, { text: 'with foot', correct: false }, { text: 'in foot', correct: false } ], explanationTr: 'Diğer araçlarda "by" kullanılır ama yürümek için "on foot" denir.' }
 ];
 
 if (typeof window !== 'undefined') {

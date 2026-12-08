@@ -149,7 +149,7 @@ test('her Ünite 4-8 noktasının geçerli bir alıştırma bankası var', () =>
 // Zengin ders alanlarının sözleşmesi (plan 2026-12-08): 5. sınıfın 31 yapısının tamamı.
 const RICH_POINT_IDS = [
   ...Array.from({ length: 31 }, (_, i) => 501 + i), // 5. sınıfın 31 yapısı
-  ...Array.from({ length: 17 }, (_, i) => 601 + i)  // 6. sınıf ünite 1-4 (Görev 7'de 630'a kadar)
+  ...Array.from({ length: 22 }, (_, i) => 601 + i)  // 6. sınıf ünite 1-5 (Görev 7'de 630'a kadar)
 ];
 test('zengin ders alanları sözleşmeye uyuyor', () => {
   RICH_POINT_IDS.forEach(id => {
