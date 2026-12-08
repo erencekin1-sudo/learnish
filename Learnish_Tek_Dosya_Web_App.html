@@ -8174,15 +8174,15 @@ html { scrollbar-color: var(--dp-color-sand) transparent; }
 .gv-form-wrap { margin: 0 0 24px; overflow-x: auto; }
 .gv-form-table { width: 100%; border-collapse: collapse; font-size: 15px; text-align: left; }
 .gv-form-table th, .gv-form-table td {
-  padding: 10px 12px; border-bottom: 1px solid var(--dp-color-sage-border); vertical-align: top;
+  padding: 10px 12px; border-bottom: 1px solid var(--dp-color-sage-border); vertical-align: top; text-align: left;
 }
 .gv-form-table thead th {
   font-size: 12px; letter-spacing: 0.04em; text-transform: uppercase;
   color: var(--dp-color-ink-muted); background: var(--dp-color-sage-bg); border-bottom-color: var(--dp-color-sage);
 }
 .gv-form-table tbody td { color: var(--dp-color-ink-muted); line-height: 1.45; }
-.gv-form-table tbody td:first-child { font-weight: 700; color: var(--dp-color-ink); }
-.gv-form-table tbody tr:last-child td { border-bottom: none; }
+.gv-form-table tbody th { font-weight: 700; color: var(--dp-color-ink); line-height: 1.45; }
+.gv-form-table tbody tr:last-child td, .gv-form-table tbody tr:last-child th { border-bottom: none; }
 @media (max-width: 599px) {
   .gv-form-table { font-size: 13px; }
   .gv-form-table th, .gv-form-table td { padding: 8px 9px; }
@@ -9932,7 +9932,8 @@ const GRAMMAR_POINTS = [
       rows: [
         ['Kişi ya da canlı', 'isim + \'s', 'my sister\'s room'],
         ['Sonu -s ile biten çoğul', 'isim + \'', 'my parents\' flat'],
-        ['Cansız varlık', 'the + isim + of + the + isim', 'the door of the kitchen'],
+        ['Yer ve kurum adları', 'isim + \'s', "the town's museum"],
+        ['Eşya ve yapı parçaları', 'the + isim + of + the + isim', 'the door of the kitchen'],
         ['İki kişi birlikte', 'son isme \'s', 'Ali and Ayşe\'s garden']
       ]
     },
@@ -9949,7 +9950,7 @@ const GRAMMAR_POINTS = [
       { en: 'The guide\'s joke was very good.', tr: 'Rehberin şakası çok iyiydi.' },
       { en: 'The door of the lift is metal.', tr: 'Asansörün kapısı metal.' }
     ],
-    pitfallTr: '"the room of my sister" yerine "my sister’s room" denir: canlı varlıklarda "’s" kullanılır. Cansız şeylerde ise "of" daha doğaldır: "the roof of the house".'
+    pitfallTr: '"the room of my sister" yerine "my sister\'s room" denir: canlı varlıklarda "\'s" kullanılır. Şehir, okul, kurum gibi yer adları da "\'s" alır: "the town\'s museum". Eşyalarda ve yapı parçalarında ise "of" daha doğaldır: "the roof of the house".'
   },
   {
     id: 522,
@@ -20659,13 +20660,18 @@ if (typeof module !== 'undefined' && module.exports) {
   // — 6-12. sınıflar dahil — eski sade ders ekranını alır. Metinler escapeHtml'den geçer.
   function grammarFormTableHtml(ft) {
     if (!ft || !Array.isArray(ft.rows) || !ft.rows.length) return '';
-    const head = (ft.head || []).map(h => `<th scope="col">${escapeHtml(h)}</th>`).join('');
+    const headCells = (ft.head || []).map(h => `<th scope="col">${escapeHtml(h)}</th>`).join('');
+    const thead = headCells ? `<thead><tr>${headCells}</tr></thead>` : '';
+    // Satırın ilk hücresi de başlıktır ("Olumsuz", "he / she / it"): ekran okuyucu hücreyi
+    // satır ve sütun başlığının kesişimi olarak okusun diye <th scope="row"> veriyoruz.
     const body = ft.rows.map(row =>
-      `<tr>${(row || []).map(cell => `<td>${escapeHtml(cell)}</td>`).join('')}</tr>`
+      `<tr>${(row || []).map((cell, i) =>
+        i === 0 ? `<th scope="row">${escapeHtml(cell)}</th>` : `<td>${escapeHtml(cell)}</td>`
+      ).join('')}</tr>`
     ).join('');
     return `
         <h3 class="gv-section-title">Kalıp</h3>
-        <div class="gv-form-wrap"><table class="gv-form-table"><thead><tr>${head}</tr></thead><tbody>${body}</tbody></table></div>`;
+        <div class="gv-form-wrap"><table class="gv-form-table">${thead}<tbody>${body}</tbody></table></div>`;
   }
 
   function grammarUsageHtml(usage) {

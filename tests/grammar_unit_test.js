@@ -165,6 +165,13 @@ test('zengin ders alanları sözleşmeye uyuyor', () => {
     assert.ok(p.pitfallTr && p.pitfallTr.trim(), `${id} pitfallTr dolu olmalı`);
   });
 });
+// 52103 alıştırması "town's" cevabını istiyor; ders bunu öğretmeden sorarsa öğrenci
+// kendi okuduğu dersle çelişen bir geri bildirim alır.
+test('521 dersi, yer/kurum adlarının da iyelik takısı aldığını gösteriyor', () => {
+  const p = GRAMMAR_POINTS.find(x => x.id === 521);
+  const text = JSON.stringify([p.formTable, p.usageTr, p.examples, p.pitfallTr]);
+  assert.match(text, /town's|şehrin|kurum/i, '521 dersi yer/kurum adlarındaki \'s kullanımını kapsamalı');
+});
 test('5. sınıf toplam 31 yapı, tüm id\'ler tekil', () => {
   const pts5 = GRAMMAR_POINTS.filter(p => p.grade === 5);
   assert.equal(pts5.length, 31);

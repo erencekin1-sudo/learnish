@@ -9367,13 +9367,18 @@
   // — 6-12. sınıflar dahil — eski sade ders ekranını alır. Metinler escapeHtml'den geçer.
   function grammarFormTableHtml(ft) {
     if (!ft || !Array.isArray(ft.rows) || !ft.rows.length) return '';
-    const head = (ft.head || []).map(h => `<th scope="col">${escapeHtml(h)}</th>`).join('');
+    const headCells = (ft.head || []).map(h => `<th scope="col">${escapeHtml(h)}</th>`).join('');
+    const thead = headCells ? `<thead><tr>${headCells}</tr></thead>` : '';
+    // Satırın ilk hücresi de başlıktır ("Olumsuz", "he / she / it"): ekran okuyucu hücreyi
+    // satır ve sütun başlığının kesişimi olarak okusun diye <th scope="row"> veriyoruz.
     const body = ft.rows.map(row =>
-      `<tr>${(row || []).map(cell => `<td>${escapeHtml(cell)}</td>`).join('')}</tr>`
+      `<tr>${(row || []).map((cell, i) =>
+        i === 0 ? `<th scope="row">${escapeHtml(cell)}</th>` : `<td>${escapeHtml(cell)}</td>`
+      ).join('')}</tr>`
     ).join('');
     return `
         <h3 class="gv-section-title">Kalıp</h3>
-        <div class="gv-form-wrap"><table class="gv-form-table"><thead><tr>${head}</tr></thead><tbody>${body}</tbody></table></div>`;
+        <div class="gv-form-wrap"><table class="gv-form-table">${thead}<tbody>${body}</tbody></table></div>`;
   }
 
   function grammarUsageHtml(usage) {

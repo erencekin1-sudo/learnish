@@ -8136,15 +8136,15 @@ html { scrollbar-color: var(--dp-color-sand) transparent; }
 .gv-form-wrap { margin: 0 0 24px; overflow-x: auto; }
 .gv-form-table { width: 100%; border-collapse: collapse; font-size: 15px; text-align: left; }
 .gv-form-table th, .gv-form-table td {
-  padding: 10px 12px; border-bottom: 1px solid var(--dp-color-sage-border); vertical-align: top;
+  padding: 10px 12px; border-bottom: 1px solid var(--dp-color-sage-border); vertical-align: top; text-align: left;
 }
 .gv-form-table thead th {
   font-size: 12px; letter-spacing: 0.04em; text-transform: uppercase;
   color: var(--dp-color-ink-muted); background: var(--dp-color-sage-bg); border-bottom-color: var(--dp-color-sage);
 }
 .gv-form-table tbody td { color: var(--dp-color-ink-muted); line-height: 1.45; }
-.gv-form-table tbody td:first-child { font-weight: 700; color: var(--dp-color-ink); }
-.gv-form-table tbody tr:last-child td { border-bottom: none; }
+.gv-form-table tbody th { font-weight: 700; color: var(--dp-color-ink); line-height: 1.45; }
+.gv-form-table tbody tr:last-child td, .gv-form-table tbody tr:last-child th { border-bottom: none; }
 @media (max-width: 599px) {
   .gv-form-table { font-size: 13px; }
   .gv-form-table th, .gv-form-table td { padding: 8px 9px; }

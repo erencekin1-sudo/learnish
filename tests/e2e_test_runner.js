@@ -4112,7 +4112,19 @@ registerTest(2, 'Gramer', 'test_grammar_form_table_has_header_scope', () => {
   const html = grammarLessonHtml(env, p);
   assertEqual(countOf(html, 'scope="col"'), p.formTable.head.length, 'her başlık hücresi scope="col" almalı');
   assertEqual(countOf(html, '<tr'), p.formTable.rows.length + 1, 'başlık satırı + veri satırları');
-  assertEqual(countOf(html, '<td'), p.formTable.rows.length * p.formTable.head.length, 'her satır head kadar hücre');
+  // Satır etiketi de başlıktır: ekran okuyucu hücreyi satır+sütun kesişimi olarak okuyabilmeli.
+  assertEqual(countOf(html, 'scope="row"'), p.formTable.rows.length, 'her satırın ilk hücresi scope="row" almalı');
+  assertEqual(countOf(html, '<td'), p.formTable.rows.length * (p.formTable.head.length - 1), 'kalan hücreler <td> olmalı');
+});
+
+registerTest(2, 'Gramer', 'test_grammar_form_table_without_head_has_no_header_row', () => {
+  const env = createFreshAppEnvironment();
+  const p = grammarRichPoint(env);
+  p.formTable = { head: [], rows: [['I', 'am'], ['Olumsuz', "isn't"]] };
+  const html = grammarLessonHtml(env, p);
+  assert(/class="gv-form-table"/.test(html), 'satırları olan tablo basılmalı');
+  assert(!/<thead>/.test(html), 'başlığı olmayan tabloda boş başlık satırı olmamalı');
+  assertEqual(countOf(html, '<tr'), p.formTable.rows.length, 'yalnız veri satırları');
 });
 
 // ============================================================================

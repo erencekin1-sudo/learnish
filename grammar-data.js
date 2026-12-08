@@ -696,7 +696,8 @@ const GRAMMAR_POINTS = [
       rows: [
         ['Kişi ya da canlı', 'isim + \'s', 'my sister\'s room'],
         ['Sonu -s ile biten çoğul', 'isim + \'', 'my parents\' flat'],
-        ['Cansız varlık', 'the + isim + of + the + isim', 'the door of the kitchen'],
+        ['Yer ve kurum adları', 'isim + \'s', "the town's museum"],
+        ['Eşya ve yapı parçaları', 'the + isim + of + the + isim', 'the door of the kitchen'],
         ['İki kişi birlikte', 'son isme \'s', 'Ali and Ayşe\'s garden']
       ]
     },
@@ -713,7 +714,7 @@ const GRAMMAR_POINTS = [
       { en: 'The guide\'s joke was very good.', tr: 'Rehberin şakası çok iyiydi.' },
       { en: 'The door of the lift is metal.', tr: 'Asansörün kapısı metal.' }
     ],
-    pitfallTr: '"the room of my sister" yerine "my sister’s room" denir: canlı varlıklarda "’s" kullanılır. Cansız şeylerde ise "of" daha doğaldır: "the roof of the house".'
+    pitfallTr: '"the room of my sister" yerine "my sister\'s room" denir: canlı varlıklarda "\'s" kullanılır. Şehir, okul, kurum gibi yer adları da "\'s" alır: "the town\'s museum". Eşyalarda ve yapı parçalarında ise "of" daha doğaldır: "the roof of the house".'
   },
   {
     id: 522,
