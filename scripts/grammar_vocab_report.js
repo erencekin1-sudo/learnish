@@ -118,7 +118,7 @@ const CONJUNCTIONS = ['and', 'but', 'because', 'so', 'when', 'while', 'if', 'bef
 const PREPOSITIONS = ['in', 'on', 'at', 'for', 'with', 'from', 'by', 'of', 'into', 'onto', 'across',
   'through', 'during', 'before', 'after', 'between', 'near', 'under', 'behind', 'among', 'beside',
   'about', 'against', 'around', 'over', 'without', 'to'];
-const DETERMINERS = ['the', 'a', 'an', 'my', 'your', 'his', 'her', 'its', 'our', 'their', 'this', 'that', 'these', 'those'];
+const DETERMINERS = ['the', 'a', 'an', 'my', 'your', 'his', 'her', 'its', 'our', 'their', 'this', 'that', 'these', 'those', 'every', 'each', 'all', 'both'];
 
 /** Bir cümlenin seviye ölçüsü: kelime sayısı, bağlaç var mı, edat sayısı.
  *  "to" yalnız ardından belirteç ya da özel ad gelirse edat sayılır; "to raise" gibi

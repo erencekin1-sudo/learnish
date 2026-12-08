@@ -4127,6 +4127,55 @@ registerTest(2, 'Gramer', 'test_grammar_form_table_without_head_has_no_header_ro
   assertEqual(countOf(html, '<tr'), p.formTable.rows.length, 'yalnız veri satırları');
 });
 
+// --- Çoklu sınıf (plan 2026-12-08, 6. sınıf) ---
+function grammarPoints6(env) { return env.sandbox.GRAMMAR_POINTS.filter(p => p.grade === 6); }
+
+registerTest(2, 'Gramer', 'test_grammar_grade_switcher_visible_with_two_grades', () => {
+  const env = createFreshAppEnvironment();
+  assert(grammarPoints6(env).length > 0, '6. sınıf verisi olmalı');
+  env.APP.switchView('grammar');
+  const html = grammarHtml(env);
+  assert(/class="gv-grade-switcher"/.test(html), 'iki sınıf varken sınıf seçici basılmalı');
+  assertEqual(countOf(html, 'class="gv-grade-btn'), 2, 'iki sınıf düğmesi olmalı');
+  assert(/class="gv-grade-btn active"/.test(html), 'bir düğme aktif olmalı');
+});
+
+registerTest(2, 'Gramer', 'test_grammar_switch_grade_changes_unit_list', () => {
+  const env = createFreshAppEnvironment();
+  env.APP.switchView('grammar');
+  const id5 = grammarPoints5(env)[0].id;
+  assert(grammarHtml(env).includes(`data-point-id="${id5}"`), '5. sınıf kartı başta görünmeli');
+  env.APP.switchGrammarGrade(6);
+  const html = grammarHtml(env);
+  const id6 = grammarPoints6(env)[0].id;
+  assert(html.includes(`data-point-id="${id6}"`), '6. sınıf kartı görünmeli');
+  assert(!html.includes(`data-point-id="${id5}"`), '5. sınıf kartı kalmamalı');
+});
+
+registerTest(2, 'Gramer', 'test_grammar_opens_selected_grade', () => {
+  const env = createFreshAppEnvironment({ initialStorage: { learnish_selected_grade: '6' } });
+  env.APP.switchView('grammar');
+  const html = grammarHtml(env);
+  assert(html.includes(`data-point-id="${grammarPoints6(env)[0].id}"`), 'rota 6. sınıfsa gramer 6. sınıf açılmalı');
+  assert(!html.includes(`data-point-id="${grammarPoints5(env)[0].id}"`), '5. sınıf kartları basılmamalı');
+});
+
+registerTest(3, 'Gramer', 'test_grammar_grade6_progress_does_not_touch_grade5', () => {
+  const env = createFreshAppEnvironment();
+  const id6 = grammarPoints6(env)[0].id;
+  const id5 = grammarPoints5(env)[0].id;
+  for (let round = 0; round < 3; round++) {
+    const items = grammarStartPractice(env, id6);
+    items.forEach(() => {
+      const cur = env.APP.getState().grammarView.practiceItems[env.APP.getState().grammarView.practiceIdx];
+      env.APP.answerGrammarPractice(cur.options.findIndex(o => o.correct));
+    });
+  }
+  const store = JSON.parse(env.localStorage.getItem('mk_grammar_progress'));
+  assertEqual(store[id6].mastered, true, '6. sınıf yapısı pekişmeli');
+  assert(!store[id5], '5. sınıf yapısının ilerlemesi oluşmamalı');
+});
+
 // ============================================================================
 // 8. TEST EXECUTION & REPORTING
 // ============================================================================

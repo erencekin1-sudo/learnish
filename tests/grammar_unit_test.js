@@ -147,7 +147,10 @@ test('her Ünite 4-8 noktasının geçerli bir alıştırma bankası var', () =>
   });
 });
 // Zengin ders alanlarının sözleşmesi (plan 2026-12-08): 5. sınıfın 31 yapısının tamamı.
-const RICH_POINT_IDS = Array.from({ length: 31 }, (_, i) => 501 + i); // 5. sınıfın 31 yapısı
+const RICH_POINT_IDS = [
+  ...Array.from({ length: 31 }, (_, i) => 501 + i), // 5. sınıfın 31 yapısı
+  ...Array.from({ length: 9 }, (_, i) => 601 + i)   // 6. sınıf ünite 1-2 (Görev 7'de 630'a kadar)
+];
 test('zengin ders alanları sözleşmeye uyuyor', () => {
   RICH_POINT_IDS.forEach(id => {
     const p = GRAMMAR_POINTS.find(x => x.id === id);
@@ -177,6 +180,22 @@ test('5. sınıf toplam 31 yapı, tüm id\'ler tekil', () => {
   assert.equal(pts5.length, 31);
   const ids = GRAMMAR_POINTS.map(p => p.id);
   assert.equal(new Set(ids).size, ids.length, 'GRAMMAR_POINTS id tekrarı var');
+});
+test('6. sınıf ünite 1-2: her yapının 5 geçerli sorusu var', () => {
+  const ids = GRAMMAR_POINTS.filter(p => p.grade === 6).map(p => p.id);
+  assert.ok(ids.length >= 9, '6. sınıf kayıtları olmalı');
+  ids.forEach(id => {
+    const items = GRAMMAR_ITEMS.filter(it => it.grammarPointId === id);
+    assert.equal(items.length, 5, `${id} için 5 soru olmalı`);
+    items.forEach(it => {
+      assert.ok(it.prompt.trim(), `${it.id} soru metni boş`);
+      assert.ok(it.explanationTr.trim(), `${it.id} açıklama boş`);
+      assert.equal(it.options.filter(o => o.correct).length, 1, `${it.id} tek doğru şık olmalı`);
+      assert.ok(it.options.length >= 3, `${it.id} en az 3 şık olmalı`);
+      const norm = it.options.map(o => o.text.trim().toLowerCase());
+      assert.equal(new Set(norm).size, norm.length, `${it.id} şıklar tekrarsız olmalı`);
+    });
+  });
 });
 test('veri bütünlüğü: her item geçerli bir grammarPointId\'ye bağlı, item id\'leri tekil', () => {
   const pointIds = new Set(GRAMMAR_POINTS.map(p => p.id));

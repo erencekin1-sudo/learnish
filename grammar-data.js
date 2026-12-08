@@ -1053,6 +1053,311 @@ const GRAMMAR_POINTS = [
       { en: 'What are you going to do in the half-term holiday?', tr: 'Yarıyıl tatilinde ne yapacaksın?' }
     ],
     pitfallTr: '"I am going to visiting" ya da "I going to visit" denmez. "going to" dan sonra fiil yalın gelir ve başta "am / is / are" mutlaka bulunur: "I am going to visit."'
+  },
+  {
+    id: 601,
+    module: 'maarif',
+    grade: 6,
+    unitNum: 1,
+    unitTitleTr: 'Okul Yaşamı, Sorumluluklar & Rutinler',
+    titleEn: 'The Present Simple Tense',
+    titleTr: 'Geniş Zaman: Görevler ve Rutinler',
+    explanationTr: 'Her zaman geçerli olan görevleri, okul kurallarını ve düzenli olarak tekrarlanan işleri anlatır.',
+    formTable: {
+      head: ['Cümle', 'Kalıp', 'Örnek'],
+      rows: [
+        ['Olumlu', 'özne + fiil', 'We greet our teachers before the lesson.'],
+        ['Olumlu (he / she / it)', 'özne + fiil-s', 'A leader cares for the team.'],
+        ['Olumsuz', 'don\'t / doesn\'t + yalın fiil', 'The guide doesn\'t enter before the ceremony.'],
+        ['Soru', 'Do / Does + özne + yalın fiil?', 'Does your school celebrate 29 October?'],
+        ['Kısa cevap', 'Yes, it does. / No, it doesn\'t.', 'Yes, it does.']
+      ]
+    },
+    usageTr: [
+      { use: 'Görev ve sorumluluk anlatmak', example: 'A good leader supports the team during a difficult task.' },
+      { use: 'Okul rutinini anlatmak', example: 'We pack our bags and leave the class after the last lesson.' },
+      { use: 'Kural sormak', example: 'Does every student follow the instructions during the assembly?' }
+    ],
+    examples: [
+      { en: 'A class leader cares for the team and helps the new students.', tr: 'Sınıf başkanı takımı gözetir ve yeni öğrencilere yardım eder.' },
+      { en: 'We greet our teachers before the lesson starts in the morning.', tr: 'Sabah ders başlamadan önce öğretmenlerimizi selamlarız.' },
+      { en: 'The guide doesn\'t enter the hall before the ceremony begins.', tr: 'Rehber, tören başlamadan salona girmez.' },
+      { en: 'Does your school celebrate 29 October with a parade?', tr: 'Okulun 29 Ekim’i geçit töreniyle kutlar mı?' },
+      { en: 'Yes, it does. Every class prepares a short speech for the ceremony.', tr: 'Evet, kutlar. Her sınıf kısa bir konuşma hazırlar.' },
+      { en: 'At the assembly our teacher reads the instructions aloud, and we follow them carefully.', tr: 'Öğretmenimiz yönergeleri yüksek sesle okur, biz de dikkatle uygularız.' }
+    ],
+    pitfallTr: '"A leader care for the team" denmez. Tekil özne ile fiile "-s" eklenir: "A leader cares…". Cümlede "does" varsa fiil yalın kalır: "Does a leader care…?"'
+  },
+  {
+    id: 602,
+    module: 'maarif',
+    grade: 6,
+    unitNum: 1,
+    unitTitleTr: 'Okul Yaşamı, Sorumluluklar & Rutinler',
+    titleEn: 'Adverbs of frequency',
+    titleTr: 'Sıklık Zarfları',
+    explanationTr: 'Bir işin ne sıklıkta yapıldığını söyler. Yeri asıl fiilden önce, ama "am / is / are" dan sonradır.',
+    formTable: {
+      head: ['Zarf', 'Anlamı', 'Örnek'],
+      rows: [
+        ['always', 'her zaman', 'We always sing the national anthem on Monday.'],
+        ['usually', 'genellikle', 'The leader usually speaks after the assembly.'],
+        ['often', 'sık sık', 'Students often greet their teachers before the lesson.'],
+        ['sometimes', 'bazen', 'Our class sometimes prepares a speech.'],
+        ['rarely / never', 'nadiren / hiç', 'He never fails the term exams.'],
+        ['Yeri', 'özne + zarf + fiil · am / is / are + zarf', 'She is always keen on the drama club.']
+      ]
+    },
+    usageTr: [
+      { use: 'Rutini anlatmak', example: 'We usually enter the hall quietly before the ceremony starts.' },
+      { use: '"to be" ile kullanmak', example: 'Our guide is always helpful when visitors come to our school.' },
+      { use: 'Sıklığı sormak', example: 'How often does your school hold a celebration for a national day?' }
+    ],
+    examples: [
+      { en: 'Students often greet their teachers before they enter the classroom.', tr: 'Öğrenciler sınıfa girmeden önce sık sık öğretmenlerini selamlar.' },
+      { en: 'We always sing the national anthem at the morning assembly.', tr: 'Sabah töreninde her zaman İstiklal Marşı’nı söyleriz.' },
+      { en: 'The class leader usually speaks after the ceremony finishes.', tr: 'Sınıf başkanı genellikle tören bittikten sonra konuşur.' },
+      { en: 'My friend rarely forgets his homework, but he sometimes loses his pen in class.', tr: 'Arkadaşım ödevini nadiren unutur ama bazen kalemini kaybeder.' },
+      { en: 'Our teacher is always helpful during the research task.', tr: 'Soru sorduğumuzda öğretmenimiz her zaman yardımseverdir.' },
+      { en: 'I never miss the parade on 29 October.', tr: '29 Ekim’deki geçit törenini hiç kaçırmam.' }
+    ],
+    pitfallTr: '"We sing always the anthem" denmez. Sıklık zarfı asıl fiilden önce gelir: "We always sing…". Ama "am / is / are" varsa ondan sonra gelir: "She is always keen."'
+  },
+  {
+    id: 603,
+    module: 'maarif',
+    grade: 6,
+    unitNum: 1,
+    unitTitleTr: 'Okul Yaşamı, Sorumluluklar & Rutinler',
+    titleEn: 'Object pronouns',
+    titleTr: 'Nesne Zamirleri',
+    explanationTr: 'Eylemden etkilenen kişiyi ya da şeyi gösterir. Fiilden ve edattan sonra gelir.',
+    formTable: {
+      head: ['Özne', 'Nesne', 'Örnek'],
+      rows: [
+        ['I', 'me', 'The teacher supports me during the interview.'],
+        ['you', 'you', 'We invite you to the school ceremony.'],
+        ['he / she', 'him / her', 'The leader thanks her after the speech.'],
+        ['it', 'it', 'I wrote the speech and read it aloud.'],
+        ['we', 'us', 'The guide shows us the assembly hall.'],
+        ['they', 'them', 'The teacher supports them in their work.']
+      ]
+    },
+    usageTr: [
+      { use: 'Fiilden sonra', example: 'The teacher supports them in their work.' },
+      { use: 'Edattan sonra', example: 'We prepared a short speech for her.' },
+      { use: 'İsmi tekrar etmemek', example: 'I wrote a speech and read it at the ceremony.' }
+    ],
+    examples: [
+      { en: 'The teacher supports them in their work and listens to their ideas.', tr: 'Öğretmen onları işlerinde destekler ve fikirlerini dinler.' },
+      { en: 'Our guide shows us the assembly hall before the ceremony.', tr: 'Rehberimiz törenden önce bize tören salonunu gösterir.' },
+      { en: 'I wrote a short speech, and I read it at the parade.', tr: 'Kısa bir konuşma yazdım ve onu geçit töreninde okudum.' },
+      { en: 'Can you help me with the flag, please?', tr: 'Bayrak konusunda bana yardım eder misin, lütfen?' },
+      { en: 'We thanked her after the celebration because her speech was great.', tr: 'Konuşması çok iyi olduğu için kutlamadan sonra ona teşekkür ettik.' },
+      { en: 'The teacher gives them permission when they finish the task before the break.', tr: 'Görevi bitirdiklerinde öğretmen onlara izin verir.' }
+    ],
+    pitfallTr: '"The teacher supports they" denmez. Fiilden ya da edattan sonra nesne biçimi gelir: "supports them", "for her", "with me".'
+  },
+  {
+    id: 604,
+    module: 'maarif',
+    grade: 6,
+    unitNum: 2,
+    unitTitleTr: 'Sınıf Yaşamı, Çalışma & Sayılar (100-500)',
+    titleEn: 'The Present Progressive Tense',
+    titleTr: 'Şimdiki Zaman: am / is / are + -ing',
+    explanationTr: 'Tam şu anda yapılmakta olan işi anlatır: "am / is / are" ile fiilin "-ing" hâli.',
+    formTable: {
+      head: ['Cümle', 'Kalıp', 'Örnek'],
+      rows: [
+        ['Olumlu', 'am / is / are + fiil-ing', 'I am reviewing my notes now.'],
+        ['Olumsuz', 'am not / isn\'t / aren\'t + fiil-ing', 'She isn\'t marking the tests at the moment.'],
+        ['Soru', 'Am / Is / Are + özne + fiil-ing?', 'Are you working in pairs right now?'],
+        ['Kısa cevap', 'Yes, I am. / No, she isn\'t.', 'Yes, I am.'],
+        ['Yazım', 'sondaki -e düşer · sessiz harf iki kez', 'revise → revising · sit → sitting']
+      ]
+    },
+    usageTr: [
+      { use: 'Şu anki işi anlatmak', example: 'I am reviewing my notes for the test now.' },
+      { use: 'Sınıftaki etkinliği anlatmak', example: 'They are working in groups and sharing their ideas.' },
+      { use: 'Ne yaptığını sormak', example: 'What are you doing at the moment?' }
+    ],
+    examples: [
+      { en: 'I am reviewing my notes in the library because we have a test tomorrow.', tr: 'Yarın sınavımız olduğu için notlarımı gözden geçiriyorum.' },
+      { en: 'The teacher is marking our exercise books at the moment.', tr: 'Öğretmen şu anda alıştırma defterlerimizi değerlendiriyor.' },
+      { en: 'My peers aren\'t reading aloud in class now; they are reading silently.', tr: 'Arkadaşlarım şu an sesli okumuyor; sessizce okuyorlar.' },
+      { en: 'Are you working in pairs or in groups today?', tr: 'Bugün ikili mi yoksa grup hâlinde mi çalışıyorsunuz?' },
+      { en: 'Yes, we are. We are practising the new method with our peers.', tr: 'Evet, öyle. Yeni yöntemi birlikte uyguluyoruz.' },
+      { en: 'Look! She is counting the books one after another.', tr: 'Bak! Kitapları tek tek sayıyor.' }
+    ],
+    pitfallTr: '"I am review my notes" denmez. "am / is / are" dan sonra fiil "-ing" alır. Sondaki sessiz "e" düşer: "revise" → "revising".'
+  },
+  {
+    id: 605,
+    module: 'maarif',
+    grade: 6,
+    unitNum: 2,
+    unitTitleTr: 'Sınıf Yaşamı, Çalışma & Sayılar (100-500)',
+    titleEn: 'The Present Progressive vs the Simple Present',
+    titleTr: 'Şimdiki Zaman mı, Geniş Zaman mı?',
+    explanationTr: 'Şimdiki zaman tam şu anda olanı, geniş zaman her gün tekrarlananı anlatır. İkisi tek cümlede karşılaştırılabilir.',
+    formTable: {
+      head: ['Karşılaştırma', 'Şimdiki zaman', 'Geniş zaman'],
+      rows: [
+        ['Ne anlatır', 'Şu anda olan iş', 'Her gün tekrarlanan iş'],
+        ['Kalıp', 'am / is / are + fiil-ing', 'özne + fiil (+ -s)'],
+        ['Örnek', 'Today I am brushing my teeth after breakfast.', 'I brush my teeth every morning.'],
+        ['Zaman sözcükleri', 'now · at the moment · today · Look!', 'every day · usually · normally']
+      ]
+    },
+    usageTr: [
+      { use: 'İkisini bir cümlede karşılaştırmak', example: 'I brush my teeth every morning, but today I am brushing them after breakfast.' },
+      { use: 'Alışkanlığı anlatmak', example: 'She normally revises her notes before the exam.' },
+      { use: 'Geçici durumu anlatmak', example: 'She is revising in the library this week.' }
+    ],
+    examples: [
+      { en: 'I brush my teeth every morning, but today I am brushing them after breakfast.', tr: 'Her sabah dişlerimi fırçalarım ama bugün kahvaltıdan sonra fırçalıyorum.' },
+      { en: 'We normally work in pairs, but we are working in groups today.', tr: 'Normalde ikili çalışırız ama bugün grup hâlinde çalışıyoruz.' },
+      { en: 'My teacher marks the tests on Fridays, and she is marking them now.', tr: 'Öğretmenim sınavları cuma günleri değerlendirir, şu anda da değerlendiriyor.' },
+      { en: 'He usually reads aloud, but he is reading silently at the moment.', tr: 'Genellikle sesli okur ama şu anda sessizce okuyor.' },
+      { en: 'Do you revise every evening, or are you revising only before exams?', tr: 'Her akşam tekrar yapar mısın, yoksa sadece sınav öncesi mi tekrar ediyorsun?' },
+      { en: 'They practise the song on Mondays, and they are practising it now.', tr: 'Şarkıyı her hafta çalışırlar, şu anda da çalışıyorlar.' }
+    ],
+    pitfallTr: 'Her gün tekrarlanan iş için şimdiki zaman kullanılmaz: "I am going to school every day" değil, "I go to school every day." Cümlede "now", "today" ya da "Look!" varsa şimdiki zaman gelir.'
+  },
+  {
+    id: 606,
+    module: 'maarif',
+    grade: 6,
+    unitNum: 2,
+    unitTitleTr: 'Sınıf Yaşamı, Çalışma & Sayılar (100-500)',
+    titleEn: 'Question tags (Present Progressive and Simple Present)',
+    titleTr: 'Soru Ekleri: Şimdiki ve Geniş Zaman',
+    explanationTr: 'Cümlenin sonuna eklenen kısa sorudur. Ek, o cümlenin kendi yardımcı fiiliyle kurulur.',
+    formTable: {
+      head: ['Cümle', 'Soru eki', 'Örnek'],
+      rows: [
+        ['Geniş zaman, olumlu', 'don\'t / doesn\'t + zamir', 'They study every day, don\'t they?'],
+        ['Geniş zaman, olumsuz', 'do / does + zamir', 'She doesn\'t revise at night, does she?'],
+        ['Şimdiki zaman, olumlu', 'isn\'t / aren\'t + zamir', 'She is marking the tests, isn\'t she?'],
+        ['Şimdiki zaman, olumsuz', 'is / are + zamir', 'They aren\'t working in pairs, are they?']
+      ]
+    },
+    usageTr: [
+      { use: 'Bildiğini onaylatmak', example: 'They study in the library every day, don\'t they?' },
+      { use: 'Şimdiki işi onaylatmak', example: 'She is marking the tests at the moment, isn\'t she?' },
+      { use: 'Olumsuz cümleyi sormak', example: 'He doesn\'t read aloud during the activity, does he?' }
+    ],
+    examples: [
+      { en: 'They study in the library every day after school, don\'t they?', tr: 'Her gün okuldan sonra kütüphanede ders çalışıyorlar, değil mi?' },
+      { en: 'She is marking our exercise books at the moment, isn\'t she?', tr: 'Şu anda alıştırma defterlerimizi değerlendiriyor, değil mi?' },
+      { en: 'You revise your notes before every exam, don\'t you?', tr: 'Her sınavdan önce notlarını tekrar edersin, değil mi?' },
+      { en: 'He doesn\'t work in groups during the activity, does he?', tr: 'Etkinlik sırasında grup hâlinde çalışmıyor, değil mi?' },
+      { en: 'We aren\'t reading aloud in the library now, are we?', tr: 'Şu anda kütüphanede sesli okumuyoruz, değil mi?' },
+      { en: 'Your peer remembers the new method from last week, doesn\'t he?', tr: 'Arkadaşın yeni yöntemi oldukça kolay hatırlıyor, değil mi?' }
+    ],
+    pitfallTr: 'Soru eki cümlenin yardımcı fiiline göre seçilir. Şimdiki zamanda "don\'t you?" değil "aren\'t you?" denir; geniş zamanda "do / does" kullanılır.'
+  },
+  {
+    id: 607,
+    module: 'maarif',
+    grade: 6,
+    unitNum: 2,
+    unitTitleTr: 'Sınıf Yaşamı, Çalışma & Sayılar (100-500)',
+    titleEn: 'Possessive adjectives',
+    titleTr: 'İyelik Sıfatları',
+    explanationTr: 'Bir şeyin kime ait olduğunu söyler ve her zaman bir ismin önünde bulunur.',
+    formTable: {
+      head: ['Zamir', 'İyelik sıfatı', 'Örnek'],
+      rows: [
+        ['I', 'my', 'I always keep my diary on the table.'],
+        ['you', 'your', 'Please share your notes with your peer.'],
+        ['he / she', 'his / her', 'She brings her exercise book to every lesson.'],
+        ['it', 'its', 'The method has its own steps.'],
+        ['we', 'our', 'We finished our task before the break.'],
+        ['they', 'their', 'They write their answers in their notebooks.']
+      ]
+    },
+    usageTr: [
+      { use: 'Eşyanın sahibini söylemek', example: 'I always keep my diary on the table.' },
+      { use: 'Başkasının eşyasını söylemek', example: 'She brings her exercise book to every lesson.' },
+      { use: 'Grup olarak söylemek', example: 'We share our materials when we work in groups.' }
+    ],
+    examples: [
+      { en: 'I always keep my diary on the table next to my books.', tr: 'Günlüğümü her zaman kitaplarımın yanındaki masada tutarım.' },
+      { en: 'She brings her exercise book to every lesson and marks her mistakes.', tr: 'Her derse alıştırma defterini getirir ve hatalarını işaretler.' },
+      { en: 'Please share your notes with your peer during the activity.', tr: 'Etkinlik sırasında lütfen notlarını arkadaşınla paylaş.' },
+      { en: 'They write their answers in their notebooks, and then they read them aloud.', tr: 'Cevaplarını defterlerine yazarlar, sonra sesli okurlar.' },
+      { en: 'We finished our task together before the break started.', tr: 'Görevimizi teneffüs başlamadan birlikte bitirdik.' },
+      { en: 'The new method has its own steps, so we practise them in turns.', tr: 'Yeni yöntemin kendi adımları var, bu yüzden sırayla uyguluyoruz.' }
+    ],
+    pitfallTr: '"her" ve "his" sahip olunan şeye göre değil, sahibin cinsiyetine göre seçilir: Ayşe için "her diary", Ali için "his diary". İyelik sıfatından sonra mutlaka bir isim gelir.'
+  },
+  {
+    id: 608,
+    module: 'maarif',
+    grade: 6,
+    unitNum: 2,
+    unitTitleTr: 'Sınıf Yaşamı, Çalışma & Sayılar (100-500)',
+    titleEn: 'Word order with adverbs',
+    titleTr: 'Zarf Sırası',
+    explanationTr: 'Durum bildiren zarf (carefully, easily, quietly) yüklemden sonra gelir; fiilin nesnesi varsa nesneden sonra gelir.',
+    formTable: {
+      head: ['Durum', 'Kalıp', 'Örnek'],
+      rows: [
+        ['Nesnesiz fiil', 'fiil + zarf', 'She works carefully.'],
+        ['Nesneli fiil', 'fiil + nesne + zarf', 'She reads the instructions carefully.'],
+        ['Sıklık zarfı', 'özne + zarf + fiil', 'He normally brushes his teeth after breakfast.'],
+        ['Yanlış yer', 'zarf, fiil ile nesnesinin arasına girmez', 'She reads carefully the instructions. (yanlış)']
+      ]
+    },
+    usageTr: [
+      { use: 'Nasıl yapıldığını söylemek', example: 'We finished the exercise easily during the lesson.' },
+      { use: 'Nesneden sonra koymak', example: 'He reads the new words aloud in turns.' },
+      { use: 'Sıklık zarfıyla birlikte', example: 'She normally works quietly during the activity.' }
+    ],
+    examples: [
+      { en: 'She reads the instructions carefully before she starts the task.', tr: 'Göreve başlamadan önce yönergeleri dikkatle okur.' },
+      { en: 'We finished the exercise easily before the end of the lesson.', tr: 'Yöntem çok açık olduğu için alıştırmayı kolayca bitirdik.' },
+      { en: 'He normally brushes his teeth after breakfast and before school.', tr: 'Normalde dişlerini kahvaltıdan sonra ve okuldan önce fırçalar.' },
+      { en: 'They repeat the new words aloud, and we write them in our notebooks.', tr: 'Yeni kelimeleri sesli tekrar ederler, biz de sessizce yazarız.' },
+      { en: 'Our teacher explains the method slowly at the start of the activity.', tr: 'Görev zor olduğunda öğretmenimiz yöntemi yavaşça anlatır.' },
+      { en: 'The students work quietly in pairs during the reading activity.', tr: 'Öğrenciler okuma etkinliğinde ikili olarak sessizce çalışır.' }
+    ],
+    pitfallTr: 'Zarf, fiil ile nesnesinin arasına girmez. "She reads carefully the instructions." yanlıştır; doğrusu "She reads the instructions carefully."'
+  },
+  {
+    id: 609,
+    module: 'maarif',
+    grade: 6,
+    unitNum: 2,
+    unitTitleTr: 'Sınıf Yaşamı, Çalışma & Sayılar (100-500)',
+    titleEn: 'Question: How often',
+    titleTr: 'How Often Soruları',
+    explanationTr: '"How often" bir işin ne sıklıkta yapıldığını sorar. Cevabı bir sıklık zarfı ya da "once / twice a week" olur.',
+    formTable: {
+      head: ['Soru / cevap', 'Kalıp', 'Örnek'],
+      rows: [
+        ['Soru', 'How often + do / does + özne + yalın fiil?', 'How often do you review your notes?'],
+        ['Zarfla cevap', 'özne + sıklık zarfı + fiil', 'I usually review them before a test.'],
+        ['Sayıyla cevap', 'once / twice / three times + a week', 'Twice a week.'],
+        ['Hiç', 'never + fiil', 'I never revise after midnight.']
+      ]
+    },
+    usageTr: [
+      { use: 'Sıklığı sormak', example: 'How often do you review your notes before a test?' },
+      { use: 'Zarfla cevap vermek', example: 'I usually review them on Sunday evening.' },
+      { use: 'Sayıyla cevap vermek', example: 'We work in groups twice a week.' }
+    ],
+    examples: [
+      { en: 'How often do you review your notes before a test?', tr: 'Sınavdan önce notlarını ne sıklıkla tekrar edersin?' },
+      { en: 'I usually review them on Sunday evening, but sometimes I forget.', tr: 'Genellikle pazar akşamı tekrar ederim ama bazen unuturum.' },
+      { en: 'How often does your teacher give a research task in a term?', tr: 'Öğretmenin ne sıklıkla araştırma görevi verir?' },
+      { en: 'She gives one task every month, and we share the work in pairs.', tr: 'Her ay bir görev verir, biz de işi paylaşırız.' },
+      { en: 'We practise reading aloud twice a week in our lessons.', tr: 'Derslerimizde haftada iki kez sesli okuma çalışırız.' },
+      { en: 'How often do your peers work in pairs during the activity?', tr: 'Arkadaşların etkinlik sırasında ne sıklıkla ikili çalışır?' }
+    ],
+    pitfallTr: '"How often you review your notes?" denmez. "How often" dan sonra "do / does" gelir ve fiil yalın kalır: "How often do you review…?"'
   }
 ];
 
@@ -1272,7 +1577,52 @@ const GRAMMAR_ITEMS = [
   { id: 53102, grammarPointId: 531, prompt: 'My family _____ (pack) the bags for the trip tonight.', options: [ { text: 'is going to pack', correct: true }, { text: 'are going to pack', correct: false }, { text: 'is go to pack', correct: false }, { text: 'going to pack', correct: false } ], explanationTr: '"My family" tekil özne gibi kabul edilir, bu yüzden "is going to pack" kullanılır.' },
   { id: 53103, grammarPointId: 531, prompt: 'I _____ (explore) the desert on holiday.', options: [ { text: 'am going to explore', correct: true }, { text: 'is going to explore', correct: false }, { text: 'going to explore', correct: false }, { text: 'am go to explore', correct: false } ], explanationTr: '"I" ile planlanan gelecek için "am going to explore" kullanılır.' },
   { id: 53104, grammarPointId: 531, prompt: '"Onlar gelecek hafta gezegenler müzesini ziyaret edecekler." cümlesinin İngilizcesi hangisidir?', options: [ { text: 'They are going to visit the planets museum next week.', correct: true }, { text: 'They going to visit the planets museum next week.', correct: false }, { text: 'They are go to visit the planets museum next week.', correct: false }, { text: 'They is going to visit the planets museum next week.', correct: false } ], explanationTr: '"They" ile "are going to visit" kullanılır; "to be" fiili atlanamaz.' },
-  { id: 53105, grammarPointId: 531, prompt: 'Look at the map! We _____ (travel) to a new island tomorrow.', options: [ { text: 'are going to travel', correct: true }, { text: 'travels', correct: false }, { text: 'going to travel', correct: false }, { text: 'is going to travel', correct: false } ], explanationTr: 'Haritaya bakarak önceden planlanan bir gelecek eylemi için "are going to travel" kullanılır.' }
+  { id: 53105, grammarPointId: 531, prompt: 'Look at the map! We _____ (travel) to a new island tomorrow.', options: [ { text: 'are going to travel', correct: true }, { text: 'travels', correct: false }, { text: 'going to travel', correct: false }, { text: 'is going to travel', correct: false } ], explanationTr: 'Haritaya bakarak önceden planlanan bir gelecek eylemi için "are going to travel" kullanılır.' },
+  { id: 60101, grammarPointId: 601, prompt: 'A good leader _____ for the team during a difficult task.', options: [ { text: 'care', correct: false }, { text: 'cares', correct: true }, { text: 'caring', correct: false }, { text: 'is care', correct: false } ], explanationTr: 'Tekil özne "a leader" ile geniş zamanda fiile "-s" eklenir: "cares".' },
+  { id: 60102, grammarPointId: 601, prompt: 'We _____ our teachers before the lesson starts.', options: [ { text: 'greet', correct: true }, { text: 'greets', correct: false }, { text: 'greeting', correct: false }, { text: 'are greet', correct: false } ], explanationTr: '"We" çoğul öznedir; fiile "-s" eklenmez.' },
+  { id: 60103, grammarPointId: 601, prompt: '_____ your school celebrate 29 October with a parade?', options: [ { text: 'Does', correct: true }, { text: 'Do', correct: false }, { text: 'Is', correct: false }, { text: 'Are', correct: false } ], explanationTr: '"Your school" tekil özne olduğu için soruda "does" kullanılır.' },
+  { id: 60104, grammarPointId: 601, prompt: '"Rehber, tören başlamadan salona girmez." cümlesinin İngilizcesi hangisidir?', options: [ { text: 'The guide doesn\'t enter the hall before the ceremony begins.', correct: true }, { text: 'The guide don\'t enter the hall before the ceremony begins.', correct: false }, { text: 'The guide doesn\'t enters the hall before the ceremony begins.', correct: false }, { text: 'The guide not enter the hall before the ceremony begins.', correct: false } ], explanationTr: 'Tekil özne ile olumsuz "doesn\'t" olur ve ardından fiil yalın kalır.' },
+  { id: 60105, grammarPointId: 601, prompt: 'Hangi cümlede fiil yanlış kullanılmıştır?', options: [ { text: 'Does the leader cares for the team?', correct: true }, { text: 'Does the leader care for the team?', correct: false }, { text: 'The leader cares for the team.', correct: false }, { text: 'The leader does not care for the team.', correct: false } ], explanationTr: 'Cümlede "does" varsa fiil yalın kalır: "Does the leader care…?"' },
+  { id: 60201, grammarPointId: 602, prompt: 'Students often _____ their teachers before they enter the classroom.', options: [ { text: 'greet', correct: true }, { text: 'greets', correct: false }, { text: 'greeting', correct: false }, { text: 'to greet', correct: false } ], explanationTr: 'Çoğul özne "students" ile fiile "-s" eklenmez; sıklık zarfı fiilden önce gelir.' },
+  { id: 60202, grammarPointId: 602, prompt: 'Our teacher _____ helpful during the research task.', options: [ { text: 'is always', correct: true }, { text: 'always is', correct: false }, { text: 'always', correct: false }, { text: 'is helpful always', correct: false } ], explanationTr: 'Sıklık zarfı "am / is / are" dan sonra gelir: "is always helpful".' },
+  { id: 60203, grammarPointId: 602, prompt: 'He _____ fails the term exams; he studies every evening.', options: [ { text: 'never', correct: true }, { text: 'not', correct: false }, { text: 'no', correct: false }, { text: 'ever', correct: false } ], explanationTr: '"Hiç" anlamı için sıklık zarfı "never" kullanılır ve fiilden önce gelir.' },
+  { id: 60204, grammarPointId: 602, prompt: '"Sınıf başkanı genellikle tören bittikten sonra konuşur." cümlesinin İngilizcesi hangisidir?', options: [ { text: 'The class leader usually speaks after the ceremony finishes.', correct: true }, { text: 'The class leader speaks usually after the ceremony finishes.', correct: false }, { text: 'Usually the class leader speak after the ceremony finishes.', correct: false }, { text: 'The class leader is usually speak after the ceremony finishes.', correct: false } ], explanationTr: 'Sıklık zarfı asıl fiilden önce gelir ve tekil özne ile fiil "-s" alır.' },
+  { id: 60205, grammarPointId: 602, prompt: 'Sıklık zarfı "am / is / are" ile kullanıldığında nereye gelir?', options: [ { text: '"am / is / are" dan sonra', correct: true }, { text: '"am / is / are" dan önce', correct: false }, { text: 'Cümlenin sonuna', correct: false }, { text: 'Öznenin önüne', correct: false } ], explanationTr: '"She is always keen." örneğindeki gibi zarf "to be" fiilinden sonra gelir.' },
+  { id: 60301, grammarPointId: 603, prompt: 'The teacher supports _____ in their work and listens to their ideas.', options: [ { text: 'them', correct: true }, { text: 'they', correct: false }, { text: 'their', correct: false }, { text: 'theirs', correct: false } ], explanationTr: 'Fiilden sonra nesne zamiri gelir: "supports them".' },
+  { id: 60302, grammarPointId: 603, prompt: 'Our guide shows _____ the assembly hall before the ceremony.', options: [ { text: 'us', correct: true }, { text: 'we', correct: false }, { text: 'our', correct: false }, { text: 'ours', correct: false } ], explanationTr: '"We" nesne durumunda "us" olur.' },
+  { id: 60303, grammarPointId: 603, prompt: 'I wrote a short speech, and I read _____ at the parade.', options: [ { text: 'it', correct: true }, { text: 'its', correct: false }, { text: 'he', correct: false }, { text: 'this', correct: false } ], explanationTr: 'Bir nesneden söz ederken nesne zamiri "it" kullanılır.' },
+  { id: 60304, grammarPointId: 603, prompt: '"Konuşmasından sonra ona teşekkür ettik." cümlesinin İngilizcesi hangisidir?', options: [ { text: 'We thanked her after her speech.', correct: true }, { text: 'We thanked she after her speech.', correct: false }, { text: 'We thanked her after she speech.', correct: false }, { text: 'We thanked hers after her speech.', correct: false } ], explanationTr: 'Fiilden sonra nesne zamiri "her", ismin önünde iyelik sıfatı "her" kullanılır.' },
+  { id: 60305, grammarPointId: 603, prompt: 'Nesne zamiri cümlede nerede bulunur?', options: [ { text: 'Fiilden ya da edattan sonra', correct: true }, { text: 'Her zaman cümlenin başında', correct: false }, { text: 'İsmin önünde', correct: false }, { text: 'Yardımcı fiilden önce', correct: false } ], explanationTr: '"supports them", "for her", "with me" örneklerinde olduğu gibi.' },
+  { id: 60401, grammarPointId: 604, prompt: 'I _____ my notes in the library because we have a test tomorrow.', options: [ { text: 'am reviewing', correct: true }, { text: 'review', correct: false }, { text: 'reviews', correct: false }, { text: 'am review', correct: false } ], explanationTr: '"I" ile şimdiki zaman "am + fiil-ing" biçiminde kurulur.' },
+  { id: 60402, grammarPointId: 604, prompt: 'The teacher _____ our exercise books at the moment.', options: [ { text: 'is marking', correct: true }, { text: 'marks', correct: false }, { text: 'are marking', correct: false }, { text: 'is mark', correct: false } ], explanationTr: '"At the moment" şu anı gösterir; tekil özne ile "is + fiil-ing".' },
+  { id: 60403, grammarPointId: 604, prompt: '_____ you working in pairs or in groups today?', options: [ { text: 'Are', correct: true }, { text: 'Do', correct: false }, { text: 'Is', correct: false }, { text: 'Does', correct: false } ], explanationTr: '"You" ile şimdiki zaman sorusu "Are you …-ing?" biçimindedir.' },
+  { id: 60404, grammarPointId: 604, prompt: '"Bak! Kitapları tek tek sayıyor." cümlesinin İngilizcesi hangisidir?', options: [ { text: 'Look! She is counting the books one after another.', correct: true }, { text: 'Look! She counts the books one after another.', correct: false }, { text: 'Look! She is count the books one after another.', correct: false }, { text: 'Look! She counting the books one after another.', correct: false } ], explanationTr: '"Look!" şu anı gösterir; şimdiki zaman "is + fiil-ing" ile kurulur.' },
+  { id: 60405, grammarPointId: 604, prompt: '"Revise" fiilinin "-ing" hâli hangisidir?', options: [ { text: 'revising', correct: true }, { text: 'reviseing', correct: false }, { text: 'revisiing', correct: false }, { text: 'revisses', correct: false } ], explanationTr: 'Sondaki sessiz "e" düşer: "revise" → "revising".' },
+  { id: 60501, grammarPointId: 605, prompt: 'I brush my teeth every morning, but today I _____ them after breakfast.', options: [ { text: 'am brushing', correct: true }, { text: 'brush', correct: false }, { text: 'brushes', correct: false }, { text: 'am brush', correct: false } ], explanationTr: '"Today" o güne özel, geçici bir durumu gösterir; şimdiki zaman kullanılır.' },
+  { id: 60502, grammarPointId: 605, prompt: 'We normally _____ in pairs, but we are working in groups today.', options: [ { text: 'work', correct: true }, { text: 'are working', correct: false }, { text: 'works', correct: false }, { text: 'working', correct: false } ], explanationTr: '"Normally" alışkanlık bildirir; geniş zaman kullanılır.' },
+  { id: 60503, grammarPointId: 605, prompt: 'Look! They _____ the song in the hall.', options: [ { text: 'are practising', correct: true }, { text: 'practise', correct: false }, { text: 'practises', correct: false }, { text: 'are practise', correct: false } ], explanationTr: '"Look!" şu anı gösterir; çoğul özne ile "are + fiil-ing".' },
+  { id: 60504, grammarPointId: 605, prompt: '"Genellikle sesli okur ama şu anda sessizce okuyor." cümlesinin İngilizcesi hangisidir?', options: [ { text: 'He usually reads aloud, but he is reading silently at the moment.', correct: true }, { text: 'He is usually reading aloud, but he reads silently at the moment.', correct: false }, { text: 'He usually read aloud, but he is reading silently at the moment.', correct: false }, { text: 'He usually reads aloud, but he reads silently at the moment.', correct: false } ], explanationTr: '"Usually" ile geniş zaman, "at the moment" ile şimdiki zaman kullanılır.' },
+  { id: 60505, grammarPointId: 605, prompt: '"Every day" ifadesi hangi zamanla kullanılır?', options: [ { text: 'Geniş zaman', correct: true }, { text: 'Şimdiki zaman', correct: false }, { text: 'İkisi de olmaz', correct: false }, { text: 'Yalnız soru cümlelerinde', correct: false } ], explanationTr: 'Her gün tekrarlanan işler geniş zamanla anlatılır: "I go to school every day."' },
+  { id: 60601, grammarPointId: 606, prompt: 'They study in the library every day after school, _____?', options: [ { text: 'don\'t they', correct: true }, { text: 'do they', correct: false }, { text: 'aren\'t they', correct: false }, { text: 'are they', correct: false } ], explanationTr: 'Olumlu geniş zaman cümlesinin soru eki "don\'t they?" olur.' },
+  { id: 60602, grammarPointId: 606, prompt: 'She is marking the tests at the moment, _____?', options: [ { text: 'isn\'t she', correct: true }, { text: 'doesn\'t she', correct: false }, { text: 'is she', correct: false }, { text: 'does she', correct: false } ], explanationTr: 'Şimdiki zaman cümlesinin soru eki cümledeki "is" ile kurulur.' },
+  { id: 60603, grammarPointId: 606, prompt: 'He doesn\'t work in groups during the activity, _____?', options: [ { text: 'does he', correct: true }, { text: 'doesn\'t he', correct: false }, { text: 'is he', correct: false }, { text: 'isn\'t he', correct: false } ], explanationTr: 'Olumsuz cümlenin soru eki olumlu olur: "does he?"' },
+  { id: 60604, grammarPointId: 606, prompt: '"Şu anda sesli okumuyoruz, değil mi?" cümlesinin İngilizcesi hangisidir?', options: [ { text: 'We aren\'t reading aloud now, are we?', correct: true }, { text: 'We aren\'t reading aloud now, aren\'t we?', correct: false }, { text: 'We don\'t read aloud now, do we?', correct: false }, { text: 'We aren\'t reading aloud now, do we?', correct: false } ], explanationTr: 'Olumsuz şimdiki zaman cümlesinin soru eki olumlu "are we?" biçimindedir.' },
+  { id: 60605, grammarPointId: 606, prompt: 'Şimdiki zaman cümlesinin soru eki neyle kurulur?', options: [ { text: '"am / is / are" ile', correct: true }, { text: '"do / does" ile', correct: false }, { text: '"have / has" ile', correct: false }, { text: '"will" ile', correct: false } ], explanationTr: 'Soru eki her zaman cümlenin kendi yardımcı fiilini kullanır.' },
+  { id: 60701, grammarPointId: 607, prompt: 'I always keep _____ diary on the table.', options: [ { text: 'my', correct: true }, { text: 'me', correct: false }, { text: 'mine', correct: false }, { text: 'I', correct: false } ], explanationTr: 'İsmin önünde iyelik sıfatı kullanılır: "my diary".' },
+  { id: 60702, grammarPointId: 607, prompt: 'She brings _____ exercise book to every lesson.', options: [ { text: 'her', correct: true }, { text: 'she', correct: false }, { text: 'hers', correct: false }, { text: 'his', correct: false } ], explanationTr: 'Sahip bir kız olduğu için iyelik sıfatı "her" olur.' },
+  { id: 60703, grammarPointId: 607, prompt: 'They write _____ answers in their notebooks.', options: [ { text: 'their', correct: true }, { text: 'them', correct: false }, { text: 'they', correct: false }, { text: 'theirs', correct: false } ], explanationTr: 'Çoğul özne "they" için iyelik sıfatı "their"dir.' },
+  { id: 60704, grammarPointId: 607, prompt: '"Lütfen notlarını arkadaşınla paylaş." cümlesinin İngilizcesi hangisidir?', options: [ { text: 'Please share your notes with your peer.', correct: true }, { text: 'Please share you notes with you peer.', correct: false }, { text: 'Please share yours notes with yours peer.', correct: false }, { text: 'Please share your notes with your peers book.', correct: false } ], explanationTr: '"You" için iyelik sıfatı "your"dur ve ismin önünde gelir.' },
+  { id: 60705, grammarPointId: 607, prompt: 'İyelik sıfatından sonra ne gelir?', options: [ { text: 'Bir isim', correct: true }, { text: 'Bir fiil', correct: false }, { text: 'Bir zarf', correct: false }, { text: 'Hiçbir şey', correct: false } ], explanationTr: '"This is my." denmez; "This is my diary." denir.' },
+  { id: 60801, grammarPointId: 608, prompt: 'She reads the instructions _____ before she starts the task.', options: [ { text: 'carefully', correct: true }, { text: 'careful', correct: false }, { text: 'care', correct: false }, { text: 'carefuly', correct: false } ], explanationTr: 'Fiili niteleyen sözcük zarftır ve nesneden sonra gelir: "reads the instructions carefully".' },
+  { id: 60802, grammarPointId: 608, prompt: 'We finished the exercise _____ before the end of the lesson.', options: [ { text: 'easily', correct: true }, { text: 'easy', correct: false }, { text: 'easier', correct: false }, { text: 'ease', correct: false } ], explanationTr: '"Nasıl bitirdik" sorusunun cevabı zarftır: "easily".' },
+  { id: 60803, grammarPointId: 608, prompt: 'He _____ brushes his teeth after breakfast.', options: [ { text: 'normally', correct: true }, { text: 'normal', correct: false }, { text: 'is normally', correct: false }, { text: 'normally is', correct: false } ], explanationTr: 'Sıklık zarfı asıl fiilden önce gelir.' },
+  { id: 60804, grammarPointId: 608, prompt: '"Öğrenciler okuma etkinliğinde sessizce çalışır." cümlesinin İngilizcesi hangisidir?', options: [ { text: 'The students work quietly during the reading activity.', correct: true }, { text: 'The students work during the reading activity quietly ones.', correct: false }, { text: 'The students quietly the work during the reading activity.', correct: false }, { text: 'The students works quietly during the reading activity.', correct: false } ], explanationTr: 'Nesnesiz fiilde zarf fiilden hemen sonra gelir.' },
+  { id: 60805, grammarPointId: 608, prompt: 'Hangi cümlede zarf yanlış yerdedir?', options: [ { text: 'She reads carefully the instructions.', correct: true }, { text: 'She reads the instructions carefully.', correct: false }, { text: 'She works carefully.', correct: false }, { text: 'She carefully reads the instructions.', correct: false } ], explanationTr: 'Zarf, fiil ile nesnesinin arasına girmez.' },
+  { id: 60901, grammarPointId: 609, prompt: '_____ do you review your notes before a test?', options: [ { text: 'How often', correct: true }, { text: 'How many', correct: false }, { text: 'How much', correct: false }, { text: 'How long', correct: false } ], explanationTr: 'Sıklık sorulurken "How often" kullanılır.' },
+  { id: 60902, grammarPointId: 609, prompt: 'We practise reading aloud _____ a week in our lessons.', options: [ { text: 'twice', correct: true }, { text: 'two', correct: false }, { text: 'second', correct: false }, { text: 'twice of', correct: false } ], explanationTr: 'Haftada iki kez demek için "twice a week" kalıbı kullanılır.' },
+  { id: 60903, grammarPointId: 609, prompt: 'How often _____ your teacher give a research task?', options: [ { text: 'does', correct: true }, { text: 'do', correct: false }, { text: 'is', correct: false }, { text: 'are', correct: false } ], explanationTr: 'Tekil özne "your teacher" ile "does" kullanılır ve fiil yalın kalır.' },
+  { id: 60904, grammarPointId: 609, prompt: '"Haftada iki kez ikili çalışırız." cümlesinin İngilizcesi hangisidir?', options: [ { text: 'We work in pairs twice a week.', correct: true }, { text: 'We are working in pairs twice a week.', correct: false }, { text: 'We work in pairs two a week.', correct: false }, { text: 'We works in pairs twice a week.', correct: false } ], explanationTr: 'Düzenli bir iş olduğu için geniş zaman ve "twice a week" kullanılır.' },
+  { id: 60905, grammarPointId: 609, prompt: '"How often" sorusu neyi sorar?', options: [ { text: 'Bir işin ne sıklıkla yapıldığını', correct: true }, { text: 'Bir işin ne kadar sürdüğünü', correct: false }, { text: 'Bir şeyin kaç tane olduğunu', correct: false }, { text: 'Bir işin nerede yapıldığını', correct: false } ], explanationTr: 'Cevabı bir sıklık zarfı ya da "twice a week" gibi bir ifadedir.' }
 ];
 
 if (typeof window !== 'undefined') {
