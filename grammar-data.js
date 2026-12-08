@@ -11,12 +11,30 @@ const GRAMMAR_POINTS = [
     unitTitleTr: 'Okul Yaşamı, Kulüpler & Ülkeler',
     titleEn: 'Simple Present Tense (do you like + ing)',
     titleTr: 'Tercih Sorma: Do you like + -ing?',
-    explanationTr: 'Birine bir etkinliği sevip sevmediğini sormak için "Do you like + fiil-ing?" kalıbını kullanırız. Cevap verirken de "Yes, I do." veya "No, I don\'t." deriz. Kulüplerdeki etkinlikleri konuşurken çok işimize yarar!',
+    explanationTr: 'Birinin bir etkinliği sevip sevmediğini sorar. "like" fiilinden sonra gelen fiil her zaman "-ing" alır: like painting, like playing.',
+    formTable: {
+      head: ['Cümle', 'Kalıp', 'Örnek'],
+      rows: [
+        ['Soru (sen)', 'Do you like + fiil-ing?', 'Do you like painting?'],
+        ['Soru (o)', 'Does he / she like + fiil-ing?', 'Does she like singing?'],
+        ['Kısa cevap', 'Yes, I do. / No, I don\'t.', 'Yes, I do.'],
+        ['Kısa cevap (o)', 'Yes, she does. / No, she doesn\'t.', 'No, she doesn\'t.']
+      ]
+    },
+    usageTr: [
+      { use: 'Kulüp seçerken tercih sormak', example: 'Do you like painting?' },
+      { use: 'Sevdiğin etkinliği söylemek', example: 'I like playing chess.' },
+      { use: 'Başkasının tercihini sormak', example: 'Does Ali like folk dance?' }
+    ],
     examples: [
       { en: 'Do you like painting?', tr: 'Resim yapmayı sever misin?' },
-      { en: 'Yes, I do. I like the art club.', tr: 'Evet, severim. Resim kulübünü severim.' },
-      { en: 'Do you like playing chess?', tr: 'Satranç oynamayı sever misin?' }
-    ]
+      { en: 'Yes, I do. I am in the art club.', tr: 'Evet, severim. Resim kulübündeyim.' },
+      { en: 'Do you like playing chess?', tr: 'Satranç oynamayı sever misin?' },
+      { en: 'No, I don\'t. I like the science club.', tr: 'Hayır, sevmem. Bilim kulübünü severim.' },
+      { en: 'Does she like singing?', tr: 'O şarkı söylemeyi sever mi?' },
+      { en: 'Yes, she does. She is in the music club.', tr: 'Evet, sever. Müzik kulübünde.' }
+    ],
+    pitfallTr: '"Do you like swim?" denmez. "like" fiilinden sonraki fiil "-ing" alır: "Do you like swimming?" "Does" ile sorarken de "like" yalın kalır: "Does she like singing?"'
   },
   {
     id: 502,
@@ -26,12 +44,30 @@ const GRAMMAR_POINTS = [
     unitTitleTr: 'Okul Yaşamı, Kulüpler & Ülkeler',
     titleEn: 'Modals "Mustn\'t & Can\'t" (prohibition)',
     titleTr: 'Yasaklar: Mustn\'t & Can\'t',
-    explanationTr: '"Mustn\'t" ve "can\'t" bir şeyin yasak olduğunu, yapılmaması gerektiğini söylemek için kullanılır. Okul kurallarını anlatırken çok kullanışlıdır: "You mustn\'t shout in the library." gibi.',
+    explanationTr: 'Bir şeyin yasak olduğunu söyler. Okul kurallarını anlatırken kullanılır; yanına gelen fiil her zaman yalındır.',
+    formTable: {
+      head: ['Cümle', 'Kalıp', 'Örnek'],
+      rows: [
+        ['Yasak', 'mustn\'t + yalın fiil', 'You mustn\'t shout in the library.'],
+        ['İzin yok', 'can\'t + yalın fiil', 'You can\'t run in the lab.'],
+        ['Kural (herkes için)', 'Students mustn\'t …', 'Students mustn\'t make noise in the canteen.'],
+        ['Olumlu karşılığı', 'must + yalın fiil', 'You must wear your uniform.']
+      ]
+    },
+    usageTr: [
+      { use: 'Okul kurallarını söylemek', example: 'You mustn\'t fight at school.' },
+      { use: 'Bir yerde yapılamayanı söylemek', example: 'You can\'t eat in the lab.' },
+      { use: 'Güçlü bir uyarı vermek', example: 'You mustn\'t open the gate.' }
+    ],
     examples: [
       { en: 'You mustn\'t shout in the library.', tr: 'Kütüphanede bağırmamalısın.' },
       { en: 'You can\'t run in the lab.', tr: 'Laboratuvarda koşamazsın.' },
-      { en: 'Students mustn\'t make noise in the canteen.', tr: 'Öğrenciler kantinde gürültü yapmamalı.' }
-    ]
+      { en: 'Students mustn\'t make noise in the canteen.', tr: 'Öğrenciler kantinde gürültü yapmamalı.' },
+      { en: 'We mustn\'t fight at school.', tr: 'Okulda kavga etmemeliyiz.' },
+      { en: 'You can\'t go to the sports field now.', tr: 'Şu anda spor sahasına gidemezsin.' },
+      { en: 'You must wear your uniform on Monday.', tr: 'Pazartesi üniformanı giymelisin.' }
+    ],
+    pitfallTr: '"You mustn\'t to run" denmez. "mustn\'t" ve "can\'t" yanına "to" almaz, fiil yalın gelir: "You mustn\'t run."'
   },
   {
     id: 503,
@@ -41,12 +77,31 @@ const GRAMMAR_POINTS = [
     unitTitleTr: 'Okul Yaşamı, Kulüpler & Ülkeler',
     titleEn: 'To Be Present',
     titleTr: '"To Be" Fiili (am / is / are)',
-    explanationTr: '"Am, is, are" kelimelerine "to be" fiili deriz. Bir kişinin kim olduğunu, nerede olduğunu veya nasıl olduğunu söylerken kullanırız. Örneğin bir ülkeden veya bir kulüpten bahsederken çok işimize yarar.',
+    explanationTr: 'Cümlede "git, oku, yaz" gibi bir asıl fiil yokken cümleyi "am, is, are" kurar. Birinin kim olduğunu, nasıl olduğunu ya da nerede olduğunu söylerken kullanılır.',
+    formTable: {
+      head: ['Kişi', 'Kalıp', 'Örnek'],
+      rows: [
+        ['I', 'am', 'I am in the science club.'],
+        ['he / she / it', 'is', 'She is from Türkiye.'],
+        ['you / we / they', 'are', 'They are in the lab.'],
+        ['Olumsuz', 'am not / isn\'t / aren\'t', 'He isn\'t in the sports field.'],
+        ['Soru', 'Am / Is / Are + kişi …?', 'Are you in the art club?']
+      ]
+    },
+    usageTr: [
+      { use: 'be + isim: kim ya da ne olduğunu söyler', example: 'She is a secretary.' },
+      { use: 'be + sıfat: nasıl olduğunu söyler', example: 'The canteen is very noisy.' },
+      { use: 'be + yer: nerede olduğunu söyler', example: 'The coach is in the sports field.' }
+    ],
     examples: [
-      { en: 'I am in the science club.', tr: 'Ben bilim kulübündeyim.' },
+      { en: 'I am in the chess club.', tr: 'Ben satranç kulübündeyim.' },
       { en: 'She is from Türkiye.', tr: 'O, Türkiye\'den.' },
-      { en: 'The coach is in the sports field.', tr: 'Antrenör spor sahasında.' }
-    ]
+      { en: 'The secretary is in the office.', tr: 'Sekreter ofiste.' },
+      { en: 'We are ready for the match.', tr: 'Maça hazırız.' },
+      { en: 'The gate isn\'t open now.', tr: 'Kapı şu an açık değil.' },
+      { en: 'Are you in the drama club?', tr: 'Drama kulübünde misin?' }
+    ],
+    pitfallTr: '"I am go to school" denmez. "am / is / are" yanına ikinci bir fiil almaz: ya "I go to school." ya da "I am happy." dersin.'
   },
   {
     id: 504,
@@ -56,12 +111,30 @@ const GRAMMAR_POINTS = [
     unitTitleTr: 'Okul Yaşamı, Kulüpler & Ülkeler',
     titleEn: 'a, an, the',
     titleTr: 'Belirteçler: a, an, the',
-    explanationTr: '"A" ve "an" belirli olmayan, herhangi bir şey için kullanılır ("a" sessiz harfle başlayan kelimelerde, "an" sesli harfle başlayan kelimelerde). "The" ise belirli, hangisinden bahsettiğimiz bilinen bir şey için kullanılır.',
+    explanationTr: 'Bir şeyden ilk kez söz ederken "a / an", hangisinden söz ettiğimiz belli olduğunda "the" kullanılır.',
+    formTable: {
+      head: ['Durum', 'Kullanılan', 'Örnek'],
+      rows: [
+        ['Sessiz harfle başlayan isim', 'a', 'a coach, a club'],
+        ['Sesli harfle başlayan isim (a, e, i, o, u)', 'an', 'an assistant, an art club'],
+        ['Hangisi olduğu belli olan isim', 'the', 'the library, the gate'],
+        ['Çoğul ya da sayılamayan isim', 'a / an kullanılmaz', 'clubs, noise']
+      ]
+    },
+    usageTr: [
+      { use: 'Bir şeyden ilk kez söz etmek', example: 'There is a notice board near the gate.' },
+      { use: 'Aynı şeyden ikinci kez söz etmek', example: 'The notice board is new.' },
+      { use: 'Okulda tek olan şeyi söylemek', example: 'The canteen is open now.' }
+    ],
     examples: [
       { en: 'There is a notice board near the gate.', tr: 'Kapının yanında bir ilan panosu var.' },
+      { en: 'The notice board is next to the canteen.', tr: 'İlan panosu kantinin yanında.' },
       { en: 'She is an assistant in the drama club.', tr: 'O, drama kulübünde bir asistan.' },
-      { en: 'The library is next to the canteen.', tr: 'Kütüphane kantinin yanında.' }
-    ]
+      { en: 'He is a coach.', tr: 'O bir antrenör.' },
+      { en: 'The library is next to the canteen.', tr: 'Kütüphane kantinin yanında.' },
+      { en: 'There are three clubs in our school.', tr: 'Okulumuzda üç kulüp var.' }
+    ],
+    pitfallTr: '"a apple" ve "an club" denmez: sesli harfle başlayan kelimeden önce "an", sessizden önce "a" gelir. Çoğul isimlerle de "a / an" kullanılmaz — "a clubs" yanlıştır.'
   },
   {
     id: 505,
@@ -71,12 +144,32 @@ const GRAMMAR_POINTS = [
     unitTitleTr: 'Okul Yaşamı, Kulüpler & Ülkeler',
     titleEn: 'Personal Pronouns',
     titleTr: 'Kişi Zamirleri (I, you, he, she, it, we, they)',
-    explanationTr: 'Kişi zamirleri, bir ismin yerine kullandığımız kısa kelimelerdir: "I, you, he, she, it, we, they". Aynı ismi tekrar tekrar söylemek yerine bu zamirleri kullanırız.',
+    explanationTr: 'İsmin yerine geçen kısa kelimelerdir. Aynı ismi tekrar etmemek için kullanılır ve cümlede özne olurlar.',
+    formTable: {
+      head: ['Zamir', 'Kimi anlatır', 'Örnek'],
+      rows: [
+        ['I', 'ben', 'I am in the chess club.'],
+        ['you', 'sen / siz', 'You are a good coach.'],
+        ['he / she', 'o (erkek / kadın)', 'She is the secretary.'],
+        ['it', 'o (nesne, hayvan)', 'It is a big library.'],
+        ['we', 'biz', 'We are from Türkiye.'],
+        ['they', 'onlar', 'They are in the art club.']
+      ]
+    },
+    usageTr: [
+      { use: 'Kişinin adını tekrar etmemek', example: 'Ali is my friend. He is in the film club.' },
+      { use: 'Nesneden söz etmek', example: 'The lab is new. It is very big.' },
+      { use: 'Grup olarak konuşmak', example: 'We are in the science club.' }
+    ],
     examples: [
       { en: 'He is the coach of the sports club.', tr: 'O (erkek), spor kulübünün antrenörü.' },
       { en: 'We are in the chess club.', tr: 'Biz satranç kulübündeyiz.' },
-      { en: 'They are from Japan.', tr: 'Onlar Japonya\'dan.' }
-    ]
+      { en: 'They are from Japan.', tr: 'Onlar Japonya’dan.' },
+      { en: 'She is the new secretary.', tr: 'O (kadın), yeni sekreter.' },
+      { en: 'It is a very big sports field.', tr: 'O, çok büyük bir spor sahası.' },
+      { en: 'I am in the music club, and you are in the art club.', tr: 'Ben müzik kulübündeyim, sen de resim kulübündesin.' }
+    ],
+    pitfallTr: '"Me am a student" denmez; özne olarak "I" kullanılır. "I" cümlenin neresinde olursa olsun her zaman büyük harfle yazılır.'
   },
   {
     id: 506,
@@ -86,12 +179,29 @@ const GRAMMAR_POINTS = [
     unitTitleTr: 'Okul Yaşamı, Kulüpler & Ülkeler',
     titleEn: 'Imperatives',
     titleTr: 'Emir Cümleleri (Imperatives)',
-    explanationTr: 'Emir cümleleri birine bir şey yapmasını söylemek için kullanılır ve fiilin yalın haliyle başlar, özne yoktur. Olumsuz emir için başına "Don\'t" koyarız.',
+    explanationTr: 'Birine bir şey yapmasını söyler. Fiilin yalın hâliyle başlar ve öznesi yoktur.',
+    formTable: {
+      head: ['Cümle', 'Kalıp', 'Örnek'],
+      rows: [
+        ['Olumlu', 'yalın fiil + …', 'Close the gate.'],
+        ['Olumsuz', 'Don\'t + yalın fiil', 'Don\'t make noise.'],
+        ['Kibar', 'please + emir', 'Please close the door.']
+      ]
+    },
+    usageTr: [
+      { use: 'Sınıfta yönerge vermek', example: 'Open your books.' },
+      { use: 'Uyarmak', example: 'Don\'t run in the lab.' },
+      { use: 'Kibarca rica etmek', example: 'Please wait at the gate.' }
+    ],
     examples: [
       { en: 'Close the door, please.', tr: 'Kapıyı kapat, lütfen.' },
       { en: 'Don\'t make noise in the library.', tr: 'Kütüphanede gürültü yapma.' },
-      { en: 'Line up at the gate.', tr: 'Kapıda sıraya girin.' }
-    ]
+      { en: 'Line up at the gate.', tr: 'Kapıda sıraya girin.' },
+      { en: 'Come to the conference hall at ten.', tr: 'Saat onda konferans salonuna gel.' },
+      { en: 'Don\'t fight in the canteen.', tr: 'Kantinde kavga etmeyin.' },
+      { en: 'Please help the new assistant.', tr: 'Lütfen yeni asistana yardım et.' }
+    ],
+    pitfallTr: '"You close the door." bir emir cümlesi değildir — emirde özne yazılmaz: "Close the door." Olumsuzu da "Not close" değil, "Don’t close." olur.'
   },
   {
     id: 507,
@@ -101,12 +211,29 @@ const GRAMMAR_POINTS = [
     unitTitleTr: 'Okul Yaşamı, Kulüpler & Ülkeler',
     titleEn: 'Wh- questions (who, what)',
     titleTr: 'Wh- Soruları: Who & What',
-    explanationTr: '"Who" bir kişiyi sorarken, "what" bir şeyi veya eylemi sorarken kullanılır. Kulüpler ve okul hakkında soru sorarken çok kullanırız.',
+    explanationTr: '"Who" kişiyi, "what" nesneyi ya da yapılan işi sorar. Soru kelimesi her zaman cümlenin başına gelir.',
+    formTable: {
+      head: ['Soru', 'Kalıp', 'Örnek'],
+      rows: [
+        ['Kişi', 'Who + is / are …?', 'Who is the coach?'],
+        ['Nesne', 'What + is / are …?', 'What is your favourite club?'],
+        ['Yapılan iş', 'What + do / does + özne + yalın fiil?', 'What do you do in the art club?']
+      ]
+    },
+    usageTr: [
+      { use: 'Birini sormak', example: 'Who is the new assistant?' },
+      { use: 'Bir şeyi sormak', example: 'What is on the notice board?' },
+      { use: 'Yapılan işi sormak', example: 'What does the drama club do?' }
+    ],
     examples: [
       { en: 'Who is the coach of the sports club?', tr: 'Spor kulübünün antrenörü kim?' },
       { en: 'What is your favourite club?', tr: 'En sevdiğin kulüp hangisi?' },
-      { en: 'What do you do in the art club?', tr: 'Resim kulübünde ne yapıyorsun?' }
-    ]
+      { en: 'What do you do in the art club?', tr: 'Resim kulübünde ne yapıyorsun?' },
+      { en: 'Who is the secretary of our school?', tr: 'Okulumuzun sekreteri kim?' },
+      { en: 'What is on the notice board?', tr: 'İlan panosunda ne var?' },
+      { en: 'Who are the new members of the chess club?', tr: 'Satranç kulübünün yeni üyeleri kim?' }
+    ],
+    pitfallTr: '"Who you are?" denmez. Soru kelimesinden sonra "is / are" ya da "do / does" gelir: "Who are you?", "What do you do?"'
   },
 
   // ---------- ÜNİTE 2: Sınıf Yaşamı, Dersler & Ders Programı ----------
@@ -118,12 +245,31 @@ const GRAMMAR_POINTS = [
     unitTitleTr: 'Sınıf Yaşamı, Dersler & Ders Programı',
     titleEn: 'Simple Present Tense',
     titleTr: 'Geniş Zaman: Günlük Rutinler',
-    explanationTr: 'Geniş zamanı, her zaman tekrar eden alışkanlıkları ve ders programındaki dersleri anlatmak için kullanırız. "He/she/it" ile fiile "-s" ekleriz: "She teaches maths."',
+    explanationTr: 'Her gün tekrarlanan işleri ve ders programı gibi değişmeyen durumları anlatır.',
+    formTable: {
+      head: ['Cümle', 'Kalıp', 'Örnek'],
+      rows: [
+        ['Olumlu', 'özne + fiil', 'We start school at eight.'],
+        ['Olumlu (he / she / it)', 'özne + fiil-s', 'She starts school at eight.'],
+        ['Olumsuz', 'don\'t / doesn\'t + yalın fiil', 'We don\'t have maths on Friday.'],
+        ['Soru', 'Do / Does + özne + yalın fiil?', 'Do you have art on Monday?'],
+        ['Kısa cevap', 'Yes, I do. / No, she doesn\'t.', 'Yes, we do.']
+      ]
+    },
+    usageTr: [
+      { use: 'Ders programını anlatmak', example: 'We have science on Tuesday.' },
+      { use: 'Her gün yapılanı anlatmak', example: 'I bring my notebook every day.' },
+      { use: 'Programı sormak', example: 'Do you finish school at three?' }
+    ],
     examples: [
-      { en: 'We have English on Monday.', tr: 'Pazartesi İngilizce dersimiz var.' },
-      { en: 'She teaches maths every day.', tr: 'O, her gün matematik öğretiyor.' },
-      { en: 'I bring my pencil case to school.', tr: 'Okula kalem kutumu getiriyorum.' }
-    ]
+      { en: 'We start school at eight o\'clock.', tr: 'Okula saat sekizde başlarız.' },
+      { en: 'She has music on Monday.', tr: 'Onun pazartesi günü müzik dersi var.' },
+      { en: 'I don\'t forget my pencil case.', tr: 'Kalem kutumu unutmam.' },
+      { en: 'Do you have maths on Friday?', tr: 'Cuma günü matematik dersin var mı?' },
+      { en: 'Yes, I do. We have double lessons.', tr: 'Evet, var. Blok dersimiz var.' },
+      { en: 'The break finishes at half past ten.', tr: 'Teneffüs on buçukta biter.' }
+    ],
+    pitfallTr: '"She start school" denmez. He / she / it ile fiile "-s" eklenir: "She starts school." Ama cümlede "does" varsa fiil yalın kalır: "Does she start school at eight?"'
   },
   {
     id: 509,
@@ -133,12 +279,31 @@ const GRAMMAR_POINTS = [
     unitTitleTr: 'Sınıf Yaşamı, Dersler & Ders Programı',
     titleEn: 'There is / There are',
     titleTr: 'There is / There are',
-    explanationTr: '"There is" tekil nesneler için, "there are" çoğul nesneler için bir yerde bulunan şeyleri söylerken kullanılır. Sınıftaki eşyaları anlatırken çok kullanışlıdır.',
+    explanationTr: 'Bir yerde bir şeyin bulunduğunu söyler. Tek şey için "there is", birden çok şey için "there are" kullanılır.',
+    formTable: {
+      head: ['Cümle', 'Kalıp', 'Örnek'],
+      rows: [
+        ['Tek şey', 'There is + tekil isim', 'There is a board in the classroom.'],
+        ['Birden çok şey', 'There are + çoğul isim', 'There are two posters here.'],
+        ['Olumsuz', 'There isn\'t / There aren\'t', 'There isn\'t a dictionary on the desk.'],
+        ['Soru', 'Is there …? / Are there …?', 'Are there any rubbish bins here?'],
+        ['Kısa cevap', 'Yes, there is. / No, there aren\'t.', 'Yes, there is.']
+      ]
+    },
+    usageTr: [
+      { use: 'Sınıfta ne olduğunu söylemek', example: 'There is a smart board in our class.' },
+      { use: 'Sayı vermek', example: 'There are thirty desks in the classroom.' },
+      { use: 'Var mı diye sormak', example: 'Is there a bookshelf in your class?' }
+    ],
     examples: [
-      { en: 'There is a bookshelf in the classroom.', tr: 'Sınıfta bir kitaplık var.' },
-      { en: 'There are two posters on the board.', tr: 'Panoda iki poster var.' },
-      { en: 'There is a dictionary in my bag.', tr: 'Çantamda bir sözlük var.' }
-    ]
+      { en: 'There is a board in our classroom.', tr: 'Sınıfımızda bir tahta var.' },
+      { en: 'There are two posters in the class.', tr: 'Sınıfta iki poster var.' },
+      { en: 'There isn\'t a dictionary on my desk.', tr: 'Sıramda sözlük yok.' },
+      { en: 'Are there any rubbish bins in the classroom?', tr: 'Sınıfta çöp kutusu var mı?' },
+      { en: 'Yes, there is one near the door.', tr: 'Evet, kapının yanında bir tane var.' },
+      { en: 'There are four lessons before lunch.', tr: 'Öğle yemeğinden önce dört ders var.' }
+    ],
+    pitfallTr: '"There is two posters" denmez. Çoğul isimle "there are" kullanılır: "There are two posters." Türkçede tek bir "var" vardır ama İngilizcede tekil ile çoğul ayrılır.'
   },
   {
     id: 510,
@@ -148,12 +313,32 @@ const GRAMMAR_POINTS = [
     unitTitleTr: 'Sınıf Yaşamı, Dersler & Ders Programı',
     titleEn: 'Object Pronouns',
     titleTr: 'Nesne Zamirleri (me, you, him, her, it, us, them)',
-    explanationTr: 'Nesne zamirleri, cümlede eylemi alan kişi ya da şeyin yerine kullanılır: "me, you, him, her, it, us, them". Örneğin "Can you lend me your eraser?" cümlesinde "me" nesne zamiridir.',
+    explanationTr: 'Eylemden etkilenen kişiyi ya da şeyi gösterir. Fiilden veya edattan sonra gelir.',
+    formTable: {
+      head: ['Özne', 'Nesne', 'Örnek'],
+      rows: [
+        ['I', 'me', 'Can you help me?'],
+        ['you', 'you', 'I can help you.'],
+        ['he / she', 'him / her', 'Give the book to him.'],
+        ['it', 'it', 'I use it every day.'],
+        ['we', 'us', 'Our teacher helps us.'],
+        ['they', 'them', 'I borrow the markers from them.']
+      ]
+    },
+    usageTr: [
+      { use: 'Fiilden sonra', example: 'The teacher helps us.' },
+      { use: 'Edattan sonra', example: 'Give the rubber to her.' },
+      { use: 'İsmi tekrar etmemek', example: 'I have a dictionary. I use it every day.' }
+    ],
     examples: [
-      { en: 'Can you lend me your eraser?', tr: 'Silgini bana ödünç verebilir misin?' },
-      { en: 'I can\'t find my notebook. Can you help me?', tr: 'Defterimi bulamıyorum. Bana yardım edebilir misin?' },
-      { en: 'The teacher asks us to raise a hand.', tr: 'Öğretmen bizden el kaldırmamızı istiyor.' }
-    ]
+      { en: 'Can you help me, please?', tr: 'Bana yardım eder misin, lütfen?' },
+      { en: 'The teacher gives us a sheet.', tr: 'Öğretmen bize bir çalışma kâğıdı verir.' },
+      { en: 'I borrow the board marker from him.', tr: 'Tahta kalemini ondan ödünç alırım.' },
+      { en: 'This is my notebook. Please don\'t take it.', tr: 'Bu benim defterim. Lütfen onu alma.' },
+      { en: 'Our teacher always helps them.', tr: 'Öğretmenimiz onlara her zaman yardım eder.' },
+      { en: 'I lend my rubber to her.', tr: 'Silgimi ona ödünç veririm.' }
+    ],
+    pitfallTr: '"Give the book to he" denmez. Fiilden ya da edattan sonra nesne zamiri gelir: "to him", "to her", "to them".'
   },
   {
     id: 511,
@@ -163,12 +348,31 @@ const GRAMMAR_POINTS = [
     unitTitleTr: 'Sınıf Yaşamı, Dersler & Ders Programı',
     titleEn: 'To Be (zaman)',
     titleTr: '"To Be" ile Saat Sorma: What time is it?',
-    explanationTr: 'Saati sorarken "What time is it?" deriz, cevap verirken de "to be" fiilini kullanırız: "It is half past nine." Ders programındaki saatleri anlatmak için çok kullanışlıdır.',
+    explanationTr: 'Saati sormak ve söylemek için "to be" fiili kullanılır: "What time is it?" — "It is …".',
+    formTable: {
+      head: ['Durum', 'Kalıp', 'Örnek'],
+      rows: [
+        ['Soru', 'What time is it?', 'What time is it?'],
+        ['Tam saat', 'It is + saat + o\'clock', 'It is nine o\'clock.'],
+        ['Buçuk', 'It is half past + saat', 'It is half past nine.'],
+        ['Çeyrek geçe', 'It is quarter past + saat', 'It is quarter past nine.'],
+        ['Çeyrek kala', 'It is quarter to + saat', 'It is quarter to ten.']
+      ]
+    },
+    usageTr: [
+      { use: 'Saati sormak', example: 'What time is it?' },
+      { use: 'Saati söylemek', example: 'It is half past eight.' },
+      { use: 'Dersin saatini söylemek', example: 'The maths lesson is at ten.' }
+    ],
     examples: [
-      { en: 'What time is it? It is nine o\'clock.', tr: 'Saat kaç? Saat dokuz.' },
-      { en: 'It is half past ten. Maths class starts.', tr: 'Saat on buçuk. Matematik dersi başlıyor.' },
-      { en: 'It is a quarter past eight.', tr: 'Saat sekizi çeyrek geçiyor.' }
-    ]
+      { en: 'What time is it?', tr: 'Saat kaç?' },
+      { en: 'It is nine o\'clock.', tr: 'Saat dokuz.' },
+      { en: 'It is half past ten. The break starts now.', tr: 'Saat on buçuk. Teneffüs şimdi başlıyor.' },
+      { en: 'It is quarter past eight.', tr: 'Saat sekizi çeyrek geçiyor.' },
+      { en: 'It is quarter to twelve.', tr: 'Saat on ikiye çeyrek var.' },
+      { en: 'What time is the music lesson?', tr: 'Müzik dersi saat kaçta?' }
+    ],
+    pitfallTr: '"What time is?" denmez, soruda "is it" olur. Cevapta da saatin önüne "the" konmaz: "It is nine o\'clock." doğru, "It is the nine o\'clock." yanlıştır.'
   },
   {
     id: 512,
@@ -178,12 +382,30 @@ const GRAMMAR_POINTS = [
     unitTitleTr: 'Sınıf Yaşamı, Dersler & Ders Programı',
     titleEn: 'Wh- questions (What time..?)',
     titleTr: 'Wh- Soruları: What time..?',
-    explanationTr: '"What time..?" kalıbını bir etkinliğin saatini sormak için kullanırız. Ders programı ve teneffüs saatlerini konuşurken çok işimize yarar.',
+    explanationTr: '"What time" bir işin saatini sorar. Cevabında genellikle "at" edatı kullanılır.',
+    formTable: {
+      head: ['Soru', 'Kalıp', 'Örnek'],
+      rows: [
+        ['Saat kaç?', 'What time is it?', 'What time is it?'],
+        ['Ne zaman yapılır?', 'What time + do / does + özne + yalın fiil?', 'What time do you start school?'],
+        ['Ne zaman başlar?', 'What time + is / are + özne?', 'What time is the art lesson?'],
+        ['Cevap', 'At + saat', 'At eight o\'clock.']
+      ]
+    },
+    usageTr: [
+      { use: 'Dersin saatini sormak', example: 'What time does the art lesson start?' },
+      { use: 'Günlük işin saatini sormak', example: 'What time do you have lunch?' },
+      { use: 'Cevap vermek', example: 'We finish school at three.' }
+    ],
     examples: [
-      { en: 'What time does the lunch break start?', tr: 'Öğle yemeği teneffüsü ne zaman başlıyor?' },
-      { en: 'What time is the science lesson?', tr: 'Fen dersi saat kaçta?' },
-      { en: 'What time do you have art class?', tr: 'Resim dersin saat kaçta?' }
-    ]
+      { en: 'What time do you start school?', tr: 'Okula saat kaçta başlıyorsun?' },
+      { en: 'At eight o\'clock.', tr: 'Sekizde.' },
+      { en: 'What time does the break finish?', tr: 'Teneffüs saat kaçta biter?' },
+      { en: 'It finishes at half past ten.', tr: 'On buçukta biter.' },
+      { en: 'What time do you have lunch?', tr: 'Öğle yemeğini saat kaçta yersin?' },
+      { en: 'What time is the science lesson?', tr: 'Fen dersi saat kaçta?' }
+    ],
+    pitfallTr: '"What time you start school?" denmez. "What time" dan sonra "do / does" ya da "is / are" gelir: "What time do you start school?"'
   },
 
   // ---------- ÜNİTE 3: Kişisel Yaşam, Rutinler & Sağlık ----------
@@ -195,12 +417,30 @@ const GRAMMAR_POINTS = [
     unitTitleTr: 'Kişisel Yaşam, Rutinler & Sağlık',
     titleEn: 'The Simple Present Tense',
     titleTr: 'Geniş Zaman: Günlük Alışkanlıklar',
-    explanationTr: 'Geniş zamanı her gün tekrarlanan alışkanlıklarımızı anlatmak için kullanırız: giyinmek, kitap okumak, alışverişe gitmek gibi. "He/she/it" ile fiile "-s" ekleriz.',
+    explanationTr: 'Her gün yapılan alışkanlıkları anlatır. Sıklık zarflarıyla birlikte çok kullanılır.',
+    formTable: {
+      head: ['Cümle', 'Kalıp', 'Örnek'],
+      rows: [
+        ['Olumlu', 'özne + fiil', 'I read a book every day.'],
+        ['Olumlu (he / she / it)', 'özne + fiil-s', 'She reads a book every day.'],
+        ['Olumsuz', 'don\'t / doesn\'t + yalın fiil', 'He doesn\'t wear glasses.'],
+        ['Soru', 'Do / Does + özne + yalın fiil?', 'Do you go shopping on Sunday?']
+      ]
+    },
+    usageTr: [
+      { use: 'Günlük alışkanlığı anlatmak', example: 'I wear my cap every day.' },
+      { use: 'Başkasının alışkanlığını anlatmak', example: 'She goes out with her friends.' },
+      { use: 'Alışkanlığı sormak', example: 'Do you read magazines?' }
+    ],
     examples: [
-      { en: 'I wear a jacket every winter.', tr: 'Her kış bir ceket giyerim.' },
-      { en: 'She reads a magazine after school.', tr: 'O, okuldan sonra bir dergi okur.' },
-      { en: 'We go shopping on Saturdays.', tr: 'Cumartesileri alışverişe gideriz.' }
-    ]
+      { en: 'I read a book every evening.', tr: 'Her akşam kitap okurum.' },
+      { en: 'She wears glasses.', tr: 'O gözlük takar.' },
+      { en: 'He doesn\'t wear a hat.', tr: 'O şapka takmaz.' },
+      { en: 'Do you go shopping on Saturday?', tr: 'Cumartesi alışverişe gider misin?' },
+      { en: 'Yes, I do. I like new clothes.', tr: 'Evet, giderim. Yeni kıyafetleri severim.' },
+      { en: 'My sister draws every day.', tr: 'Kız kardeşim her gün resim çizer.' }
+    ],
+    pitfallTr: '"He don\'t wear a hat" denmez. He / she / it ile olumsuzda "doesn\'t" kullanılır ve fiil yalın kalır: "He doesn\'t wear a hat."'
   },
   {
     id: 514,
@@ -210,12 +450,30 @@ const GRAMMAR_POINTS = [
     unitTitleTr: 'Kişisel Yaşam, Rutinler & Sağlık',
     titleEn: 'Question Tags (Simple Present)',
     titleTr: 'Soru Ekleri (Question Tags)',
-    explanationTr: 'Soru eki, bir cümlenin sonuna eklenen kısa bir sorudur ve emin olduğumuz bir şeyi onaylatmak için kullanılır. Cümle olumluysa ek olumsuz, cümle olumsuzsa ek olumlu olur: "You like reading, don\'t you?"',
+    explanationTr: 'Cümlenin sonuna eklenen kısa sorudur, "değil mi?" anlamı verir. Olumlu cümlenin eki olumsuz, olumsuz cümlenin eki olumludur.',
+    formTable: {
+      head: ['Cümle', 'Soru eki', 'Örnek'],
+      rows: [
+        ['Olumlu (geniş zaman)', 'don\'t / doesn\'t + zamir', 'You like books, don\'t you?'],
+        ['Olumsuz (geniş zaman)', 'do / does + zamir', 'She doesn\'t wear boots, does she?'],
+        ['Olumlu (to be)', 'isn\'t / aren\'t + zamir', 'Your hair is curly, isn\'t it?'],
+        ['Olumsuz (to be)', 'is / are + zamir', 'They aren\'t tall, are they?']
+      ]
+    },
+    usageTr: [
+      { use: 'Bildiğini onaylatmak', example: 'You read magazines, don\'t you?' },
+      { use: 'Emin olmadığını sormak', example: 'She doesn\'t wear glasses, does she?' },
+      { use: 'Görünüş hakkında konuşmak', example: 'Your scarf is new, isn\'t it?' }
+    ],
     examples: [
-      { en: 'You like reading books, don\'t you?', tr: 'Kitap okumayı seviyorsun, değil mi?' },
+      { en: 'You like adventure books, don\'t you?', tr: 'Macera kitaplarını seversin, değil mi?' },
       { en: 'She doesn\'t wear glasses, does she?', tr: 'O gözlük takmıyor, değil mi?' },
-      { en: 'You go out every weekend, don\'t you?', tr: 'Her hafta sonu dışarı çıkıyorsun, değil mi?' }
-    ]
+      { en: 'Your hair is curly, isn\'t it?', tr: 'Saçın kıvırcık, değil mi?' },
+      { en: 'They aren\'t short, are they?', tr: 'Onlar kısa değil, değil mi?' },
+      { en: 'We go out on Sunday, don\'t we?', tr: 'Pazar günü dışarı çıkarız, değil mi?' },
+      { en: 'Your new coat is thick, isn\'t it?', tr: 'Yeni montun kalın, değil mi?' }
+    ],
+    pitfallTr: 'Olumlu cümleye olumlu ek gelmez: "You like books, do you?" yerine "You like books, don\'t you?" denir. Ekteki özne her zaman zamirdir: "Ayşe is tall, isn\'t she?"'
   },
   {
     id: 515,
@@ -225,12 +483,32 @@ const GRAMMAR_POINTS = [
     unitTitleTr: 'Kişisel Yaşam, Rutinler & Sağlık',
     titleEn: 'Adverbs of Frequency (How often)',
     titleTr: 'Sıklık Zarfları (always, sometimes, never...)',
-    explanationTr: 'Sıklık zarfları bir şeyin ne kadar sık yapıldığını söyler: "always" (her zaman), "sometimes" (bazen), "rarely" (nadiren), "never" (hiçbir zaman). Genellikle fiilin önüne, "to be" fiilinin ise sonrasına gelirler.',
+    explanationTr: 'Bir işin ne sıklıkta yapıldığını söyler. Yeri sabittir: asıl fiilden önce, ama "am / is / are" dan sonra gelir.',
+    formTable: {
+      head: ['Zarf', 'Anlamı', 'Örnek'],
+      rows: [
+        ['always', 'her zaman', 'I always wear my watch.'],
+        ['usually', 'genellikle', 'She usually reads in the evening.'],
+        ['sometimes', 'bazen', 'We sometimes go shopping.'],
+        ['rarely', 'nadiren', 'He rarely wears a cap.'],
+        ['never', 'hiç', 'I never forget my glasses.'],
+        ['Yeri', 'özne + zarf + fiil · am / is / are + zarf', 'She is always happy.']
+      ]
+    },
+    usageTr: [
+      { use: 'Alışkanlığın sıklığını söylemek', example: 'I always read in the evening.' },
+      { use: '"to be" ile kullanmak', example: 'He is never late.' },
+      { use: 'Sıklığı sormak', example: 'How often do you go shopping?' }
+    ],
     examples: [
-      { en: 'I always brush my teeth before bed.', tr: 'Yatmadan önce her zaman dişlerimi fırçalarım.' },
-      { en: 'She sometimes draws pictures at home.', tr: 'O, bazen evde resim çizer.' },
-      { en: 'He never travels by plane.', tr: 'O, hiçbir zaman uçakla seyahat etmez.' }
-    ]
+      { en: 'I always wear my watch.', tr: 'Saatimi her zaman takarım.' },
+      { en: 'She usually reads a magazine.', tr: 'Genellikle dergi okur.' },
+      { en: 'We sometimes go out with our friends.', tr: 'Bazen arkadaşlarımızla dışarı çıkarız.' },
+      { en: 'He rarely wears a cap.', tr: 'Nadiren şapka takar.' },
+      { en: 'I never forget my glasses.', tr: 'Gözlüğümü hiç unutmam.' },
+      { en: 'My brother is always tidy.', tr: 'Kardeşim her zaman düzenlidir.' }
+    ],
+    pitfallTr: '"I wear always my watch" denmez. Sıklık zarfı asıl fiilden önce gelir: "I always wear my watch." Ama "am / is / are" varsa ondan sonra gelir: "He is always late."'
   },
   {
     id: 516,
@@ -240,12 +518,32 @@ const GRAMMAR_POINTS = [
     unitTitleTr: 'Kişisel Yaşam, Rutinler & Sağlık',
     titleEn: 'Possessive Adjectives',
     titleTr: 'İyelik Sıfatları (my, your, his, her...)',
-    explanationTr: 'İyelik sıfatları bir şeyin kime ait olduğunu gösterir: "my, your, his, her, its, our, their". Vücut bölümleri ve kıyafetlerden bahsederken çok kullanışlıdır.',
+    explanationTr: 'Bir şeyin kime ait olduğunu söyler. Her zaman bir ismin önünde bulunur.',
+    formTable: {
+      head: ['Zamir', 'İyelik sıfatı', 'Örnek'],
+      rows: [
+        ['I', 'my', 'my glasses'],
+        ['you', 'your', 'your coat'],
+        ['he', 'his', 'his shoes'],
+        ['she', 'her', 'her necklace'],
+        ['it', 'its', 'its name'],
+        ['we / they', 'our / their', 'our bags · their hats']
+      ]
+    },
+    usageTr: [
+      { use: 'Kıyafetin sahibini söylemek', example: 'This is her scarf.' },
+      { use: 'Kendinden söz etmek', example: 'My shoes are new.' },
+      { use: 'Başkalarından söz etmek', example: 'Their jackets are thick.' }
+    ],
     examples: [
-      { en: 'My hair is curly.', tr: 'Saçım kıvırcık.' },
-      { en: 'His eyes are brown.', tr: 'Onun (erkek) gözleri kahverengi.' },
-      { en: 'Her scarf is red.', tr: 'Onun (kız) atkısı kırmızı.' }
-    ]
+      { en: 'My shoes are new.', tr: 'Ayakkabılarım yeni.' },
+      { en: 'Her necklace is silver.', tr: 'Onun kolyesi gümüş.' },
+      { en: 'His jacket is very thick.', tr: 'Onun ceketi çok kalın.' },
+      { en: 'Please hang your coat here.', tr: 'Lütfen montunu buraya as.' },
+      { en: 'Our teacher likes their costumes.', tr: 'Öğretmenimiz onların kostümlerini beğeniyor.' },
+      { en: 'This is our classroom and that is their classroom.', tr: 'Burası bizim sınıfımız, şurası onların sınıfı.' }
+    ],
+    pitfallTr: '"her" ve "his" sahip olunan şeye göre değil, sahibin cinsiyetine göre seçilir: Ayşe için "her bag", Ali için "his bag". Ayrıca iyelik sıfatından sonra mutlaka bir isim gelir: "This is my." değil, "This is my bag."'
   },
 
   // ---------- ÜNİTE 4: Aile Yaşamı, Rutinler & Hobiler ----------
@@ -257,12 +555,31 @@ const GRAMMAR_POINTS = [
     unitTitleTr: 'Aile Yaşamı, Rutinler & Hobiler',
     titleEn: 'Present Progressive Tense',
     titleTr: 'Şimdiki Zaman (Present Progressive): am/is/are + -ing',
-    explanationTr: 'Şimdiki zamanı, şu anda yapılmakta olan bir eylemi anlatmak için kullanırız: "am/is/are + fiil-ing". Hobilerimizi ve o an ne yaptığımızı anlatırken çok kullanışlıdır: "I am playing the guitar now."',
+    explanationTr: 'Tam şu anda yapılmakta olan işi anlatır. "am / is / are" ile fiilin "-ing" hâli birlikte kullanılır.',
+    formTable: {
+      head: ['Cümle', 'Kalıp', 'Örnek'],
+      rows: [
+        ['Olumlu', 'am / is / are + fiil-ing', 'She is cooking now.'],
+        ['Olumsuz', 'am not / isn\'t / aren\'t + fiil-ing', 'They aren\'t resting.'],
+        ['Soru', 'Am / Is / Are + özne + fiil-ing?', 'Is he playing the guitar?'],
+        ['Kısa cevap', 'Yes, he is. / No, he isn\'t.', 'Yes, he is.'],
+        ['Yazım', 'sondaki -e düşer · sessiz harf iki kez', 'take → taking · swim → swimming']
+      ]
+    },
+    usageTr: [
+      { use: 'Şu an olanı anlatmak', example: 'My father is tidying the room now.' },
+      { use: 'Fotoğraftaki işi anlatmak', example: 'They are having a picnic.' },
+      { use: 'Ne yaptığını sormak', example: 'What are you doing?' }
+    ],
     examples: [
-      { en: 'I am playing the guitar now.', tr: 'Şu anda gitar çalıyorum.' },
-      { en: 'My brother is fishing at the lake.', tr: 'Kardeşim gölde balık tutuyor.' },
-      { en: 'We are having a picnic at the beach today.', tr: 'Bugün sahilde piknik yapıyoruz.' }
-    ]
+      { en: 'My mother is cooking now.', tr: 'Annem şu anda yemek yapıyor.' },
+      { en: 'We are having a picnic in the forest.', tr: 'Ormanda piknik yapıyoruz.' },
+      { en: 'My brother isn\'t playing the guitar.', tr: 'Kardeşim gitar çalmıyor.' },
+      { en: 'Is your father taking a photograph?', tr: 'Baban fotoğraf mı çekiyor?' },
+      { en: 'Yes, he is. He loves his camera.', tr: 'Evet, çekiyor. Fotoğraf makinesini çok sever.' },
+      { en: 'Look! They are dancing at the festival.', tr: 'Bak! Festivalde dans ediyorlar.' }
+    ],
+    pitfallTr: '"She is cook now" denmez. "am / is / are" dan sonra fiil "-ing" alır: "She is cooking now." Fiilin sonundaki sessiz "e" düşer: "take" → "taking".'
   },
   {
     id: 518,
@@ -272,12 +589,30 @@ const GRAMMAR_POINTS = [
     unitTitleTr: 'Aile Yaşamı, Rutinler & Hobiler',
     titleEn: 'Present Progressive vs Present Simple',
     titleTr: 'Şimdiki Zaman mı, Geniş Zaman mı?',
-    explanationTr: 'Şu anda, tam bu dakika olan bir şey için şimdiki zamanı ("is cycling now"), her zaman tekrarlanan bir alışkanlık için geniş zamanı ("cycles every Sunday") kullanırız. Cümledeki "now", "at the moment" gibi kelimeler şimdiki zamanı; "every day", "always" gibi kelimeler geniş zamanı işaret eder.',
+    explanationTr: 'Şimdiki zaman tam şu anda olanı, geniş zaman ise her zaman tekrarlananı anlatır.',
+    formTable: {
+      head: ['Karşılaştırma', 'Şimdiki zaman', 'Geniş zaman'],
+      rows: [
+        ['Ne anlatır', 'Şu anda olan iş', 'Her zaman tekrarlanan iş'],
+        ['Kalıp', 'am / is / are + fiil-ing', 'özne + fiil (+ -s)'],
+        ['Örnek', 'She is cycling now.', 'She cycles every Sunday.'],
+        ['Zaman sözcükleri', 'now · at the moment · Look!', 'every day · usually · always']
+      ]
+    },
+    usageTr: [
+      { use: 'Şu anki işi anlatmak', example: 'My sister is reading now.' },
+      { use: 'Alışkanlığı anlatmak', example: 'My sister reads every evening.' },
+      { use: 'İkisini ayırmak', example: 'He usually cooks, but today he is resting.' }
+    ],
     examples: [
-      { en: 'She usually plays board games, but now she is dancing.', tr: 'O genelde kutu oyunları oynar ama şu anda dans ediyor.' },
-      { en: 'My family goes camping every summer.', tr: 'Ailem her yaz kampa gider.' },
-      { en: 'Look! Dad is cooking a barbecue at the moment.', tr: 'Bak! Babam şu anda barbekü pişiriyor.' }
-    ]
+      { en: 'My father is cooking now.', tr: 'Babam şu anda yemek yapıyor.' },
+      { en: 'My father cooks every Sunday.', tr: 'Babam her pazar yemek yapar.' },
+      { en: 'Look! They are swimming.', tr: 'Bak! Yüzüyorlar.' },
+      { en: 'They swim every weekend.', tr: 'Her hafta sonu yüzerler.' },
+      { en: 'I am not playing a board game at the moment.', tr: 'Şu anda kutu oyunu oynamıyorum.' },
+      { en: 'I usually play board games with my family.', tr: 'Genellikle ailemle kutu oyunu oynarım.' }
+    ],
+    pitfallTr: '"I am going to school every day" denmez. Her gün tekrarlanan iş için geniş zaman kullanılır: "I go to school every day." Cümlede "now" ya da "Look!" varsa şimdiki zaman gelir.'
   },
   {
     id: 519,
@@ -287,12 +622,29 @@ const GRAMMAR_POINTS = [
     unitTitleTr: 'Aile Yaşamı, Rutinler & Hobiler',
     titleEn: 'Question tags (Present Progressive)',
     titleTr: 'Soru Ekleri: Şimdiki Zamanda Onay Sorma',
-    explanationTr: 'Şimdiki zamanda bir şeyi onaylatmak için cümlenin sonuna kısa bir soru eki ekleriz. Cümle olumluysa ek olumsuz, cümle olumsuzsa ek olumlu olur: "You are swimming, aren\'t you?"',
+    explanationTr: 'Şimdiki zaman cümlesinin sonuna eklenen kısa sorudur. Ek, cümledeki "am / is / are" ile kurulur.',
+    formTable: {
+      head: ['Cümle', 'Soru eki', 'Örnek'],
+      rows: [
+        ['Olumlu', 'isn\'t / aren\'t + zamir', 'You are cooking, aren\'t you?'],
+        ['Olumsuz', 'is / are + zamir', 'He isn\'t resting, is he?'],
+        ['"I" öznesi', 'aren\'t I', 'I am helping, aren\'t I?']
+      ]
+    },
+    usageTr: [
+      { use: 'Onay istemek', example: 'She is tidying her room, isn\'t she?' },
+      { use: 'Emin olmadığını sormak', example: 'They aren\'t camping, are they?' },
+      { use: 'Ortak işi doğrulatmak', example: 'We are joining the party, aren\'t we?' }
+    ],
     examples: [
-      { en: 'You are swimming in the pool, aren\'t you?', tr: 'Havuzda yüzüyorsun, değil mi?' },
-      { en: 'He isn\'t taking photographs now, is he?', tr: 'O şu anda fotoğraf çekmiyor, değil mi?' },
-      { en: 'They are playing football at the festival, aren\'t they?', tr: 'Onlar festivalde futbol oynuyorlar, değil mi?' }
-    ]
+      { en: 'You are cooking, aren\'t you?', tr: 'Yemek yapıyorsun, değil mi?' },
+      { en: 'She is tidying her room, isn\'t she?', tr: 'Odasını topluyor, değil mi?' },
+      { en: 'He isn\'t resting, is he?', tr: 'Dinlenmiyor, değil mi?' },
+      { en: 'They are having a picnic, aren\'t they?', tr: 'Piknik yapıyorlar, değil mi?' },
+      { en: 'We aren\'t camping tonight, are we?', tr: 'Bu gece kamp yapmıyoruz, değil mi?' },
+      { en: 'Your sister is taking photos, isn\'t she?', tr: 'Ablan fotoğraf çekiyor, değil mi?' }
+    ],
+    pitfallTr: 'Soru ekinde cümlenin kendi yardımcı fiili kullanılır. Şimdiki zamanda "don\'t you?" değil "aren\'t you?" denir: "You are cooking, aren\'t you?"'
   },
 
   // ---------- ÜNİTE 5: Mahalle ve Şehirde Yaşam, Mekanlar ----------
@@ -304,12 +656,31 @@ const GRAMMAR_POINTS = [
     unitTitleTr: 'Mahalle ve Şehirde Yaşam, Mekanlar',
     titleEn: 'Comparatives of Adjectives (regular/irregular)',
     titleTr: 'Sıfatların Karşılaştırma Hâli (Comparatives)',
-    explanationTr: 'İki kişi, yer veya şeyi karşılaştırırken sıfatlara "-er" ekleriz veya uzun sıfatlardan önce "more" koyarız: "taller", "more modern". Bazı sıfatlar kuralsızdır: "good → better". İki şeyi karşılaştırırken "than" kelimesini kullanırız.',
+    explanationTr: 'İki şeyi karşılaştırır. Kısa sıfatlar "-er" alır, uzun sıfatların önüne "more" gelir; ikisinde de "than" kullanılır.',
+    formTable: {
+      head: ['Sıfat', 'Karşılaştırma biçimi', 'Örnek'],
+      rows: [
+        ['Kısa sıfat', 'sıfat + -er + than', 'old → older than'],
+        ['Sonu sessiz harf + y', 'y → i + -er', 'easy → easier'],
+        ['Tek heceli, tek sessizle biten', 'sessiz harf iki kez yazılır', 'big → bigger'],
+        ['Uzun sıfat', 'more + sıfat + than', 'modern → more modern than'],
+        ['Kuralsız', 'good → better · bad → worse', 'This park is better than that one.']
+      ]
+    },
+    usageTr: [
+      { use: 'İki yeri karşılaştırmak', example: 'The square is bigger than the garden.' },
+      { use: 'Uzun sıfatla karşılaştırmak', example: 'This gallery is more modern than the museum.' },
+      { use: 'Kuralsız sıfat kullanmak', example: 'The new sports centre is better than the old one.' }
+    ],
     examples: [
-      { en: 'The tower is taller than the mosque.', tr: 'Kule, camiden daha uzun.' },
-      { en: 'This flat is more modern than that old castle.', tr: 'Bu daire, o eski kaleden daha modern.' },
-      { en: 'The art gallery is better than the crowded shop.', tr: 'Sanat galerisi, kalabalık dükkândan daha iyi.' }
-    ]
+      { en: 'The square is bigger than our garden.', tr: 'Meydan bahçemizden daha büyük.' },
+      { en: 'The castle is older than the mosque.', tr: 'Kale camiden daha eski.' },
+      { en: 'This street is quieter than the square.', tr: 'Bu sokak meydandan daha sessiz.' },
+      { en: 'The art gallery is more modern than the museum.', tr: 'Sanat galerisi müzeden daha modern.' },
+      { en: 'My flat is smaller than your flat.', tr: 'Benim dairem seninkinden daha küçük.' },
+      { en: 'The new park is better than the old one.', tr: 'Yeni park eskisinden daha iyi.' }
+    ],
+    pitfallTr: '"more bigger" denmez. Bir sıfat ya "-er" takısı alır ya da önüne "more" gelir, ikisi birden olmaz: "bigger" ya da "more modern".'
   },
   {
     id: 521,
@@ -319,12 +690,31 @@ const GRAMMAR_POINTS = [
     unitTitleTr: 'Mahalle ve Şehirde Yaşam, Mekanlar',
     titleEn: "Possessive 's",
     titleTr: "İyelik Takısı: 's",
-    explanationTr: 'Bir şeyin kime ait olduğunu veya bir ilişkiyi göstermek için ismin sonuna kesme işareti ve "s" ekleriz: "Ali\'s flat" (Ali\'nin dairesi). Çoğul isimlerde yalnızca kesme işareti kullanılır: "the neighbours\' garden".',
+    explanationTr: 'Bir şeyin kime ait olduğunu gösterir. Canlı varlıklarda "’s", cansız şeylerde çoğunlukla "of" kullanılır.',
+    formTable: {
+      head: ['Durum', 'Kalıp', 'Örnek'],
+      rows: [
+        ['Kişi ya da canlı', 'isim + \'s', 'my sister\'s room'],
+        ['Sonu -s ile biten çoğul', 'isim + \'', 'my parents\' flat'],
+        ['Yer ve kurum adları', 'isim + \'s', "the town's museum"],
+        ['Eşya ve yapı parçaları', 'the + isim + of + the + isim', 'the door of the kitchen'],
+        ['İki kişi birlikte', 'son isme \'s', 'Ali and Ayşe\'s garden']
+      ]
+    },
+    usageTr: [
+      { use: 'Odanın sahibini söylemek', example: 'This is my sister\'s bedroom.' },
+      { use: 'Cansız şeyin parçasını söylemek', example: 'The roof of the house is new.' },
+      { use: 'Çoğul sahipte', example: 'My parents\' flat is on the top floor.' }
+    ],
     examples: [
-      { en: "Ali's flat is near the sports centre.", tr: 'Ali\'nin dairesi spor merkezinin yanında.' },
-      { en: "My neighbour's balcony has a lot of flowers.", tr: 'Komşumun balkonunda çok çiçek var.' },
-      { en: "The town's museum is very old.", tr: 'Kasabanın müzesi çok eski.' }
-    ]
+      { en: 'This is my sister\'s bedroom.', tr: 'Burası kız kardeşimin yatak odası.' },
+      { en: 'My brother\'s bike is new.', tr: 'Kardeşimin bisikleti yeni.' },
+      { en: 'The roof of the house is very old.', tr: 'Evin çatısı çok eski.' },
+      { en: 'My parents\' flat has a balcony.', tr: 'Ailemin dairesinin balkonu var.' },
+      { en: 'The guide\'s joke was very good.', tr: 'Rehberin şakası çok iyiydi.' },
+      { en: 'The door of the lift is metal.', tr: 'Asansörün kapısı metal.' }
+    ],
+    pitfallTr: '"the room of my sister" yerine "my sister\'s room" denir: canlı varlıklarda "\'s" kullanılır. Şehir, okul, kurum gibi yer adları da "\'s" alır: "the town\'s museum". Eşyalarda ve yapı parçalarında ise "of" daha doğaldır: "the roof of the house".'
   },
   {
     id: 522,
@@ -334,12 +724,30 @@ const GRAMMAR_POINTS = [
     unitTitleTr: 'Mahalle ve Şehirde Yaşam, Mekanlar',
     titleEn: 'Present Simple Tense',
     titleTr: 'Geniş Zaman: Mahalle ve Şehir Hayatı',
-    explanationTr: 'Geniş zamanı, şehrimizdeki alışılmış, her zaman doğru olan durumları anlatmak için kullanırız: "The bus stops at the corner." "He/she/it" ile fiile "-s" ekleriz.',
+    explanationTr: 'Mahallede ve şehirde her zaman olan şeyleri, insanların düzenli yaptıklarını anlatır.',
+    formTable: {
+      head: ['Cümle', 'Kalıp', 'Örnek'],
+      rows: [
+        ['Olumlu', 'özne + fiil', 'We live in a quiet town.'],
+        ['Olumlu (he / she / it)', 'özne + fiil-s', 'The shop opens at nine.'],
+        ['Olumsuz', 'don\'t / doesn\'t + yalın fiil', 'The museum doesn\'t open on Monday.'],
+        ['Soru', 'Do / Does + özne + yalın fiil?', 'Does the gym open early?']
+      ]
+    },
+    usageTr: [
+      { use: 'Nerede oturduğunu söylemek', example: 'I live near the square.' },
+      { use: 'Bir yerin saatini söylemek', example: 'The art gallery opens at ten.' },
+      { use: 'Mahalleyi sormak', example: 'Do you live in a modern flat?' }
+    ],
     examples: [
-      { en: 'The bus stops at the corner every morning.', tr: 'Otobüs her sabah köşede duruyor.' },
-      { en: 'My family lives in a quiet flat near the coast.', tr: 'Ailem sahile yakın sessiz bir dairede yaşıyor.' },
-      { en: 'She walks to the art gallery on Sundays.', tr: 'O, pazar günleri sanat galerisine yürüyerek gidiyor.' }
-    ]
+      { en: 'We live in a quiet town.', tr: 'Sessiz bir kasabada yaşıyoruz.' },
+      { en: 'The shop opens at nine.', tr: 'Dükkân dokuzda açılır.' },
+      { en: 'The museum doesn\'t open on Monday.', tr: 'Müze pazartesi günü açılmaz.' },
+      { en: 'Do you live near the sports centre?', tr: 'Spor merkezinin yakınında mı oturuyorsun?' },
+      { en: 'My father works in the art gallery.', tr: 'Babam sanat galerisinde çalışır.' },
+      { en: 'People visit the castle every year.', tr: 'İnsanlar her yıl kaleyi ziyaret eder.' }
+    ],
+    pitfallTr: '"The shop open at nine" denmez. Tekil özne ile fiile "-s" eklenir: "The shop opens at nine."'
   },
   {
     id: 523,
@@ -349,12 +757,30 @@ const GRAMMAR_POINTS = [
     unitTitleTr: 'Mahalle ve Şehirde Yaşam, Mekanlar',
     titleEn: 'There is / There are',
     titleTr: 'There is / There are: Evde ve Mahallede',
-    explanationTr: '"There is" tekil nesneler için, "there are" çoğul nesneler için bir yerde bulunan şeyleri söylerken kullanılır. Evdeki ve mahalledeki eşyaları ve mekânları anlatırken çok kullanışlıdır.',
+    explanationTr: 'Evde ve mahallede nelerin bulunduğunu anlatır. Tekil isim için "there is", çoğul isim için "there are".',
+    formTable: {
+      head: ['Cümle', 'Kalıp', 'Örnek'],
+      rows: [
+        ['Tek şey', 'There is + tekil isim', 'There is a sofa in the living room.'],
+        ['Birden çok şey', 'There are + çoğul isim', 'There are two bedrooms.'],
+        ['Olumsuz', 'There isn\'t / There aren\'t', 'There isn\'t a lift in our flat.'],
+        ['Soru', 'Is there …? / Are there …?', 'Is there a balcony?']
+      ]
+    },
+    usageTr: [
+      { use: 'Evi anlatmak', example: 'There are three rooms in our flat.' },
+      { use: 'Mahalleyi anlatmak', example: 'There is a park near our house.' },
+      { use: 'Var mı diye sormak', example: 'Are there any shops on your street?' }
+    ],
     examples: [
       { en: 'There is a sofa in the living room.', tr: 'Oturma odasında bir kanepe var.' },
-      { en: 'There are two shops on the corner.', tr: 'Köşede iki dükkân var.' },
-      { en: 'There is a tall tower near the square.', tr: 'Meydanın yanında uzun bir kule var.' }
-    ]
+      { en: 'There are two bedrooms in our flat.', tr: 'Dairemizde iki yatak odası var.' },
+      { en: 'There isn\'t a lift in our flat.', tr: 'Dairemizde asansör yok.' },
+      { en: 'Is there a balcony in your flat?', tr: 'Dairenizde balkon var mı?' },
+      { en: 'There are many shops near the square.', tr: 'Meydanın yakınında birçok dükkân var.' },
+      { en: 'There is a wooden bookcase in my bedroom.', tr: 'Yatak odamda ahşap bir kitaplık var.' }
+    ],
+    pitfallTr: '"There are a sofa" denmez. Tekil isimle "there is", çoğul isimle "there are" kullanılır: "There is a sofa.", "There are two sofas."'
   },
 
   // ---------- ÜNİTE 6: Dünyada Yaşam & Kültür, Restoran ----------
@@ -366,12 +792,30 @@ const GRAMMAR_POINTS = [
     unitTitleTr: 'Dünyada Yaşam & Kültür, Restoran',
     titleEn: 'Modal "Can" (permission)',
     titleTr: '"Can" ile İzin İsteme ve Verme',
-    explanationTr: 'Restoranda veya bir yerde izin istemek ya da izin vermek için "can" kullanırız: "Can I have the menu, please?" Bu kullanımda güç veya yetenek değil, izin söz konusudur.',
+    explanationTr: 'Bir şey için izin istemek ve izin vermek için kullanılır. "Can" den sonra fiil yalın gelir.',
+    formTable: {
+      head: ['Cümle', 'Kalıp', 'Örnek'],
+      rows: [
+        ['İzin istemek', 'Can I + yalın fiil?', 'Can I order the soup?'],
+        ['Kibar rica', 'Can you + yalın fiil, please?', 'Can you bring a plate, please?'],
+        ['İzin vermek', 'Yes, of course. / Sure.', 'Yes, of course.'],
+        ['İzin vermemek', 'No, I\'m sorry. …', 'No, I\'m sorry. The table is reserved.']
+      ]
+    },
+    usageTr: [
+      { use: 'Sipariş için izin istemek', example: 'Can I order a dessert?' },
+      { use: 'Kibarca rica etmek', example: 'Can you bring a bowl, please?' },
+      { use: 'İzin vermek', example: 'Yes, of course.' }
+    ],
     examples: [
-      { en: 'Can I have some soup, please?', tr: 'Biraz çorba alabilir miyim, lütfen?' },
-      { en: "Can't you give me a fork? Mine is dirty.", tr: 'Bana bir çatal verebilir misin? Benimki kirli.' },
-      { en: 'You can order the dessert now.', tr: 'Şimdi tatlı sipariş edebilirsin.' }
-    ]
+      { en: 'Can I order the soup, please?', tr: 'Çorba sipariş edebilir miyim, lütfen?' },
+      { en: 'Yes, of course.', tr: 'Evet, tabii ki.' },
+      { en: 'Can I book a table for four?', tr: 'Dört kişilik masa ayırtabilir miyim?' },
+      { en: 'Can you bring a plate and a fork, please?', tr: 'Bir tabak ve çatal getirebilir misiniz, lütfen?' },
+      { en: 'Can I pay in cash?', tr: 'Nakit ödeyebilir miyim?' },
+      { en: 'No, I\'m sorry. The table is reserved.', tr: 'Hayır, üzgünüm. Masa ayrılmış.' }
+    ],
+    pitfallTr: '"Can I to order?" denmez. "Can" den sonra fiil yalın gelir: "Can I order?" Olumsuzu da "can not" değil "can\'t" biçiminde yazılır.'
   },
   {
     id: 525,
@@ -381,12 +825,31 @@ const GRAMMAR_POINTS = [
     unitTitleTr: 'Dünyada Yaşam & Kültür, Restoran',
     titleEn: 'Modal "Have got / Has got"',
     titleTr: '"Have got / Has got": Sahip Olma',
-    explanationTr: 'Bir şeye sahip olduğumuzu söylemek için "have got" (I/you/we/they ile) veya "has got" (he/she/it ile) kullanırız. Restoranda ne olduğunu anlatırken çok kullanışlıdır: "This restaurant has got a great chef."',
+    explanationTr: 'Sahip olmayı anlatır. "I / you / we / they have got", "he / she / it has got" biçiminde kullanılır.',
+    formTable: {
+      head: ['Özne', 'Kalıp', 'Örnek'],
+      rows: [
+        ['I / you / we / they', 'have got', 'We have got fresh bread.'],
+        ['he / she / it', 'has got', 'She has got a recipe.'],
+        ['Olumsuz', 'haven\'t got / hasn\'t got', 'I haven\'t got any sugar.'],
+        ['Soru', 'Have / Has + özne + got …?', 'Have you got any butter?'],
+        ['Kısa cevap', 'Yes, I have. / No, she hasn\'t.', 'Yes, I have.']
+      ]
+    },
+    usageTr: [
+      { use: 'Mutfakta ne olduğunu söylemek', example: 'We have got some pasta.' },
+      { use: 'Olmayanı söylemek', example: 'I haven\'t got any salt.' },
+      { use: 'Sormak', example: 'Has he got a bowl?' }
+    ],
     examples: [
-      { en: 'This restaurant has got a great chef.', tr: 'Bu restoranın harika bir şefi var.' },
-      { en: 'We have got a table for four people.', tr: 'Dört kişilik bir masamız var.' },
-      { en: "They haven't got any bread left.", tr: 'Onların hiç ekmeği kalmamış.' }
-    ]
+      { en: 'We have got fresh bread.', tr: 'Taze ekmeğimiz var.' },
+      { en: 'She has got a recipe for the soup.', tr: 'Çorba için bir tarifi var.' },
+      { en: 'I haven\'t got any sugar.', tr: 'Hiç şekerim yok.' },
+      { en: 'Have you got any butter?', tr: 'Hiç tereyağın var mı?' },
+      { en: 'Yes, I have. It is in the fridge.', tr: 'Evet, var. Buzdolabında.' },
+      { en: 'He hasn\'t got a knife.', tr: 'Onun bıçağı yok.' }
+    ],
+    pitfallTr: '"She have got" denmez. He / she / it ile "has got" kullanılır: "She has got a recipe." Soruda da "got" özneden sonra gelir: "Have you got …?"'
   },
   {
     id: 526,
@@ -396,12 +859,31 @@ const GRAMMAR_POINTS = [
     unitTitleTr: 'Dünyada Yaşam & Kültür, Restoran',
     titleEn: 'Countable and Uncountable Nouns',
     titleTr: 'Sayılabilen ve Sayılamayan İsimler',
-    explanationTr: 'Sayılabilen isimler tek tek sayılabilir ve çoğul olabilir: "one biscuit, two biscuits". Sayılamayan isimler tek bir bütün olarak düşünülür ve çoğul yapılmaz: "sugar, bread, soup". Miktarını söylerken "some/a lot of" gibi kelimeler kullanırız.',
+    explanationTr: 'Sayılabilen isimler teker teker sayılabilir ve çoğul olur; sayılamayanlar sayılmaz ve çoğul olmaz.',
+    formTable: {
+      head: ['Özellik', 'Sayılabilen', 'Sayılamayan'],
+      rows: [
+        ['Örnek', 'a biscuit · two biscuits', 'sugar · bread · oil'],
+        ['Çoğulu', 'var: biscuits', 'yok'],
+        ['a / an', 'a biscuit', 'kullanılmaz'],
+        ['Miktar', 'some / any biscuits', 'some / any sugar'],
+        ['Soru', 'How many biscuits?', 'How much sugar?']
+      ]
+    },
+    usageTr: [
+      { use: 'Sayılabileni saymak', example: 'There are two lemons.' },
+      { use: 'Sayılamayanı ölçmek', example: 'We need some flour.' },
+      { use: 'Miktar sormak', example: 'How much salt do we need?' }
+    ],
     examples: [
-      { en: 'There is some sugar in the jar.', tr: 'Kavanozda biraz şeker var.' },
-      { en: 'I would like two biscuits, please.', tr: 'İki bisküvi istiyorum, lütfen.' },
-      { en: 'We need a lot of bread for the soup.', tr: 'Çorba için çok ekmeğe ihtiyacımız var.' }
-    ]
+      { en: 'There are two lemons on the plate.', tr: 'Tabakta iki limon var.' },
+      { en: 'We need some sugar for the tart.', tr: 'Tart için biraz şeker lazım.' },
+      { en: 'How many biscuits are there?', tr: 'Kaç tane bisküvi var?' },
+      { en: 'How much flour do we need?', tr: 'Ne kadar un lazım?' },
+      { en: 'I haven\'t got any salt.', tr: 'Hiç tuzum yok.' },
+      { en: 'There is some butter in the fridge.', tr: 'Buzdolabında biraz tereyağı var.' }
+    ],
+    pitfallTr: '"two breads" ya da "a sugar" denmez. Sayılamayan isimler çoğul olmaz ve "a / an" almaz; miktarları "some, any, much" ile söylenir.'
   },
 
   // ---------- ÜNİTE 7: Doğada Yaşam & Vahşi Hayvanlar ----------
@@ -413,12 +895,30 @@ const GRAMMAR_POINTS = [
     unitTitleTr: 'Doğada Yaşam & Vahşi Hayvanlar',
     titleEn: 'Modal "Can" (ability)',
     titleTr: '"Can" ile Yetenek Anlatma',
-    explanationTr: 'Bir hayvanın veya kişinin bir şeyi yapabilme yeteneğini anlatmak için "can" kullanırız: "A cheetah can run very fast." Bu kullanımda izin değil, güç veya beceri söz konusudur.',
+    explanationTr: 'Bir canlının bir şeyi yapabildiğini ya da yapamadığını anlatır. "Can" den sonra fiil yalın gelir.',
+    formTable: {
+      head: ['Cümle', 'Kalıp', 'Örnek'],
+      rows: [
+        ['Olumlu', 'can + yalın fiil', 'Eagles can fly.'],
+        ['Olumsuz', 'can\'t + yalın fiil', 'Penguins can\'t fly.'],
+        ['Soru', 'Can + özne + yalın fiil?', 'Can a monkey climb?'],
+        ['Kısa cevap', 'Yes, it can. / No, it can\'t.', 'Yes, it can.']
+      ]
+    },
+    usageTr: [
+      { use: 'Hayvanın yeteneğini anlatmak', example: 'Tigers can swim.' },
+      { use: 'Yapamadığını anlatmak', example: 'Snakes can\'t walk.' },
+      { use: 'Sormak', example: 'Can penguins swim?' }
+    ],
     examples: [
-      { en: 'A cheetah can run very fast.', tr: 'Bir çita çok hızlı koşabilir.' },
-      { en: 'Penguins can\'t fly, but they can swim well.', tr: 'Penguenler uçamaz ama iyi yüzebilirler.' },
-      { en: 'Gorillas can climb trees easily.', tr: 'Goriller ağaçlara kolayca tırmanabilir.' }
-    ]
+      { en: 'Eagles can fly very high.', tr: 'Kartallar çok yüksekte uçabilir.' },
+      { en: 'Penguins can\'t fly, but they can swim.', tr: 'Penguenler uçamaz ama yüzebilir.' },
+      { en: 'Monkeys can climb very fast.', tr: 'Maymunlar çok hızlı tırmanabilir.' },
+      { en: 'Can a crocodile run fast?', tr: 'Timsah hızlı koşabilir mi?' },
+      { en: 'Yes, it can. It is very quick.', tr: 'Evet, koşabilir. Çok çeviktir.' },
+      { en: 'A whale can swim in the ocean.', tr: 'Balina okyanusta yüzebilir.' }
+    ],
+    pitfallTr: '"He can swims" ya da "can to swim" denmez. "Can" den sonra fiil her zaman yalındır: "He can swim."'
   },
   {
     id: 528,
@@ -428,12 +928,29 @@ const GRAMMAR_POINTS = [
     unitTitleTr: 'Doğada Yaşam & Vahşi Hayvanlar',
     titleEn: 'Modal "Must" (external obligation)',
     titleTr: '"Must": Kuraldan Gelen Zorunluluk',
-    explanationTr: 'Bir kuraldan veya dış bir güçten gelen zorunluluğu anlatmak için "must" kullanırız: "Visitors must stay away from the wolves." Bu, kişinin kendi isteği değil, bir kuralın gerektirdiği bir şeydir.',
+    explanationTr: 'Bir kuraldan gelen zorunluluğu anlatır. "Must" tan sonra fiil yalın gelir.',
+    formTable: {
+      head: ['Cümle', 'Kalıp', 'Örnek'],
+      rows: [
+        ['Zorunluluk', 'must + yalın fiil', 'We must take care of animals.'],
+        ['Yasak', 'mustn\'t + yalın fiil', 'You mustn\'t touch the snakes.'],
+        ['Herkes için kural', 'Özne + must …', 'Everyone must be quiet here.']
+      ]
+    },
+    usageTr: [
+      { use: 'Milli park kuralını söylemek', example: 'You must stay on the path.' },
+      { use: 'Yasağı söylemek', example: 'You mustn\'t run near the lions.' },
+      { use: 'Gerekeni söylemek', example: 'We must take care of the forest.' }
+    ],
     examples: [
-      { en: 'Visitors must stay away from the wild animals.', tr: 'Ziyaretçiler vahşi hayvanlardan uzak durmalı.' },
-      { en: 'You must close the gate in the national park.', tr: 'Milli parkta kapıyı kapatmalısın.' },
-      { en: 'We must not feed the bears in the forest.', tr: 'Ormandaki ayıları beslememeliyiz.' }
-    ]
+      { en: 'We must take care of wild animals.', tr: 'Vahşi hayvanlara iyi bakmalıyız.' },
+      { en: 'You mustn\'t touch the snakes.', tr: 'Yılanlara dokunmamalısın.' },
+      { en: 'Everyone must be quiet in the national park.', tr: 'Milli parkta herkes sessiz olmalı.' },
+      { en: 'We must stay on the path in the jungle.', tr: 'Ormanda patikadan ayrılmamalıyız.' },
+      { en: 'You mustn\'t run near the lions.', tr: 'Aslanların yanında koşmamalısın.' },
+      { en: 'Every animal must find water to survive.', tr: 'Her hayvan hayatta kalmak için su bulmalı.' }
+    ],
+    pitfallTr: '"We must to stay" denmez. "Must" tan sonra fiil yalın gelir ve "must" özneye göre değişmez: "He must stay." ("musts" diye bir biçim yoktur.)'
   },
   {
     id: 529,
@@ -443,12 +960,29 @@ const GRAMMAR_POINTS = [
     unitTitleTr: 'Doğada Yaşam & Vahşi Hayvanlar',
     titleEn: 'Wh- questions (where)',
     titleTr: 'Wh- Soruları: Where',
-    explanationTr: '"Where" bir şeyin veya bir hayvanın bulunduğu yeri sormak için kullanılır. Vahşi hayvanların yaşadığı yerleri konuşurken çok işimize yarar.',
+    explanationTr: '"Where" bir şeyin ya da bir canlının nerede olduğunu sorar.',
+    formTable: {
+      head: ['Soru', 'Kalıp', 'Örnek'],
+      rows: [
+        ['Nerede?', 'Where + is / are + özne?', 'Where is the tiger?'],
+        ['Nerede yaşar?', 'Where + do / does + özne + yalın fiil?', 'Where do penguins live?'],
+        ['Cevap', 'in / on / near + yer', 'In the jungle.']
+      ]
+    },
+    usageTr: [
+      { use: 'Hayvanın yerini sormak', example: 'Where is the elephant?' },
+      { use: 'Yaşadığı yeri sormak', example: 'Where do lions live?' },
+      { use: 'Cevap vermek', example: 'They live in the savanna.' }
+    ],
     examples: [
-      { en: 'Where do lions live?', tr: 'Aslanlar nerede yaşar?' },
-      { en: 'Where is the crocodile hiding?', tr: 'Timsah nerede saklanıyor?' },
-      { en: 'Where can we see wild elephants?', tr: 'Vahşi filleri nerede görebiliriz?' }
-    ]
+      { en: 'Where is the tiger?', tr: 'Kaplan nerede?' },
+      { en: 'It is in the forest.', tr: 'Ormanda.' },
+      { en: 'Where do penguins live?', tr: 'Penguenler nerede yaşar?' },
+      { en: 'They live near the ocean.', tr: 'Okyanusun yakınında yaşarlar.' },
+      { en: 'Where does the eagle fly?', tr: 'Kartal nerede uçar?' },
+      { en: 'Where are the monkeys?', tr: 'Maymunlar nerede?' }
+    ],
+    pitfallTr: '"Where penguins live?" denmez. "Where" dan sonra "is / are" ya da "do / does" gelir: "Where do penguins live?"'
   },
   {
     id: 530,
@@ -458,12 +992,31 @@ const GRAMMAR_POINTS = [
     unitTitleTr: 'Doğada Yaşam & Vahşi Hayvanlar',
     titleEn: 'Comparative and Superlative Adjectives',
     titleTr: 'Üstünlük ve En Üstünlük Sıfatları (Comparative & Superlative)',
-    explanationTr: 'İki hayvanı karşılaştırırken "-er" veya "more" ile üstünlük hâlini kullanırız: "faster". Üç veya daha fazla şeyi karşılaştırırken, en üstün olanı anlatmak için "-est" veya "the most" ile en üstünlük hâlini kullanırız: "the fastest". En üstünlük hâlinden önce her zaman "the" gelir.',
+    explanationTr: 'İki şeyi karşılaştırırken "-er / more", üç ya da daha fazlası içinde en üstünü söylerken "the -est / the most" kullanılır.',
+    formTable: {
+      head: ['Sıfat', 'Karşılaştırma', 'En üstünlük'],
+      rows: [
+        ['fast', 'faster than', 'the fastest'],
+        ['big', 'bigger than', 'the biggest'],
+        ['scary', 'scarier than', 'the scariest'],
+        ['dangerous', 'more dangerous than', 'the most dangerous'],
+        ['good / bad', 'better / worse than', 'the best / the worst']
+      ]
+    },
+    usageTr: [
+      { use: 'İki hayvanı karşılaştırmak', example: 'A tiger is faster than a bear.' },
+      { use: 'En üstünü söylemek', example: 'The whale is the biggest animal.' },
+      { use: 'Uzun sıfatla söylemek', example: 'The shark is the most dangerous fish here.' }
+    ],
     examples: [
-      { en: 'A tiger is faster than a bear.', tr: 'Bir kaplan bir ayıdan daha hızlıdır.' },
-      { en: 'The cheetah is the fastest animal in the national park.', tr: 'Çita, milli parktaki en hızlı hayvandır.' },
-      { en: 'The elephant is the biggest animal in the jungle.', tr: 'Fil, ormandaki en büyük hayvandır.' }
-    ]
+      { en: 'A giraffe is taller than a zebra.', tr: 'Zürafa zebradan daha uzundur.' },
+      { en: 'The elephant is the biggest animal in the forest.', tr: 'Fil ormandaki en büyük hayvandır.' },
+      { en: 'A snake is scarier than a parrot.', tr: 'Yılan papağandan daha korkutucudur.' },
+      { en: 'The leopard is faster than the bear.', tr: 'Leopar ayıdan daha hızlıdır.' },
+      { en: 'The shark is the most dangerous animal in the ocean.', tr: 'Köpek balığı okyanustaki en tehlikeli hayvandır.' },
+      { en: 'The eagle has the best eyes.', tr: 'En iyi gözler kartaldadır.' }
+    ],
+    pitfallTr: 'En üstünlükte "the" unutulmaz: "biggest animal" değil "the biggest animal". Ayrıca "the most biggest" denmez — bir sıfat ya "-est" alır ya "most".'
   },
 
   // ---------- ÜNİTE 8: Evrende Yaşam, Gezegenler & Tatil ----------
@@ -475,12 +1028,31 @@ const GRAMMAR_POINTS = [
     unitTitleTr: 'Evrende Yaşam, Gezegenler & Tatil',
     titleEn: 'Be Going to (future plans)',
     titleTr: '"Be Going to": Planlanan Gelecek',
-    explanationTr: 'Önceden planladığımız veya yapmaya niyetli olduğumuz gelecekteki eylemleri anlatmak için "am/is/are going to + fiil" kalıbını kullanırız. Tatil planlarımızı anlatırken çok kullanışlıdır: "We are going to visit the island."',
+    explanationTr: 'Önceden planlanmış, karar verilmiş gelecek işleri anlatır: "am / is / are + going to + yalın fiil".',
+    formTable: {
+      head: ['Cümle', 'Kalıp', 'Örnek'],
+      rows: [
+        ['Olumlu', 'am / is / are + going to + yalın fiil', 'I am going to visit the island.'],
+        ['Olumsuz', 'am not / isn\'t / aren\'t + going to', 'We aren\'t going to travel in winter.'],
+        ['Soru', 'Am / Is / Are + özne + going to …?', 'Are you going to visit the museum?'],
+        ['Kısa cevap', 'Yes, I am. / No, she isn\'t.', 'Yes, I am.'],
+        ['Zaman sözcükleri', 'tomorrow · next week · in summer', 'We are going to travel next week.']
+      ]
+    },
+    usageTr: [
+      { use: 'Tatil planını anlatmak', example: 'We are going to visit the seaside.' },
+      { use: 'Planı olmadığını söylemek', example: 'I am not going to stay at home.' },
+      { use: 'Planı sormak', example: 'What are you going to do in the holiday?' }
+    ],
     examples: [
-      { en: 'We are going to visit the island next summer.', tr: 'Gelecek yaz adayı ziyaret edeceğiz.' },
-      { en: 'My family is going to pack the bags for the trip tonight.', tr: 'Ailem gece gezi için bavulları paketleyecek.' },
-      { en: 'I am going to explore the desert on holiday.', tr: 'Tatilde çölü keşfedeceğim.' }
-    ]
+      { en: 'I am going to visit the island in summer.', tr: 'Yazın adayı ziyaret edeceğim.' },
+      { en: 'We are going to explore the canyon.', tr: 'Kanyonu keşfedeceğiz.' },
+      { en: 'My family isn\'t going to travel this winter.', tr: 'Ailem bu kış seyahat etmeyecek.' },
+      { en: 'Are you going to visit the zoo?', tr: 'Hayvanat bahçesini ziyaret edecek misin?' },
+      { en: 'Yes, I am. I am going to take photographs.', tr: 'Evet, edeceğim. Fotoğraf çekeceğim.' },
+      { en: 'What are you going to do in the half-term holiday?', tr: 'Yarıyıl tatilinde ne yapacaksın?' }
+    ],
+    pitfallTr: '"I am going to visiting" ya da "I going to visit" denmez. "going to" dan sonra fiil yalın gelir ve başta "am / is / are" mutlaka bulunur: "I am going to visit."'
   }
 ];
 

@@ -101,7 +101,7 @@ test('5. sınıf Ünite 1-3: 16 kayıt, alanlar dolu', () => {
   pts.forEach(p => {
     assert.ok(p.titleTr && p.titleTr.trim(), p.id);
     assert.ok(p.explanationTr && p.explanationTr.trim(), p.id);
-    assert.ok(p.examples.length >= 2 && p.examples.length <= 3, p.id);
+    assert.equal(p.examples.length, 6, p.id);
     p.examples.forEach(ex => { assert.ok(ex.en.trim()); assert.ok(ex.tr.trim()); });
   });
 });
@@ -127,7 +127,7 @@ test('5. sınıf Ünite 4-8: 15 kayıt, alanlar dolu', () => {
   pts.forEach(p => {
     assert.ok(p.titleTr && p.titleTr.trim(), p.id);
     assert.ok(p.explanationTr && p.explanationTr.trim(), p.id);
-    assert.ok(p.examples.length >= 2 && p.examples.length <= 3, p.id);
+    assert.equal(p.examples.length, 6, p.id);
     p.examples.forEach(ex => { assert.ok(ex.en.trim()); assert.ok(ex.tr.trim()); });
   });
 });
@@ -145,6 +145,32 @@ test('her Ünite 4-8 noktasının geçerli bir alıştırma bankası var', () =>
       assert.equal(new Set(norm).size, norm.length, id + '/' + it.id + ' tekrarsız şık');
     });
   });
+});
+// Zengin ders alanlarının sözleşmesi (plan 2026-12-08): 5. sınıfın 31 yapısının tamamı.
+const RICH_POINT_IDS = Array.from({ length: 31 }, (_, i) => 501 + i); // 5. sınıfın 31 yapısı
+test('zengin ders alanları sözleşmeye uyuyor', () => {
+  RICH_POINT_IDS.forEach(id => {
+    const p = GRAMMAR_POINTS.find(x => x.id === id);
+    assert.ok(p, `${id} kaydı yok`);
+    assert.ok(p.explanationTr.trim().length > 0, `${id} explanationTr dolu olmalı`);
+    assert.ok(p.formTable && p.formTable.head.length >= 2, `${id} formTable en az 2 sütunlu olmalı`);
+    assert.ok(p.formTable.rows.length >= 2, `${id} formTable en az 2 satır olmalı`);
+    p.formTable.rows.forEach((row, i) => {
+      assert.equal(row.length, p.formTable.head.length, `${id} formTable satır ${i} sütun sayısı head ile uyuşmalı`);
+      row.forEach(cell => assert.ok(String(cell).trim(), `${id} formTable satır ${i} boş hücre`));
+    });
+    assert.ok(p.usageTr.length >= 2 && p.usageTr.length <= 4, `${id} usageTr 2-4 madde olmalı`);
+    p.usageTr.forEach(u => { assert.ok(u.use.trim(), `${id} usageTr.use boş`); assert.ok(u.example.trim(), `${id} usageTr.example boş`); });
+    assert.equal(p.examples.length, 6, `${id} tam 6 örnek olmalı`);
+    assert.ok(p.pitfallTr && p.pitfallTr.trim(), `${id} pitfallTr dolu olmalı`);
+  });
+});
+// 52103 alıştırması "town's" cevabını istiyor; ders bunu öğretmeden sorarsa öğrenci
+// kendi okuduğu dersle çelişen bir geri bildirim alır.
+test('521 dersi, yer/kurum adlarının da iyelik takısı aldığını gösteriyor', () => {
+  const p = GRAMMAR_POINTS.find(x => x.id === 521);
+  const text = JSON.stringify([p.formTable, p.usageTr, p.examples, p.pitfallTr]);
+  assert.match(text, /town's|şehrin|kurum/i, '521 dersi yer/kurum adlarındaki \'s kullanımını kapsamalı');
 });
 test('5. sınıf toplam 31 yapı, tüm id\'ler tekil', () => {
   const pts5 = GRAMMAR_POINTS.filter(p => p.grade === 5);

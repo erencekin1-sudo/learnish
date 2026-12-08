@@ -4019,11 +4019,17 @@ registerTest(3, 'Gramer', 'test_grammar_lesson_and_practice_escape_data_text', (
   const env = createFreshAppEnvironment();
   const p = grammarPoints5(env)[0];
   p.titleTr = 'A <b>kalın</b>';
+  p.formTable = { head: ['Kişi & Kalıp'], rows: [['<img src=x onerror=1>']] };
+  p.usageTr = [{ use: 'Yer <u>', example: 'Ali & Ayşe <u>' }];
+  p.pitfallTr = 'Yanlış: <script>x</script>';
   const item = env.sandbox.GRAMMAR_ITEMS.find(i => i.grammarPointId === p.id);
   item.options.forEach(o => { o.text = `${o.text} <i>`; });
   env.APP.switchView('grammar'); env.APP.openGrammarPoint(p.id);
   let html = grammarHtml(env);
   assert(!html.includes('<b>kalın</b>') && html.includes('&lt;b&gt;kalın&lt;/b&gt;'), 'ders başlığı kaçışlı olmalı');
+  assert(!/<img src=x/.test(html) && html.includes('&lt;img src=x'), 'kalıp tablosu hücreleri kaçışlı olmalı');
+  assert(!/<u>/.test(html) && html.includes('&amp;'), 'kullanım maddeleri kaçışlı olmalı, & korunmalı');
+  assert(!/<script>/.test(html), 'dikkat notu kaçışlı olmalı');
   env.APP.startGrammarPractice();
   const cur = env.APP.getState().grammarView.practiceItems[0];
   env.APP.answerGrammarPractice(cur.options.findIndex(o => !o.correct));
@@ -4047,6 +4053,78 @@ registerTest(2, 'Gramer', 'test_grammar_css_minor_review_items', () => {
   assert(/minmax\(min\(240px, 100%\), 1fr\)/.test(rule('.gv-point-grid')), 'ızgara dar kapta taşmamalı');
   assert(/from\s*\{\s*stroke:\s*var\(--gv-ring-empty\)/.test(css), 'kutlama boş segment renginden (temaya göre) başlamalı');
   assert(/\[data-theme="dark"\] \.gv-step\.is-done/.test(css), 'koyu temada cevaplanmış segment ayrışmalı');
+});
+
+// --- Zengin ders ekranı (plan 2026-12-08) ---
+// Alanlar testin içinde kurulur: içerik görevlerinden (ünite ünite yazım) bağımsız kalsın.
+function grammarRichPoint(env) {
+  const p = grammarPoints5(env)[0];
+  p.formTable = { head: ['Kişi', 'Kalıp', 'Örnek'], rows: [['I', 'am', 'I am here.'], ['Olumsuz', "isn't", "He isn't here."]] };
+  p.usageTr = [{ use: 'Kimlik', example: 'She is a coach.' }, { use: 'Yer', example: 'He is in the lab.' }];
+  p.pitfallTr = '"I am go" denmez.';
+  return p;
+}
+function grammarLessonHtml(env, p) {
+  env.APP.switchView('grammar');
+  env.APP.openGrammarPoint(p.id);
+  return grammarHtml(env);
+}
+
+registerTest(2, 'Gramer', 'test_grammar_lesson_renders_rich_sections', () => {
+  const env = createFreshAppEnvironment();
+  const p = grammarRichPoint(env);
+  const html = grammarLessonHtml(env, p);
+  assert(/class="gv-form-table"/.test(html), 'kalıp tablosu basılmalı');
+  assert(/class="gv-usage-list"/.test(html), 'kullanım listesi basılmalı');
+  assert(/class="gv-pitfall"/.test(html), 'dikkat kutusu basılmalı');
+  assert(countOf(html, 'class="gv-example"') === p.examples.length, 'örnek kartları basılmalı');
+  assertEqual(countOf(html, 'class="gv-section-title"'), 3, 'üç bölüm başlığı olmalı (Kalıp, Kullanım, Örnekler)');
+  ['Kalıp', 'Kullanım', 'Örnekler', 'Dikkat'].forEach(t => assert(html.includes(t), `"${t}" başlığı olmalı`));
+});
+
+registerTest(2, 'Gramer', 'test_grammar_lesson_omits_absent_sections', () => {
+  const env = createFreshAppEnvironment();
+  const p = grammarRichPoint(env);
+  delete p.formTable; delete p.usageTr; delete p.pitfallTr;
+  const html = grammarLessonHtml(env, p);
+  assert(!/gv-form-table/.test(html), 'alanı olmayan yapıda tablo basılmamalı');
+  assert(!/gv-usage-list/.test(html), 'alanı olmayan yapıda kullanım listesi basılmamalı');
+  assert(!/gv-pitfall/.test(html), 'alanı olmayan yapıda dikkat kutusu basılmamalı');
+  assert(/class="gv-lesson-explanation"/.test(html) && /class="gv-example"/.test(html), 'açıklama ve örnekler yine basılmalı');
+});
+
+registerTest(2, 'Gramer', 'test_grammar_lesson_omits_empty_sections', () => {
+  const env = createFreshAppEnvironment();
+  const p = grammarRichPoint(env);
+  p.formTable = { head: ['Kişi'], rows: [] };
+  p.usageTr = [];
+  p.pitfallTr = '   ';
+  const html = grammarLessonHtml(env, p);
+  assert(!/gv-form-table/.test(html), 'satırı olmayan tablo basılmamalı');
+  assert(!/gv-usage-list/.test(html), 'boş kullanım listesi basılmamalı');
+  assert(!/gv-pitfall/.test(html), 'boş dikkat notu basılmamalı');
+  assert(/class="gv-practice-btn"/.test(html), 'ders ekranı yine çizilmeli (çökme yok)');
+});
+
+registerTest(2, 'Gramer', 'test_grammar_form_table_has_header_scope', () => {
+  const env = createFreshAppEnvironment();
+  const p = grammarRichPoint(env);
+  const html = grammarLessonHtml(env, p);
+  assertEqual(countOf(html, 'scope="col"'), p.formTable.head.length, 'her başlık hücresi scope="col" almalı');
+  assertEqual(countOf(html, '<tr'), p.formTable.rows.length + 1, 'başlık satırı + veri satırları');
+  // Satır etiketi de başlıktır: ekran okuyucu hücreyi satır+sütun kesişimi olarak okuyabilmeli.
+  assertEqual(countOf(html, 'scope="row"'), p.formTable.rows.length, 'her satırın ilk hücresi scope="row" almalı');
+  assertEqual(countOf(html, '<td'), p.formTable.rows.length * (p.formTable.head.length - 1), 'kalan hücreler <td> olmalı');
+});
+
+registerTest(2, 'Gramer', 'test_grammar_form_table_without_head_has_no_header_row', () => {
+  const env = createFreshAppEnvironment();
+  const p = grammarRichPoint(env);
+  p.formTable = { head: [], rows: [['I', 'am'], ['Olumsuz', "isn't"]] };
+  const html = grammarLessonHtml(env, p);
+  assert(/class="gv-form-table"/.test(html), 'satırları olan tablo basılmalı');
+  assert(!/<thead>/.test(html), 'başlığı olmayan tabloda boş başlık satırı olmamalı');
+  assertEqual(countOf(html, '<tr'), p.formTable.rows.length, 'yalnız veri satırları');
 });
 
 // ============================================================================
