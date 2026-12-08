@@ -1062,7 +1062,7 @@ const GRAMMAR_POINTS = [
     unitTitleTr: 'Okul Yaşamı, Sorumluluklar & Rutinler',
     titleEn: 'The Present Simple Tense',
     titleTr: 'Geniş Zaman: Görevler ve Rutinler',
-    explanationTr: 'Her zaman geçerli olan görevleri, okul kurallarını ve düzenli olarak tekrarlanan işleri anlatır.',
+    explanationTr: 'Bir iş her zaman tekrarlanıyorsa ya da değişmeyen bir kuralsa geniş zaman seçilir; tam o anda olup biten bir iş için değil.',
     formTable: {
       head: ['Cümle', 'Kalıp', 'Örnek'],
       rows: [
@@ -1096,7 +1096,7 @@ const GRAMMAR_POINTS = [
     unitTitleTr: 'Okul Yaşamı, Sorumluluklar & Rutinler',
     titleEn: 'Adverbs of frequency',
     titleTr: 'Sıklık Zarfları',
-    explanationTr: 'Bir işin ne sıklıkta yapıldığını söyler. Yeri asıl fiilden önce, ama "am / is / are" dan sonradır.',
+    explanationTr: 'Sıklığı sayı yerine tek kelimeyle söylemek istediğinde sıklık zarfı seçilir. Yeri sabittir: asıl fiilden önce, "am / is / are" dan sonra.',
     formTable: {
       head: ['Zarf', 'Anlamı', 'Örnek'],
       rows: [
@@ -1131,7 +1131,7 @@ const GRAMMAR_POINTS = [
     unitTitleTr: 'Okul Yaşamı, Sorumluluklar & Rutinler',
     titleEn: 'Object pronouns',
     titleTr: 'Nesne Zamirleri',
-    explanationTr: 'Eylemden etkilenen kişiyi ya da şeyi gösterir. Fiilden ve edattan sonra gelir.',
+    explanationTr: 'Aynı ismi tekrar etmemek için kullanılır. Kişi eylemi yapan değil eylemden etkilenen taraftaysa özne biçimi değil nesne biçimi seçilir.',
     formTable: {
       head: ['Özne', 'Nesne', 'Örnek'],
       rows: [
@@ -1166,7 +1166,7 @@ const GRAMMAR_POINTS = [
     unitTitleTr: 'Sınıf Yaşamı, Çalışma & Sayılar (100-500)',
     titleEn: 'The Present Progressive Tense',
     titleTr: 'Şimdiki Zaman: am / is / are + -ing',
-    explanationTr: 'Tam şu anda yapılmakta olan işi anlatır: "am / is / are" ile fiilin "-ing" hâli.',
+    explanationTr: 'İş konuşma anında sürüyorsa bu zaman seçilir. Cümlede "now", "at the moment" ya da "Look!" varsa geniş zaman değil bu kullanılır.',
     formTable: {
       head: ['Cümle', 'Kalıp', 'Örnek'],
       rows: [
@@ -1200,7 +1200,7 @@ const GRAMMAR_POINTS = [
     unitTitleTr: 'Sınıf Yaşamı, Çalışma & Sayılar (100-500)',
     titleEn: 'The Present Progressive vs the Simple Present',
     titleTr: 'Şimdiki Zaman mı, Geniş Zaman mı?',
-    explanationTr: 'Şimdiki zaman tam şu anda olanı, geniş zaman her gün tekrarlananı anlatır. İkisi tek cümlede karşılaştırılabilir.',
+    explanationTr: 'İki zamandan hangisini seçeceğini belirler: iş o anda sürüyorsa şimdiki zaman, her gün tekrarlanıyorsa geniş zaman. İkisi tek cümlede karşılaştırılabilir.',
     formTable: {
       head: ['Karşılaştırma', 'Şimdiki zaman', 'Geniş zaman'],
       rows: [
@@ -1233,7 +1233,7 @@ const GRAMMAR_POINTS = [
     unitTitleTr: 'Sınıf Yaşamı, Çalışma & Sayılar (100-500)',
     titleEn: 'Question tags (Present Progressive and Simple Present)',
     titleTr: 'Soru Ekleri: Şimdiki ve Geniş Zaman',
-    explanationTr: 'Cümlenin sonuna eklenen kısa sorudur. Ek, o cümlenin kendi yardımcı fiiliyle kurulur.',
+    explanationTr: 'Bildiğin bir şeyi karşındakine onaylatır. Ek, cümlenin kendi yardımcı fiiline göre seçilir: şimdiki zamanda "am / is / are", geniş zamanda "do / does".',
     formTable: {
       head: ['Cümle', 'Soru eki', 'Örnek'],
       rows: [
@@ -1266,7 +1266,7 @@ const GRAMMAR_POINTS = [
     unitTitleTr: 'Sınıf Yaşamı, Çalışma & Sayılar (100-500)',
     titleEn: 'Possessive adjectives',
     titleTr: 'İyelik Sıfatları',
-    explanationTr: 'Bir şeyin kime ait olduğunu söyler ve her zaman bir ismin önünde bulunur.',
+    explanationTr: 'Bir şeyin kime ait olduğunu, ismi tekrar etmeden söyler. Hangisinin seçileceğini sahibin kendisi belirler ve her zaman bir ismin önünde bulunur.',
     formTable: {
       head: ['Zamir', 'İyelik sıfatı', 'Örnek'],
       rows: [
@@ -1301,7 +1301,7 @@ const GRAMMAR_POINTS = [
     unitTitleTr: 'Sınıf Yaşamı, Çalışma & Sayılar (100-500)',
     titleEn: 'Word order with adverbs',
     titleTr: 'Zarf Sırası',
-    explanationTr: 'Durum bildiren zarf (carefully, easily, quietly) yüklemden sonra gelir; fiilin nesnesi varsa nesneden sonra gelir.',
+    explanationTr: 'İşin nasıl yapıldığını söyleyen sözcüğün cümlede nereye gireceğini belirler: durum zarfı fiilden sonra, nesne varsa nesneden sonra; sıklık zarfı ise fiilden önce.',
     formTable: {
       head: ['Durum', 'Kalıp', 'Örnek'],
       rows: [
@@ -1334,7 +1334,7 @@ const GRAMMAR_POINTS = [
     unitTitleTr: 'Sınıf Yaşamı, Çalışma & Sayılar (100-500)',
     titleEn: 'Question: How often',
     titleTr: 'How Often Soruları',
-    explanationTr: '"How often" bir işin ne sıklıkta yapıldığını sorar. Cevabı bir sıklık zarfı ya da "once / twice a week" olur.',
+    explanationTr: 'Bir işin sıklığını sorar. "Kaç tane" değil "ne sıklıkla" bilgisini istediğinde "How many" yerine "How often" seçilir.',
     formTable: {
       head: ['Soru / cevap', 'Kalıp', 'Örnek'],
       rows: [

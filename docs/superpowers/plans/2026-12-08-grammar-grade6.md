@@ -16,7 +16,9 @@
 - id şeması: `GRAMMAR_POINTS` 601–630, `GRAMMAR_ITEMS` `<pointId>01`–`<pointId>05`.
 - Veri sözleşmesi 5. sınıftakiyle **birebir aynı**: `explanationTr` (1–2 cümle), `formTable {head, rows}` (≥2 sütun, satır uzunluğu `head` ile eşit), `usageTr` 2–4 madde, `examples` tam 6, `pitfallTr` dolu. Yeni alan yok.
 - Kod değişmez: `app.js`, `app.css`, `grammar.js` bu planda düzenlenmez (yalnız test ve veri).
-- Zorluk hedefi: ortalama 8–12 kelime, her derste en az bir bağlaçlı cümle, cümle başına ortalama ≥ 1,2 edat. **Testi kırmaz, rapor gösterir.**
+- Zorluk hedefi: ortalama 8–14 kelime, her derste en az bir bağlaçlı cümle, cümle başına ortalama ≥ 1,2 edat. **Testi kırmaz, rapor gösterir.**
+- Anlatım işlevsel: `explanationTr` "ne zaman hangisi seçilir"i söyler, yalnız "nasıl kurulur"u değil.
+- Ünite 5-8 örnekleri yakın çevreden çıkıp kültür, doğa ve çevre sorunlarına taşınır (ünite 1-4 teması MEB'de okul, sınıf, kişisel ve aile yaşamı).
 - Serbest kelime havuzu: o ünitenin `targetVocab`'ı + 6. sınıfın tüm üniteleri + 5. sınıfın tamamı + işlev sözcükleri. Cümle başına en çok bir havuz dışı kelime; rapor uyarır, test kırılmaz.
 - A2 sınırı: perfect tense, edilgen çatı, sıfat cümleciği kullanılmaz.
 - ELS kitabının metni kopyalanmaz; kural doğrulanır, anlatım 6. sınıf Türkçesiyle yazılır.

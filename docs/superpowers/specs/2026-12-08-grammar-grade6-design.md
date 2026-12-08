@@ -22,7 +22,7 @@ isteniyor. 6. sınıf o merdivenin ilk basamağı: aynı konular, bir tık daha 
 
 | Ölçü | 5. sınıf | 6. sınıf | Bizim 6. sınıf hedefimiz |
 |------|----------|----------|--------------------------|
-| Ortalama cümle uzunluğu | 6,5 kelime | 8,8 kelime | 8–12 kelime |
+| Ortalama cümle uzunluğu | 6,5 kelime | 8,8 kelime | 8–14 kelime |
 | Bağlaç içeren cümle oranı | %6 | %19 | her derste en az 1 cümle |
 | Cümle başına edat | 0,5 | 1,5 | ortalama ≥ 1,2 |
 
@@ -135,6 +135,31 @@ Kural: 6. sınıf cümlesi ya bir yan cümle, ya ikinci bir edat öbeği, ya da 
 - `python3 build.py --check` + tam takım + tarayıcıda 375/800/1280px, açık ve koyu tema.
 - İçeriğin kendisi: öğretmenin okuması. Testler alan doluluğunu doğrular; ölçüleri rapor gösterir,
   pedagojik isabeti ikisi de doğrulamaz.
+
+## Öğretmenin yazım kuralları (2026-12-08, ünite 1-2 sonrası)
+
+Öğretmen ünite 1-2'yi gördükten sonra yazım kurallarını yazılı olarak verdi. 6. sınıf için
+geçerli olanlar:
+
+- **Cümle:** 8–14 kelime, bileşik ve bağlı cümleler; `when`, `while`, `because` ile zaman ve
+  neden-sonuç ilişkisi. (Hedef bant 8–12'den 8–14'e açıldı.)
+- **Anlatım dili işlevsel ve karşılaştırmalı:** ders yalnız "nasıl kurulur"u değil, **"ne zaman
+  hangisi seçilir"**i söyler. `explanationTr` bu mantığı taşır (ör. planlanan gelecek için
+  `be going to`, anlık tahmin için `will`).
+- **Bağlam:** MEB ünite teması izin verdiği ölçüde yakın çevreden çıkıp dünya kültürleri, doğa ve
+  küresel sorunlara taşınır. Ünite 1-2'nin teması MEB'de okul ve sınıf olduğu için orada
+  değişiklik yok; ünite 5-8'de uygulanır.
+- **Zaman kapsamı:** geçmiş–şimdi–gelecek üçgeni aktif; `question tags` tüm zamanlarla.
+
+**Kapsam çatışması ve kararı.** Kurallar 5. sınıfa geçmiş/gelecek zaman, superlative ve iki zamanın
+kıyasını sokmamayı söylüyor; ŞÖK yıllık planının 5. sınıf sayfası ise bu üçünü açıkça istiyor
+(`Use of "Be Going to Future Tense" for plans`, `Use of Comparative and Superlative Adjectives`,
+`Present Progressive Tense vs Present Simple Tense`). Öğretmenin kararı: **kapsamda MEB planı
+geçerli**; kurallar yazım üslubu için bağlayıcı, kapsam için değil. 5. sınıfın `518`, `530` ve `531`
+kayıtlarına dokunulmaz.
+
+**Örnek sayısı.** Kurallar kısa konu anlatımı için 3–4 örnek diyor; ekrandaki ayrı "Örnekler"
+bölümü için öğretmenin kararı **6 örnek** olarak kaldı.
 
 ## Builder kontrolünde alınan kararlar
 
