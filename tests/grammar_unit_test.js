@@ -147,7 +147,10 @@ test('her Ünite 4-8 noktasının geçerli bir alıştırma bankası var', () =>
   });
 });
 // Zengin ders alanlarının sözleşmesi (plan 2026-12-08): 5. sınıfın 31 yapısının tamamı.
-const RICH_POINT_IDS = Array.from({ length: 31 }, (_, i) => 501 + i); // 5. sınıfın 31 yapısı
+const RICH_POINT_IDS = [
+  ...Array.from({ length: 31 }, (_, i) => 501 + i), // 5. sınıfın 31 yapısı
+  ...Array.from({ length: 30 }, (_, i) => 601 + i)  // 6. sınıfın 30 yapısı
+];
 test('zengin ders alanları sözleşmeye uyuyor', () => {
   RICH_POINT_IDS.forEach(id => {
     const p = GRAMMAR_POINTS.find(x => x.id === id);
@@ -177,6 +180,55 @@ test('5. sınıf toplam 31 yapı, tüm id\'ler tekil', () => {
   assert.equal(pts5.length, 31);
   const ids = GRAMMAR_POINTS.map(p => p.id);
   assert.equal(new Set(ids).size, ids.length, 'GRAMMAR_POINTS id tekrarı var');
+});
+test('6. sınıf: 30 yapı, her yapının 5 geçerli sorusu var', () => {
+  const ids = GRAMMAR_POINTS.filter(p => p.grade === 6).map(p => p.id);
+  assert.equal(ids.length, 30, '6. sınıf 30 yapı olmalı');
+  ids.forEach(id => {
+    const items = GRAMMAR_ITEMS.filter(it => it.grammarPointId === id);
+    assert.equal(items.length, 5, `${id} için 5 soru olmalı`);
+    items.forEach(it => {
+      assert.ok(it.prompt.trim(), `${it.id} soru metni boş`);
+      assert.ok(it.explanationTr.trim(), `${it.id} açıklama boş`);
+      assert.equal(it.options.filter(o => o.correct).length, 1, `${it.id} tek doğru şık olmalı`);
+      assert.ok(it.options.length >= 3, `${it.id} en az 3 şık olmalı`);
+      const norm = it.options.map(o => o.text.trim().toLowerCase());
+      assert.equal(new Set(norm).size, norm.length, `${it.id} şıklar tekrarsız olmalı`);
+    });
+  });
+});
+// Geçmiş zaman 6. sınıfta ünite 5'te (618) giriyor; ünite 1-4 içeriği onu kullanamaz,
+// çünkü öğrenci henüz görmedi ve 5. sınıfta da hiç geçmiyor.
+const PAST_FORMS = /\b(was|were|wrote|thanked|paid|finished|visited|celebrated|tasted|went|took|made|saw|came|said|began|bought|brought|left|met|started|lost|found|gave|ate|drank|ran|sat|told|thought|sent|spoke|won|became|did|didn't)\b/i;
+test("6. sınıf ünite 1-4 içeriğinde geçmiş zaman yok", () => {
+  const ids = Array.from({ length: 17 }, (_, i) => 601 + i);
+  GRAMMAR_POINTS.filter(p => ids.includes(p.id)).forEach(p => {
+    const strings = [
+      ...p.examples.map(e => e.en),
+      ...p.usageTr.map(u => u.example),
+      ...p.formTable.rows.map(r => r[r.length - 1])
+    ];
+    strings.forEach(text => {
+      const hit = String(text).match(PAST_FORMS);
+      assert.ok(!hit, `${p.id} ünite 1-4 cümlesinde geçmiş zaman var ("${hit && hit[0]}"): ${text}`);
+    });
+  });
+  GRAMMAR_ITEMS.filter(it => ids.includes(it.grammarPointId)).forEach(it => {
+    const text = it.prompt + ' ' + it.options.map(o => o.text).join(' ');
+    const hit = text.match(PAST_FORMS);
+    assert.ok(!hit, `${it.id} sorusunda geçmiş zaman var ("${hit && hit[0]}")`);
+  });
+});
+
+test('sınıflar arası id çakışması yok', () => {
+  const pointIds = GRAMMAR_POINTS.map(p => p.id);
+  assert.equal(new Set(pointIds).size, pointIds.length, 'yapı id tekrarı var');
+  const itemIds = GRAMMAR_ITEMS.map(it => it.id);
+  assert.equal(new Set(itemIds).size, itemIds.length, 'soru id tekrarı var');
+  const g5 = new Set(GRAMMAR_POINTS.filter(p => p.grade === 5).map(p => p.id));
+  GRAMMAR_POINTS.filter(p => p.grade === 6).forEach(p => {
+    assert.ok(!g5.has(p.id), `${p.id} hem 5 hem 6. sınıfta`);
+  });
 });
 test('veri bütünlüğü: her item geçerli bir grammarPointId\'ye bağlı, item id\'leri tekil', () => {
   const pointIds = new Set(GRAMMAR_POINTS.map(p => p.id));
