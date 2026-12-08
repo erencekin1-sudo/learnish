@@ -148,7 +148,7 @@ test('her Ünite 4-8 noktasının geçerli bir alıştırma bankası var', () =>
 });
 // Zengin ders alanlarının sözleşmesi (plan 2026-12-08). Kapsam ünite ünite genişliyor;
 // Görev 7'de 5. sınıfın 31 kaydının tamamı.
-const RICH_POINT_IDS = [501, 502, 503, 504, 505, 506, 507];
+const RICH_POINT_IDS = [501, 502, 503, 504, 505, 506, 507, 508, 509, 510, 511, 512, 513, 514, 515, 516];
 test('zengin ders alanları sözleşmeye uyuyor', () => {
   RICH_POINT_IDS.forEach(id => {
     const p = GRAMMAR_POINTS.find(x => x.id === id);

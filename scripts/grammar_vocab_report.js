@@ -21,6 +21,11 @@ can could will would shall should may might must
 not no yes and or but so because if then than as at in on under over near next to
 of for from with without about into onto by between behind front back
 up down out away together
+school teacher student class classroom lesson homework friend name
+help use wait open close read write play study learn work live eat drink sleep
+mother father sister brother family home room door window wall floor table chair
+late early ready happy young tall short clean tidy
+eleven twelve twenty thirty forty fifty hundred
 what who where when why how which whose whom
 very too much many more most some any all both each every few little
 please let don't doesn't didn't isn't aren't wasn't weren't can't mustn't won't

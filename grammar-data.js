@@ -245,12 +245,31 @@ const GRAMMAR_POINTS = [
     unitTitleTr: 'Sınıf Yaşamı, Dersler & Ders Programı',
     titleEn: 'Simple Present Tense',
     titleTr: 'Geniş Zaman: Günlük Rutinler',
-    explanationTr: 'Geniş zamanı, her zaman tekrar eden alışkanlıkları ve ders programındaki dersleri anlatmak için kullanırız. "He/she/it" ile fiile "-s" ekleriz: "She teaches maths."',
+    explanationTr: 'Her gün tekrarlanan işleri ve ders programı gibi değişmeyen durumları anlatır.',
+    formTable: {
+      head: ['Cümle', 'Kalıp', 'Örnek'],
+      rows: [
+        ['Olumlu', 'özne + fiil', 'We start school at eight.'],
+        ['Olumlu (he / she / it)', 'özne + fiil-s', 'She starts school at eight.'],
+        ['Olumsuz', 'don\'t / doesn\'t + yalın fiil', 'We don\'t have maths on Friday.'],
+        ['Soru', 'Do / Does + özne + yalın fiil?', 'Do you have art on Monday?'],
+        ['Kısa cevap', 'Yes, I do. / No, she doesn\'t.', 'Yes, we do.']
+      ]
+    },
+    usageTr: [
+      { use: 'Ders programını anlatmak', example: 'We have science on Tuesday.' },
+      { use: 'Her gün yapılanı anlatmak', example: 'I bring my notebook every day.' },
+      { use: 'Programı sormak', example: 'Do you finish school at three?' }
+    ],
     examples: [
-      { en: 'We have English on Monday.', tr: 'Pazartesi İngilizce dersimiz var.' },
-      { en: 'She teaches maths every day.', tr: 'O, her gün matematik öğretiyor.' },
-      { en: 'I bring my pencil case to school.', tr: 'Okula kalem kutumu getiriyorum.' }
-    ]
+      { en: 'We start school at eight o\'clock.', tr: 'Okula saat sekizde başlarız.' },
+      { en: 'She has music on Monday.', tr: 'Onun pazartesi günü müzik dersi var.' },
+      { en: 'I don\'t forget my pencil case.', tr: 'Kalem kutumu unutmam.' },
+      { en: 'Do you have maths on Friday?', tr: 'Cuma günü matematik dersin var mı?' },
+      { en: 'Yes, I do. We have double lessons.', tr: 'Evet, var. Blok dersimiz var.' },
+      { en: 'The break finishes at half past ten.', tr: 'Teneffüs on buçukta biter.' }
+    ],
+    pitfallTr: '"She start school" denmez. He / she / it ile fiile "-s" eklenir: "She starts school." Ama cümlede "does" varsa fiil yalın kalır: "Does she start school at eight?"'
   },
   {
     id: 509,
@@ -260,12 +279,31 @@ const GRAMMAR_POINTS = [
     unitTitleTr: 'Sınıf Yaşamı, Dersler & Ders Programı',
     titleEn: 'There is / There are',
     titleTr: 'There is / There are',
-    explanationTr: '"There is" tekil nesneler için, "there are" çoğul nesneler için bir yerde bulunan şeyleri söylerken kullanılır. Sınıftaki eşyaları anlatırken çok kullanışlıdır.',
+    explanationTr: 'Bir yerde bir şeyin bulunduğunu söyler. Tek şey için "there is", birden çok şey için "there are" kullanılır.',
+    formTable: {
+      head: ['Cümle', 'Kalıp', 'Örnek'],
+      rows: [
+        ['Tek şey', 'There is + tekil isim', 'There is a board in the classroom.'],
+        ['Birden çok şey', 'There are + çoğul isim', 'There are two posters here.'],
+        ['Olumsuz', 'There isn\'t / There aren\'t', 'There isn\'t a dictionary on the desk.'],
+        ['Soru', 'Is there …? / Are there …?', 'Are there any rubbish bins here?'],
+        ['Kısa cevap', 'Yes, there is. / No, there aren\'t.', 'Yes, there is.']
+      ]
+    },
+    usageTr: [
+      { use: 'Sınıfta ne olduğunu söylemek', example: 'There is a smart board in our class.' },
+      { use: 'Sayı vermek', example: 'There are thirty desks in the classroom.' },
+      { use: 'Var mı diye sormak', example: 'Is there a bookshelf in your class?' }
+    ],
     examples: [
-      { en: 'There is a bookshelf in the classroom.', tr: 'Sınıfta bir kitaplık var.' },
-      { en: 'There are two posters on the board.', tr: 'Panoda iki poster var.' },
-      { en: 'There is a dictionary in my bag.', tr: 'Çantamda bir sözlük var.' }
-    ]
+      { en: 'There is a board in our classroom.', tr: 'Sınıfımızda bir tahta var.' },
+      { en: 'There are two posters in the class.', tr: 'Sınıfta iki poster var.' },
+      { en: 'There isn\'t a dictionary on my desk.', tr: 'Sıramda sözlük yok.' },
+      { en: 'Are there any rubbish bins in the classroom?', tr: 'Sınıfta çöp kutusu var mı?' },
+      { en: 'Yes, there is one near the door.', tr: 'Evet, kapının yanında bir tane var.' },
+      { en: 'There are four lessons before lunch.', tr: 'Öğle yemeğinden önce dört ders var.' }
+    ],
+    pitfallTr: '"There is two posters" denmez. Çoğul isimle "there are" kullanılır: "There are two posters." Türkçede tek bir "var" vardır ama İngilizcede tekil ile çoğul ayrılır.'
   },
   {
     id: 510,
@@ -275,12 +313,32 @@ const GRAMMAR_POINTS = [
     unitTitleTr: 'Sınıf Yaşamı, Dersler & Ders Programı',
     titleEn: 'Object Pronouns',
     titleTr: 'Nesne Zamirleri (me, you, him, her, it, us, them)',
-    explanationTr: 'Nesne zamirleri, cümlede eylemi alan kişi ya da şeyin yerine kullanılır: "me, you, him, her, it, us, them". Örneğin "Can you lend me your eraser?" cümlesinde "me" nesne zamiridir.',
+    explanationTr: 'Eylemden etkilenen kişiyi ya da şeyi gösterir. Fiilden veya edattan sonra gelir.',
+    formTable: {
+      head: ['Özne', 'Nesne', 'Örnek'],
+      rows: [
+        ['I', 'me', 'Can you help me?'],
+        ['you', 'you', 'I can help you.'],
+        ['he / she', 'him / her', 'Give the book to him.'],
+        ['it', 'it', 'I use it every day.'],
+        ['we', 'us', 'Our teacher helps us.'],
+        ['they', 'them', 'I borrow the markers from them.']
+      ]
+    },
+    usageTr: [
+      { use: 'Fiilden sonra', example: 'The teacher helps us.' },
+      { use: 'Edattan sonra', example: 'Give the rubber to her.' },
+      { use: 'İsmi tekrar etmemek', example: 'I have a dictionary. I use it every day.' }
+    ],
     examples: [
-      { en: 'Can you lend me your eraser?', tr: 'Silgini bana ödünç verebilir misin?' },
-      { en: 'I can\'t find my notebook. Can you help me?', tr: 'Defterimi bulamıyorum. Bana yardım edebilir misin?' },
-      { en: 'The teacher asks us to raise a hand.', tr: 'Öğretmen bizden el kaldırmamızı istiyor.' }
-    ]
+      { en: 'Can you help me, please?', tr: 'Bana yardım eder misin, lütfen?' },
+      { en: 'The teacher gives us a sheet.', tr: 'Öğretmen bize bir çalışma kâğıdı verir.' },
+      { en: 'I borrow the board marker from him.', tr: 'Tahta kalemini ondan ödünç alırım.' },
+      { en: 'This is my notebook. Please don\'t take it.', tr: 'Bu benim defterim. Lütfen onu alma.' },
+      { en: 'Our teacher always helps them.', tr: 'Öğretmenimiz onlara her zaman yardım eder.' },
+      { en: 'I lend my rubber to her.', tr: 'Silgimi ona ödünç veririm.' }
+    ],
+    pitfallTr: '"Give the book to he" denmez. Fiilden ya da edattan sonra nesne zamiri gelir: "to him", "to her", "to them".'
   },
   {
     id: 511,
@@ -290,12 +348,31 @@ const GRAMMAR_POINTS = [
     unitTitleTr: 'Sınıf Yaşamı, Dersler & Ders Programı',
     titleEn: 'To Be (zaman)',
     titleTr: '"To Be" ile Saat Sorma: What time is it?',
-    explanationTr: 'Saati sorarken "What time is it?" deriz, cevap verirken de "to be" fiilini kullanırız: "It is half past nine." Ders programındaki saatleri anlatmak için çok kullanışlıdır.',
+    explanationTr: 'Saati sormak ve söylemek için "to be" fiili kullanılır: "What time is it?" — "It is …".',
+    formTable: {
+      head: ['Durum', 'Kalıp', 'Örnek'],
+      rows: [
+        ['Soru', 'What time is it?', 'What time is it?'],
+        ['Tam saat', 'It is + saat + o\'clock', 'It is nine o\'clock.'],
+        ['Buçuk', 'It is half past + saat', 'It is half past nine.'],
+        ['Çeyrek geçe', 'It is quarter past + saat', 'It is quarter past nine.'],
+        ['Çeyrek kala', 'It is quarter to + saat', 'It is quarter to ten.']
+      ]
+    },
+    usageTr: [
+      { use: 'Saati sormak', example: 'What time is it?' },
+      { use: 'Saati söylemek', example: 'It is half past eight.' },
+      { use: 'Dersin saatini söylemek', example: 'The maths lesson is at ten.' }
+    ],
     examples: [
-      { en: 'What time is it? It is nine o\'clock.', tr: 'Saat kaç? Saat dokuz.' },
-      { en: 'It is half past ten. Maths class starts.', tr: 'Saat on buçuk. Matematik dersi başlıyor.' },
-      { en: 'It is a quarter past eight.', tr: 'Saat sekizi çeyrek geçiyor.' }
-    ]
+      { en: 'What time is it?', tr: 'Saat kaç?' },
+      { en: 'It is nine o\'clock.', tr: 'Saat dokuz.' },
+      { en: 'It is half past ten. The break starts now.', tr: 'Saat on buçuk. Teneffüs şimdi başlıyor.' },
+      { en: 'It is quarter past eight.', tr: 'Saat sekizi çeyrek geçiyor.' },
+      { en: 'It is quarter to twelve.', tr: 'Saat on ikiye çeyrek var.' },
+      { en: 'What time is the music lesson?', tr: 'Müzik dersi saat kaçta?' }
+    ],
+    pitfallTr: '"What time is?" denmez, soruda "is it" olur. Cevapta da saatin önüne "the" konmaz: "It is nine o\'clock." doğru, "It is the nine o\'clock." yanlıştır.'
   },
   {
     id: 512,
@@ -305,12 +382,30 @@ const GRAMMAR_POINTS = [
     unitTitleTr: 'Sınıf Yaşamı, Dersler & Ders Programı',
     titleEn: 'Wh- questions (What time..?)',
     titleTr: 'Wh- Soruları: What time..?',
-    explanationTr: '"What time..?" kalıbını bir etkinliğin saatini sormak için kullanırız. Ders programı ve teneffüs saatlerini konuşurken çok işimize yarar.',
+    explanationTr: '"What time" bir işin saatini sorar. Cevabında genellikle "at" edatı kullanılır.',
+    formTable: {
+      head: ['Soru', 'Kalıp', 'Örnek'],
+      rows: [
+        ['Saat kaç?', 'What time is it?', 'What time is it?'],
+        ['Ne zaman yapılır?', 'What time + do / does + özne + yalın fiil?', 'What time do you start school?'],
+        ['Ne zaman başlar?', 'What time + is / are + özne?', 'What time is the art lesson?'],
+        ['Cevap', 'At + saat', 'At eight o\'clock.']
+      ]
+    },
+    usageTr: [
+      { use: 'Dersin saatini sormak', example: 'What time does the art lesson start?' },
+      { use: 'Günlük işin saatini sormak', example: 'What time do you have lunch?' },
+      { use: 'Cevap vermek', example: 'We finish school at three.' }
+    ],
     examples: [
-      { en: 'What time does the lunch break start?', tr: 'Öğle yemeği teneffüsü ne zaman başlıyor?' },
-      { en: 'What time is the science lesson?', tr: 'Fen dersi saat kaçta?' },
-      { en: 'What time do you have art class?', tr: 'Resim dersin saat kaçta?' }
-    ]
+      { en: 'What time do you start school?', tr: 'Okula saat kaçta başlıyorsun?' },
+      { en: 'At eight o\'clock.', tr: 'Sekizde.' },
+      { en: 'What time does the break finish?', tr: 'Teneffüs saat kaçta biter?' },
+      { en: 'It finishes at half past ten.', tr: 'On buçukta biter.' },
+      { en: 'What time do you have lunch?', tr: 'Öğle yemeğini saat kaçta yersin?' },
+      { en: 'What time is the science lesson?', tr: 'Fen dersi saat kaçta?' }
+    ],
+    pitfallTr: '"What time you start school?" denmez. "What time" dan sonra "do / does" ya da "is / are" gelir: "What time do you start school?"'
   },
 
   // ---------- ÜNİTE 3: Kişisel Yaşam, Rutinler & Sağlık ----------
@@ -322,12 +417,30 @@ const GRAMMAR_POINTS = [
     unitTitleTr: 'Kişisel Yaşam, Rutinler & Sağlık',
     titleEn: 'The Simple Present Tense',
     titleTr: 'Geniş Zaman: Günlük Alışkanlıklar',
-    explanationTr: 'Geniş zamanı her gün tekrarlanan alışkanlıklarımızı anlatmak için kullanırız: giyinmek, kitap okumak, alışverişe gitmek gibi. "He/she/it" ile fiile "-s" ekleriz.',
+    explanationTr: 'Her gün yapılan alışkanlıkları anlatır. Sıklık zarflarıyla birlikte çok kullanılır.',
+    formTable: {
+      head: ['Cümle', 'Kalıp', 'Örnek'],
+      rows: [
+        ['Olumlu', 'özne + fiil', 'I read a book every day.'],
+        ['Olumlu (he / she / it)', 'özne + fiil-s', 'She reads a book every day.'],
+        ['Olumsuz', 'don\'t / doesn\'t + yalın fiil', 'He doesn\'t wear glasses.'],
+        ['Soru', 'Do / Does + özne + yalın fiil?', 'Do you go shopping on Sunday?']
+      ]
+    },
+    usageTr: [
+      { use: 'Günlük alışkanlığı anlatmak', example: 'I wear my cap every day.' },
+      { use: 'Başkasının alışkanlığını anlatmak', example: 'She goes out with her friends.' },
+      { use: 'Alışkanlığı sormak', example: 'Do you read magazines?' }
+    ],
     examples: [
-      { en: 'I wear a jacket every winter.', tr: 'Her kış bir ceket giyerim.' },
-      { en: 'She reads a magazine after school.', tr: 'O, okuldan sonra bir dergi okur.' },
-      { en: 'We go shopping on Saturdays.', tr: 'Cumartesileri alışverişe gideriz.' }
-    ]
+      { en: 'I read a book every evening.', tr: 'Her akşam kitap okurum.' },
+      { en: 'She wears glasses.', tr: 'O gözlük takar.' },
+      { en: 'He doesn\'t wear a hat.', tr: 'O şapka takmaz.' },
+      { en: 'Do you go shopping on Saturday?', tr: 'Cumartesi alışverişe gider misin?' },
+      { en: 'Yes, I do. I like new clothes.', tr: 'Evet, giderim. Yeni kıyafetleri severim.' },
+      { en: 'My sister draws every day.', tr: 'Kız kardeşim her gün resim çizer.' }
+    ],
+    pitfallTr: '"He don\'t wear a hat" denmez. He / she / it ile olumsuzda "doesn\'t" kullanılır ve fiil yalın kalır: "He doesn\'t wear a hat."'
   },
   {
     id: 514,
@@ -337,12 +450,30 @@ const GRAMMAR_POINTS = [
     unitTitleTr: 'Kişisel Yaşam, Rutinler & Sağlık',
     titleEn: 'Question Tags (Simple Present)',
     titleTr: 'Soru Ekleri (Question Tags)',
-    explanationTr: 'Soru eki, bir cümlenin sonuna eklenen kısa bir sorudur ve emin olduğumuz bir şeyi onaylatmak için kullanılır. Cümle olumluysa ek olumsuz, cümle olumsuzsa ek olumlu olur: "You like reading, don\'t you?"',
+    explanationTr: 'Cümlenin sonuna eklenen kısa sorudur, "değil mi?" anlamı verir. Olumlu cümlenin eki olumsuz, olumsuz cümlenin eki olumludur.',
+    formTable: {
+      head: ['Cümle', 'Soru eki', 'Örnek'],
+      rows: [
+        ['Olumlu (geniş zaman)', 'don\'t / doesn\'t + zamir', 'You like books, don\'t you?'],
+        ['Olumsuz (geniş zaman)', 'do / does + zamir', 'She doesn\'t wear boots, does she?'],
+        ['Olumlu (to be)', 'isn\'t / aren\'t + zamir', 'Your hair is curly, isn\'t it?'],
+        ['Olumsuz (to be)', 'is / are + zamir', 'They aren\'t tall, are they?']
+      ]
+    },
+    usageTr: [
+      { use: 'Bildiğini onaylatmak', example: 'You read magazines, don\'t you?' },
+      { use: 'Emin olmadığını sormak', example: 'She doesn\'t wear glasses, does she?' },
+      { use: 'Görünüş hakkında konuşmak', example: 'Your scarf is new, isn\'t it?' }
+    ],
     examples: [
-      { en: 'You like reading books, don\'t you?', tr: 'Kitap okumayı seviyorsun, değil mi?' },
+      { en: 'You like adventure books, don\'t you?', tr: 'Macera kitaplarını seversin, değil mi?' },
       { en: 'She doesn\'t wear glasses, does she?', tr: 'O gözlük takmıyor, değil mi?' },
-      { en: 'You go out every weekend, don\'t you?', tr: 'Her hafta sonu dışarı çıkıyorsun, değil mi?' }
-    ]
+      { en: 'Your hair is curly, isn\'t it?', tr: 'Saçın kıvırcık, değil mi?' },
+      { en: 'They aren\'t short, are they?', tr: 'Onlar kısa değil, değil mi?' },
+      { en: 'We go out on Sunday, don\'t we?', tr: 'Pazar günü dışarı çıkarız, değil mi?' },
+      { en: 'Your new coat is thick, isn\'t it?', tr: 'Yeni montun kalın, değil mi?' }
+    ],
+    pitfallTr: 'Olumlu cümleye olumlu ek gelmez: "You like books, do you?" yerine "You like books, don\'t you?" denir. Ekteki özne her zaman zamirdir: "Ayşe is tall, isn\'t she?"'
   },
   {
     id: 515,
@@ -352,12 +483,32 @@ const GRAMMAR_POINTS = [
     unitTitleTr: 'Kişisel Yaşam, Rutinler & Sağlık',
     titleEn: 'Adverbs of Frequency (How often)',
     titleTr: 'Sıklık Zarfları (always, sometimes, never...)',
-    explanationTr: 'Sıklık zarfları bir şeyin ne kadar sık yapıldığını söyler: "always" (her zaman), "sometimes" (bazen), "rarely" (nadiren), "never" (hiçbir zaman). Genellikle fiilin önüne, "to be" fiilinin ise sonrasına gelirler.',
+    explanationTr: 'Bir işin ne sıklıkta yapıldığını söyler. Yeri sabittir: asıl fiilden önce, ama "am / is / are" dan sonra gelir.',
+    formTable: {
+      head: ['Zarf', 'Anlamı', 'Örnek'],
+      rows: [
+        ['always', 'her zaman', 'I always wear my watch.'],
+        ['usually', 'genellikle', 'She usually reads in the evening.'],
+        ['sometimes', 'bazen', 'We sometimes go shopping.'],
+        ['rarely', 'nadiren', 'He rarely wears a cap.'],
+        ['never', 'hiç', 'I never forget my glasses.'],
+        ['Yeri', 'özne + zarf + fiil · am / is / are + zarf', 'She is always happy.']
+      ]
+    },
+    usageTr: [
+      { use: 'Alışkanlığın sıklığını söylemek', example: 'I always read in the evening.' },
+      { use: '"to be" ile kullanmak', example: 'He is never late.' },
+      { use: 'Sıklığı sormak', example: 'How often do you go shopping?' }
+    ],
     examples: [
-      { en: 'I always brush my teeth before bed.', tr: 'Yatmadan önce her zaman dişlerimi fırçalarım.' },
-      { en: 'She sometimes draws pictures at home.', tr: 'O, bazen evde resim çizer.' },
-      { en: 'He never travels by plane.', tr: 'O, hiçbir zaman uçakla seyahat etmez.' }
-    ]
+      { en: 'I always wear my watch.', tr: 'Saatimi her zaman takarım.' },
+      { en: 'She usually reads a magazine.', tr: 'Genellikle dergi okur.' },
+      { en: 'We sometimes go out with our friends.', tr: 'Bazen arkadaşlarımızla dışarı çıkarız.' },
+      { en: 'He rarely wears a cap.', tr: 'Nadiren şapka takar.' },
+      { en: 'I never forget my glasses.', tr: 'Gözlüğümü hiç unutmam.' },
+      { en: 'My brother is always tidy.', tr: 'Kardeşim her zaman düzenlidir.' }
+    ],
+    pitfallTr: '"I wear always my watch" denmez. Sıklık zarfı asıl fiilden önce gelir: "I always wear my watch." Ama "am / is / are" varsa ondan sonra gelir: "He is always late."'
   },
   {
     id: 516,
@@ -367,12 +518,32 @@ const GRAMMAR_POINTS = [
     unitTitleTr: 'Kişisel Yaşam, Rutinler & Sağlık',
     titleEn: 'Possessive Adjectives',
     titleTr: 'İyelik Sıfatları (my, your, his, her...)',
-    explanationTr: 'İyelik sıfatları bir şeyin kime ait olduğunu gösterir: "my, your, his, her, its, our, their". Vücut bölümleri ve kıyafetlerden bahsederken çok kullanışlıdır.',
+    explanationTr: 'Bir şeyin kime ait olduğunu söyler. Her zaman bir ismin önünde bulunur.',
+    formTable: {
+      head: ['Zamir', 'İyelik sıfatı', 'Örnek'],
+      rows: [
+        ['I', 'my', 'my glasses'],
+        ['you', 'your', 'your coat'],
+        ['he', 'his', 'his shoes'],
+        ['she', 'her', 'her necklace'],
+        ['it', 'its', 'its name'],
+        ['we / they', 'our / their', 'our bags · their hats']
+      ]
+    },
+    usageTr: [
+      { use: 'Kıyafetin sahibini söylemek', example: 'This is her scarf.' },
+      { use: 'Kendinden söz etmek', example: 'My shoes are new.' },
+      { use: 'Başkalarından söz etmek', example: 'Their jackets are thick.' }
+    ],
     examples: [
-      { en: 'My hair is curly.', tr: 'Saçım kıvırcık.' },
-      { en: 'His eyes are brown.', tr: 'Onun (erkek) gözleri kahverengi.' },
-      { en: 'Her scarf is red.', tr: 'Onun (kız) atkısı kırmızı.' }
-    ]
+      { en: 'My shoes are new.', tr: 'Ayakkabılarım yeni.' },
+      { en: 'Her necklace is silver.', tr: 'Onun kolyesi gümüş.' },
+      { en: 'His jacket is very thick.', tr: 'Onun ceketi çok kalın.' },
+      { en: 'Please hang your coat here.', tr: 'Lütfen montunu buraya as.' },
+      { en: 'Our teacher likes their costumes.', tr: 'Öğretmenimiz onların kostümlerini beğeniyor.' },
+      { en: 'This is our classroom and that is their classroom.', tr: 'Burası bizim sınıfımız, şurası onların sınıfı.' }
+    ],
+    pitfallTr: '"her" ve "his" sahip olunan şeye göre değil, sahibin cinsiyetine göre seçilir: Ayşe için "her bag", Ali için "his bag". Ayrıca iyelik sıfatından sonra mutlaka bir isim gelir: "This is my." değil, "This is my bag."'
   },
 
   // ---------- ÜNİTE 4: Aile Yaşamı, Rutinler & Hobiler ----------
