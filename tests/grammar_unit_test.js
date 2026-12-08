@@ -101,7 +101,7 @@ test('5. sınıf Ünite 1-3: 16 kayıt, alanlar dolu', () => {
   pts.forEach(p => {
     assert.ok(p.titleTr && p.titleTr.trim(), p.id);
     assert.ok(p.explanationTr && p.explanationTr.trim(), p.id);
-    assert.ok(p.examples.length >= 2 && p.examples.length <= 6, p.id);
+    assert.equal(p.examples.length, 6, p.id);
     p.examples.forEach(ex => { assert.ok(ex.en.trim()); assert.ok(ex.tr.trim()); });
   });
 });
@@ -127,7 +127,7 @@ test('5. sınıf Ünite 4-8: 15 kayıt, alanlar dolu', () => {
   pts.forEach(p => {
     assert.ok(p.titleTr && p.titleTr.trim(), p.id);
     assert.ok(p.explanationTr && p.explanationTr.trim(), p.id);
-    assert.ok(p.examples.length >= 2 && p.examples.length <= 6, p.id);
+    assert.equal(p.examples.length, 6, p.id);
     p.examples.forEach(ex => { assert.ok(ex.en.trim()); assert.ok(ex.tr.trim()); });
   });
 });
@@ -146,9 +146,8 @@ test('her Ünite 4-8 noktasının geçerli bir alıştırma bankası var', () =>
     });
   });
 });
-// Zengin ders alanlarının sözleşmesi (plan 2026-12-08). Kapsam ünite ünite genişliyor;
-// Görev 7'de 5. sınıfın 31 kaydının tamamı.
-const RICH_POINT_IDS = Array.from({ length: 30 }, (_, i) => 501 + i); // 501-530
+// Zengin ders alanlarının sözleşmesi (plan 2026-12-08): 5. sınıfın 31 yapısının tamamı.
+const RICH_POINT_IDS = Array.from({ length: 31 }, (_, i) => 501 + i); // 5. sınıfın 31 yapısı
 test('zengin ders alanları sözleşmeye uyuyor', () => {
   RICH_POINT_IDS.forEach(id => {
     const p = GRAMMAR_POINTS.find(x => x.id === id);

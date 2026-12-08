@@ -1027,12 +1027,31 @@ const GRAMMAR_POINTS = [
     unitTitleTr: 'Evrende Yaşam, Gezegenler & Tatil',
     titleEn: 'Be Going to (future plans)',
     titleTr: '"Be Going to": Planlanan Gelecek',
-    explanationTr: 'Önceden planladığımız veya yapmaya niyetli olduğumuz gelecekteki eylemleri anlatmak için "am/is/are going to + fiil" kalıbını kullanırız. Tatil planlarımızı anlatırken çok kullanışlıdır: "We are going to visit the island."',
+    explanationTr: 'Önceden planlanmış, karar verilmiş gelecek işleri anlatır: "am / is / are + going to + yalın fiil".',
+    formTable: {
+      head: ['Cümle', 'Kalıp', 'Örnek'],
+      rows: [
+        ['Olumlu', 'am / is / are + going to + yalın fiil', 'I am going to visit the island.'],
+        ['Olumsuz', 'am not / isn\'t / aren\'t + going to', 'We aren\'t going to travel in winter.'],
+        ['Soru', 'Am / Is / Are + özne + going to …?', 'Are you going to visit the museum?'],
+        ['Kısa cevap', 'Yes, I am. / No, she isn\'t.', 'Yes, I am.'],
+        ['Zaman sözcükleri', 'tomorrow · next week · in summer', 'We are going to travel next week.']
+      ]
+    },
+    usageTr: [
+      { use: 'Tatil planını anlatmak', example: 'We are going to visit the seaside.' },
+      { use: 'Planı olmadığını söylemek', example: 'I am not going to stay at home.' },
+      { use: 'Planı sormak', example: 'What are you going to do in the holiday?' }
+    ],
     examples: [
-      { en: 'We are going to visit the island next summer.', tr: 'Gelecek yaz adayı ziyaret edeceğiz.' },
-      { en: 'My family is going to pack the bags for the trip tonight.', tr: 'Ailem gece gezi için bavulları paketleyecek.' },
-      { en: 'I am going to explore the desert on holiday.', tr: 'Tatilde çölü keşfedeceğim.' }
-    ]
+      { en: 'I am going to visit the island in summer.', tr: 'Yazın adayı ziyaret edeceğim.' },
+      { en: 'We are going to explore the canyon.', tr: 'Kanyonu keşfedeceğiz.' },
+      { en: 'My family isn\'t going to travel this winter.', tr: 'Ailem bu kış seyahat etmeyecek.' },
+      { en: 'Are you going to visit the zoo?', tr: 'Hayvanat bahçesini ziyaret edecek misin?' },
+      { en: 'Yes, I am. I am going to take photographs.', tr: 'Evet, edeceğim. Fotoğraf çekeceğim.' },
+      { en: 'What are you going to do in the half-term holiday?', tr: 'Yarıyıl tatilinde ne yapacaksın?' }
+    ],
+    pitfallTr: '"I am going to visiting" ya da "I going to visit" denmez. "going to" dan sonra fiil yalın gelir ve başta "am / is / are" mutlaka bulunur: "I am going to visit."'
   }
 ];
 
