@@ -244,10 +244,6 @@ body {
   stroke-linejoin: round;
 }
 
-.hrp-svg-icon {
-  color: var(--dp-color-ink);
-}
-
 .feedback-footer-icon {
   display: inline-flex;
   align-items: center;
@@ -306,6 +302,8 @@ body {
   background: transparent;
   border: none;
   padding: 0;
+  /* profil, eylem hapları kümesinden bir tık ayrı durur */
+  margin-left: 4px;
   cursor: pointer;
   flex-shrink: 0;
   position: relative;
@@ -356,92 +354,111 @@ body {
   display: none !important;
 }
 
-.header-route-pill-btn {
+/* Üst çubuk kontrolleri (rota · PDF · geri bildirim) tek bir hap dilini paylaşır:
+   aynı yükseklik, beyaz yüzey, adaçayı saç teli. Kırmızı yalnız bildirim noktasında kalır. */
+.header-action-btn {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
+  justify-content: center;
+  gap: 7px;
   height: 40px;
-  padding: 0 14px 0 10px;
+  padding: 0 14px;
   border-radius: var(--dp-radius-pill);
   background: var(--dp-color-surface);
   border: 1.5px solid var(--dp-color-border);
   box-shadow: var(--dp-shadow-soft-xs);
+  color: var(--dp-color-ink);
+  font-family: var(--dp-typography-face);
+  font-size: 12.5px;
+  font-weight: 800;
+  line-height: 1;
+  white-space: nowrap;
   cursor: pointer;
-  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
-  text-decoration: none;
   user-select: none;
   flex-shrink: 0;
+  transition: border-color 0.2s cubic-bezier(0.4, 0, 0.2, 1),
+              box-shadow 0.2s cubic-bezier(0.4, 0, 0.2, 1),
+              transform 0.2s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
-.header-route-pill-btn:hover,
-.header-route-pill-btn:focus-visible {
-  border-color: var(--dp-color-red);
+.header-action-btn svg {
+  width: 17px;
+  height: 17px;
+  color: var(--dp-color-ink-muted);
+  transition: color 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.header-action-btn:hover {
+  border-color: var(--dp-color-sage);
+  box-shadow: var(--dp-shadow-soft-sm);
   transform: translateY(-1px);
-  box-shadow: 0 4px 14px rgba(202, 0, 19, 0.16);
-  outline: none;
 }
 
-.header-route-pill-btn:active {
+.header-action-btn:hover svg {
+  color: var(--dp-color-ink);
+}
+
+.header-action-btn:active {
   transform: translateY(0);
+  box-shadow: var(--dp-shadow-soft-xs);
+}
+
+.header-route-pill-btn {
+  padding-left: 11px;
+  padding-right: 11px;
 }
 
 .hrp-icon {
-  font-size: 18px;
-  line-height: 1;
   display: inline-flex;
   align-items: center;
   justify-content: center;
 }
 
-.hrp-text-group {
-  display: flex;
-  flex-direction: column;
-  text-align: left;
-  line-height: 1.15;
-}
-
-.hrp-eyebrow {
-  font-family: var(--dp-typography-mono);
-  font-size: 8px;
-  font-weight: 800;
-  color: var(--dp-color-accent-ink);
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-}
-
 .hrp-label {
   font-family: var(--dp-typography-face);
-  font-size: 12.5px;
   font-weight: 800;
   color: var(--dp-color-ink);
   white-space: nowrap;
 }
 
 .hrp-arrow {
-  font-size: 11px;
-  color: var(--dp-color-ink-muted);
-  margin-left: 2px;
-  transition: transform 0.2s ease, color 0.2s ease;
+  display: inline-flex;
+  align-items: center;
+  margin-left: -1px;
+  transition: transform 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.hrp-arrow svg {
+  width: 13px;
+  height: 13px;
 }
 
 .header-route-pill-btn:hover .hrp-arrow {
-  color: var(--dp-color-accent-ink);
   transform: translateY(1px);
 }
 
-@media (max-width: 640px) {
-  .hrp-eyebrow {
-    display: none;
+@media (prefers-reduced-motion: reduce) {
+  .header-action-btn,
+  .header-action-btn svg,
+  .hrp-arrow {
+    transition: none;
   }
 
-  .header-route-pill-btn {
-    height: 36px;
-    padding: 0 10px 0 8px;
+  .header-action-btn:hover,
+  .header-route-pill-btn:hover .hrp-arrow {
+    transform: none;
+  }
+}
+
+@media (max-width: 640px) {
+  .header-action-btn {
+    padding: 0 12px;
     gap: 6px;
   }
 
-  .hrp-label {
-    font-size: 12px;
+  .header-route-pill-btn {
+    padding-left: 10px;
+    padding-right: 10px;
   }
 }
 
@@ -5386,51 +5403,10 @@ body.modal-open {
 .header-right-actions {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 8px;
 }
 
-.pdf-header-btn {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  background: rgba(202, 0, 19, 0.08);
-  color: var(--dp-color-accent-ink);
-  border: 1px solid rgba(202, 0, 19, 0.28);
-  border-radius: 9999px;
-  padding: 6px 14px;
-  font-size: 12px;
-  font-weight: 800;
-  cursor: pointer;
-  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
-}
-
-.pdf-header-btn:hover {
-  background: rgba(202, 0, 19, 0.16);
-  transform: translateY(-1px);
-  box-shadow: 0 4px 14px rgba(202, 0, 19, 0.25);
-}
-
-.feedback-header-btn {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  background: rgba(2, 132, 199, 0.08);
-  color: var(--dp-color-blue-ink);
-  border: 1px solid rgba(2, 132, 199, 0.28);
-  border-radius: 9999px;
-  padding: 6px 14px;
-  font-size: 12px;
-  font-weight: 800;
-  cursor: pointer;
-  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
-}
-
-.feedback-header-btn:hover {
-  background: rgba(2, 132, 199, 0.16);
-  transform: translateY(-1px);
-  box-shadow: 0 4px 14px rgba(2, 132, 199, 0.25);
-}
-
+/* Dar ekranda yazılar düşer, haplar ikon dairelerine iner */
 @media (max-width: 600px) {
   .pdf-btn-label,
   .feedback-btn-label {
@@ -5439,8 +5415,9 @@ body.modal-open {
 
   .pdf-header-btn,
   .feedback-header-btn {
-    padding: 7px;
-    border-radius: 50%;
+    width: 40px;
+    padding: 0;
+    border-radius: var(--dp-radius-circle);
   }
 }
 
@@ -5458,8 +5435,12 @@ body.modal-open {
 
   .header-right-actions {
     flex: 1 1 100%;
-    justify-content: space-between;
+    justify-content: flex-start;
     min-width: 0;
+  }
+
+  .header-profile-btn {
+    margin-left: auto;
   }
 }
 
@@ -7942,11 +7923,14 @@ h1, h2, h3 { text-wrap: balance; line-height: 1.2; }
 html { scrollbar-color: var(--dp-color-sand) transparent; }
 
 /* Kayan sekme hapı */
-.desktop-nav-bar { position: relative; flex-wrap: nowrap; gap: 0; padding: 6px; justify-content: space-between; overflow-x: auto; scrollbar-width: none; }
+.desktop-nav-bar { position: relative; flex-wrap: nowrap; gap: 0; padding: 6px 10px; justify-content: space-between; overflow-x: auto; scrollbar-width: none; }
 .desktop-nav-bar::-webkit-scrollbar { display: none; }
 .desktop-nav-btn { position: relative; z-index: 1; flex: none; padding: 10px 9px; gap: 6px; white-space: nowrap; }
 .desktop-nav-btn.active,
 [data-theme="dark"] .desktop-nav-btn.active { background: transparent; box-shadow: none; border-color: transparent; }
+/* Beyaz yazı yalnız koyu hap altındayken; hap yerleşene kadar sekme mürekkep rengiyle okunur */
+.desktop-nav-btn.active { color: var(--dp-color-ink); }
+.desktop-nav-bar.is-pill-ready .desktop-nav-btn.active { color: #ffffff; }
 .dnav-pill {
   position: absolute; top: 0; left: 0; z-index: 0; border-radius: var(--dp-radius-pill);
   background: var(--dp-color-charcoal); box-shadow: 0 4px 14px rgba(23, 30, 25, 0.2);
@@ -8303,11 +8287,10 @@ html { scrollbar-color: var(--dp-color-sand) transparent; }
           <span class="hrp-icon" id="header-route-icon" data-icon="school">
             <svg class="ui-icon hrp-svg-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" data-icon="school"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
           </span>
-          <div class="hrp-text-group">
-            <span class="hrp-eyebrow">AKTİF ROTA</span>
-            <span class="hrp-label" id="header-route-label">5. Sınıf MEB</span>
-          </div>
-          <span class="hrp-arrow" aria-hidden="true">▾</span>
+          <span class="hrp-label" id="header-route-label">5. Sınıf MEB</span>
+          <span class="hrp-arrow" aria-hidden="true">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+          </span>
         </button>
         <button type="button" id="pdf-header-btn" class="header-action-btn pdf-header-btn" title="PDF &amp; Çalışma Kağıdı Stüdyosu" aria-label="PDF Çalışma Föyü">
           <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9V2h12v7"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
@@ -8356,10 +8339,6 @@ html { scrollbar-color: var(--dp-color-sand) transparent; }
       <button type="button" class="desktop-nav-btn nav-btn" data-view="notebooks">
         <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M4 4.5A2.5 2.5 0 0 1 6.5 2H20v15H6.5A2.5 2.5 0 0 0 4 19.5z"/><path d="M8 7h8"/><path d="M8 11h5"/></svg>
         <span>Renkli Defterler</span>
-      </button>
-      <button type="button" id="desktop-nav-pdf-btn" class="desktop-nav-btn nav-btn" title="PDF Çalışma Kağıdı &amp; Hata Kampı">
-        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
-        <span>PDF &amp; Yazdır</span>
       </button>
     </nav>
 
@@ -16148,6 +16127,7 @@ if (typeof module !== 'undefined' && module.exports) {
     STATE.activeCurriculumWeek = null;
     // Her sınıfın havuzu farklıdır: günlük çalışma o sınıfın bu haftasına konumlanır
     STATE.currentDay = getMEBCalendarInfo().day;
+    resetGrammarViewToRoute();
     try {
       localStorage.setItem('learnish_selected_grade', gNum.toString());
       localStorage.setItem('learnish_active_module', 'maarif');
@@ -16250,6 +16230,7 @@ if (typeof module !== 'undefined' && module.exports) {
     grade = Math.max(2, Math.min(12, parseInt(grade, 10) || 5));
     STATE.selectedGrade = grade;
     STATE.activeModule = 'maarif';
+    resetGrammarViewToRoute();
     const gData = window.CURRICULUM_DATA && window.CURRICULUM_DATA[grade];
     if (gData && gData.calendar) {
       const matchWeek = gData.calendar.find(w => w.unitNum === unitNum);
@@ -17432,11 +17413,13 @@ if (typeof module !== 'undefined' && module.exports) {
     const pill = bar && bar.querySelector('.dnav-pill');
     const btn = bar && bar.querySelector('.desktop-nav-btn.active');
     if (!pill) return;
-    if (!btn || !btn.offsetWidth) { pill.style.opacity = '0'; return; }
+    // Hap yerine oturana kadar aktif sekme beyaz yazıyla beyaz çubuğa karışmasın
+    if (!btn || !btn.offsetWidth) { pill.style.opacity = '0'; bar.classList.remove('is-pill-ready'); return; }
     pill.style.opacity = '1';
     pill.style.width = btn.offsetWidth + 'px';
     pill.style.height = btn.offsetHeight + 'px';
     pill.style.transform = `translate(${btn.offsetLeft}px, ${btn.offsetTop}px)`;
+    bar.classList.add('is-pill-ready');
   }
   window.addEventListener('resize', moveNavPill);
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(moveNavPill);
@@ -21965,6 +21948,15 @@ if (typeof module !== 'undefined' && module.exports) {
       </div>`;
   }
 
+  // Rota sınıfı değişince gramer onu izler: yerel sınıf seçimi ve açık ders/pratik bırakılır,
+  // grammarCurrentGrade() yeniden STATE.selectedGrade'den başlar.
+  function resetGrammarViewToRoute() {
+    STATE.grammarView.grade = null;
+    STATE.grammarView.pointId = null;
+    STATE.grammarView.practiceItems = [];
+    STATE.grammarView.practiceIdx = 0;
+  }
+
   // Yerel sınıf seçimi — asla switchGrade()'i çağırmaz, asla selectedGrade/activeModule/currentDay'a dokunmaz.
   function switchGrammarGrade(grade) {
     STATE.grammarView.grade = grade;
@@ -22891,7 +22883,6 @@ if (typeof module !== 'undefined' && module.exports) {
     bind('pdf-header-btn',              'click',  function() { window.APP.openPdfStudio(); });
     bind('header-feedback-btn',         'click',  function() { window.APP.openFeedbackModal(); });
     bind('header-profile-trigger',      'click',  function() { window.APP.openSettingsModal(); });
-    bind('desktop-nav-pdf-btn',         'click',  function() { window.APP.openPdfStudio(); });
     bind('floating-center-fab',         'click',  function() { window.APP.handleFabAction(); });
     bind('settings-close-btn',          'click',  function() { window.APP.closeSettingsModal(); });
     bind('settings-shortcut-directory', 'click',  function() { window.APP.switchViewAndClose('directory'); });

@@ -3698,6 +3698,7 @@
     STATE.activeCurriculumWeek = null;
     // Her sınıfın havuzu farklıdır: günlük çalışma o sınıfın bu haftasına konumlanır
     STATE.currentDay = getMEBCalendarInfo().day;
+    resetGrammarViewToRoute();
     try {
       localStorage.setItem('learnish_selected_grade', gNum.toString());
       localStorage.setItem('learnish_active_module', 'maarif');
@@ -3800,6 +3801,7 @@
     grade = Math.max(2, Math.min(12, parseInt(grade, 10) || 5));
     STATE.selectedGrade = grade;
     STATE.activeModule = 'maarif';
+    resetGrammarViewToRoute();
     const gData = window.CURRICULUM_DATA && window.CURRICULUM_DATA[grade];
     if (gData && gData.calendar) {
       const matchWeek = gData.calendar.find(w => w.unitNum === unitNum);
@@ -4982,11 +4984,13 @@
     const pill = bar && bar.querySelector('.dnav-pill');
     const btn = bar && bar.querySelector('.desktop-nav-btn.active');
     if (!pill) return;
-    if (!btn || !btn.offsetWidth) { pill.style.opacity = '0'; return; }
+    // Hap yerine oturana kadar aktif sekme beyaz yazıyla beyaz çubuğa karışmasın
+    if (!btn || !btn.offsetWidth) { pill.style.opacity = '0'; bar.classList.remove('is-pill-ready'); return; }
     pill.style.opacity = '1';
     pill.style.width = btn.offsetWidth + 'px';
     pill.style.height = btn.offsetHeight + 'px';
     pill.style.transform = `translate(${btn.offsetLeft}px, ${btn.offsetTop}px)`;
+    bar.classList.add('is-pill-ready');
   }
   window.addEventListener('resize', moveNavPill);
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(moveNavPill);
@@ -9515,6 +9519,15 @@
       </div>`;
   }
 
+  // Rota sınıfı değişince gramer onu izler: yerel sınıf seçimi ve açık ders/pratik bırakılır,
+  // grammarCurrentGrade() yeniden STATE.selectedGrade'den başlar.
+  function resetGrammarViewToRoute() {
+    STATE.grammarView.grade = null;
+    STATE.grammarView.pointId = null;
+    STATE.grammarView.practiceItems = [];
+    STATE.grammarView.practiceIdx = 0;
+  }
+
   // Yerel sınıf seçimi — asla switchGrade()'i çağırmaz, asla selectedGrade/activeModule/currentDay'a dokunmaz.
   function switchGrammarGrade(grade) {
     STATE.grammarView.grade = grade;
@@ -10441,7 +10454,6 @@
     bind('pdf-header-btn',              'click',  function() { window.APP.openPdfStudio(); });
     bind('header-feedback-btn',         'click',  function() { window.APP.openFeedbackModal(); });
     bind('header-profile-trigger',      'click',  function() { window.APP.openSettingsModal(); });
-    bind('desktop-nav-pdf-btn',         'click',  function() { window.APP.openPdfStudio(); });
     bind('floating-center-fab',         'click',  function() { window.APP.handleFabAction(); });
     bind('settings-close-btn',          'click',  function() { window.APP.closeSettingsModal(); });
     bind('settings-shortcut-directory', 'click',  function() { window.APP.switchViewAndClose('directory'); });

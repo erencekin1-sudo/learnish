@@ -4160,6 +4160,30 @@ registerTest(2, 'Gramer', 'test_grammar_opens_selected_grade', () => {
   assert(!html.includes(`data-point-id="${grammarPoints5(env)[0].id}"`), '5. sınıf kartları basılmamalı');
 });
 
+registerTest(2, 'Gramer', 'test_grammar_follows_route_grade_change', () => {
+  const env = createFreshAppEnvironment();
+  env.APP.switchView('grammar');
+  const id5 = grammarPoints5(env)[0].id;
+  const id6 = grammarPoints6(env)[0].id;
+  assert(grammarHtml(env).includes(`data-point-id="${id5}"`), 'rota 5 iken 5. sinif gorunmeli');
+  env.APP.switchGrade(6);
+  const html = grammarHtml(env);
+  assert(html.includes(`data-point-id="${id6}"`), 'rota 6 olunca gramer 6. sinifa gecmeli');
+  assert(!html.includes(`data-point-id="${id5}"`), '5. sinif kartlari kalmamali');
+});
+
+registerTest(2, 'Gramer', 'test_grammar_route_change_closes_open_lesson', () => {
+  const env = createFreshAppEnvironment();
+  env.APP.switchView('grammar');
+  const id5 = grammarPoints5(env)[0].id;
+  env.APP.openGrammarPoint(id5);
+  assert(/class="gv-lesson"/.test(grammarHtml(env)), 'ders ekrani acilmali');
+  env.APP.switchGrade(6);
+  const html = grammarHtml(env);
+  assert(!/class="gv-lesson"/.test(html), 'rota degisince acik ders kapanmali');
+  assert(/class="gv-grade-switcher"/.test(html), 'listeye donulmeli');
+});
+
 registerTest(3, 'Gramer', 'test_grammar_grade6_progress_does_not_touch_grade5', () => {
   const env = createFreshAppEnvironment();
   const id6 = grammarPoints6(env)[0].id;
