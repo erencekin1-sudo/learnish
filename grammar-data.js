@@ -1358,6 +1358,273 @@ const GRAMMAR_POINTS = [
       { en: 'How often do your peers work in pairs during the activity?', tr: 'Arkadaşların etkinlik sırasında ne sıklıkla ikili çalışır?' }
     ],
     pitfallTr: '"How often you review your notes?" denmez. "How often" dan sonra "do / does" gelir ve fiil yalın kalır: "How often do you review…?"'
+  },
+  {
+    id: 610,
+    module: 'maarif',
+    grade: 6,
+    unitNum: 3,
+    unitTitleTr: 'Kişisel Yaşam, Karakter & Görünüş',
+    titleEn: 'Have / has got',
+    titleTr: 'Have / Has Got: Sahip Olma',
+    explanationTr: 'Sahip olunan şeyi söyler. Bir kişi ya da nesne bir şeye sahipse "have got / has got" seçilir; yapılan bir iş anlatılıyorsa değil.',
+    formTable: {
+      head: ['Özne', 'Kalıp', 'Örnek'],
+      rows: [
+        ['I / you / we / they', 'have got', 'I have got a new swimsuit.'],
+        ['he / she / it', 'has got', 'She has got a lovely necklace.'],
+        ['Olumsuz', 'haven\'t got / hasn\'t got', 'He hasn\'t got a wallet in his pocket.'],
+        ['Soru', 'Have / Has + özne + got …?', 'Has your sister got curly hair?'],
+        ['Kısa cevap', 'Yes, she has. / No, I haven\'t.', 'Yes, she has.']
+      ]
+    },
+    usageTr: [
+      { use: 'Görünüşü anlatmak', example: 'My cousin has got dark hair and a friendly look on her face.' },
+      { use: 'Eşyayı anlatmak', example: 'I have got a bracelet and a chain in my bag.' },
+      { use: 'Sahipliği sormak', example: 'Have you got your trainers for the sports lesson?' }
+    ],
+    examples: [
+      { en: 'She has got a lovely necklace, and she wears it at every party.', tr: 'Çok güzel bir kolyesi var ve onu her partide takıyor.' },
+      { en: 'I have got a new swimsuit for the summer holiday.', tr: 'Yaz tatili için yeni bir mayom var.' },
+      { en: 'He hasn\'t got a wallet in his pocket, so I paid for him.', tr: 'Cebinde cüzdanı yok, bu yüzden onun yerine ben ödedim.' },
+      { en: 'Has your sister got curly hair or straight hair?', tr: 'Kız kardeşinin saçı kıvırcık mı düz mü?' },
+      { en: 'Yes, she has. Her hair is very long and wavy.', tr: 'Evet, kıvırcık. Saçı çok uzun ve dalgalı.' },
+      { en: 'My friends have got brilliant ideas about the school project.', tr: 'Arkadaşlarımın okul projesi hakkında harika fikirleri var.' }
+    ],
+    pitfallTr: '"She have got" denmez; he / she / it ile "has got" kullanılır. Soruda "got" özneden sonra gelir: "Has she got…?"'
+  },
+  {
+    id: 611,
+    module: 'maarif',
+    grade: 6,
+    unitNum: 3,
+    unitTitleTr: 'Kişisel Yaşam, Karakter & Görünüş',
+    titleEn: 'Wh questions (whose)',
+    titleTr: 'Whose Soruları: Bu Kimin?',
+    explanationTr: 'Bir şeyin sahibini sorar. "Kimin?" bilgisini istediğinde "who" değil "whose" seçilir ve ardından hemen isim gelir.',
+    formTable: {
+      head: ['Soru / cevap', 'Kalıp', 'Örnek'],
+      rows: [
+        ['Soru', 'Whose + isim + is …?', 'Whose wallet is this?'],
+        ['Çoğul isimle', 'Whose + çoğul isim + are …?', 'Whose trainers are those?'],
+        ['İyelik sıfatıyla cevap', 'It is + my / her / their + isim', 'It is her wallet.'],
+        ['İyelik takısıyla cevap', 'It is + isim + \'s', 'It is Ayşe\'s wallet.']
+      ]
+    },
+    usageTr: [
+      { use: 'Sahibini sormak', example: 'Whose jewellery is on the table in the hall?' },
+      { use: 'İyelik sıfatıyla cevaplamak', example: 'It is her bracelet on the shelf, not mine.' },
+      { use: 'İyelik takısıyla cevaplamak', example: 'It is my brother\'s wallet in the drawer.' }
+    ],
+    examples: [
+      { en: 'Whose wallet is this on the desk near the window?', tr: 'Pencerenin yanındaki masadaki bu cüzdan kimin?' },
+      { en: 'It is my brother\'s wallet, and he always keeps it in his bag.', tr: 'Kardeşimin cüzdanı, onu hep çantasında taşır.' },
+      { en: 'Whose trainers are those in the sports bag?', tr: 'Spor çantasındaki o spor ayakkabılar kimin?' },
+      { en: 'They are Ayşe\'s trainers because she plays football every weekend.', tr: 'Ayşe’nin spor ayakkabıları, çünkü her hafta sonu futbol oynar.' },
+      { en: 'Whose jewellery is on the table in the hall?', tr: 'Koridordaki masanın üstündeki takı kimin?' },
+      { en: 'It is her bracelet, but the chain belongs to me.', tr: 'O onun bilekliği ama zincir bana ait.' }
+    ],
+    pitfallTr: '"Who is this wallet?" denmez. Sahibi sorarken "Whose wallet is this?" denir; "whose" dan sonra hemen isim gelir.'
+  },
+  {
+    id: 612,
+    module: 'maarif',
+    grade: 6,
+    unitNum: 3,
+    unitTitleTr: 'Kişisel Yaşam, Karakter & Görünüş',
+    titleEn: 'Comparative and superlative adjectives',
+    titleTr: 'Karşılaştırma ve En Üstünlük',
+    explanationTr: 'İki şeyi karşılaştırırken "-er / more", üç ya da daha fazlası arasından en üstünü söylerken "the -est / the most" seçilir.',
+    formTable: {
+      head: ['Sıfat', 'Karşılaştırma', 'En üstünlük'],
+      rows: [
+        ['tall', 'taller than', 'the tallest'],
+        ['lazy', 'lazier than', 'the laziest'],
+        ['polite', 'more polite than', 'the most polite'],
+        ['good / bad', 'better / worse than', 'the best / the worst'],
+        ['Ne zaman', 'iki kişi ya da şey', 'üç ve daha fazlası']
+      ]
+    },
+    usageTr: [
+      { use: 'İki kişiyi karşılaştırmak', example: 'She is taller than her sister, but her cousin is the tallest.' },
+      { use: 'Grup içinde en üstünü söylemek', example: 'He is the most patient person in our family.' },
+      { use: 'Kuralsız sıfat kullanmak', example: 'My new trainers are better than the old ones in the box.' }
+    ],
+    examples: [
+      { en: 'She is taller than her sister, but her cousin is the tallest.', tr: 'Kız kardeşinden daha uzun ama kuzeni en uzun olanı.' },
+      { en: 'My brother is more patient than me, and he is very caring at home.', tr: 'Kardeşim benden daha sabırlı ve çok ilgili biri.' },
+      { en: 'This bracelet is simpler than the silver chain in the box.', tr: 'Bu bileklik kutudaki gümüş zincirden daha sade.' },
+      { en: 'He is the most organised student in our class this term.', tr: 'Bu dönem sınıfımızdaki en düzenli öğrenci o.' },
+      { en: 'Her new trainers are better than the old ones in the box.', tr: 'Yeni spor ayakkabıları kutudaki eskilerden daha iyi.' },
+      { en: 'He is the cleverest in the group, but his brother is more social.', tr: 'Grupta en zeki olan o ama kardeşi daha sosyal.' }
+    ],
+    pitfallTr: '"more taller" ya da "most tallest" denmez. Bir sıfat ya ek alır ya da önüne "more / most" gelir; en üstünlükte "the" unutulmaz.'
+  },
+  {
+    id: 613,
+    module: 'maarif',
+    grade: 6,
+    unitNum: 4,
+    unitTitleTr: 'Aile Yaşamı, Meslekler & Ev Tipleri',
+    titleEn: 'The Present Progressive Tense for the future',
+    titleTr: 'Gelecek İçin Şimdiki Zaman: Kesin Planlar',
+    explanationTr: 'Kesinleşmiş, planı yapılmış yakın gelecek işler için kullanılır. Plan hazırsa "will" değil şimdiki zaman biçimi seçilir.',
+    formTable: {
+      head: ['Cümle', 'Kalıp', 'Örnek'],
+      rows: [
+        ['Olumlu', 'am / is / are + fiil-ing + zaman', 'We are moving to a new apartment next week.'],
+        ['Olumsuz', 'isn\'t / aren\'t + fiil-ing', 'My father isn\'t working on Sunday.'],
+        ['Soru', 'Am / Is / Are + özne + fiil-ing …?', 'Are you joining the picnic on Saturday?'],
+        ['Zaman sözcükleri', 'tomorrow · next week · on Saturday', 'We are having a barbecue tomorrow.']
+      ]
+    },
+    usageTr: [
+      { use: 'Kesinleşmiş planı söylemek', example: 'We are moving to a new apartment next week.' },
+      { use: 'Planı olmadığını söylemek', example: 'My mother isn\'t working at the company tomorrow.' },
+      { use: 'Planı sormak', example: 'Are you joining the family picnic on Saturday?' }
+    ],
+    examples: [
+      { en: 'We are moving to a new apartment next week because my father changed jobs.', tr: 'Babam iş değiştirdiği için gelecek hafta yeni bir daireye taşınıyoruz.' },
+      { en: 'My sister is meeting the designer at the company tomorrow.', tr: 'Ablam yarın şirkette tasarımcıyla buluşuyor.' },
+      { en: 'My mother isn\'t working on Sunday, so we are having a barbecue.', tr: 'Annem pazar günü çalışmıyor, bu yüzden mangal yapıyoruz.' },
+      { en: 'Are you joining the family picnic on Saturday afternoon?', tr: 'Cumartesi öğleden sonraki aile piknigine katılıyor musun?' },
+      { en: 'Yes, I am. I am bringing my camera in my bag.', tr: 'Evet, katılıyorum. Fotoğraf makinemi çantamda getiriyorum.' },
+      { en: 'The engineer is visiting the factory on Monday morning.', tr: 'Mühendis pazartesi sabahı fabrikayı ziyaret ediyor.' }
+    ],
+    pitfallTr: '"We are moving next week" planlanmış bir iştir, şu anda olan bir iş değildir. Plan kesinleşmemişse şimdiki zaman değil "will" kullanılır.'
+  },
+  {
+    id: 614,
+    module: 'maarif',
+    grade: 6,
+    unitNum: 4,
+    unitTitleTr: 'Aile Yaşamı, Meslekler & Ev Tipleri',
+    titleEn: 'The Simple Present Tense for the future',
+    titleTr: 'Gelecek İçin Geniş Zaman: Tarifeler',
+    explanationTr: 'Saati ve günü önceden belli olan programlı işler için kullanılır. İş bir tarifeye bağlıysa geniş zaman seçilir.',
+    formTable: {
+      head: ['Cümle', 'Kalıp', 'Örnek'],
+      rows: [
+        ['Tarife', 'özne + fiil (+ -s) + saat', 'The plane takes off at 9.15 tomorrow.'],
+        ['Program', 'özne + fiil + gün', 'The museum opens at ten on Sunday.'],
+        ['Olumsuz', 'doesn\'t + yalın fiil', 'The factory doesn\'t open on Sunday.'],
+        ['Soru', 'Does + özne + yalın fiil …?', 'Does the bus leave at seven tomorrow?']
+      ]
+    },
+    usageTr: [
+      { use: 'Tarife söylemek', example: 'The plane takes off at 9.15 tomorrow morning.' },
+      { use: 'Çalışma saatini söylemek', example: 'The restaurant opens at noon and closes after midnight.' },
+      { use: 'Programı sormak', example: 'Does the museum open early on Sunday?' }
+    ],
+    examples: [
+      { en: 'The plane takes off at 9.15 tomorrow morning from the new airport.', tr: 'Uçak yarın sabah 9.15’te yeni havalimanından kalkıyor.' },
+      { en: 'The museum opens at ten on Sunday, but it closes early.', tr: 'Müze pazar günü onda açılıyor ama erken kapanıyor.' },
+      { en: 'The factory doesn\'t open on Sunday, so my father rests at home.', tr: 'Fabrika pazar günü açılmıyor, bu yüzden babam evde dinleniyor.' },
+      { en: 'Does the bus leave at seven tomorrow morning?', tr: 'Otobüs yarın sabah yedide mi kalkıyor?' },
+      { en: 'My mother starts her new job at the company next Monday.', tr: 'Annem gelecek pazartesi şirketteki yeni işine başlıyor.' },
+      { en: 'The restaurant opens at noon and closes after midnight.', tr: 'Restoran öğlen açılıyor ve gece yarısından sonra kapanıyor.' }
+    ],
+    pitfallTr: 'Programlı bir iş için "will" gerekmez: "The plane will take off at 9.15" yerine "The plane takes off at 9.15" denir.'
+  },
+  {
+    id: 615,
+    module: 'maarif',
+    grade: 6,
+    unitNum: 4,
+    unitTitleTr: 'Aile Yaşamı, Meslekler & Ev Tipleri',
+    titleEn: 'Conjunctions (when, while)',
+    titleTr: 'Bağlaçlar: When ve While',
+    explanationTr: 'İki işi tek cümlede zaman ilişkisiyle bağlar. Kısa, bir anda olan iş için "when", süren bir iş için "while" seçilir.',
+    formTable: {
+      head: ['Bağlaç', 'Ne anlatır', 'Örnek'],
+      rows: [
+        ['when', 'kısa, bir anda olan iş', 'The cook prepares the food when the guests arrive.'],
+        ['while', 'süren, devam eden iş', 'I wait outside while you are in the meeting.'],
+        ['Yeri', 'cümlenin başında ya da ortasında', 'When the guests arrive, the cook prepares the food.'],
+        ['Virgül', 'başta kullanılırsa virgül gelir', 'While my mother cooks, I tidy the kitchen.']
+      ]
+    },
+    usageTr: [
+      { use: 'İki işi bağlamak', example: 'The cook prepares the food when the guests arrive at the restaurant.' },
+      { use: 'Süren işi anlatmak', example: 'I wait for you outside while you are in the meeting.' },
+      { use: 'Bağlacı başa almak', example: 'When my father comes home from work, we have dinner together.' }
+    ],
+    examples: [
+      { en: 'The cook prepares the food when the guests arrive at the restaurant.', tr: 'Misafirler restorana geldiğinde aşçı yemeği hazırlar.' },
+      { en: 'I wait for you outside while you are in the meeting.', tr: 'Sen toplantıdayken ben dışarıda seni beklerim.' },
+      { en: 'When my father comes home from work, we have dinner together.', tr: 'Babam işten eve geldiğinde birlikte akşam yemeği yeriz.' },
+      { en: 'While my mother tidies the kitchen, I take care of the pets.', tr: 'Annem mutfağı toplarken ben evcil hayvanlara bakarım.' },
+      { en: 'The engineer checks the report when the manager asks for it.', tr: 'Müdür istediğinde mühendis raporu kontrol eder.' },
+      { en: 'My sister listens to music while she does her homework in her room.', tr: 'Ablam odasında ödevini yaparken müzik dinler.' }
+    ],
+    pitfallTr: 'Bağlaç cümlenin başına alınırsa iki yargı arasına virgül konur: "While my mother cooks, I tidy the kitchen." Ortada kullanılırsa virgül gerekmez.'
+  },
+  {
+    id: 616,
+    module: 'maarif',
+    grade: 6,
+    unitNum: 4,
+    unitTitleTr: 'Aile Yaşamı, Meslekler & Ev Tipleri',
+    titleEn: 'Wh- questions (Which)',
+    titleTr: 'Which Soruları: Hangisi?',
+    explanationTr: 'Belli bir grup içinden seçim sorar. Seçenekler sınırlıysa "what" değil "which" seçilir.',
+    formTable: {
+      head: ['Soru', 'Kalıp', 'Örnek'],
+      rows: [
+        ['Meslek, iş', 'Which + isim + do / does …?', 'Which job does your cousin do?'],
+        ['Yer, nesne', 'Which + isim + is …?', 'Which room is upstairs?'],
+        ['İki seçenek', 'Which …, A or B?', 'Which flat is bigger, yours or ours?'],
+        ['Fark', 'what: açık uçlu · which: sınırlı grup', 'What is your job? / Which job do you prefer?']
+      ]
+    },
+    usageTr: [
+      { use: 'Meslek sormak', example: 'Which job does your cousin do at the factory?' },
+      { use: 'Oda sormak', example: 'Which room is upstairs, the bedroom or the youth room?' },
+      { use: 'İki seçenek arasından sormak', example: 'Which flat is bigger, yours or the one on the third floor?' }
+    ],
+    examples: [
+      { en: 'Which job does your cousin do at the construction company?', tr: 'Kuzenin inşaat şirketinde hangi işi yapıyor?' },
+      { en: 'Which room is upstairs, the bedroom or the youth room?', tr: 'Üst katta hangi oda var, yatak odası mı genç odası mı?' },
+      { en: 'Which flat is bigger, yours or the one on the third floor?', tr: 'Hangi daire daha büyük, seninki mi üçüncü kattaki mi?' },
+      { en: 'Which of these jobs do you want, pilot or engineer?', tr: 'Bu işlerden hangisini istiyorsun, pilotluk mu mühendislik mi?' },
+      { en: 'Which curtain looks better in the sitting room?', tr: 'Oturma odasında hangi perde daha iyi duruyor?' },
+      { en: 'Which family member takes care of the pets when you are away?', tr: 'Sen yokken evcil hayvanlara ailenin hangi üyesi bakıyor?' }
+    ],
+    pitfallTr: '"Which" sınırlı bir grup içinden seçim sorar, "what" ise açık uçlu sorar: "What is your job?" ile "Which job do you prefer, this one or that one?" farklıdır.'
+  },
+  {
+    id: 617,
+    module: 'maarif',
+    grade: 6,
+    unitNum: 4,
+    unitTitleTr: 'Aile Yaşamı, Meslekler & Ev Tipleri',
+    titleEn: 'Reflexive pronouns',
+    titleTr: 'Dönüşlü Zamirler: myself, yourself',
+    explanationTr: 'Eylemi yapan ile eylemden etkilenen aynı kişiyse kullanılır. Özne işi kendi kendine yapıyorsa nesne zamiri değil dönüşlü zamir seçilir.',
+    formTable: {
+      head: ['Özne', 'Dönüşlü zamir', 'Örnek'],
+      rows: [
+        ['I', 'myself', 'I always tidy my room myself.'],
+        ['you', 'yourself', 'Can you carry the box yourself?'],
+        ['he / she', 'himself / herself', 'The reporter is introducing herself.'],
+        ['it', 'itself', 'The heating turns itself off at night.'],
+        ['we / they', 'ourselves / themselves', 'We organise the party ourselves.']
+      ]
+    },
+    usageTr: [
+      { use: 'Kendi kendine yapmak', example: 'My brother cooks dinner himself on Sundays.' },
+      { use: 'Kendini tanıtmak', example: 'The reporter is introducing herself to the audience.' },
+      { use: 'Vurgulamak', example: 'We organise the family party ourselves every year in the garden.' }
+    ],
+    examples: [
+      { en: 'The reporter is introducing herself to the audience at the moment.', tr: 'Muhabir şu anda kendini izleyicilere tanıtıyor.' },
+      { en: 'I always tidy my youth room myself before the guests arrive.', tr: 'Misafirler gelmeden önce genç odamı hep kendim toplarım.' },
+      { en: 'My brother cooks dinner himself on Sundays, and he enjoys it.', tr: 'Kardeşim pazar günleri akşam yemeğini kendi pişirir ve bundan keyif alır.' },
+      { en: 'Can you carry the heavy box yourself, or do you need help?', tr: 'Ağır kutuyu kendin taşıyabilir misin, yoksa yardım lazım mı?' },
+      { en: 'The heating turns itself off when the house is warm enough.', tr: 'Ev yeterince ısındığında kalorifer kendi kendini kapatır.' },
+      { en: 'We organise the family party ourselves every year in the garden.', tr: 'Aile partisini her yıl bahçede kendimiz düzenleriz.' }
+    ],
+    pitfallTr: '"I wash me" denmez. Eylemi yapan ile etkilenen aynı kişiyse nesne zamiri değil dönüşlü zamir gelir: "I wash myself."'
   }
 ];
 
@@ -1622,7 +1889,47 @@ const GRAMMAR_ITEMS = [
   { id: 60902, grammarPointId: 609, prompt: 'We practise reading aloud _____ a week in our lessons.', options: [ { text: 'twice', correct: true }, { text: 'two', correct: false }, { text: 'second', correct: false }, { text: 'twice of', correct: false } ], explanationTr: 'Haftada iki kez demek için "twice a week" kalıbı kullanılır.' },
   { id: 60903, grammarPointId: 609, prompt: 'How often _____ your teacher give a research task?', options: [ { text: 'does', correct: true }, { text: 'do', correct: false }, { text: 'is', correct: false }, { text: 'are', correct: false } ], explanationTr: 'Tekil özne "your teacher" ile "does" kullanılır ve fiil yalın kalır.' },
   { id: 60904, grammarPointId: 609, prompt: '"Haftada iki kez ikili çalışırız." cümlesinin İngilizcesi hangisidir?', options: [ { text: 'We work in pairs twice a week.', correct: true }, { text: 'We are working in pairs twice a week.', correct: false }, { text: 'We work in pairs two a week.', correct: false }, { text: 'We works in pairs twice a week.', correct: false } ], explanationTr: 'Düzenli bir iş olduğu için geniş zaman ve "twice a week" kullanılır.' },
-  { id: 60905, grammarPointId: 609, prompt: '"How often" sorusu neyi sorar?', options: [ { text: 'Bir işin ne sıklıkla yapıldığını', correct: true }, { text: 'Bir işin ne kadar sürdüğünü', correct: false }, { text: 'Bir şeyin kaç tane olduğunu', correct: false }, { text: 'Bir işin nerede yapıldığını', correct: false } ], explanationTr: 'Cevabı bir sıklık zarfı ya da "twice a week" gibi bir ifadedir.' }
+  { id: 60905, grammarPointId: 609, prompt: '"How often" sorusu neyi sorar?', options: [ { text: 'Bir işin ne sıklıkla yapıldığını', correct: true }, { text: 'Bir işin ne kadar sürdüğünü', correct: false }, { text: 'Bir şeyin kaç tane olduğunu', correct: false }, { text: 'Bir işin nerede yapıldığını', correct: false } ], explanationTr: 'Cevabı bir sıklık zarfı ya da "twice a week" gibi bir ifadedir.' },
+  { id: 61001, grammarPointId: 610, prompt: 'She _____ a lovely necklace and a silver bracelet.', options: [ { text: 'has got', correct: true }, { text: 'have got', correct: false }, { text: 'is got', correct: false }, { text: 'has', correct: false } ], explanationTr: '"She" ile sahiplik "has got" biçiminde kurulur.' },
+  { id: 61002, grammarPointId: 610, prompt: 'I _____ a new swimsuit for the summer holiday.', options: [ { text: 'have got', correct: true }, { text: 'has got', correct: false }, { text: 'am got', correct: false }, { text: 'have', correct: false } ], explanationTr: '"I" ile "have got" kullanılır.' },
+  { id: 61003, grammarPointId: 610, prompt: '_____ your sister got curly hair?', options: [ { text: 'Has', correct: true }, { text: 'Have', correct: false }, { text: 'Is', correct: false }, { text: 'Does', correct: false } ], explanationTr: 'Tekil özne "your sister" ile soru "Has … got?" biçimindedir.' },
+  { id: 61004, grammarPointId: 610, prompt: '"Cebinde cüzdanı yok." cümlesinin İngilizcesi hangisidir?', options: [ { text: 'He hasn\'t got a wallet in his pocket.', correct: true }, { text: 'He haven\'t got a wallet in his pocket.', correct: false }, { text: 'He hasn\'t a got wallet in his pocket.', correct: false }, { text: 'He doesn\'t has got a wallet in his pocket.', correct: false } ], explanationTr: 'Tekil özne ile olumsuz "hasn\'t got" olur.' },
+  { id: 61005, grammarPointId: 610, prompt: '"Have got" hangi durumda kullanılır?', options: [ { text: 'Sahip olunan bir şeyi söylerken', correct: true }, { text: 'Yapılan bir işi anlatırken', correct: false }, { text: 'Gelecekteki bir planı söylerken', correct: false }, { text: 'Bir emir verirken', correct: false } ], explanationTr: '"Have got / has got" sahiplik bildirir.' },
+  { id: 61101, grammarPointId: 611, prompt: '_____ wallet is this on the desk?', options: [ { text: 'Whose', correct: true }, { text: 'Who', correct: false }, { text: 'Who is', correct: false }, { text: 'Which', correct: false } ], explanationTr: 'Sahibi sorulurken "whose" kullanılır ve ardından isim gelir.' },
+  { id: 61102, grammarPointId: 611, prompt: 'Whose trainers _____ those in the sports bag?', options: [ { text: 'are', correct: true }, { text: 'is', correct: false }, { text: 'be', correct: false }, { text: 'does', correct: false } ], explanationTr: '"Trainers" çoğul olduğu için "are" kullanılır.' },
+  { id: 61103, grammarPointId: 611, prompt: 'A: Whose bracelet is this? B: It is _____ bracelet.', options: [ { text: 'her', correct: true }, { text: 'she', correct: false }, { text: 'hers is', correct: false }, { text: 'her is', correct: false } ], explanationTr: 'İsmin önünde iyelik sıfatı kullanılır: "her bracelet".' },
+  { id: 61104, grammarPointId: 611, prompt: '"Bu spor ayakkabılar kimin?" cümlesinin İngilizcesi hangisidir?', options: [ { text: 'Whose trainers are these?', correct: true }, { text: 'Who is these trainers?', correct: false }, { text: 'Whose is these trainers?', correct: false }, { text: 'Who trainers are these?', correct: false } ], explanationTr: '"Whose" dan hemen sonra isim gelir ve çoğul isimle "are" kullanılır.' },
+  { id: 61105, grammarPointId: 611, prompt: '"Whose" ile "who" arasındaki fark nedir?', options: [ { text: '"Whose" sahibi, "who" kişiyi sorar', correct: true }, { text: 'İkisi de aynıdır', correct: false }, { text: '"Whose" yeri, "who" zamanı sorar', correct: false }, { text: '"Whose" sayıyı sorar', correct: false } ], explanationTr: '"Who is she?" kişiyi, "Whose bag is this?" sahibi sorar.' },
+  { id: 61201, grammarPointId: 612, prompt: 'She is _____ than her sister, but her cousin is the tallest. (tall)', options: [ { text: 'taller', correct: true }, { text: 'tallest', correct: false }, { text: 'more tall', correct: false }, { text: 'the taller', correct: false } ], explanationTr: 'İki kişi karşılaştırılırken kısa sıfat "-er" alır.' },
+  { id: 61202, grammarPointId: 612, prompt: 'He is _____ student in our class this term. (organised)', options: [ { text: 'the most organised', correct: true }, { text: 'more organised', correct: false }, { text: 'the organisedest', correct: false }, { text: 'most organised', correct: false } ], explanationTr: 'Grup içinde en üstünlük için "the most + uzun sıfat" kullanılır.' },
+  { id: 61203, grammarPointId: 612, prompt: 'My new trainers are _____ than the old ones. (good)', options: [ { text: 'better', correct: true }, { text: 'gooder', correct: false }, { text: 'the best', correct: false }, { text: 'more good', correct: false } ], explanationTr: '"Good" kuralsızdır; karşılaştırma hâli "better"dir.' },
+  { id: 61204, grammarPointId: 612, prompt: '"Ailemizdeki en sabırlı kişi o." cümlesinin İngilizcesi hangisidir?', options: [ { text: 'He is the most patient person in our family.', correct: true }, { text: 'He is most patient person in our family.', correct: false }, { text: 'He is the more patient person in our family.', correct: false }, { text: 'He is the patientest person in our family.', correct: false } ], explanationTr: 'En üstünlükte "the" kullanılır ve uzun sıfat "most" alır.' },
+  { id: 61205, grammarPointId: 612, prompt: 'Hangi cümle yanlıştır?', options: [ { text: 'She is more taller than her sister.', correct: true }, { text: 'She is taller than her sister.', correct: false }, { text: 'She is the tallest in the class.', correct: false }, { text: 'She is more polite than her cousin.', correct: false } ], explanationTr: 'Bir sıfat ya "-er" alır ya da önüne "more" gelir, ikisi birden olmaz.' },
+  { id: 61301, grammarPointId: 613, prompt: 'We _____ to a new apartment next week.', options: [ { text: 'are moving', correct: true }, { text: 'move', correct: false }, { text: 'will moving', correct: false }, { text: 'are move', correct: false } ], explanationTr: 'Kesinleşmiş yakın gelecek planı için şimdiki zaman biçimi kullanılır.' },
+  { id: 61302, grammarPointId: 613, prompt: 'My sister _____ the designer at the company tomorrow.', options: [ { text: 'is meeting', correct: true }, { text: 'meets', correct: false }, { text: 'is meet', correct: false }, { text: 'meet', correct: false } ], explanationTr: '"Tomorrow" ile planlanmış bir buluşma anlatılıyor.' },
+  { id: 61303, grammarPointId: 613, prompt: '_____ you joining the family picnic on Saturday?', options: [ { text: 'Are', correct: true }, { text: 'Do', correct: false }, { text: 'Is', correct: false }, { text: 'Does', correct: false } ], explanationTr: '"You" ile planlanmış gelecek sorusu "Are you …-ing?" biçimindedir.' },
+  { id: 61304, grammarPointId: 613, prompt: '"Yarın mangal yapıyoruz." cümlesinin İngilizcesi hangisidir?', options: [ { text: 'We are having a barbecue tomorrow.', correct: true }, { text: 'We have a barbecue tomorrow.', correct: false }, { text: 'We are have a barbecue tomorrow.', correct: false }, { text: 'We having a barbecue tomorrow.', correct: false } ], explanationTr: 'Kesinleşmiş plan için "am / is / are + fiil-ing" kullanılır.' },
+  { id: 61305, grammarPointId: 613, prompt: 'Şimdiki zaman biçimi gelecek için ne zaman seçilir?', options: [ { text: 'Plan kesinleştiğinde', correct: true }, { text: 'Tahmin yapılırken', correct: false }, { text: 'Her gün tekrarlanan iş için', correct: false }, { text: 'Geçmişteki bir iş için', correct: false } ], explanationTr: 'Plan kesin değilse "will" kullanılır.' },
+  { id: 61401, grammarPointId: 614, prompt: 'The plane _____ off at 9.15 tomorrow morning.', options: [ { text: 'takes', correct: true }, { text: 'is taking off', correct: false }, { text: 'take', correct: false }, { text: 'will takes', correct: false } ], explanationTr: 'Tarifeye bağlı işler geniş zamanla anlatılır.' },
+  { id: 61402, grammarPointId: 614, prompt: 'The museum _____ at ten on Sunday.', options: [ { text: 'opens', correct: true }, { text: 'is opening', correct: false }, { text: 'open', correct: false }, { text: 'will opens', correct: false } ], explanationTr: 'Programlı açılış saati geniş zamanla söylenir.' },
+  { id: 61403, grammarPointId: 614, prompt: '_____ the bus leave at seven tomorrow morning?', options: [ { text: 'Does', correct: true }, { text: 'Is', correct: false }, { text: 'Do', correct: false }, { text: 'Will does', correct: false } ], explanationTr: 'Tekil özne ile tarife sorusu "Does … leave?" biçimindedir.' },
+  { id: 61404, grammarPointId: 614, prompt: '"Fabrika pazar günü açılmıyor." cümlesinin İngilizcesi hangisidir?', options: [ { text: 'The factory doesn\'t open on Sunday.', correct: true }, { text: 'The factory isn\'t open on Sunday tense.', correct: false }, { text: 'The factory don\'t open on Sunday.', correct: false }, { text: 'The factory doesn\'t opens on Sunday.', correct: false } ], explanationTr: 'Tekil özne ile olumsuz "doesn\'t" olur ve fiil yalın kalır.' },
+  { id: 61405, grammarPointId: 614, prompt: 'Tarifeye bağlı bir iş için hangisi kullanılır?', options: [ { text: 'Geniş zaman', correct: true }, { text: 'Şimdiki zaman', correct: false }, { text: '"will"', correct: false }, { text: 'Geçmiş zaman', correct: false } ], explanationTr: '"The plane takes off at 9.15" gibi programlı işler geniş zamanla anlatılır.' },
+  { id: 61501, grammarPointId: 615, prompt: 'The cook prepares the food _____ the guests arrive.', options: [ { text: 'when', correct: true }, { text: 'while', correct: false }, { text: 'because', correct: false }, { text: 'after that', correct: false } ], explanationTr: 'Bir anda olan iş için "when" kullanılır.' },
+  { id: 61502, grammarPointId: 615, prompt: 'I wait for you outside _____ you are in the meeting.', options: [ { text: 'while', correct: true }, { text: 'when that', correct: false }, { text: 'because of', correct: false }, { text: 'during', correct: false } ], explanationTr: 'Süren bir iş için "while" kullanılır.' },
+  { id: 61503, grammarPointId: 615, prompt: '_____ my father comes home from work, we have dinner together.', options: [ { text: 'When', correct: true }, { text: 'While is', correct: false }, { text: 'Because of', correct: false }, { text: 'During', correct: false } ], explanationTr: 'Bağlaç cümlenin başına alınabilir; ardından virgül gelir.' },
+  { id: 61504, grammarPointId: 615, prompt: '"Annem mutfağı toplarken ben evcil hayvanlara bakarım." cümlesinin İngilizcesi hangisidir?', options: [ { text: 'While my mother tidies the kitchen, I take care of the pets.', correct: true }, { text: 'While my mother tidies the kitchen I take care of the pets than.', correct: false }, { text: 'When my mother tidies the kitchen while I take care of the pets.', correct: false }, { text: 'My mother tidies the kitchen while, I take care of the pets.', correct: false } ], explanationTr: 'Bağlaç başta olduğu için iki yargı arasına virgül konur.' },
+  { id: 61505, grammarPointId: 615, prompt: '"While" hangi durumda kullanılır?', options: [ { text: 'Süren, devam eden bir iş için', correct: true }, { text: 'Bir anda olup biten iş için', correct: false }, { text: 'Geçmişteki tek bir olay için', correct: false }, { text: 'Sahiplik bildirmek için', correct: false } ], explanationTr: '"When" kısa bir anı, "while" süren bir işi anlatır.' },
+  { id: 61601, grammarPointId: 616, prompt: '_____ job does your cousin do at the factory?', options: [ { text: 'Which', correct: true }, { text: 'What is', correct: false }, { text: 'Whose', correct: false }, { text: 'Who', correct: false } ], explanationTr: 'Sınırlı bir grup içinden seçim sorulurken "which" kullanılır.' },
+  { id: 61602, grammarPointId: 616, prompt: '_____ room is upstairs, the bedroom or the youth room?', options: [ { text: 'Which', correct: true }, { text: 'What', correct: false }, { text: 'Whose', correct: false }, { text: 'Where', correct: false } ], explanationTr: 'İki seçenek verildiği için "which" kullanılır.' },
+  { id: 61603, grammarPointId: 616, prompt: 'Which curtain _____ better in the sitting room?', options: [ { text: 'looks', correct: true }, { text: 'look', correct: false }, { text: 'is look', correct: false }, { text: 'looking', correct: false } ], explanationTr: 'Tekil özne "which curtain" ile fiil "-s" alır.' },
+  { id: 61604, grammarPointId: 616, prompt: '"Hangi daire daha büyük, seninki mi üçüncü kattaki mi?" cümlesinin İngilizcesi hangisidir?', options: [ { text: 'Which flat is bigger, yours or the one on the third floor?', correct: true }, { text: 'What flat is bigger, yours or the one on the third floor?', correct: false }, { text: 'Which flat is the biggest, yours or the one on the third floor?', correct: false }, { text: 'Whose flat is bigger, yours or the one on the third floor?', correct: false } ], explanationTr: 'İki seçenek arasından seçim sorulduğu için "which" ve karşılaştırma hâli kullanılır.' },
+  { id: 61605, grammarPointId: 616, prompt: '"What" ile "which" arasındaki fark nedir?', options: [ { text: '"Which" sınırlı bir grup içinden seçim sorar', correct: true }, { text: '"Which" yalnız kişiler için kullanılır', correct: false }, { text: '"What" her zaman daha kibardır', correct: false }, { text: 'İkisi de aynıdır', correct: false } ], explanationTr: '"What is your job?" açık uçludur; "Which job do you prefer?" sınırlı bir seçim sorar.' },
+  { id: 61701, grammarPointId: 617, prompt: 'The reporter is introducing _____ to the audience.', options: [ { text: 'herself', correct: true }, { text: 'her', correct: false }, { text: 'hers', correct: false }, { text: 'she', correct: false } ], explanationTr: 'Eylemi yapan ile etkilenen aynı kişi olduğu için dönüşlü zamir gelir.' },
+  { id: 61702, grammarPointId: 617, prompt: 'I always tidy my youth room _____ before the guests arrive.', options: [ { text: 'myself', correct: true }, { text: 'me', correct: false }, { text: 'my', correct: false }, { text: 'mine', correct: false } ], explanationTr: 'Özne işi kendi kendine yaptığı için "myself" kullanılır.' },
+  { id: 61703, grammarPointId: 617, prompt: 'The heating turns _____ off when the house is warm enough.', options: [ { text: 'itself', correct: true }, { text: 'it', correct: false }, { text: 'its', correct: false }, { text: 'himself', correct: false } ], explanationTr: 'Nesneler için dönüşlü zamir "itself"tir.' },
+  { id: 61704, grammarPointId: 617, prompt: '"Aile partisini her yıl kendimiz düzenleriz." cümlesinin İngilizcesi hangisidir?', options: [ { text: 'We organise the family party ourselves every year.', correct: true }, { text: 'We organise the family party ourself every year.', correct: false }, { text: 'We organise the family party us every year.', correct: false }, { text: 'We organise the family party themselves every year.', correct: false } ], explanationTr: '"We" için dönüşlü zamir "ourselves"tir.' },
+  { id: 61705, grammarPointId: 617, prompt: 'Dönüşlü zamir ne zaman kullanılır?', options: [ { text: 'Eylemi yapan ile etkilenen aynı kişiyse', correct: true }, { text: 'Her zaman fiilden önce', correct: false }, { text: 'Sahiplik bildirirken', correct: false }, { text: 'Soru sorarken', correct: false } ], explanationTr: '"I wash myself." cümlesinde yıkayan da yıkanan da aynı kişidir.' }
 ];
 
 if (typeof window !== 'undefined') {
