@@ -1820,7 +1820,7 @@ const GRAMMAR_POINTS = [
       { en: 'We tasted the traditional dumplings at the food stalls yesterday.', tr: 'Dün yemek tezgâhlarında geleneksel mantıları tattık.' },
       { en: 'They celebrated the national day in the capital last week.', tr: 'Geçen hafta millî bayramı başkentte kutladılar.' },
       { en: 'My family visited Greece in 2019 and loved the local cuisine.', tr: 'Ailem 2019’da Yunanistan’ı ziyaret etti ve yerel mutfağı çok sevdi.' },
-      { en: 'We didn\'t try the dessert because the main course was very big.', tr: 'Ana yemek çok büyük olduğu için tatlıyı denemedik.' },
+      { en: 'We didn\'t try the dessert because the main course at the stall was big.', tr: 'Tezgâhtaki ana yemek büyük olduğu için tatlıyı denemedik.' },
       { en: 'Did you taste the street food in Italy last summer?', tr: 'Geçen yaz İtalya’da sokak yemeklerini tattın mı?' },
       { en: 'The cooking competition started two days ago in the old market.', tr: 'Yemek yarışması iki gün önce eski pazarda başladı.' }
     ],
@@ -1845,8 +1845,8 @@ const GRAMMAR_POINTS = [
       ]
     },
     usageTr: [
-      { use: 'Olumlu cümleyi onaylatmak', example: 'They celebrated the national day last week, didn\'t they?' },
-      { use: 'Olumsuz cümleyi sormak', example: 'She didn\'t taste the spicy dish, did she?' },
+      { use: 'Olumlu cümleyi onaylatmak', example: 'They celebrated the national day in the capital last week, didn\'t they?' },
+      { use: 'Olumsuz cümleyi sormak', example: 'She didn\'t taste the spicy dish at the festival, did she?' },
       { use: 'İsmi zamire çevirmek', example: 'Your family visited Spain in 2019, didn\'t they?' }
     ],
     examples: [
@@ -1881,7 +1881,7 @@ const GRAMMAR_POINTS = [
     usageTr: [
       { use: 'Bitmiş bir işi anlatmak', example: 'People mostly ignored the importance of recycling in the past.' },
       { use: 'Düzensiz fiil kullanmak', example: 'We went hiking in the forest and picked up the rubbish.' },
-      { use: 'Olumsuz söylemek', example: 'The factory didn\'t reduce its smoke last year.' }
+      { use: 'Olumsuz söylemek', example: 'The factory didn\'t reduce its smoke in the last two years.' }
     ],
     examples: [
       { en: 'People mostly ignored the importance of recycling in the past.', tr: 'İnsanlar geçmişte geri dönüşümün önemini çoğunlukla göz ardı etti.' },
@@ -1906,14 +1906,14 @@ const GRAMMAR_POINTS = [
       head: ['Cümle', 'Soru eki', 'Örnek'],
       rows: [
         ['Olumlu', 'didn\'t + zamir', 'We went hiking last weekend, didn\'t we?'],
-        ['Olumsuz', 'did + zamir', 'They didn\'t take the rubbish home, did they?'],
+        ['Olumsuz', 'did + zamir', 'They didn\'t take the rubbish from the camp, did they?'],
         ['Fiil yalına döner', 'went → go · took → take', 'She took photos, didn\'t she?'],
         ['Dikkat', 'ekte düzensiz biçim kullanılmaz', 'We went, didn\'t we?']
       ]
     },
     usageTr: [
       { use: 'Olumlu cümleyi onaylatmak', example: 'We went hiking in the forest, didn\'t we?' },
-      { use: 'Olumsuz cümleyi sormak', example: 'They didn\'t take the rubbish home, did they?' },
+      { use: 'Olumsuz cümleyi sormak', example: 'They didn\'t take the rubbish from the camp, did they?' },
       { use: 'Düzensiz fiili yalına çevirmek', example: 'She made a poster about pollution, didn\'t she?' }
     ],
     examples: [
@@ -1946,7 +1946,7 @@ const GRAMMAR_POINTS = [
       ]
     },
     usageTr: [
-      { use: 'Kendi kararını söylemek', example: 'We must reduce plastic rubbish to protect nature.' },
+      { use: 'Kendi kararını söylemek', example: 'We must reduce plastic rubbish to protect life in the ocean.' },
       { use: 'Kuraldan gelen zorunluluğu söylemek', example: 'We have to recycle the paper at school.' },
       { use: 'Yasağı söylemek', example: 'You mustn\'t drop rubbish in the national park.' }
     ],
@@ -1959,6 +1959,107 @@ const GRAMMAR_POINTS = [
       { en: 'We don\'t have to buy new plastic, so we reuse the old one.', tr: 'Yeni plastik almak zorunda değiliz, bu yüzden eskisini yeniden kullanırız.' }
     ],
     pitfallTr: '"mustn\'t" ile "don\'t have to" aynı şey değildir: "You mustn\'t drop rubbish." yasaktır, "You don\'t have to come." ise gerekli değil demektir.'
+  },
+  {
+    id: 628,
+    module: 'maarif',
+    grade: 6,
+    unitNum: 8,
+    unitTitleTr: 'Evrende Yaşam, Gezegenler & Gelecek',
+    titleEn: 'Be going to Future Tense',
+    titleTr: 'Be Going To: Planlanan Gelecek',
+    explanationTr: 'Önceden karar verilmiş planları ve belirtisi görülen gelecek olayları anlatır. Karar önceden verildiyse "will" değil "be going to" seçilir.',
+    formTable: {
+      head: ['Cümle', 'Kalıp', 'Örnek'],
+      rows: [
+        ['Olumlu', 'am / is / are + going to + yalın fiil', 'Scientists are going to build a space station.'],
+        ['Olumsuz', 'am not / isn\'t / aren\'t + going to', 'We aren\'t going to visit Mars this year.'],
+        ['Soru', 'Am / Is / Are + özne + going to …?', 'Are you going to study technology?'],
+        ['Belirti var', 'gökyüzü karardıysa', 'Look at the sky! It is going to rain.'],
+        ['Zaman sözcükleri', 'tomorrow · next year · in two days', 'We are going to start the project next week.']
+      ]
+    },
+    usageTr: [
+      { use: 'Önceden verilmiş kararı söylemek', example: 'Scientists are going to build new space stations near the moon.' },
+      { use: 'Belirtiye bakarak söylemek', example: 'Look at the dark sky! A storm is going to start soon.' },
+      { use: 'Planı sormak', example: 'Are you going to work on the technology project tomorrow?' }
+    ],
+    examples: [
+      { en: 'Scientists are going to build new space stations near the moon.', tr: 'Bilim insanları ayın yakınında yeni uzay istasyonları kuracak.' },
+      { en: 'Look at the dark sky! A thunderstorm is going to start soon.', tr: 'Kararan gökyüzüne bak! Birazdan gök gürültülü fırtına başlayacak.' },
+      { en: 'We aren\'t going to visit the museum because the weather is stormy.', tr: 'Hava fırtınalı olduğu için müzeyi ziyaret etmeyeceğiz.' },
+      { en: 'Are you going to study technology at university?', tr: 'Üniversitede teknoloji okuyacak mısın?' },
+      { en: 'Yes, I am. I am going to work on space projects.', tr: 'Evet, okuyacağım. Uzay projelerinde çalışacağım.' },
+      { en: 'The experts are going to measure the distance to Mars.', tr: 'Uzmanlar Mars’a olan uzaklığı ölçecek.' }
+    ],
+    pitfallTr: '"I going to study" ya da "I am going to studying" denmez. Başta "am / is / are" bulunur ve "going to" dan sonra fiil yalın gelir.'
+  },
+  {
+    id: 629,
+    module: 'maarif',
+    grade: 6,
+    unitNum: 8,
+    unitTitleTr: 'Evrende Yaşam, Gezegenler & Gelecek',
+    titleEn: 'The Simple Future Tense (prediction)',
+    titleTr: 'Will: Tahmin ve Anlık Karar',
+    explanationTr: 'Gelecekle ilgili tahminleri ve o anda verilen kararları anlatır. Elde bir plan yoksa, yalnız bir beklenti varsa "will" seçilir.',
+    formTable: {
+      head: ['Kullanım', 'Kalıp', 'Örnek'],
+      rows: [
+        ['Tahmin', 'will + yalın fiil', 'I think new planets will have water.'],
+        ['Anlık karar', 'will + yalın fiil', 'It is cold. I will close the window.'],
+        ['Olumsuz', 'won\'t + yalın fiil', 'The population won\'t decrease soon.'],
+        ['Soru', 'Will + özne + yalın fiil?', 'Will people live on Mars one day?'],
+        ['Sık kullanılanlar', 'I think · maybe · probably', 'I think the storm will stop soon.']
+      ]
+    },
+    usageTr: [
+      { use: 'Tahmin yapmak', example: 'I think new planets will have conditions suitable for life.' },
+      { use: 'Anlık karar vermek', example: 'The room is dark. I will turn on the light.' },
+      { use: 'Geleceği sormak', example: 'Will people live on another planet one day?' }
+    ],
+    examples: [
+      { en: 'I think new planets will have the right conditions for life.', tr: 'Bence yeni gezegenlerde yaşam için uygun koşullar olacak.' },
+      { en: 'Scientists hope that technology will solve the energy problem in the future.', tr: 'Bilim insanları teknolojinin gelecekte enerji sorununu çözeceğini umuyor.' },
+      { en: 'The storm won\'t stop before midnight, so we will stay at home.', tr: 'Fırtına gece yarısından önce dinmeyecek, bu yüzden evde kalacağız.' },
+      { en: 'Will people live on Mars one day?', tr: 'İnsanlar bir gün Mars’ta yaşayacak mı?' },
+      { en: 'Maybe they will, but the distance is still a big problem.', tr: 'Belki yaşarlar ama uzaklık hâlâ büyük bir sorun.' },
+      { en: 'The room is dark, so I will turn on the light.', tr: 'Oda karanlık, bu yüzden ışığı açacağım.' }
+    ],
+    pitfallTr: 'Plan önceden yapıldıysa "will" değil "be going to" kullanılır: "We are going to start the project tomorrow." Tahmin ya da anlık karar için "will" gelir.'
+  },
+  {
+    id: 630,
+    module: 'maarif',
+    grade: 6,
+    unitNum: 8,
+    unitTitleTr: 'Evrende Yaşam, Gezegenler & Gelecek',
+    titleEn: 'Question tags for future tenses',
+    titleTr: 'Soru Ekleri: Gelecek Zaman',
+    explanationTr: 'Gelecekle ilgili bir cümleyi onaylatır. Ek, cümledeki yardımcı fiille kurulur: "will" varsa "won\'t", "going to" varsa "am / is / are".',
+    formTable: {
+      head: ['Cümle', 'Soru eki', 'Örnek'],
+      rows: [
+        ['will, olumlu', 'won\'t + zamir', 'The Earth will become warmer, won\'t it?'],
+        ['will, olumsuz', 'will + zamir', 'The storm won\'t stop soon, will it?'],
+        ['going to, olumlu', 'isn\'t / aren\'t + zamir', 'They are going to build a station, aren\'t they?'],
+        ['going to, olumsuz', 'is / are + zamir', 'She isn\'t going to come, is she?']
+      ]
+    },
+    usageTr: [
+      { use: 'Tahmini onaylatmak', example: 'The Earth will become warmer if we don\'t act, won\'t it?' },
+      { use: 'Planı onaylatmak', example: 'They are going to build a new station, aren\'t they?' },
+      { use: 'Olumsuz cümleyi sormak', example: 'The storm won\'t stop before midnight, will it?' }
+    ],
+    examples: [
+      { en: 'The Earth will become warmer if we don\'t act quickly, won\'t it?', tr: 'Hızlı davranmazsak Dünya ısınacak, değil mi?' },
+      { en: 'The storm won\'t stop before midnight, will it?', tr: 'Fırtına gece yarısından önce dinmeyecek, değil mi?' },
+      { en: 'They are going to build a new station near the moon, aren\'t they?', tr: 'Ayın yakınında yeni bir istasyon kuracaklar, değil mi?' },
+      { en: 'She isn\'t going to study technology at university, is she?', tr: 'Üniversitede teknoloji okumayacak, değil mi?' },
+      { en: 'People will live on another planet one day, won\'t they?', tr: 'İnsanlar bir gün başka bir gezegende yaşayacak, değil mi?' },
+      { en: 'We are going to finish the project before Friday, aren\'t we?', tr: 'Projeyi cumadan önce bitireceğiz, değil mi?' }
+    ],
+    pitfallTr: 'Ek cümlenin kendi yardımcı fiilini kullanır: "will" varsa "won\'t it?", "going to" varsa "aren\'t they?" denir. İkisi karıştırılmaz.'
   }
 ];
 
@@ -2313,7 +2414,22 @@ const GRAMMAR_ITEMS = [
   { id: 62702, grammarPointId: 627, prompt: 'We _____ recycle the paper at school because it is a rule.', options: [ { text: 'have to', correct: true }, { text: 'must to', correct: false }, { text: 'has to', correct: false }, { text: 'having to', correct: false } ], explanationTr: 'Dış bir kuraldan gelen zorunluluk için "have to" kullanılır.' },
   { id: 62703, grammarPointId: 627, prompt: 'She _____ take the bus because the camp is far away.', options: [ { text: 'has to', correct: true }, { text: 'have to', correct: false }, { text: 'must to', correct: false }, { text: 'is have to', correct: false } ], explanationTr: 'Tekil özne ile "has to" kullanılır.' },
   { id: 62704, grammarPointId: 627, prompt: '"Millî parkta çöp atmamalısın." cümlesinin İngilizcesi hangisidir?', options: [ { text: 'You mustn\'t drop rubbish in the national park.', correct: true }, { text: 'You don\'t have to drop rubbish in the national park.', correct: false }, { text: 'You mustn\'t to drop rubbish in the national park.', correct: false }, { text: 'You haven\'t drop rubbish in the national park.', correct: false } ], explanationTr: 'Yasak için "mustn\'t" kullanılır ve fiil yalın kalır.' },
-  { id: 62705, grammarPointId: 627, prompt: '"Mustn\'t" ile "don\'t have to" arasındaki fark nedir?', options: [ { text: '"mustn\'t" yasak, "don\'t have to" gerekli değil demektir', correct: true }, { text: 'İkisi de yasak demektir', correct: false }, { text: 'İkisi de gerekli değil demektir', correct: false }, { text: '"mustn\'t" yalnız sorularda kullanılır', correct: false } ], explanationTr: '"You mustn\'t drop rubbish." ile "You don\'t have to come." farklı şeyler söyler.' }
+  { id: 62705, grammarPointId: 627, prompt: '"Mustn\'t" ile "don\'t have to" arasındaki fark nedir?', options: [ { text: '"mustn\'t" yasak, "don\'t have to" gerekli değil demektir', correct: true }, { text: 'İkisi de yasak demektir', correct: false }, { text: 'İkisi de gerekli değil demektir', correct: false }, { text: '"mustn\'t" yalnız sorularda kullanılır', correct: false } ], explanationTr: '"You mustn\'t drop rubbish." ile "You don\'t have to come." farklı şeyler söyler.' },
+  { id: 62801, grammarPointId: 628, prompt: 'Scientists _____ build new space stations next year.', options: [ { text: 'are going to', correct: true }, { text: 'is going to', correct: false }, { text: 'will going to', correct: false }, { text: 'are going', correct: false } ], explanationTr: 'Önceden karar verilmiş plan için "are going to + yalın fiil" kullanılır.' },
+  { id: 62802, grammarPointId: 628, prompt: 'Look at the dark sky! A thunderstorm _____ start soon.', options: [ { text: 'is going to', correct: true }, { text: 'will going to', correct: false }, { text: 'is go to', correct: false }, { text: 'are going to', correct: false } ], explanationTr: 'Belirti görülüyorsa "be going to" kullanılır.' },
+  { id: 62803, grammarPointId: 628, prompt: '_____ you going to study technology at university?', options: [ { text: 'Are', correct: true }, { text: 'Do', correct: false }, { text: 'Will', correct: false }, { text: 'Is', correct: false } ], explanationTr: '"You" ile soru "Are you going to …?" biçimindedir.' },
+  { id: 62804, grammarPointId: 628, prompt: '"Uzmanlar Mars’a olan uzaklığı ölçecek." cümlesinin İngilizcesi hangisidir?', options: [ { text: 'The experts are going to measure the distance to Mars.', correct: true }, { text: 'The experts going to measure the distance to Mars.', correct: false }, { text: 'The experts are going to measuring the distance to Mars.', correct: false }, { text: 'The experts is going to measure the distance to Mars.', correct: false } ], explanationTr: 'Başta "are" bulunur ve "going to" dan sonra fiil yalın gelir.' },
+  { id: 62805, grammarPointId: 628, prompt: '"Be going to" hangi durumda kullanılır?', options: [ { text: 'Önceden karar verilmiş plan için', correct: true }, { text: 'O anda verilen karar için', correct: false }, { text: 'Her gün tekrarlanan iş için', correct: false }, { text: 'Geçmişte bitmiş iş için', correct: false } ], explanationTr: 'Belirti görülen olaylar için de kullanılır: "It is going to rain."' },
+  { id: 62901, grammarPointId: 629, prompt: 'I think new planets _____ the right conditions for life.', options: [ { text: 'will have', correct: true }, { text: 'will has', correct: false }, { text: 'are having', correct: false }, { text: 'will to have', correct: false } ], explanationTr: 'Tahmin için "will + yalın fiil" kullanılır.' },
+  { id: 62902, grammarPointId: 629, prompt: 'The storm _____ stop before midnight.', options: [ { text: 'won\'t', correct: true }, { text: 'will not to', correct: false }, { text: 'not will', correct: false }, { text: 'will no', correct: false } ], explanationTr: '"Will not" kısaltılarak "won\'t" olur.' },
+  { id: 62903, grammarPointId: 629, prompt: 'The room is dark, so I _____ turn on the light.', options: [ { text: 'will', correct: true }, { text: 'am going to plan', correct: false }, { text: 'will to', correct: false }, { text: 'going to', correct: false } ], explanationTr: 'O anda verilen karar için "will" kullanılır.' },
+  { id: 62904, grammarPointId: 629, prompt: '"İnsanlar bir gün Mars’ta yaşayacak mı?" sorusunun İngilizcesi hangisidir?', options: [ { text: 'Will people live on Mars one day?', correct: true }, { text: 'Will people living on Mars one day?', correct: false }, { text: 'Do people will live on Mars one day?', correct: false }, { text: 'Will people lives on Mars one day?', correct: false } ], explanationTr: '"Will" den sonra fiil yalın kalır.' },
+  { id: 62905, grammarPointId: 629, prompt: 'Plan önceden yapıldıysa hangisi kullanılır?', options: [ { text: 'be going to', correct: true }, { text: 'will', correct: false }, { text: 'geniş zaman', correct: false }, { text: 'geçmiş zaman', correct: false } ], explanationTr: '"will" tahmin ve anlık karar için, "be going to" hazır plan için kullanılır.' },
+  { id: 63001, grammarPointId: 630, prompt: 'The Earth will become warmer, _____?', options: [ { text: 'won\'t it', correct: true }, { text: 'will it', correct: false }, { text: 'doesn\'t it', correct: false }, { text: 'isn\'t it', correct: false } ], explanationTr: 'Cümlede "will" olduğu için ek "won\'t it?" olur.' },
+  { id: 63002, grammarPointId: 630, prompt: 'They are going to build a new space station, _____?', options: [ { text: 'aren\'t they', correct: true }, { text: 'won\'t they', correct: false }, { text: 'are they', correct: false }, { text: 'don\'t they', correct: false } ], explanationTr: '"going to" cümlesinin eki "am / is / are" ile kurulur.' },
+  { id: 63003, grammarPointId: 630, prompt: 'The storm won\'t stop before midnight, _____?', options: [ { text: 'will it', correct: true }, { text: 'won\'t it', correct: false }, { text: 'does it', correct: false }, { text: 'is it', correct: false } ], explanationTr: 'Olumsuz cümlenin eki olumlu olur.' },
+  { id: 63004, grammarPointId: 630, prompt: '"Projeyi cumadan önce bitireceğiz, değil mi?" cümlesinin İngilizcesi hangisidir?', options: [ { text: 'We are going to finish the project before Friday, aren\'t we?', correct: true }, { text: 'We are going to finish the project before Friday, won\'t we?', correct: false }, { text: 'We are going to finish the project before Friday, don\'t we?', correct: false }, { text: 'We are going to finish the project before Friday, are we?', correct: false } ], explanationTr: '"going to" cümlesinde ek "aren\'t we?" olur.' },
+  { id: 63005, grammarPointId: 630, prompt: 'Gelecek zaman cümlesinin soru eki neye göre seçilir?', options: [ { text: 'Cümledeki yardımcı fiile göre', correct: true }, { text: 'Öznenin cinsiyetine göre', correct: false }, { text: 'Cümlenin uzunluğuna göre', correct: false }, { text: 'Zaman ifadesine göre', correct: false } ], explanationTr: '"will" varsa "won\'t", "going to" varsa "am / is / are" kullanılır.' }
 ];
 
 if (typeof window !== 'undefined') {
