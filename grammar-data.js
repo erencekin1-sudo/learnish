@@ -11,12 +11,30 @@ const GRAMMAR_POINTS = [
     unitTitleTr: 'Okul Yaşamı, Kulüpler & Ülkeler',
     titleEn: 'Simple Present Tense (do you like + ing)',
     titleTr: 'Tercih Sorma: Do you like + -ing?',
-    explanationTr: 'Birine bir etkinliği sevip sevmediğini sormak için "Do you like + fiil-ing?" kalıbını kullanırız. Cevap verirken de "Yes, I do." veya "No, I don\'t." deriz. Kulüplerdeki etkinlikleri konuşurken çok işimize yarar!',
+    explanationTr: 'Birinin bir etkinliği sevip sevmediğini sorar. "like" fiilinden sonra gelen fiil her zaman "-ing" alır: like painting, like playing.',
+    formTable: {
+      head: ['Cümle', 'Kalıp', 'Örnek'],
+      rows: [
+        ['Soru (sen)', 'Do you like + fiil-ing?', 'Do you like painting?'],
+        ['Soru (o)', 'Does he / she like + fiil-ing?', 'Does she like singing?'],
+        ['Kısa cevap', 'Yes, I do. / No, I don\'t.', 'Yes, I do.'],
+        ['Kısa cevap (o)', 'Yes, she does. / No, she doesn\'t.', 'No, she doesn\'t.']
+      ]
+    },
+    usageTr: [
+      { use: 'Kulüp seçerken tercih sormak', example: 'Do you like painting?' },
+      { use: 'Sevdiğin etkinliği söylemek', example: 'I like playing chess.' },
+      { use: 'Başkasının tercihini sormak', example: 'Does Ali like folk dance?' }
+    ],
     examples: [
       { en: 'Do you like painting?', tr: 'Resim yapmayı sever misin?' },
-      { en: 'Yes, I do. I like the art club.', tr: 'Evet, severim. Resim kulübünü severim.' },
-      { en: 'Do you like playing chess?', tr: 'Satranç oynamayı sever misin?' }
-    ]
+      { en: 'Yes, I do. I am in the art club.', tr: 'Evet, severim. Resim kulübündeyim.' },
+      { en: 'Do you like playing chess?', tr: 'Satranç oynamayı sever misin?' },
+      { en: 'No, I don\'t. I like the science club.', tr: 'Hayır, sevmem. Bilim kulübünü severim.' },
+      { en: 'Does she like singing?', tr: 'O şarkı söylemeyi sever mi?' },
+      { en: 'Yes, she does. She is in the music club.', tr: 'Evet, sever. Müzik kulübünde.' }
+    ],
+    pitfallTr: '"Do you like swim?" denmez. "like" fiilinden sonraki fiil "-ing" alır: "Do you like swimming?" "Does" ile sorarken de "like" yalın kalır: "Does she like singing?"'
   },
   {
     id: 502,
@@ -26,12 +44,30 @@ const GRAMMAR_POINTS = [
     unitTitleTr: 'Okul Yaşamı, Kulüpler & Ülkeler',
     titleEn: 'Modals "Mustn\'t & Can\'t" (prohibition)',
     titleTr: 'Yasaklar: Mustn\'t & Can\'t',
-    explanationTr: '"Mustn\'t" ve "can\'t" bir şeyin yasak olduğunu, yapılmaması gerektiğini söylemek için kullanılır. Okul kurallarını anlatırken çok kullanışlıdır: "You mustn\'t shout in the library." gibi.',
+    explanationTr: 'Bir şeyin yasak olduğunu söyler. Okul kurallarını anlatırken kullanılır; yanına gelen fiil her zaman yalındır.',
+    formTable: {
+      head: ['Cümle', 'Kalıp', 'Örnek'],
+      rows: [
+        ['Yasak', 'mustn\'t + yalın fiil', 'You mustn\'t shout in the library.'],
+        ['İzin yok', 'can\'t + yalın fiil', 'You can\'t run in the lab.'],
+        ['Kural (herkes için)', 'Students mustn\'t …', 'Students mustn\'t make noise in the canteen.'],
+        ['Olumlu karşılığı', 'must + yalın fiil', 'You must wear your uniform.']
+      ]
+    },
+    usageTr: [
+      { use: 'Okul kurallarını söylemek', example: 'You mustn\'t fight at school.' },
+      { use: 'Bir yerde yapılamayanı söylemek', example: 'You can\'t eat in the lab.' },
+      { use: 'Güçlü bir uyarı vermek', example: 'You mustn\'t open the gate.' }
+    ],
     examples: [
       { en: 'You mustn\'t shout in the library.', tr: 'Kütüphanede bağırmamalısın.' },
       { en: 'You can\'t run in the lab.', tr: 'Laboratuvarda koşamazsın.' },
-      { en: 'Students mustn\'t make noise in the canteen.', tr: 'Öğrenciler kantinde gürültü yapmamalı.' }
-    ]
+      { en: 'Students mustn\'t make noise in the canteen.', tr: 'Öğrenciler kantinde gürültü yapmamalı.' },
+      { en: 'We mustn\'t fight at school.', tr: 'Okulda kavga etmemeliyiz.' },
+      { en: 'You can\'t go to the sports field now.', tr: 'Şu anda spor sahasına gidemezsin.' },
+      { en: 'You must wear your uniform on Monday.', tr: 'Pazartesi üniformanı giymelisin.' }
+    ],
+    pitfallTr: '"You mustn\'t to run" denmez. "mustn\'t" ve "can\'t" yanına "to" almaz, fiil yalın gelir: "You mustn\'t run."'
   },
   {
     id: 503,
@@ -75,12 +111,30 @@ const GRAMMAR_POINTS = [
     unitTitleTr: 'Okul Yaşamı, Kulüpler & Ülkeler',
     titleEn: 'a, an, the',
     titleTr: 'Belirteçler: a, an, the',
-    explanationTr: '"A" ve "an" belirli olmayan, herhangi bir şey için kullanılır ("a" sessiz harfle başlayan kelimelerde, "an" sesli harfle başlayan kelimelerde). "The" ise belirli, hangisinden bahsettiğimiz bilinen bir şey için kullanılır.',
+    explanationTr: 'Bir şeyden ilk kez söz ederken "a / an", hangisinden söz ettiğimiz belli olduğunda "the" kullanılır.',
+    formTable: {
+      head: ['Durum', 'Kullanılan', 'Örnek'],
+      rows: [
+        ['Sessiz harfle başlayan isim', 'a', 'a coach, a club'],
+        ['Sesli harfle başlayan isim (a, e, i, o, u)', 'an', 'an assistant, an art club'],
+        ['Hangisi olduğu belli olan isim', 'the', 'the library, the gate'],
+        ['Çoğul ya da sayılamayan isim', 'a / an kullanılmaz', 'clubs, noise']
+      ]
+    },
+    usageTr: [
+      { use: 'Bir şeyden ilk kez söz etmek', example: 'There is a notice board near the gate.' },
+      { use: 'Aynı şeyden ikinci kez söz etmek', example: 'The notice board is new.' },
+      { use: 'Okulda tek olan şeyi söylemek', example: 'The canteen is open now.' }
+    ],
     examples: [
       { en: 'There is a notice board near the gate.', tr: 'Kapının yanında bir ilan panosu var.' },
+      { en: 'The notice board is next to the canteen.', tr: 'İlan panosu kantinin yanında.' },
       { en: 'She is an assistant in the drama club.', tr: 'O, drama kulübünde bir asistan.' },
-      { en: 'The library is next to the canteen.', tr: 'Kütüphane kantinin yanında.' }
-    ]
+      { en: 'He is a coach.', tr: 'O bir antrenör.' },
+      { en: 'The library is next to the canteen.', tr: 'Kütüphane kantinin yanında.' },
+      { en: 'There are three clubs in our school.', tr: 'Okulumuzda üç kulüp var.' }
+    ],
+    pitfallTr: '"a apple" ve "an club" denmez: sesli harfle başlayan kelimeden önce "an", sessizden önce "a" gelir. Çoğul isimlerle de "a / an" kullanılmaz — "a clubs" yanlıştır.'
   },
   {
     id: 505,
@@ -90,12 +144,32 @@ const GRAMMAR_POINTS = [
     unitTitleTr: 'Okul Yaşamı, Kulüpler & Ülkeler',
     titleEn: 'Personal Pronouns',
     titleTr: 'Kişi Zamirleri (I, you, he, she, it, we, they)',
-    explanationTr: 'Kişi zamirleri, bir ismin yerine kullandığımız kısa kelimelerdir: "I, you, he, she, it, we, they". Aynı ismi tekrar tekrar söylemek yerine bu zamirleri kullanırız.',
+    explanationTr: 'İsmin yerine geçen kısa kelimelerdir. Aynı ismi tekrar etmemek için kullanılır ve cümlede özne olurlar.',
+    formTable: {
+      head: ['Zamir', 'Kimi anlatır', 'Örnek'],
+      rows: [
+        ['I', 'ben', 'I am in the chess club.'],
+        ['you', 'sen / siz', 'You are a good coach.'],
+        ['he / she', 'o (erkek / kadın)', 'She is the secretary.'],
+        ['it', 'o (nesne, hayvan)', 'It is a big library.'],
+        ['we', 'biz', 'We are from Türkiye.'],
+        ['they', 'onlar', 'They are in the art club.']
+      ]
+    },
+    usageTr: [
+      { use: 'Kişinin adını tekrar etmemek', example: 'Ali is my friend. He is in the film club.' },
+      { use: 'Nesneden söz etmek', example: 'The lab is new. It is very big.' },
+      { use: 'Grup olarak konuşmak', example: 'We are in the science club.' }
+    ],
     examples: [
       { en: 'He is the coach of the sports club.', tr: 'O (erkek), spor kulübünün antrenörü.' },
       { en: 'We are in the chess club.', tr: 'Biz satranç kulübündeyiz.' },
-      { en: 'They are from Japan.', tr: 'Onlar Japonya\'dan.' }
-    ]
+      { en: 'They are from Japan.', tr: 'Onlar Japonya’dan.' },
+      { en: 'She is the new secretary.', tr: 'O (kadın), yeni sekreter.' },
+      { en: 'It is a very big sports field.', tr: 'O, çok büyük bir spor sahası.' },
+      { en: 'I am in the music club, and you are in the art club.', tr: 'Ben müzik kulübündeyim, sen de resim kulübündesin.' }
+    ],
+    pitfallTr: '"Me am a student" denmez; özne olarak "I" kullanılır. "I" cümlenin neresinde olursa olsun her zaman büyük harfle yazılır.'
   },
   {
     id: 506,
@@ -105,12 +179,29 @@ const GRAMMAR_POINTS = [
     unitTitleTr: 'Okul Yaşamı, Kulüpler & Ülkeler',
     titleEn: 'Imperatives',
     titleTr: 'Emir Cümleleri (Imperatives)',
-    explanationTr: 'Emir cümleleri birine bir şey yapmasını söylemek için kullanılır ve fiilin yalın haliyle başlar, özne yoktur. Olumsuz emir için başına "Don\'t" koyarız.',
+    explanationTr: 'Birine bir şey yapmasını söyler. Fiilin yalın hâliyle başlar ve öznesi yoktur.',
+    formTable: {
+      head: ['Cümle', 'Kalıp', 'Örnek'],
+      rows: [
+        ['Olumlu', 'yalın fiil + …', 'Close the gate.'],
+        ['Olumsuz', 'Don\'t + yalın fiil', 'Don\'t make noise.'],
+        ['Kibar', 'please + emir', 'Please close the door.']
+      ]
+    },
+    usageTr: [
+      { use: 'Sınıfta yönerge vermek', example: 'Open your books.' },
+      { use: 'Uyarmak', example: 'Don\'t run in the lab.' },
+      { use: 'Kibarca rica etmek', example: 'Please wait at the gate.' }
+    ],
     examples: [
       { en: 'Close the door, please.', tr: 'Kapıyı kapat, lütfen.' },
       { en: 'Don\'t make noise in the library.', tr: 'Kütüphanede gürültü yapma.' },
-      { en: 'Line up at the gate.', tr: 'Kapıda sıraya girin.' }
-    ]
+      { en: 'Line up at the gate.', tr: 'Kapıda sıraya girin.' },
+      { en: 'Come to the conference hall at ten.', tr: 'Saat onda konferans salonuna gel.' },
+      { en: 'Don\'t fight in the canteen.', tr: 'Kantinde kavga etmeyin.' },
+      { en: 'Please help the new assistant.', tr: 'Lütfen yeni asistana yardım et.' }
+    ],
+    pitfallTr: '"You close the door." bir emir cümlesi değildir — emirde özne yazılmaz: "Close the door." Olumsuzu da "Not close" değil, "Don’t close." olur.'
   },
   {
     id: 507,
@@ -120,12 +211,29 @@ const GRAMMAR_POINTS = [
     unitTitleTr: 'Okul Yaşamı, Kulüpler & Ülkeler',
     titleEn: 'Wh- questions (who, what)',
     titleTr: 'Wh- Soruları: Who & What',
-    explanationTr: '"Who" bir kişiyi sorarken, "what" bir şeyi veya eylemi sorarken kullanılır. Kulüpler ve okul hakkında soru sorarken çok kullanırız.',
+    explanationTr: '"Who" kişiyi, "what" nesneyi ya da yapılan işi sorar. Soru kelimesi her zaman cümlenin başına gelir.',
+    formTable: {
+      head: ['Soru', 'Kalıp', 'Örnek'],
+      rows: [
+        ['Kişi', 'Who + is / are …?', 'Who is the coach?'],
+        ['Nesne', 'What + is / are …?', 'What is your favourite club?'],
+        ['Yapılan iş', 'What + do / does + özne + yalın fiil?', 'What do you do in the art club?']
+      ]
+    },
+    usageTr: [
+      { use: 'Birini sormak', example: 'Who is the new assistant?' },
+      { use: 'Bir şeyi sormak', example: 'What is on the notice board?' },
+      { use: 'Yapılan işi sormak', example: 'What does the drama club do?' }
+    ],
     examples: [
       { en: 'Who is the coach of the sports club?', tr: 'Spor kulübünün antrenörü kim?' },
       { en: 'What is your favourite club?', tr: 'En sevdiğin kulüp hangisi?' },
-      { en: 'What do you do in the art club?', tr: 'Resim kulübünde ne yapıyorsun?' }
-    ]
+      { en: 'What do you do in the art club?', tr: 'Resim kulübünde ne yapıyorsun?' },
+      { en: 'Who is the secretary of our school?', tr: 'Okulumuzun sekreteri kim?' },
+      { en: 'What is on the notice board?', tr: 'İlan panosunda ne var?' },
+      { en: 'Who are the new members of the chess club?', tr: 'Satranç kulübünün yeni üyeleri kim?' }
+    ],
+    pitfallTr: '"Who you are?" denmez. Soru kelimesinden sonra "is / are" ya da "do / does" gelir: "Who are you?", "What do you do?"'
   },
 
   // ---------- ÜNİTE 2: Sınıf Yaşamı, Dersler & Ders Programı ----------

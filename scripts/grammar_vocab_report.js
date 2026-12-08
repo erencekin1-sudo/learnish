@@ -20,6 +20,7 @@ am is are was were be been being do does did done have has had having
 can could will would shall should may might must
 not no yes and or but so because if then than as at in on under over near next to
 of for from with without about into onto by between behind front back
+up down out away together
 what who where when why how which whose whom
 very too much many more most some any all both each every few little
 please let don't doesn't didn't isn't aren't wasn't weren't can't mustn't won't
