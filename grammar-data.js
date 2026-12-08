@@ -555,12 +555,31 @@ const GRAMMAR_POINTS = [
     unitTitleTr: 'Aile Yaşamı, Rutinler & Hobiler',
     titleEn: 'Present Progressive Tense',
     titleTr: 'Şimdiki Zaman (Present Progressive): am/is/are + -ing',
-    explanationTr: 'Şimdiki zamanı, şu anda yapılmakta olan bir eylemi anlatmak için kullanırız: "am/is/are + fiil-ing". Hobilerimizi ve o an ne yaptığımızı anlatırken çok kullanışlıdır: "I am playing the guitar now."',
+    explanationTr: 'Tam şu anda yapılmakta olan işi anlatır. "am / is / are" ile fiilin "-ing" hâli birlikte kullanılır.',
+    formTable: {
+      head: ['Cümle', 'Kalıp', 'Örnek'],
+      rows: [
+        ['Olumlu', 'am / is / are + fiil-ing', 'She is cooking now.'],
+        ['Olumsuz', 'am not / isn\'t / aren\'t + fiil-ing', 'They aren\'t resting.'],
+        ['Soru', 'Am / Is / Are + özne + fiil-ing?', 'Is he playing the guitar?'],
+        ['Kısa cevap', 'Yes, he is. / No, he isn\'t.', 'Yes, he is.'],
+        ['Yazım', 'sondaki -e düşer · sessiz harf iki kez', 'take → taking · swim → swimming']
+      ]
+    },
+    usageTr: [
+      { use: 'Şu an olanı anlatmak', example: 'My father is tidying the room now.' },
+      { use: 'Fotoğraftaki işi anlatmak', example: 'They are having a picnic.' },
+      { use: 'Ne yaptığını sormak', example: 'What are you doing?' }
+    ],
     examples: [
-      { en: 'I am playing the guitar now.', tr: 'Şu anda gitar çalıyorum.' },
-      { en: 'My brother is fishing at the lake.', tr: 'Kardeşim gölde balık tutuyor.' },
-      { en: 'We are having a picnic at the beach today.', tr: 'Bugün sahilde piknik yapıyoruz.' }
-    ]
+      { en: 'My mother is cooking now.', tr: 'Annem şu anda yemek yapıyor.' },
+      { en: 'We are having a picnic in the forest.', tr: 'Ormanda piknik yapıyoruz.' },
+      { en: 'My brother isn\'t playing the guitar.', tr: 'Kardeşim gitar çalmıyor.' },
+      { en: 'Is your father taking a photograph?', tr: 'Baban fotoğraf mı çekiyor?' },
+      { en: 'Yes, he is. He loves his camera.', tr: 'Evet, çekiyor. Fotoğraf makinesini çok sever.' },
+      { en: 'Look! They are dancing at the festival.', tr: 'Bak! Festivalde dans ediyorlar.' }
+    ],
+    pitfallTr: '"She is cook now" denmez. "am / is / are" dan sonra fiil "-ing" alır: "She is cooking now." Fiilin sonundaki sessiz "e" düşer: "take" → "taking".'
   },
   {
     id: 518,
@@ -570,12 +589,30 @@ const GRAMMAR_POINTS = [
     unitTitleTr: 'Aile Yaşamı, Rutinler & Hobiler',
     titleEn: 'Present Progressive vs Present Simple',
     titleTr: 'Şimdiki Zaman mı, Geniş Zaman mı?',
-    explanationTr: 'Şu anda, tam bu dakika olan bir şey için şimdiki zamanı ("is cycling now"), her zaman tekrarlanan bir alışkanlık için geniş zamanı ("cycles every Sunday") kullanırız. Cümledeki "now", "at the moment" gibi kelimeler şimdiki zamanı; "every day", "always" gibi kelimeler geniş zamanı işaret eder.',
+    explanationTr: 'Şimdiki zaman tam şu anda olanı, geniş zaman ise her zaman tekrarlananı anlatır.',
+    formTable: {
+      head: ['Karşılaştırma', 'Şimdiki zaman', 'Geniş zaman'],
+      rows: [
+        ['Ne anlatır', 'Şu anda olan iş', 'Her zaman tekrarlanan iş'],
+        ['Kalıp', 'am / is / are + fiil-ing', 'özne + fiil (+ -s)'],
+        ['Örnek', 'She is cycling now.', 'She cycles every Sunday.'],
+        ['Zaman sözcükleri', 'now · at the moment · Look!', 'every day · usually · always']
+      ]
+    },
+    usageTr: [
+      { use: 'Şu anki işi anlatmak', example: 'My sister is reading now.' },
+      { use: 'Alışkanlığı anlatmak', example: 'My sister reads every evening.' },
+      { use: 'İkisini ayırmak', example: 'He usually cooks, but today he is resting.' }
+    ],
     examples: [
-      { en: 'She usually plays board games, but now she is dancing.', tr: 'O genelde kutu oyunları oynar ama şu anda dans ediyor.' },
-      { en: 'My family goes camping every summer.', tr: 'Ailem her yaz kampa gider.' },
-      { en: 'Look! Dad is cooking a barbecue at the moment.', tr: 'Bak! Babam şu anda barbekü pişiriyor.' }
-    ]
+      { en: 'My father is cooking now.', tr: 'Babam şu anda yemek yapıyor.' },
+      { en: 'My father cooks every Sunday.', tr: 'Babam her pazar yemek yapar.' },
+      { en: 'Look! They are swimming.', tr: 'Bak! Yüzüyorlar.' },
+      { en: 'They swim every weekend.', tr: 'Her hafta sonu yüzerler.' },
+      { en: 'I am not playing a board game at the moment.', tr: 'Şu anda kutu oyunu oynamıyorum.' },
+      { en: 'I usually play board games with my family.', tr: 'Genellikle ailemle kutu oyunu oynarım.' }
+    ],
+    pitfallTr: '"I am going to school every day" denmez. Her gün tekrarlanan iş için geniş zaman kullanılır: "I go to school every day." Cümlede "now" ya da "Look!" varsa şimdiki zaman gelir.'
   },
   {
     id: 519,
@@ -585,12 +622,29 @@ const GRAMMAR_POINTS = [
     unitTitleTr: 'Aile Yaşamı, Rutinler & Hobiler',
     titleEn: 'Question tags (Present Progressive)',
     titleTr: 'Soru Ekleri: Şimdiki Zamanda Onay Sorma',
-    explanationTr: 'Şimdiki zamanda bir şeyi onaylatmak için cümlenin sonuna kısa bir soru eki ekleriz. Cümle olumluysa ek olumsuz, cümle olumsuzsa ek olumlu olur: "You are swimming, aren\'t you?"',
+    explanationTr: 'Şimdiki zaman cümlesinin sonuna eklenen kısa sorudur. Ek, cümledeki "am / is / are" ile kurulur.',
+    formTable: {
+      head: ['Cümle', 'Soru eki', 'Örnek'],
+      rows: [
+        ['Olumlu', 'isn\'t / aren\'t + zamir', 'You are cooking, aren\'t you?'],
+        ['Olumsuz', 'is / are + zamir', 'He isn\'t resting, is he?'],
+        ['"I" öznesi', 'aren\'t I', 'I am helping, aren\'t I?']
+      ]
+    },
+    usageTr: [
+      { use: 'Onay istemek', example: 'She is tidying her room, isn\'t she?' },
+      { use: 'Emin olmadığını sormak', example: 'They aren\'t camping, are they?' },
+      { use: 'Ortak işi doğrulatmak', example: 'We are joining the party, aren\'t we?' }
+    ],
     examples: [
-      { en: 'You are swimming in the pool, aren\'t you?', tr: 'Havuzda yüzüyorsun, değil mi?' },
-      { en: 'He isn\'t taking photographs now, is he?', tr: 'O şu anda fotoğraf çekmiyor, değil mi?' },
-      { en: 'They are playing football at the festival, aren\'t they?', tr: 'Onlar festivalde futbol oynuyorlar, değil mi?' }
-    ]
+      { en: 'You are cooking, aren\'t you?', tr: 'Yemek yapıyorsun, değil mi?' },
+      { en: 'She is tidying her room, isn\'t she?', tr: 'Odasını topluyor, değil mi?' },
+      { en: 'He isn\'t resting, is he?', tr: 'Dinlenmiyor, değil mi?' },
+      { en: 'They are having a picnic, aren\'t they?', tr: 'Piknik yapıyorlar, değil mi?' },
+      { en: 'We aren\'t camping tonight, are we?', tr: 'Bu gece kamp yapmıyoruz, değil mi?' },
+      { en: 'Your sister is taking photos, isn\'t she?', tr: 'Ablan fotoğraf çekiyor, değil mi?' }
+    ],
+    pitfallTr: 'Soru ekinde cümlenin kendi yardımcı fiili kullanılır. Şimdiki zamanda "don\'t you?" değil "aren\'t you?" denir: "You are cooking, aren\'t you?"'
   },
 
   // ---------- ÜNİTE 5: Mahalle ve Şehirde Yaşam, Mekanlar ----------
@@ -602,12 +656,31 @@ const GRAMMAR_POINTS = [
     unitTitleTr: 'Mahalle ve Şehirde Yaşam, Mekanlar',
     titleEn: 'Comparatives of Adjectives (regular/irregular)',
     titleTr: 'Sıfatların Karşılaştırma Hâli (Comparatives)',
-    explanationTr: 'İki kişi, yer veya şeyi karşılaştırırken sıfatlara "-er" ekleriz veya uzun sıfatlardan önce "more" koyarız: "taller", "more modern". Bazı sıfatlar kuralsızdır: "good → better". İki şeyi karşılaştırırken "than" kelimesini kullanırız.',
+    explanationTr: 'İki şeyi karşılaştırır. Kısa sıfatlar "-er" alır, uzun sıfatların önüne "more" gelir; ikisinde de "than" kullanılır.',
+    formTable: {
+      head: ['Sıfat', 'Karşılaştırma biçimi', 'Örnek'],
+      rows: [
+        ['Kısa sıfat', 'sıfat + -er + than', 'old → older than'],
+        ['Sonu sessiz harf + y', 'y → i + -er', 'easy → easier'],
+        ['Tek heceli, tek sessizle biten', 'sessiz harf iki kez yazılır', 'big → bigger'],
+        ['Uzun sıfat', 'more + sıfat + than', 'modern → more modern than'],
+        ['Kuralsız', 'good → better · bad → worse', 'This park is better than that one.']
+      ]
+    },
+    usageTr: [
+      { use: 'İki yeri karşılaştırmak', example: 'The square is bigger than the garden.' },
+      { use: 'Uzun sıfatla karşılaştırmak', example: 'This gallery is more modern than the museum.' },
+      { use: 'Kuralsız sıfat kullanmak', example: 'The new sports centre is better than the old one.' }
+    ],
     examples: [
-      { en: 'The tower is taller than the mosque.', tr: 'Kule, camiden daha uzun.' },
-      { en: 'This flat is more modern than that old castle.', tr: 'Bu daire, o eski kaleden daha modern.' },
-      { en: 'The art gallery is better than the crowded shop.', tr: 'Sanat galerisi, kalabalık dükkândan daha iyi.' }
-    ]
+      { en: 'The square is bigger than our garden.', tr: 'Meydan bahçemizden daha büyük.' },
+      { en: 'The castle is older than the mosque.', tr: 'Kale camiden daha eski.' },
+      { en: 'This street is quieter than the square.', tr: 'Bu sokak meydandan daha sessiz.' },
+      { en: 'The art gallery is more modern than the museum.', tr: 'Sanat galerisi müzeden daha modern.' },
+      { en: 'My flat is smaller than your flat.', tr: 'Benim dairem seninkinden daha küçük.' },
+      { en: 'The new park is better than the old one.', tr: 'Yeni park eskisinden daha iyi.' }
+    ],
+    pitfallTr: '"more bigger" denmez. Bir sıfat ya "-er" takısı alır ya da önüne "more" gelir, ikisi birden olmaz: "bigger" ya da "more modern".'
   },
   {
     id: 521,
@@ -617,12 +690,30 @@ const GRAMMAR_POINTS = [
     unitTitleTr: 'Mahalle ve Şehirde Yaşam, Mekanlar',
     titleEn: "Possessive 's",
     titleTr: "İyelik Takısı: 's",
-    explanationTr: 'Bir şeyin kime ait olduğunu veya bir ilişkiyi göstermek için ismin sonuna kesme işareti ve "s" ekleriz: "Ali\'s flat" (Ali\'nin dairesi). Çoğul isimlerde yalnızca kesme işareti kullanılır: "the neighbours\' garden".',
+    explanationTr: 'Bir şeyin kime ait olduğunu gösterir. Canlı varlıklarda "’s", cansız şeylerde çoğunlukla "of" kullanılır.',
+    formTable: {
+      head: ['Durum', 'Kalıp', 'Örnek'],
+      rows: [
+        ['Kişi ya da canlı', 'isim + \'s', 'my sister\'s room'],
+        ['Sonu -s ile biten çoğul', 'isim + \'', 'my parents\' flat'],
+        ['Cansız varlık', 'the + isim + of + the + isim', 'the door of the kitchen'],
+        ['İki kişi birlikte', 'son isme \'s', 'Ali and Ayşe\'s garden']
+      ]
+    },
+    usageTr: [
+      { use: 'Odanın sahibini söylemek', example: 'This is my sister\'s bedroom.' },
+      { use: 'Cansız şeyin parçasını söylemek', example: 'The roof of the house is new.' },
+      { use: 'Çoğul sahipte', example: 'My parents\' flat is on the top floor.' }
+    ],
     examples: [
-      { en: "Ali's flat is near the sports centre.", tr: 'Ali\'nin dairesi spor merkezinin yanında.' },
-      { en: "My neighbour's balcony has a lot of flowers.", tr: 'Komşumun balkonunda çok çiçek var.' },
-      { en: "The town's museum is very old.", tr: 'Kasabanın müzesi çok eski.' }
-    ]
+      { en: 'This is my sister\'s bedroom.', tr: 'Burası kız kardeşimin yatak odası.' },
+      { en: 'My brother\'s bike is new.', tr: 'Kardeşimin bisikleti yeni.' },
+      { en: 'The roof of the house is very old.', tr: 'Evin çatısı çok eski.' },
+      { en: 'My parents\' flat has a balcony.', tr: 'Ailemin dairesinin balkonu var.' },
+      { en: 'The guide\'s joke was very good.', tr: 'Rehberin şakası çok iyiydi.' },
+      { en: 'The door of the lift is metal.', tr: 'Asansörün kapısı metal.' }
+    ],
+    pitfallTr: '"the room of my sister" yerine "my sister’s room" denir: canlı varlıklarda "’s" kullanılır. Cansız şeylerde ise "of" daha doğaldır: "the roof of the house".'
   },
   {
     id: 522,
@@ -632,12 +723,30 @@ const GRAMMAR_POINTS = [
     unitTitleTr: 'Mahalle ve Şehirde Yaşam, Mekanlar',
     titleEn: 'Present Simple Tense',
     titleTr: 'Geniş Zaman: Mahalle ve Şehir Hayatı',
-    explanationTr: 'Geniş zamanı, şehrimizdeki alışılmış, her zaman doğru olan durumları anlatmak için kullanırız: "The bus stops at the corner." "He/she/it" ile fiile "-s" ekleriz.',
+    explanationTr: 'Mahallede ve şehirde her zaman olan şeyleri, insanların düzenli yaptıklarını anlatır.',
+    formTable: {
+      head: ['Cümle', 'Kalıp', 'Örnek'],
+      rows: [
+        ['Olumlu', 'özne + fiil', 'We live in a quiet town.'],
+        ['Olumlu (he / she / it)', 'özne + fiil-s', 'The shop opens at nine.'],
+        ['Olumsuz', 'don\'t / doesn\'t + yalın fiil', 'The museum doesn\'t open on Monday.'],
+        ['Soru', 'Do / Does + özne + yalın fiil?', 'Does the gym open early?']
+      ]
+    },
+    usageTr: [
+      { use: 'Nerede oturduğunu söylemek', example: 'I live near the square.' },
+      { use: 'Bir yerin saatini söylemek', example: 'The art gallery opens at ten.' },
+      { use: 'Mahalleyi sormak', example: 'Do you live in a modern flat?' }
+    ],
     examples: [
-      { en: 'The bus stops at the corner every morning.', tr: 'Otobüs her sabah köşede duruyor.' },
-      { en: 'My family lives in a quiet flat near the coast.', tr: 'Ailem sahile yakın sessiz bir dairede yaşıyor.' },
-      { en: 'She walks to the art gallery on Sundays.', tr: 'O, pazar günleri sanat galerisine yürüyerek gidiyor.' }
-    ]
+      { en: 'We live in a quiet town.', tr: 'Sessiz bir kasabada yaşıyoruz.' },
+      { en: 'The shop opens at nine.', tr: 'Dükkân dokuzda açılır.' },
+      { en: 'The museum doesn\'t open on Monday.', tr: 'Müze pazartesi günü açılmaz.' },
+      { en: 'Do you live near the sports centre?', tr: 'Spor merkezinin yakınında mı oturuyorsun?' },
+      { en: 'My father works in the art gallery.', tr: 'Babam sanat galerisinde çalışır.' },
+      { en: 'People visit the castle every year.', tr: 'İnsanlar her yıl kaleyi ziyaret eder.' }
+    ],
+    pitfallTr: '"The shop open at nine" denmez. Tekil özne ile fiile "-s" eklenir: "The shop opens at nine."'
   },
   {
     id: 523,
@@ -647,12 +756,30 @@ const GRAMMAR_POINTS = [
     unitTitleTr: 'Mahalle ve Şehirde Yaşam, Mekanlar',
     titleEn: 'There is / There are',
     titleTr: 'There is / There are: Evde ve Mahallede',
-    explanationTr: '"There is" tekil nesneler için, "there are" çoğul nesneler için bir yerde bulunan şeyleri söylerken kullanılır. Evdeki ve mahalledeki eşyaları ve mekânları anlatırken çok kullanışlıdır.',
+    explanationTr: 'Evde ve mahallede nelerin bulunduğunu anlatır. Tekil isim için "there is", çoğul isim için "there are".',
+    formTable: {
+      head: ['Cümle', 'Kalıp', 'Örnek'],
+      rows: [
+        ['Tek şey', 'There is + tekil isim', 'There is a sofa in the living room.'],
+        ['Birden çok şey', 'There are + çoğul isim', 'There are two bedrooms.'],
+        ['Olumsuz', 'There isn\'t / There aren\'t', 'There isn\'t a lift in our flat.'],
+        ['Soru', 'Is there …? / Are there …?', 'Is there a balcony?']
+      ]
+    },
+    usageTr: [
+      { use: 'Evi anlatmak', example: 'There are three rooms in our flat.' },
+      { use: 'Mahalleyi anlatmak', example: 'There is a park near our house.' },
+      { use: 'Var mı diye sormak', example: 'Are there any shops on your street?' }
+    ],
     examples: [
       { en: 'There is a sofa in the living room.', tr: 'Oturma odasında bir kanepe var.' },
-      { en: 'There are two shops on the corner.', tr: 'Köşede iki dükkân var.' },
-      { en: 'There is a tall tower near the square.', tr: 'Meydanın yanında uzun bir kule var.' }
-    ]
+      { en: 'There are two bedrooms in our flat.', tr: 'Dairemizde iki yatak odası var.' },
+      { en: 'There isn\'t a lift in our flat.', tr: 'Dairemizde asansör yok.' },
+      { en: 'Is there a balcony in your flat?', tr: 'Dairenizde balkon var mı?' },
+      { en: 'There are many shops near the square.', tr: 'Meydanın yakınında birçok dükkân var.' },
+      { en: 'There is a wooden bookcase in my bedroom.', tr: 'Yatak odamda ahşap bir kitaplık var.' }
+    ],
+    pitfallTr: '"There are a sofa" denmez. Tekil isimle "there is", çoğul isimle "there are" kullanılır: "There is a sofa.", "There are two sofas."'
   },
 
   // ---------- ÜNİTE 6: Dünyada Yaşam & Kültür, Restoran ----------
@@ -664,12 +791,30 @@ const GRAMMAR_POINTS = [
     unitTitleTr: 'Dünyada Yaşam & Kültür, Restoran',
     titleEn: 'Modal "Can" (permission)',
     titleTr: '"Can" ile İzin İsteme ve Verme',
-    explanationTr: 'Restoranda veya bir yerde izin istemek ya da izin vermek için "can" kullanırız: "Can I have the menu, please?" Bu kullanımda güç veya yetenek değil, izin söz konusudur.',
+    explanationTr: 'Bir şey için izin istemek ve izin vermek için kullanılır. "Can" den sonra fiil yalın gelir.',
+    formTable: {
+      head: ['Cümle', 'Kalıp', 'Örnek'],
+      rows: [
+        ['İzin istemek', 'Can I + yalın fiil?', 'Can I order the soup?'],
+        ['Kibar rica', 'Can you + yalın fiil, please?', 'Can you bring a plate, please?'],
+        ['İzin vermek', 'Yes, of course. / Sure.', 'Yes, of course.'],
+        ['İzin vermemek', 'No, I\'m sorry. …', 'No, I\'m sorry. The table is reserved.']
+      ]
+    },
+    usageTr: [
+      { use: 'Sipariş için izin istemek', example: 'Can I order a dessert?' },
+      { use: 'Kibarca rica etmek', example: 'Can you bring a bowl, please?' },
+      { use: 'İzin vermek', example: 'Yes, of course.' }
+    ],
     examples: [
-      { en: 'Can I have some soup, please?', tr: 'Biraz çorba alabilir miyim, lütfen?' },
-      { en: "Can't you give me a fork? Mine is dirty.", tr: 'Bana bir çatal verebilir misin? Benimki kirli.' },
-      { en: 'You can order the dessert now.', tr: 'Şimdi tatlı sipariş edebilirsin.' }
-    ]
+      { en: 'Can I order the soup, please?', tr: 'Çorba sipariş edebilir miyim, lütfen?' },
+      { en: 'Yes, of course.', tr: 'Evet, tabii ki.' },
+      { en: 'Can I book a table for four?', tr: 'Dört kişilik masa ayırtabilir miyim?' },
+      { en: 'Can you bring a plate and a fork, please?', tr: 'Bir tabak ve çatal getirebilir misiniz, lütfen?' },
+      { en: 'Can I pay in cash?', tr: 'Nakit ödeyebilir miyim?' },
+      { en: 'No, I\'m sorry. The table is reserved.', tr: 'Hayır, üzgünüm. Masa ayrılmış.' }
+    ],
+    pitfallTr: '"Can I to order?" denmez. "Can" den sonra fiil yalın gelir: "Can I order?" Olumsuzu da "can not" değil "can\'t" biçiminde yazılır.'
   },
   {
     id: 525,
@@ -679,12 +824,31 @@ const GRAMMAR_POINTS = [
     unitTitleTr: 'Dünyada Yaşam & Kültür, Restoran',
     titleEn: 'Modal "Have got / Has got"',
     titleTr: '"Have got / Has got": Sahip Olma',
-    explanationTr: 'Bir şeye sahip olduğumuzu söylemek için "have got" (I/you/we/they ile) veya "has got" (he/she/it ile) kullanırız. Restoranda ne olduğunu anlatırken çok kullanışlıdır: "This restaurant has got a great chef."',
+    explanationTr: 'Sahip olmayı anlatır. "I / you / we / they have got", "he / she / it has got" biçiminde kullanılır.',
+    formTable: {
+      head: ['Özne', 'Kalıp', 'Örnek'],
+      rows: [
+        ['I / you / we / they', 'have got', 'We have got fresh bread.'],
+        ['he / she / it', 'has got', 'She has got a recipe.'],
+        ['Olumsuz', 'haven\'t got / hasn\'t got', 'I haven\'t got any sugar.'],
+        ['Soru', 'Have / Has + özne + got …?', 'Have you got any butter?'],
+        ['Kısa cevap', 'Yes, I have. / No, she hasn\'t.', 'Yes, I have.']
+      ]
+    },
+    usageTr: [
+      { use: 'Mutfakta ne olduğunu söylemek', example: 'We have got some pasta.' },
+      { use: 'Olmayanı söylemek', example: 'I haven\'t got any salt.' },
+      { use: 'Sormak', example: 'Has he got a bowl?' }
+    ],
     examples: [
-      { en: 'This restaurant has got a great chef.', tr: 'Bu restoranın harika bir şefi var.' },
-      { en: 'We have got a table for four people.', tr: 'Dört kişilik bir masamız var.' },
-      { en: "They haven't got any bread left.", tr: 'Onların hiç ekmeği kalmamış.' }
-    ]
+      { en: 'We have got fresh bread.', tr: 'Taze ekmeğimiz var.' },
+      { en: 'She has got a recipe for the soup.', tr: 'Çorba için bir tarifi var.' },
+      { en: 'I haven\'t got any sugar.', tr: 'Hiç şekerim yok.' },
+      { en: 'Have you got any butter?', tr: 'Hiç tereyağın var mı?' },
+      { en: 'Yes, I have. It is in the fridge.', tr: 'Evet, var. Buzdolabında.' },
+      { en: 'He hasn\'t got a knife.', tr: 'Onun bıçağı yok.' }
+    ],
+    pitfallTr: '"She have got" denmez. He / she / it ile "has got" kullanılır: "She has got a recipe." Soruda da "got" özneden sonra gelir: "Have you got …?"'
   },
   {
     id: 526,
@@ -694,12 +858,31 @@ const GRAMMAR_POINTS = [
     unitTitleTr: 'Dünyada Yaşam & Kültür, Restoran',
     titleEn: 'Countable and Uncountable Nouns',
     titleTr: 'Sayılabilen ve Sayılamayan İsimler',
-    explanationTr: 'Sayılabilen isimler tek tek sayılabilir ve çoğul olabilir: "one biscuit, two biscuits". Sayılamayan isimler tek bir bütün olarak düşünülür ve çoğul yapılmaz: "sugar, bread, soup". Miktarını söylerken "some/a lot of" gibi kelimeler kullanırız.',
+    explanationTr: 'Sayılabilen isimler teker teker sayılabilir ve çoğul olur; sayılamayanlar sayılmaz ve çoğul olmaz.',
+    formTable: {
+      head: ['Özellik', 'Sayılabilen', 'Sayılamayan'],
+      rows: [
+        ['Örnek', 'a biscuit · two biscuits', 'sugar · bread · oil'],
+        ['Çoğulu', 'var: biscuits', 'yok'],
+        ['a / an', 'a biscuit', 'kullanılmaz'],
+        ['Miktar', 'some / any biscuits', 'some / any sugar'],
+        ['Soru', 'How many biscuits?', 'How much sugar?']
+      ]
+    },
+    usageTr: [
+      { use: 'Sayılabileni saymak', example: 'There are two lemons.' },
+      { use: 'Sayılamayanı ölçmek', example: 'We need some flour.' },
+      { use: 'Miktar sormak', example: 'How much salt do we need?' }
+    ],
     examples: [
-      { en: 'There is some sugar in the jar.', tr: 'Kavanozda biraz şeker var.' },
-      { en: 'I would like two biscuits, please.', tr: 'İki bisküvi istiyorum, lütfen.' },
-      { en: 'We need a lot of bread for the soup.', tr: 'Çorba için çok ekmeğe ihtiyacımız var.' }
-    ]
+      { en: 'There are two lemons on the plate.', tr: 'Tabakta iki limon var.' },
+      { en: 'We need some sugar for the tart.', tr: 'Tart için biraz şeker lazım.' },
+      { en: 'How many biscuits are there?', tr: 'Kaç tane bisküvi var?' },
+      { en: 'How much flour do we need?', tr: 'Ne kadar un lazım?' },
+      { en: 'I haven\'t got any salt.', tr: 'Hiç tuzum yok.' },
+      { en: 'There is some butter in the fridge.', tr: 'Buzdolabında biraz tereyağı var.' }
+    ],
+    pitfallTr: '"two breads" ya da "a sugar" denmez. Sayılamayan isimler çoğul olmaz ve "a / an" almaz; miktarları "some, any, much" ile söylenir.'
   },
 
   // ---------- ÜNİTE 7: Doğada Yaşam & Vahşi Hayvanlar ----------
@@ -711,12 +894,30 @@ const GRAMMAR_POINTS = [
     unitTitleTr: 'Doğada Yaşam & Vahşi Hayvanlar',
     titleEn: 'Modal "Can" (ability)',
     titleTr: '"Can" ile Yetenek Anlatma',
-    explanationTr: 'Bir hayvanın veya kişinin bir şeyi yapabilme yeteneğini anlatmak için "can" kullanırız: "A cheetah can run very fast." Bu kullanımda izin değil, güç veya beceri söz konusudur.',
+    explanationTr: 'Bir canlının bir şeyi yapabildiğini ya da yapamadığını anlatır. "Can" den sonra fiil yalın gelir.',
+    formTable: {
+      head: ['Cümle', 'Kalıp', 'Örnek'],
+      rows: [
+        ['Olumlu', 'can + yalın fiil', 'Eagles can fly.'],
+        ['Olumsuz', 'can\'t + yalın fiil', 'Penguins can\'t fly.'],
+        ['Soru', 'Can + özne + yalın fiil?', 'Can a monkey climb?'],
+        ['Kısa cevap', 'Yes, it can. / No, it can\'t.', 'Yes, it can.']
+      ]
+    },
+    usageTr: [
+      { use: 'Hayvanın yeteneğini anlatmak', example: 'Tigers can swim.' },
+      { use: 'Yapamadığını anlatmak', example: 'Snakes can\'t walk.' },
+      { use: 'Sormak', example: 'Can penguins swim?' }
+    ],
     examples: [
-      { en: 'A cheetah can run very fast.', tr: 'Bir çita çok hızlı koşabilir.' },
-      { en: 'Penguins can\'t fly, but they can swim well.', tr: 'Penguenler uçamaz ama iyi yüzebilirler.' },
-      { en: 'Gorillas can climb trees easily.', tr: 'Goriller ağaçlara kolayca tırmanabilir.' }
-    ]
+      { en: 'Eagles can fly very high.', tr: 'Kartallar çok yüksekte uçabilir.' },
+      { en: 'Penguins can\'t fly, but they can swim.', tr: 'Penguenler uçamaz ama yüzebilir.' },
+      { en: 'Monkeys can climb very fast.', tr: 'Maymunlar çok hızlı tırmanabilir.' },
+      { en: 'Can a crocodile run fast?', tr: 'Timsah hızlı koşabilir mi?' },
+      { en: 'Yes, it can. It is very quick.', tr: 'Evet, koşabilir. Çok çeviktir.' },
+      { en: 'A whale can swim in the ocean.', tr: 'Balina okyanusta yüzebilir.' }
+    ],
+    pitfallTr: '"He can swims" ya da "can to swim" denmez. "Can" den sonra fiil her zaman yalındır: "He can swim."'
   },
   {
     id: 528,
@@ -726,12 +927,29 @@ const GRAMMAR_POINTS = [
     unitTitleTr: 'Doğada Yaşam & Vahşi Hayvanlar',
     titleEn: 'Modal "Must" (external obligation)',
     titleTr: '"Must": Kuraldan Gelen Zorunluluk',
-    explanationTr: 'Bir kuraldan veya dış bir güçten gelen zorunluluğu anlatmak için "must" kullanırız: "Visitors must stay away from the wolves." Bu, kişinin kendi isteği değil, bir kuralın gerektirdiği bir şeydir.',
+    explanationTr: 'Bir kuraldan gelen zorunluluğu anlatır. "Must" tan sonra fiil yalın gelir.',
+    formTable: {
+      head: ['Cümle', 'Kalıp', 'Örnek'],
+      rows: [
+        ['Zorunluluk', 'must + yalın fiil', 'We must take care of animals.'],
+        ['Yasak', 'mustn\'t + yalın fiil', 'You mustn\'t touch the snakes.'],
+        ['Herkes için kural', 'Özne + must …', 'Everyone must be quiet here.']
+      ]
+    },
+    usageTr: [
+      { use: 'Milli park kuralını söylemek', example: 'You must stay on the path.' },
+      { use: 'Yasağı söylemek', example: 'You mustn\'t run near the lions.' },
+      { use: 'Gerekeni söylemek', example: 'We must take care of the forest.' }
+    ],
     examples: [
-      { en: 'Visitors must stay away from the wild animals.', tr: 'Ziyaretçiler vahşi hayvanlardan uzak durmalı.' },
-      { en: 'You must close the gate in the national park.', tr: 'Milli parkta kapıyı kapatmalısın.' },
-      { en: 'We must not feed the bears in the forest.', tr: 'Ormandaki ayıları beslememeliyiz.' }
-    ]
+      { en: 'We must take care of wild animals.', tr: 'Vahşi hayvanlara iyi bakmalıyız.' },
+      { en: 'You mustn\'t touch the snakes.', tr: 'Yılanlara dokunmamalısın.' },
+      { en: 'Everyone must be quiet in the national park.', tr: 'Milli parkta herkes sessiz olmalı.' },
+      { en: 'We must stay on the path in the jungle.', tr: 'Ormanda patikadan ayrılmamalıyız.' },
+      { en: 'You mustn\'t run near the lions.', tr: 'Aslanların yanında koşmamalısın.' },
+      { en: 'Every animal must find water to survive.', tr: 'Her hayvan hayatta kalmak için su bulmalı.' }
+    ],
+    pitfallTr: '"We must to stay" denmez. "Must" tan sonra fiil yalın gelir ve "must" özneye göre değişmez: "He must stay." ("musts" diye bir biçim yoktur.)'
   },
   {
     id: 529,
@@ -741,12 +959,29 @@ const GRAMMAR_POINTS = [
     unitTitleTr: 'Doğada Yaşam & Vahşi Hayvanlar',
     titleEn: 'Wh- questions (where)',
     titleTr: 'Wh- Soruları: Where',
-    explanationTr: '"Where" bir şeyin veya bir hayvanın bulunduğu yeri sormak için kullanılır. Vahşi hayvanların yaşadığı yerleri konuşurken çok işimize yarar.',
+    explanationTr: '"Where" bir şeyin ya da bir canlının nerede olduğunu sorar.',
+    formTable: {
+      head: ['Soru', 'Kalıp', 'Örnek'],
+      rows: [
+        ['Nerede?', 'Where + is / are + özne?', 'Where is the tiger?'],
+        ['Nerede yaşar?', 'Where + do / does + özne + yalın fiil?', 'Where do penguins live?'],
+        ['Cevap', 'in / on / near + yer', 'In the jungle.']
+      ]
+    },
+    usageTr: [
+      { use: 'Hayvanın yerini sormak', example: 'Where is the elephant?' },
+      { use: 'Yaşadığı yeri sormak', example: 'Where do lions live?' },
+      { use: 'Cevap vermek', example: 'They live in the savanna.' }
+    ],
     examples: [
-      { en: 'Where do lions live?', tr: 'Aslanlar nerede yaşar?' },
-      { en: 'Where is the crocodile hiding?', tr: 'Timsah nerede saklanıyor?' },
-      { en: 'Where can we see wild elephants?', tr: 'Vahşi filleri nerede görebiliriz?' }
-    ]
+      { en: 'Where is the tiger?', tr: 'Kaplan nerede?' },
+      { en: 'It is in the forest.', tr: 'Ormanda.' },
+      { en: 'Where do penguins live?', tr: 'Penguenler nerede yaşar?' },
+      { en: 'They live near the ocean.', tr: 'Okyanusun yakınında yaşarlar.' },
+      { en: 'Where does the eagle fly?', tr: 'Kartal nerede uçar?' },
+      { en: 'Where are the monkeys?', tr: 'Maymunlar nerede?' }
+    ],
+    pitfallTr: '"Where penguins live?" denmez. "Where" dan sonra "is / are" ya da "do / does" gelir: "Where do penguins live?"'
   },
   {
     id: 530,
@@ -756,12 +991,31 @@ const GRAMMAR_POINTS = [
     unitTitleTr: 'Doğada Yaşam & Vahşi Hayvanlar',
     titleEn: 'Comparative and Superlative Adjectives',
     titleTr: 'Üstünlük ve En Üstünlük Sıfatları (Comparative & Superlative)',
-    explanationTr: 'İki hayvanı karşılaştırırken "-er" veya "more" ile üstünlük hâlini kullanırız: "faster". Üç veya daha fazla şeyi karşılaştırırken, en üstün olanı anlatmak için "-est" veya "the most" ile en üstünlük hâlini kullanırız: "the fastest". En üstünlük hâlinden önce her zaman "the" gelir.',
+    explanationTr: 'İki şeyi karşılaştırırken "-er / more", üç ya da daha fazlası içinde en üstünü söylerken "the -est / the most" kullanılır.',
+    formTable: {
+      head: ['Sıfat', 'Karşılaştırma', 'En üstünlük'],
+      rows: [
+        ['fast', 'faster than', 'the fastest'],
+        ['big', 'bigger than', 'the biggest'],
+        ['scary', 'scarier than', 'the scariest'],
+        ['dangerous', 'more dangerous than', 'the most dangerous'],
+        ['good / bad', 'better / worse than', 'the best / the worst']
+      ]
+    },
+    usageTr: [
+      { use: 'İki hayvanı karşılaştırmak', example: 'A tiger is faster than a bear.' },
+      { use: 'En üstünü söylemek', example: 'The whale is the biggest animal.' },
+      { use: 'Uzun sıfatla söylemek', example: 'The shark is the most dangerous fish here.' }
+    ],
     examples: [
-      { en: 'A tiger is faster than a bear.', tr: 'Bir kaplan bir ayıdan daha hızlıdır.' },
-      { en: 'The cheetah is the fastest animal in the national park.', tr: 'Çita, milli parktaki en hızlı hayvandır.' },
-      { en: 'The elephant is the biggest animal in the jungle.', tr: 'Fil, ormandaki en büyük hayvandır.' }
-    ]
+      { en: 'A giraffe is taller than a zebra.', tr: 'Zürafa zebradan daha uzundur.' },
+      { en: 'The elephant is the biggest animal in the forest.', tr: 'Fil ormandaki en büyük hayvandır.' },
+      { en: 'A snake is scarier than a parrot.', tr: 'Yılan papağandan daha korkutucudur.' },
+      { en: 'The leopard is faster than the bear.', tr: 'Leopar ayıdan daha hızlıdır.' },
+      { en: 'The shark is the most dangerous animal in the ocean.', tr: 'Köpek balığı okyanustaki en tehlikeli hayvandır.' },
+      { en: 'The eagle has the best eyes.', tr: 'En iyi gözler kartaldadır.' }
+    ],
+    pitfallTr: 'En üstünlükte "the" unutulmaz: "biggest animal" değil "the biggest animal". Ayrıca "the most biggest" denmez — bir sıfat ya "-est" alır ya "most".'
   },
 
   // ---------- ÜNİTE 8: Evrende Yaşam, Gezegenler & Tatil ----------

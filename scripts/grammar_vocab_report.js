@@ -26,6 +26,7 @@ help use wait open close read write play study learn work live eat drink sleep
 mother father sister brother family home room door window wall floor table chair
 late early ready happy young tall short clean tidy
 eleven twelve twenty thirty forty fifty hundred
+got haven't hasn't aren't shouldn't couldn't wouldn't of course sorry please
 what who where when why how which whose whom
 very too much many more most some any all both each every few little
 please let don't doesn't didn't isn't aren't wasn't weren't can't mustn't won't
@@ -62,8 +63,13 @@ function variants(word) {
   if (word.endsWith('ies')) v.push(word.slice(0, -3) + 'y');
   if (word.endsWith('ing')) { v.push(word.slice(0, -3)); v.push(word.slice(0, -3) + 'e'); }
   if (word.endsWith('ed')) { v.push(word.slice(0, -2)); v.push(word.slice(0, -1)); }
-  if (word.endsWith('er')) v.push(word.slice(0, -2));
-  if (word.endsWith('est')) v.push(word.slice(0, -3));
+  // Karşılaştırma ve en üstünlük: big -> bigger/biggest, easy -> easier/easiest
+  if (word.endsWith('er') || word.endsWith('est')) {
+    const stem = word.endsWith('est') ? word.slice(0, -3) : word.slice(0, -2);
+    v.push(stem, stem + 'e', stem + 'y');
+    if (stem.length > 2 && stem[stem.length - 1] === stem[stem.length - 2]) v.push(stem.slice(0, -1));
+    if (stem.endsWith('i')) v.push(stem.slice(0, -1) + 'y');
+  }
   if (word.endsWith('y')) v.push(word.slice(0, -1));
   return v;
 }
@@ -76,11 +82,16 @@ function offPoolWords(sentence, pool) {
   tokens.forEach((raw, i) => {
     if (i > 0 && /^[A-Z]/.test(raw)) return;
     const word = raw.toLowerCase().replace(/[’]/g, "'");
-    if (variants(word).some(v => pool.has(v))) return;
+    // İyelik takısı: sister's -> sister
+    const base = word.replace(/'s$/, '').replace(/'$/, '');
+    if (variants(word).concat(variants(base)).some(v => pool.has(v))) return;
     out.push(word);
   });
   return out;
 }
+
+// Türkçe karakter içeren hücre İngilizce cümle değildir (tablo başlıkları, açıklamalar).
+function isTurkish(text) { return /[ıİğĞşŞçÇöÖüÜ]/.test(String(text)); }
 
 function englishStrings(point) {
   const out = [];
@@ -89,7 +100,7 @@ function englishStrings(point) {
   if (point.formTable) {
     (point.formTable.rows || []).forEach(row => {
       const last = row[row.length - 1];
-      if (/[a-z]\s+[a-z]/i.test(String(last))) out.push(['kalıp', String(last)]);
+      if (!isTurkish(last) && /[a-z]\s+[a-z]/i.test(String(last))) out.push(['kalıp', String(last)]);
     });
   }
   return out;
