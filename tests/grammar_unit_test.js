@@ -197,6 +197,29 @@ test('6. sınıf: 30 yapı, her yapının 5 geçerli sorusu var', () => {
     });
   });
 });
+// Geçmiş zaman 6. sınıfta ünite 5'te (618) giriyor; ünite 1-4 içeriği onu kullanamaz,
+// çünkü öğrenci henüz görmedi ve 5. sınıfta da hiç geçmiyor.
+const PAST_FORMS = /\b(was|were|wrote|thanked|paid|finished|visited|celebrated|tasted|went|took|made|saw|came|said|began|bought|brought|left|met|started|lost|found|gave|ate|drank|ran|sat|told|thought|sent|spoke|won|became|did|didn't)\b/i;
+test("6. sınıf ünite 1-4 içeriğinde geçmiş zaman yok", () => {
+  const ids = Array.from({ length: 17 }, (_, i) => 601 + i);
+  GRAMMAR_POINTS.filter(p => ids.includes(p.id)).forEach(p => {
+    const strings = [
+      ...p.examples.map(e => e.en),
+      ...p.usageTr.map(u => u.example),
+      ...p.formTable.rows.map(r => r[r.length - 1])
+    ];
+    strings.forEach(text => {
+      const hit = String(text).match(PAST_FORMS);
+      assert.ok(!hit, `${p.id} ünite 1-4 cümlesinde geçmiş zaman var ("${hit && hit[0]}"): ${text}`);
+    });
+  });
+  GRAMMAR_ITEMS.filter(it => ids.includes(it.grammarPointId)).forEach(it => {
+    const text = it.prompt + ' ' + it.options.map(o => o.text).join(' ');
+    const hit = text.match(PAST_FORMS);
+    assert.ok(!hit, `${it.id} sorusunda geçmiş zaman var ("${hit && hit[0]}")`);
+  });
+});
+
 test('sınıflar arası id çakışması yok', () => {
   const pointIds = GRAMMAR_POINTS.map(p => p.id);
   assert.equal(new Set(pointIds).size, pointIds.length, 'yapı id tekrarı var');

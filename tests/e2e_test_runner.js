@@ -4166,6 +4166,7 @@ registerTest(3, 'Gramer', 'test_grammar_grade6_progress_does_not_touch_grade5', 
   const id5 = grammarPoints5(env)[0].id;
   for (let round = 0; round < 3; round++) {
     const items = grammarStartPractice(env, id6);
+    items.forEach(it => assertEqual(it.grammarPointId, id6, 'oturum yalnız o yapının sorularını çekmeli'));
     items.forEach(() => {
       const cur = env.APP.getState().grammarView.practiceItems[env.APP.getState().grammarView.practiceIdx];
       env.APP.answerGrammarPractice(cur.options.findIndex(o => o.correct));

@@ -1,12 +1,12 @@
 #!/usr/bin/env node
 /**
- * Gramer örnek cümlelerindeki kelimeleri 5. sınıf MEB kelime havuzuyla karşılaştırır.
+ * Gramer örnek cümlelerini MEB kelime havuzuyla karşılaştırır ve seviye ölçülerini basar.
  *
  * Rapor üretir, test değil: havuz dışı kelime her zaman yasak değil (özel ad, şeffaf
  * kelime, kuralın gerektirdiği tek kelime serbest). Cümle başına birden çok havuz dışı
  * kelime çıkıyorsa cümle sadeleştirilmeli.
  *
- * Kullanım: node scripts/grammar_vocab_report.js [unitNum ...]
+ * Kullanım: node scripts/grammar_vocab_report.js [--grade N] [unitNum ...]
  */
 
 const { GRAMMAR_POINTS } = require('../grammar-data.js');
@@ -27,6 +27,20 @@ mother father sister brother family home room door window wall floor table chair
 late early ready happy young tall short clean tidy
 eleven twelve twenty thirty forty fifty hundred
 got haven't hasn't aren't shouldn't couldn't wouldn't of course sorry please
+while although until across through along past onto off
+last next another other same own kind sort way part thing
+people person someone something anyone anything everyone everything nobody
+think thinks stop stops start starts keep keeps need needs hope hopes
+maybe probably really quite enough instead together alone
+myself yourself himself herself itself ourselves yourselves themselves
+team guest idea job moment plan project test question answer word sentence
+arrive check ask listen prefer choose bring take give show tell visit travel
+build finish continue prepare carry wait pass join leave enter move turn
+difficult easy important new old young busy free quiet loud dark bright
+friendly famous local public special different true false
+plane bus car train station airport city town street road park garden shop
+money water food air land sea sky summer winter spring autumn weather
+audience reporter cook manager engineer scientist singer''')
 was were went saw took made had came said ate drank wrote ran found gave knew
 left met put sat told thought brought bought began became sent spoke won lost
 going
@@ -85,7 +99,7 @@ function variants(word) {
 /** Bir İngilizce cümledeki havuz dışı kelimeler. Cümle başı dışındaki büyük harfli
  *  kelimeler özel ad sayılıp atlanır. */
 function offPoolWords(sentence, pool) {
-  const tokens = sentence.split(/[^A-Za-zÀ-ÿ'’]+/).filter(Boolean);
+  const tokens = sentence.split(/[^A-Za-zÀ-ÿışğüöçİIŞĞÜÖÇ'’]+/).filter(Boolean);
   const out = [];
   tokens.forEach((raw, i) => {
     if (i > 0 && /^[A-Z]/.test(raw)) return;
