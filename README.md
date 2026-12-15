@@ -1,43 +1,71 @@
-# 🌟 Learnish • Modern İngilizce Kelime Platformu
+# 🌟 Learnish • Çevrimdışı İngilizce Kelime ve Gramer Platformu
 
-**Learnish**, 5. Sınıf Türkiye Yüzyılı Maarif Modeli, YDS/YÖKDİL Akademik Hazırlık ve The Oxford 5000 uluslararası standartlarına göre hazırlanmış **6.658 kelimelik** eksiksiz ve modern bir dijital öğrenme platformudur.
+**Learnish**, Türk öğrenciler için hazırlanmış; hesap, reklam ve sunucu gerektirmeyen, tamamen tarayıcıda çalışan bir İngilizce çalışma uygulamasıdır. **11.000 benzersiz kelime ve kalıp**, MEB Maarif müfredatına bağlı **gramer bölümü** ve cihaz içinde çalışan **Mentor** ile gelir.
 
 ---
 
-## 🏛️ 3 Temel Öğrenim Modülü
+## 🏛️ Öğrenme Rotaları
 
-1. **🎓 5. Sınıf Maarif Modeli:**
-   - MEB 5. Sınıf müfredatındaki 8 Tema (School Life, Classroom Life vb.) ve 82 günlük kazanım döngüsü (817 kelime).
-2. **🎯 YDS & YÖKDİL Akademik Modülü:**
-   - 2.894 adet B2 ve C1 akademik kelime, eş anlam kümeleri (synonym clusters), edat ipuçları (`+ to`, `+ with` vb.) ve ÖSYM formatında cümle tamamlama (cloze) testleri.
-3. **🌍 The Oxford 5000:**
-   - A1'den C1'e 5.841 kelimelik uluslararası standart sözlük, fonetik IPA okunuşları ve seviye bazlı çalışma.
+| Rota | İçerik |
+|------|--------|
+| **🎓 MEB Maarif Modeli** | 817 müfredat kelimesi (5. sınıf için 8 tema, 82 günlük paket). Müfredat 1–12. sınıf için tanımlıdır; uygulamada sınıf seçilebilir. |
+| **🎯 YDS & YÖKDİL** | 8.170 akademik kelime ve kalıp (2020–2026 ÖSYM sınavları): edatlı fiiller, phrasal verbs, eşdizimler, bağlaçlar ve cloze (cümle tamamlama) testleri. |
+| **🌍 The Oxford 5000** | 5.888 kelime, A1–C1 CEFR seviyeleri ve IPA okunuşları. |
+
+> Bir kelime birden fazla rotada geçebildiği için rota toplamları 11.000'den büyüktür; havuz tekilleştirilmiştir.
+
+## 📚 Bölümler
+
+Kontrol Merkezi, Günün Çalışması, Flashcard, Quiz & Test, Kelime Havuzu, Defterler, İstatistik, **Gramer** (5. ve 6. sınıf; 61 konu, 305 alıştırma) ve **Mentor** (çevrimdışı Türkçe koç). İlerleme `localStorage`'da tutulur; dışa/içe aktarılabilir. Telaffuz için tarayıcının Web Speech API'si kullanılır.
 
 ---
 
 ## 📁 Klasör Mimarisi
 
 ```
-Learnish/
-├── index.html                   -> Ana web uygulaması (Çift tıklayarak hemen açılır)
-├── app.css                      -> Swiss Minimalist & Editorial Slate tasarım sistemi
-├── app.js                       -> Modüler motor, ses sentezleyici, YDS Cloze test motoru
-├── words-data.js                -> 6.658 kelimelik birleşik JavaScript veritabanı
-├── build.py                     -> Tek tıkla veritabanı ve tek dosya HTML derleyicisi
-├── Learnish_Tek_Dosya_Web_App.html -> İnternetsiz çalışan tek dosya sürümü
-├── Uygulamayı_Başlat.command    -> Tek tıkla Mac & Mobil Wi-Fi sunucusu başlatıcı
-├── GitHuba_Gonder.command       -> Otomatik GitHub senkronizasyonu
-├── manifest.json & service-worker.js -> PWA çevrimdışı mobil yükleme yapılandırması
-├── favicon.png, icon-192.png, icon-512.png -> Uygulama simgeleri
-└── belgeler/                    -> CEFR veritabanı JSONları (ham Word/PDF/Excel kaynakları yalnızca yerelde)
+learnish/
+├── index.html                      -> Ana uygulama
+├── app.css / app.js                -> Tasarım sistemi ve uygulama motoru
+├── words-data.js                   -> 11.000 kelimelik birleşik veri tabanı
+├── curriculum-data.js              -> 1–12. sınıf MEB müfredatı ve ünite sınıflandırıcı
+├── grammar-data.js / grammar.js    -> Gramer konuları, alıştırmalar ve DOM'suz gramer motoru
+├── mentor.js                       -> Çevrimdışı Mentor motoru
+├── build.py                        -> Veri derleyici ve tek dosya paketleyici
+├── Learnish_Tek_Dosya_Web_App.html -> İnternetsiz çalışan tek dosya sürümü (build.py üretir)
+├── manifest.json / service-worker.js -> PWA yapılandırması (önbellek sürümünü build.py damgalar)
+├── assets/, favicon.png, icon-*.png, logo.svg -> Görseller
+├── data/                           -> YDS örnek cümle katmanları (yds_examples*.json)
+├── belgeler/                       -> Derleme için JSON kaynakları (ham PDF/Word/Excel yalnızca yerelde)
+├── scripts/                        -> Veri hazırlama, doğrulama ve erişilebilirlik araçları
+├── tests/                          -> Birim ve uçtan uca testler
+├── PRODUCT.md / DESIGN.md          -> Ürün tanımı ve tasarım sistemi
+├── Uygulamayı_Başlat.command       -> macOS: yerel sunucu (telefonla aynı Wi-Fi'da test)
+└── GitHuba_Gonder.command          -> macOS: paketle, commit'le, main'e gönder (Vercel yayınlar)
 ```
 
 ---
 
 ## 🚀 Hızlı Başlangıç
 
-### Bilgisayarda:
-* [index.html](file:///Users/erencekin/Desktop/İntegral/Learnish/index.html) veya [Learnish_Tek_Dosya_Web_App.html](file:///Users/erencekin/Desktop/İntegral/Learnish/Learnish_Tek_Dosya_Web_App.html) dosyasına çift tıklayarak tarayıcınızda açabilirsiniz.
+* **Bilgisayarda:** `index.html` veya `Learnish_Tek_Dosya_Web_App.html` dosyasına çift tıklayın.
+* **Telefonda:** `Uygulamayı_Başlat.command` dosyasını çalıştırın; ekrandaki yerel IP adresini telefon tarayıcısında açıp **"Ana Ekrana Ekle"** deyin. (http üzerinde mikrofon çalışmaz; konuşma özelliği için https adresini kullanın.)
 
-### Telefonda (iPhone / Android):
-* [Uygulamayı_Başlat.command](file:///Users/erencekin/Desktop/İntegral/Learnish/Uygulamayı_Başlat.command) dosyasını çalıştırın, ekranda çıkan yerel IP adresini telefon tarayıcınızda açıp **"Ana Ekrana Ekle"** seçeneğini seçin.
+## 🛠️ Geliştirme
+
+Bağımlılık ve paket yöneticisi yoktur; Python 3 ve Node.js yeterlidir.
+
+```bash
+python3 build.py --bundle   # tek dosya sürümünü yeniden üretir, önbellek sürümünü damgalar
+python3 build.py --check    # tek dosya sürümü kaynaklarla senkron mu? (uyumsuzsa çıkış kodu 1)
+python3 build.py --all      # tam veri tabanı derlemesi (ham kaynak belgeler gerekir)
+
+node tests/grammar_unit_test.js
+node tests/mentor_unit_test.js
+node tests/e2e_test_runner.js
+```
+
+Kaynak dosyaları (`app.js`, `app.css`, `index.html`, `*-data.js`) değiştirdikten sonra `python3 build.py --bundle` çalıştırmayı unutmayın; aksi halde tek dosya sürümü eski kalır.
+
+## 🌐 Yayın
+
+`main` dalına gönderilen her değişiklik Vercel tarafından otomatik yayınlanır. Güvenlik başlıkları ve önbellek kuralları `vercel.json` içindedir; yayına girmeyen dosyalar `.vercelignore` ile belirlenir.
