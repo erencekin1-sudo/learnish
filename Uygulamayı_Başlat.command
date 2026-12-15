@@ -1,6 +1,6 @@
 #!/bin/bash
 # ==============================================================================
-# 5. SINIF MAARİF İNGİLİZCE KELİME DÜNYASI - BAŞLATICI
+# LEARNISH - YEREL SUNUCU BAŞLATICI
 # Çift tıklayarak hem bilgisayarınızda hem telefonunuzda açabilirsiniz.
 # ==============================================================================
 
@@ -12,13 +12,13 @@ LOCAL_IP=$(ipconfig getifaddr en0 2>/dev/null || ipconfig getifaddr en1 2>/dev/n
 PORT=8080
 
 echo "================================================================="
-echo " 📚 5. SINIF MAARİF İNGİLİZCE KELİME DÜNYASI BAŞLATILDI"
+echo " 📚 LEARNISH BAŞLATILDI"
 echo "================================================================="
 echo "💻 Bilgisayarınızda Açılıyor: http://localhost:$PORT"
 echo "📱 Cep Telefonunuzda Açmak İçin: http://$LOCAL_IP:$PORT"
 echo "   (Telefonunuz aynı Wi-Fi ağına bağlıyken Safari/Chrome'a yazın)"
 echo "   ⚠️  Not: Telefonda http://IP adresinde MİKROFON ÇALIŞMAZ (tarayıcı güvenlik kuralı)."
-echo "      Mikrofonlu Speaking özelliği için telefonda https (GitHub Pages) adresini kullanın."
+echo "      Mikrofonlu Speaking özelliği için telefonda https (Vercel) adresini kullanın."
 echo "================================================================="
 echo "Uygulamayı durdurmak için bu Terminal penceresini kapatabilirsiniz."
 echo ""

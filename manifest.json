@@ -1,7 +1,7 @@
 {
   "name": "Learnish • İngilizce Kelime Platformu",
   "short_name": "Learnish",
-  "description": "Learnish: 5. Sınıf Maarif Modeli, YDS/YÖKDİL Akademik ve The Oxford 5000 (A1-C1) 6.658 kelimelik interaktif İngilizce kelime çalışma platformu.",
+  "description": "Learnish: MEB Maarif Modeli müfredatı, YDS/YÖKDİL Akademik ve The Oxford 5000 (A1-C1) ile 11.000 kelimelik, çevrimdışı çalışan interaktif İngilizce çalışma platformu.",
   "start_url": "./index.html",
   "display": "standalone",
   "background_color": "#0B0E14",

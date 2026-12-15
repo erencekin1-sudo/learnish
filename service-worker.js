@@ -1,9 +1,9 @@
 /**
- * Service Worker for 5. Sınıf Maarif İngilizce PWA
+ * Learnish PWA Service Worker
  * Caches core assets for offline usage on mobile and desktop
  */
 
-const CACHE_NAME = 'learnish-af67e334';
+const CACHE_NAME = 'learnish-3728ad2b';
 const ASSETS_TO_CACHE = [
   './',
   './index.html',

@@ -5,6 +5,9 @@
 belgeler/
 scratch/
 scripts/
+data/
+tests/
+docs/
 
 # 2. Monolithic single-file HTML (offline desktop use only; Vercel serves index.html)
 Learnish_Tek_Dosya_Web_App.html
