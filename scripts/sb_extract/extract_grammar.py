@@ -246,16 +246,25 @@ def extract_grammar(pdf_path, source_id):
     return _gc(pdf_path, source_id) if source_id.startswith('gc') else _viva(pdf_path, source_id)
 
 
+def write_outputs(recs, data_path, pending_path):
+    """Doğrulanmış kayıtlar uygulamaya; needsReview olanlar öğretmen onayı için ayrı JSON'a.
+    Cevabı doğrulanmamış soru uygulama verisine ASLA girmez (çocuk tahmine göre puanlanmasın)."""
+    ok = [r for r in recs if not r['needsReview']]
+    pending = [r for r in recs if r['needsReview']]
+    with open(data_path, 'w', encoding='utf-8') as f:
+        f.write('window.SORUBANKASI_DATA_GRAMMAR = ' + json.dumps({'questions': ok}, ensure_ascii=False) + ';\n')
+    with open(pending_path, 'w', encoding='utf-8') as f:
+        json.dump(pending, f, ensure_ascii=False, indent=1)
+        f.write('\n')
+    return ok, pending
+
+
 def main(gc_pdf, viva_pdf):
     recs = extract_grammar(gc_pdf, 'gc5') + extract_grammar(viva_pdf, 'viva5')
-    path = os.path.join(ROOT, 'sorubankasi-data-grammar.js')
-    with open(path, 'w', encoding='utf-8') as f:
-        f.write('window.SORUBANKASI_DATA_GRAMMAR = ' +
-                json.dumps({'questions': recs}, ensure_ascii=False) + ';\n')
-    for src in ('gc5', 'viva5'):
-        rs = [r for r in recs if r['source'] == src]
-        print(src, len(rs), 'needsReview', sum(r['needsReview'] for r in rs),
-              dict(Counter(r['topic'] for r in rs)))
+    ok, pending = write_outputs(recs, os.path.join(ROOT, 'sorubankasi-data-grammar.js'),
+                                os.path.join(ROOT, 'belgeler', 'viva5_onay_bekleyen.json'))
+    print('shipped', len(ok), dict(Counter(r['topic'] for r in ok)))
+    print('onay bekleyen (belgeler/viva5_onay_bekleyen.json)', len(pending))
 
 
 if __name__ == '__main__':

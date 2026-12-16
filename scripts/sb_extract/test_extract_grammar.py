@@ -1,7 +1,8 @@
 import glob, os, sys, unittest
 sys.path.insert(0, os.path.dirname(__file__))
 from extract import ROOT
-from extract_grammar import extract_grammar, viva_items
+import json, tempfile
+from extract_grammar import extract_grammar, viva_items, write_outputs
 
 VIVA = glob.glob(os.path.join(ROOT, 'belgeler', 'englisg-grammar-book-for-class-5*.pdf'))
 GC = glob.glob(os.path.join(ROOT, 'belgeler', 'class-5-english-grammar-book*.pdf'))
@@ -30,6 +31,19 @@ class VivaItemsTest(unittest.TestCase):
                         '            (hospital/circus).',
                         '  3. A pride of spectators gathered around the winner.'])
         self.assertEqual(r, [('There is ____ rice in the sack.', ['several', 'little'])])
+
+
+class WriteOutputsTest(unittest.TestCase):
+    def test_unverified_never_in_shipped_data(self):
+        recs = [{'id': 'gc5-p1-A1', 'source': 'gc5', 'needsReview': False, 'topic': 'Will'},
+                {'id': 'viva5-p3-1', 'source': 'viva5', 'needsReview': True, 'topic': 'Nouns'}]
+        with tempfile.TemporaryDirectory() as d:
+            data, pend = os.path.join(d, 'data.js'), os.path.join(d, 'pending.json')
+            write_outputs(recs, data, pend)
+            shipped = open(data, encoding='utf-8').read()
+            self.assertIn('gc5-p1-A1', shipped)
+            self.assertNotIn('viva5', shipped)
+            self.assertEqual([r['id'] for r in json.load(open(pend, encoding='utf-8'))], ['viva5-p3-1'])
 
 
 @unittest.skipUnless(VIVA and GC, 'source PDFs missing')
@@ -63,6 +77,7 @@ class ExtractGrammarTest(unittest.TestCase):
             self.assertTrue(0 <= q['answer'] < len(q['options']), q['id'])
             self.assertEqual(q['stem'].count('____'), 1, q['id'])
             self.assertIsNone(q['stemImage'])
+        self.assertTrue(all(q['needsReview'] for q in self.viva))
         ids = [q['id'] for q in self.viva + self.gc]
         self.assertEqual(len(ids), len(set(ids)))
 

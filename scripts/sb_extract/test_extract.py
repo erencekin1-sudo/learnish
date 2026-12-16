@@ -1,6 +1,6 @@
 import glob, json, os, sys, tempfile, unittest
 sys.path.insert(0, os.path.dirname(__file__))
-from extract import extract_source, write_data_js, is_fixed_order, ROOT
+from extract import extract_source, write_data_js, is_fixed_order, ROOT, KNOWN_BAD
 
 PDFS = glob.glob(os.path.join(ROOT, 'belgeler', 'ilide.info-5-snf*.pdf'))
 
@@ -94,6 +94,13 @@ class ExtractFullTest(unittest.TestCase):
             recs = extract_source(PDFS[0], 'hiz5', tmp)
         self.assertEqual(len(recs), 800)
         self.assertEqual(len({r['id'] for r in recs}), 800)
+
+
+class KnownBadTest(unittest.TestCase):
+    def test_shipped_data_flags_known_bad(self):
+        txt = open(os.path.join(ROOT, 'sorubankasi-data.js'), encoding='utf-8').read()
+        qs = json.loads(txt[txt.index('{'):txt.rindex('}') + 1])['questions']
+        self.assertLessEqual(KNOWN_BAD, {q['id'] for q in qs if q['needsReview']})
 
 
 if __name__ == '__main__':

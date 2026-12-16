@@ -23,6 +23,11 @@ COL_BOTTOM = 758                 # footer "5. Sınıf" starts at y≈763
 ZOOM = 3.2                       # ~900 px for a full column width
 WEBP_Q = 60
 
+# Kaynakta şıkları bozuk bilinen sorular: yeniden çıkarmada da needsReview=True kalır (motor bunları sunmaz).
+# hiz5-t7-q9: iki özdeş "Club" metin şıkkı, doğru cevap tek resimli şık; hiz5-t11-q10: doğru cevap tek resimli
+# şık olduğu için kendini ele veriyor.
+KNOWN_BAD = {'hiz5-t7-q9', 'hiz5-t11-q10'}
+
 FIXED_RES = [
     re.compile(r'\b(?:I{1,3}|IV)\s*(?:and|&|,|-|–)\s*(?:I{1,3}|IV)\b'),
     re.compile(r'\b(?:I{1,3}|IV)\.[a-d]\b'),  # matching: "I.a – II.d – .."
@@ -160,7 +165,7 @@ def _question(page, words, marks, col, num, y_end, test, no, key, source_id, out
     if hit != [key]:
         review.append(f'marker:{"".join(hit) or "-"}!=key:{key}')
     rec['fixedOrder'] = is_fixed_order([o['text'] for o in opts])
-    rec['needsReview'] = bool(review)
+    rec['needsReview'] = bool(review) or rid in KNOWN_BAD
     return rec, review
 
 
