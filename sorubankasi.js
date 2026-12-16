@@ -97,7 +97,7 @@
     function finish() {
       if (!S) return null;
       var items = S.items.filter(function (it) { return it.attempts > 0 || it.done; }).map(function (it) {
-        return { qid: it.qid, ms: it.ms, picks: it.picks, attempts: it.attempts, correct: it.done };
+        return { qid: it.qid, theme: byId[it.qid].theme, ms: it.ms, picks: it.picks, attempts: it.attempts, correct: it.done };
       });
       var byTheme = {}, first = 0, ev = 0, msSum = 0;
       items.forEach(function (it) {
@@ -134,7 +134,7 @@
 
   function buildReport(sum, opts) {
     var name = opts && opts.studentName;
-    var rows = sum.items.map(function (it) { return { it: it, theme: sum.theme == null ? '' : sum.theme }; });
+    var rows = sum.items.map(function (it) { return { it: it, theme: it.theme != null ? it.theme : sum.theme != null ? sum.theme : '' }; });
     var lines = [];
     if (name) lines.push('Öğrenci: ' + name);
     if (sum.date) lines.push('Tarih: ' + sum.date);
@@ -162,7 +162,7 @@
     return { url: url, truncated: true };
   }
 
-  function isValidEmail(s) { return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(s); }
+  function isValidEmail(s) { return /^[^\s@,;?&]+@[^\s@]+\.[^\s@]+$/.test(s); }
 
   return { createEngine: createEngine, buildReport: buildReport, buildMailto: buildMailto, isValidEmail: isValidEmail };
 });

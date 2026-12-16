@@ -163,3 +163,16 @@ test('geçersiz adres isValidEmail=false', () => {
   for (const s of ['', 'a@b', 'x y@z.com']) assert.equal(isValidEmail(s), false);
   assert.equal(isValidEmail('a@b.co'), true);
 });
+
+test('finish() her soruya theme ekler; CSV tema sütunu item.theme kullanır', () => {
+  const qs = mkQs(2, 5); const { e } = mk({ qs });
+  e.start({ theme: null, count: 6 });
+  solve(e, qs);
+  const sum = e.finish();
+  assert.ok(sum.items.every(it => it.theme === 1 || it.theme === 2));
+  const r = buildReport({ ...sum, items: [{ ...sum.items[0], theme: 2 }] }, {});
+  assert.equal(r.csv.split('\n')[1].split(',')[1], '2');
+});
+test('isValidEmail virgül, noktalı virgül, ? ve & içeren yerel kısmı reddeder', () => {
+  for (const s of ['a,b@c.com', 'a;b@c.com', 'a?b@c.com', 'a&b@c.com']) assert.equal(isValidEmail(s), false);
+});
