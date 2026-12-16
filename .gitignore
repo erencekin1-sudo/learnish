@@ -42,3 +42,6 @@ learnish_mobile_preview.png
 
 # Impeccable yerel önbelleği
 .impeccable/hook.cache.json
+
+# Soru Bankası: yayınevi soru görselleri yayına alınmayacak (telif kararı bekliyor); yedek: ../sb_resimler_yedek
+assets/sb/
