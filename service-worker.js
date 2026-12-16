@@ -3,7 +3,9 @@
  * Caches core assets for offline usage on mobile and desktop
  */
 
-const CACHE_NAME = 'learnish-fb217327';
+// Soru görselleri sürümden bağımsız sabit önbellekte: CACHE_NAME artınca ~18 MB yeniden inmesin.
+const SB_IMG_CACHE = 'learnish-sb-img-v1';
+const CACHE_NAME = 'learnish-2305ee14';
 const ASSETS_TO_CACHE = [
   './',
   './index.html',
@@ -40,7 +42,7 @@ self.addEventListener('activate', (event) => {
     caches.keys().then((keys) => {
       return Promise.all(
         keys.map((key) => {
-          if (key !== CACHE_NAME) {
+          if (key !== CACHE_NAME && key !== SB_IMG_CACHE) {
             return caches.delete(key);
           }
         })
@@ -68,7 +70,7 @@ self.addEventListener('fetch', (event) => {
   // Soru görselleri (~18 MB): kurulumda değil, ilk görüntülemede önbelleğe alınır; sonra çevrimdışı açılır.
   if (new URL(req.url).pathname.includes('/assets/sb/')) {
     event.respondWith(
-      caches.open(CACHE_NAME).then((cache) =>
+      caches.open(SB_IMG_CACHE).then((cache) =>
         cache.match(req).then((hit) => hit || fetch(req).then((res) => {
           if (res && res.ok) cache.put(req, res.clone());
           return res;

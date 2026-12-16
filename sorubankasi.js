@@ -30,11 +30,8 @@
       return a;
     }
 
-    // needsReview (cevabı kaynakta doğrulanmamış) sorular yalnız sb_settings.showUnreviewed açıkken.
-    function visible() {
-      var all = read('sb_settings', {}).showUnreviewed === true;
-      return questions.filter(function (q) { return all || !q.needsReview; });
-    }
+    // needsReview (cevabı kaynakta doğrulanmamış / şıkları bozuk) sorular hiçbir koşulda sunulmaz.
+    function visible() { return questions.filter(function (q) { return !q.needsReview; }); }
     function group(key) {
       var seen = {}; readArr('sb_seen').forEach(function (id) { seen[id] = 1; });
       var out = {}, order = [];
@@ -82,6 +79,7 @@
       var it = S.items[S.idx], q = byId[it.qid];
       return {
         id: q.id, stem: q.stem, stemImage: q.stemImage, position: S.idx + 1, total: S.total,
+        picks: it.picks.map(function (o) { return it.order.indexOf(o); }), done: it.done,
         options: it.order.map(function (o, i) { return { text: q.options[o].text, image: q.options[o].image, pick: i }; })
       };
     }
@@ -89,7 +87,7 @@
     function answer(pick) {
       if (!S || S.idx >= S.total) return { correct: false, attempts: 0, done: false };
       var it = S.items[S.idx], q = byId[it.qid];
-      if (it.done) return { correct: true, attempts: it.attempts, done: true };
+      if (it.done) return { correct: it.order[pick] === q.answer, attempts: it.attempts, done: true };
       var orig = it.order[pick];
       if (orig === undefined || it.picks.indexOf(orig) >= 0) return { correct: false, attempts: it.attempts, done: false };
       it.picks.push(orig); it.attempts++;
@@ -121,7 +119,7 @@
         theme: S.theme, topic: S.topic, total: items.length, correctFirstTry: first, correctEventually: ev,
         avgMs: ev ? Math.round(msSum / ev) : 0, items: items, byTheme: byTheme
       };
-      write('sb_sessions', readArr('sb_sessions').concat([{ at: now(), summary: sum }]).slice(-200));
+      if (items.length) write('sb_sessions', readArr('sb_sessions').concat([{ at: now(), summary: sum }]).slice(-200));
       write('sb_seen', readArr('sb_seen').concat(items.map(function (i) { return i.qid; })).filter(function (id, i, a) { return a.indexOf(id) === i; }));
       store.set('sb_current', null);
       S = null;
@@ -140,26 +138,36 @@
 
   var L = 'ABCD', MAX_URL = 1900, MORE = '… (tamamı için CSV indirin)';
   var letters = function (picks) { return picks.map(function (p) { return L[p]; }).join(' → '); };
-  var sec = function (ms) { return Math.round(ms / 100) / 10; };
+  var NAMES = { 1: 'Okul Hayatı', 2: 'Sınıf Hayatı', 3: 'Kişisel Hayat', 4: 'Aile Hayatı', 5: 'Mahalle ve Şehir Hayatı', 6: 'Dünyada Hayat', 7: 'Doğada Hayat', 8: 'Evren ve Gelecek' };
+  var themeName = function (t) { return typeof t === 'number' ? NAMES[t] || t + '. Tema' : t; };
+  var sec = function (ms) { return String(Math.round(ms / 100) / 10).replace('.', ','); };
+  var took = function (it) { return it.correct ? sec(it.ms) + ' sn' : 'çözülmedi'; };
+  // hiz5-t3-q7 -> "Test 3 · Soru 7"; gc5-p20-B1 / gc5-t1-C3 -> "<konu> · s. 20 · Soru B1"; tanımsız id aynen.
+  var label = function (id, topic) {
+    var m = /^hiz\d+-t(\d+)-q(\d+)$/.exec(id), g = /^gc\d+-(?:p(\d+)|t(\d+))-([A-Z]\d+)$/.exec(id);
+    if (m) return 'Test ' + m[1] + ' · Soru ' + m[2];
+    if (g) return (topic ? topic + ' · ' : '') + (g[1] ? 's. ' + g[1] : 'Test ' + g[2]) + ' · Soru ' + g[3];
+    return id;
+  };
   var csvCell = function (v) { v = String(v); return /[",\n]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v; };
 
   function buildReport(sum, opts) {
     var name = opts && opts.studentName;
-    var rows = sum.items.map(function (it) { return { it: it, theme: it.theme != null ? it.theme : sum.theme != null ? sum.theme : sum.topic || '' }; });
+    var rows = sum.items.map(function (it) { return { it: it, theme: themeName(it.theme != null ? it.theme : sum.theme != null ? sum.theme : sum.topic || '') }; });
     var lines = [];
     if (name) lines.push('Öğrenci: ' + name);
     if (sum.date) lines.push('Tarih: ' + sum.date);
-    lines.push(sum.topic ? 'Konu: ' + sum.topic : 'Tema: ' + (sum.theme == null ? 'Karışık' : sum.theme),
+    lines.push(sum.topic ? 'Konu: ' + sum.topic : 'Tema: ' + (sum.theme == null ? 'Karışık' : themeName(sum.theme)),
       'Toplam soru: ' + sum.total,
       'İlk denemede doğru: ' + sum.correctFirstTry + '/' + sum.total,
       'Sonunda doğru: ' + sum.correctEventually + '/' + sum.total,
       'Ortalama süre: ' + sec(sum.avgMs) + ' saniye', '',
-      'Sorular (soru no, süre sn, deneme, seçimler):');
+      'Sorular (soru, süre, deneme, kitaptaki şık seçimleri):');
     sum.items.forEach(function (it) {
-      lines.push(it.qid + ' | ' + sec(it.ms) + ' sn | ' + it.attempts + ' deneme | ' + letters(it.picks));
+      lines.push(label(it.qid, sum.topic) + ' | ' + took(it) + ' | ' + it.attempts + ' deneme | ' + letters(it.picks));
     });
-    var csv = ['soru,tema,süre_sn,deneme,ilk_denemede_doğru,seçimler'].concat(rows.map(function (r) {
-      return [r.it.qid, r.theme, sec(r.it.ms), r.it.attempts, r.it.correct && r.it.attempts === 1 ? 'evet' : 'hayır', letters(r.it.picks)].map(csvCell).join(',');
+    var csv = ['soru,tema,süre_sn,deneme,ilk_denemede_doğru,kitaptaki_şık'].concat(rows.map(function (r) {
+      return [label(r.it.qid, sum.topic), r.theme, r.it.correct ? sec(r.it.ms) : 'çözülmedi', r.it.attempts, r.it.correct && r.it.attempts === 1 ? 'evet' : 'hayır', letters(r.it.picks)].map(csvCell).join(',');
     })).join('\n');
     return { subject: 'Soru Bankası raporu' + (name ? ' - ' + name : ''), body: lines.join('\n'), csv: csv };
   }
@@ -173,7 +181,7 @@
     return { url: url, truncated: true };
   }
 
-  function isValidEmail(s) { return /^[^\s@,;?&]+@[^\s@,;?&]+\.[^\s@,;?&]+$/.test(s); }
+  function isValidEmail(s) { return /^[^\s@,;?&#%]+@[^\s@,;?&#%]+\.[^\s@,;?&#%]+$/.test(s); }
 
   return { createEngine: createEngine, buildReport: buildReport, buildMailto: buildMailto, isValidEmail: isValidEmail };
 });

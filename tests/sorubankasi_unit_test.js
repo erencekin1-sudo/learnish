@@ -90,7 +90,7 @@ test('bozuk localStorage JSON boş başlar', () => {
   const { e } = mk({ store });
   assert.equal(e.resume(), null);
   assert.equal(e.themes()[0].seen, 0);
-  e.start({ theme: 1, count: 3 });
+  e.start({ theme: 1, count: 3 }); e.answer(0);
   assert.doesNotThrow(() => e.finish());
   assert.equal(JSON.parse(store.get('sb_sessions')).length, 1);
 });
@@ -121,7 +121,7 @@ test('erken bitirme yalnız ulaşılan soruları sayar ve seen\'e yalnız onlar�
 });
 test('sb_sessions son 200 oturumla sınırlıdır', () => {
   const { e, store } = mk({ qs: mkQs(1, 5) });
-  for (let i = 0; i < 205; i++) { e.start({ theme: 1, count: 1 }); e.finish(); }
+  for (let i = 0; i < 205; i++) { e.start({ theme: 1, count: 1 }); e.answer(0); e.finish(); }
   assert.equal(JSON.parse(store.get('sb_sessions')).length, 200);
 });
 test('next() soru bitmeden no-op', () => {
@@ -143,7 +143,7 @@ test('rapor Türkçe, yüzdesiz, seçimler harf', () => {
 test('csv başlığı ve kaçış', () => {
   const r = buildReport({ ...sum, items: [{ qid: 'a,"b"', ms: 1500, picks: [0, 3], attempts: 2, correct: true }] }, {});
   const [h, row] = r.csv.split('\n');
-  assert.equal(h, 'soru,tema,süre_sn,deneme,ilk_denemede_doğru,seçimler');
+  assert.equal(h, 'soru,tema,süre_sn,deneme,ilk_denemede_doğru,kitaptaki_şık');
   assert.ok(row.startsWith('"a,""b""",'));
   assert.ok(row.includes('A → D'));
   assert.ok(!r.csv.startsWith('\uFEFF'));
@@ -171,7 +171,7 @@ test('finish() her soruya theme ekler; CSV tema sütunu item.theme kullanır', (
   const sum = e.finish();
   assert.ok(sum.items.every(it => it.theme === 1 || it.theme === 2));
   const r = buildReport({ ...sum, items: [{ ...sum.items[0], theme: 2 }] }, {});
-  assert.equal(r.csv.split('\n')[1].split(',')[1], '2');
+  assert.equal(r.csv.split('\n')[1].split(',')[1], 'Sınıf Hayatı');
 });
 test('isValidEmail virgül, noktalı virgül, ? ve & içeren yerel kısmı reddeder', () => {
   for (const s of ['a,b@c.com', 'a;b@c.com', 'a?b@c.com', 'a&b@c.com']) assert.equal(isValidEmail(s), false);
@@ -203,10 +203,57 @@ test('start({topic}) yalnız o konudan; Karışık dilbilgisini almaz', () => {
   assert.match(buildReport(s, {}).body, /Konu: Will/);
   assert.equal(e.start({ theme: null, count: 50 }).total, 4);
 });
-test('onaysız sorular ayar açılınca havuza girer', () => {
-  const { e, store } = mk({ qs: mkGrammar() });
-  assert.equal(e.start({ topic: 'Nouns', count: 10 }).total, 0);
+test('needsReview soruları her zaman gizli (tema ve konu), ayar etkisiz', () => {
+  const qs = mkGrammar(); qs[0].needsReview = true; // sayısal temadaki bir soru
+  const { e, store } = mk({ qs });
   store.set('sb_settings', JSON.stringify({ showUnreviewed: true }));
-  assert.deepEqual(e.topics().map(t => t.id), ['Will', 'Nouns']);
-  assert.equal(e.start({ topic: 'Nouns', count: 10 }).total, 2);
+  assert.deepEqual(e.topics().map(t => t.id), ['Will']);
+  assert.equal(e.themes()[0].count, 3);
+  assert.equal(e.start({ topic: 'Nouns', count: 10 }).total, 0);
+  assert.equal(e.start({ theme: 1, count: 10 }).total, 3);
+  assert.ok(!solve(e, qs).includes(qs[0].id));
+});
+
+test('resume: doğru çözülmüş soruda yanlış şık doğru sayılmaz; current() picks/done verir', () => {
+  const qs = mkQs(1, 10); const store = mkStore();
+  const a = mk({ qs, store }).e; a.start({ theme: 1, count: 3 });
+  const v = a.current(), ans = qs.find(q => q.id === v.id).answer;
+  assert.deepEqual([v.picks, v.done], [[], false]);
+  const wrong = v.options.find(o => o.text !== 'o' + ans), right = v.options.find(o => o.text === 'o' + ans);
+  a.answer(wrong.pick); a.answer(right.pick);
+  const b = mk({ qs, store, seed: 5 }).e; b.resume();
+  const c = b.current();
+  assert.deepEqual(c.picks, [wrong.pick, right.pick]); assert.equal(c.done, true);
+  assert.equal(b.answer(wrong.pick).correct, false);
+  assert.equal(b.answer(right.pick).correct, true);
+});
+
+test('finish(): ulaşılan soru yoksa oturum yazılmaz, sb_current temizlenir', () => {
+  const { e, store } = mk({ qs: mkQs(1, 5) });
+  e.start({ theme: 1, count: 3 });
+  const s = e.finish();
+  assert.equal(s.total, 0);
+  assert.equal(store.get('sb_sessions'), null);
+  assert.equal(store.get('sb_current'), null);
+});
+
+test('rapor: okunur soru etiketleri, virgüllü saniye, çözülmedi, tema adı', () => {
+  const s = { theme: null, total: 3, correctFirstTry: 1, correctEventually: 1, avgMs: 2500, byTheme: {},
+    items: [{ qid: 'hiz5-t3-q7', theme: 2, ms: 2500, picks: [1], attempts: 1, correct: true },
+      { qid: 'hiz5-t11-q10', theme: 6, ms: 0, picks: [0], attempts: 1, correct: false },
+      { qid: 'gc5-p20-B1', theme: null, ms: 1000, picks: [0], attempts: 1, correct: true }] };
+  const r = buildReport({ ...s, topic: 'Will' }, {});
+  assert.ok(r.body.includes('Test 3 · Soru 7 | 2,5 sn'));
+  assert.ok(r.body.includes('Test 11 · Soru 10 | çözülmedi'));
+  assert.ok(r.body.includes('Will · s. 20 · Soru B1'));
+  assert.ok(r.body.includes('Ortalama süre: 2,5 saniye'));
+  assert.ok(r.body.includes('kitaptaki şık'));
+  const rows = r.csv.split('\n');
+  assert.equal(rows[1], 'Test 3 · Soru 7,Sınıf Hayatı,"2,5",1,evet,B');
+  assert.equal(rows[2].split(',')[2], 'çözülmedi');
+  assert.equal(rows[3].split(',')[1], 'Will');
+});
+
+test('isValidEmail # ve % içeren adresleri reddeder', () => {
+  for (const s of ['a#b@c.com', 'a%b@c.com', 'a@b#c.com', 'a@b%c.com']) assert.equal(isValidEmail(s), false);
 });

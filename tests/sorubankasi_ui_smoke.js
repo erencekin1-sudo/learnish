@@ -27,11 +27,18 @@ t('dilbilgisi verisi: index, SW ve tek dosya', () => {
   assert.match(sw, /'\.\/sorubankasi-data-grammar\.js'/);
   assert.match(build, /sorubankasi-data-grammar\.js/);
 });
-t('dilbilgisi bölümü ve onaysız soru anahtarı', () => {
+t('dilbilgisi bölümü var, onaysız soru anahtarı yok', () => {
   assert.match(app, /SORUBANKASI_DATA_GRAMMAR/);
   assert.match(app, /Dilbilgisi konuları/);
-  assert.match(app, /Onaysız soruları da göster/);
-  assert.match(app, /showUnreviewed/);
+  assert.doesNotMatch(app, /Onaysız soruları da göster|showUnreviewed|sbSetUnreviewed/);
+});
+t('görsel önbelleği sabit adlı ve activate temizliğinden muaf', () => {
+  assert.match(sw, /const SB_IMG_CACHE = 'learnish-sb-img-v1'/);
+  assert.match(sw, /caches\.open\(SB_IMG_CACHE\)/);
+  assert.match(sw, /key !== CACHE_NAME && key !== SB_IMG_CACHE/);
+});
+t('soru anahtarları modal açıkken yok sayılır', () => {
+  assert.match(app, /_sb\.screen !== 'q' \|\| isAnyModalOpen\(\)/);
 });
 t('sorubankasi dışına geçince sayaç durur', () => {
   assert.match(app, /viewName !== 'sorubankasi'\) \{ clearInterval\(_sb\.timer\); _sb\.timer = null; \}/);

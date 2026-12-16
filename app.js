@@ -9241,7 +9241,7 @@
 
   function sbSettings() {
     const s = lsJSON('sb_settings', {});
-    return { student: s.student || '', teacher: s.teacher || '', name: s.name || '', showUnreviewed: s.showUnreviewed === true };
+    return { student: s.student || '', teacher: s.teacher || '', name: s.name || '' };
   }
   function sbSaveSetting(key, value) {
     const s = lsJSON('sb_settings', {}); s[key] = typeof value === 'boolean' ? value : String(value).trim();
@@ -9252,7 +9252,7 @@
     if (_sb.keysBound) return;
     _sb.keysBound = true;
     document.addEventListener('keydown', (e) => {
-      if (STATE.currentView !== 'sorubankasi' || _sb.screen !== 'q' || e.ctrlKey || e.metaKey || e.altKey) return;
+      if (STATE.currentView !== 'sorubankasi' || _sb.screen !== 'q' || isAnyModalOpen() || e.ctrlKey || e.metaKey || e.altKey) return;
       if (/^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName)) return;
       const k = e.key.toLowerCase();
       const idx = 'abcd'.indexOf(k) >= 0 ? 'abcd'.indexOf(k) : ('1234'.indexOf(k) >= 0 ? '1234'.indexOf(k) : -1);
@@ -9321,7 +9321,6 @@
           ${topics.length ? `<div class="gv-point-grid" role="group" aria-labelledby="sb-topic-h">
             ${topics.map((t, i) => cardHtml(_sb.topic === t.id, `window.APP.sbSetTopic(${i})`, t.id, t.count, t.seen)).join('')}
           </div>` : ''}
-          <label class="sb-check"><input type="checkbox" ${sbSettings().showUnreviewed ? 'checked' : ''} onchange="window.APP.sbSetUnreviewed(this.checked)"> Onaysız soruları da göster <small>(cevabı öğretmen onaylamadı)</small></label>
         </div>` : ''}
         <div>
           <h3 class="gv-unit-title" id="sb-count-h">Kaç soru?</h3>
@@ -9395,9 +9394,11 @@
   function sbSetCount(n) { _sb.count = n; renderSoruBankasiView(); }
   function sbSetTheme(t) { _sb.theme = t; _sb.topic = null; renderSoruBankasiView(); }
   function sbSetTopic(i) { const t = sbEngine().topics()[i]; if (t) { _sb.topic = t.id; _sb.theme = null; } renderSoruBankasiView(); }
-  function sbSetUnreviewed(on) { sbSaveSetting('showUnreviewed', !!on); renderSoruBankasiView(); }
   function sbBegin() {
-    _sb.screen = 'q'; _sb.wrong = []; _sb.solved = null; _sb.qStart = Date.now(); _sb.focus = '#sb-pos'; _sb.warn = '';
+    // Devam edilen soruda daha önce denenen şıklar (ve çözüldüyse doğrusu) motordan alınır.
+    const c = sbEngine().current(), p = c ? c.picks : [];
+    _sb.wrong = c && c.done ? p.slice(0, -1) : p.slice(); _sb.solved = c && c.done ? p[p.length - 1] : null;
+    _sb.screen = 'q'; _sb.qStart = Date.now(); _sb.focus = '#sb-pos'; _sb.warn = '';
     renderSoruBankasiView();
   }
   function sbStart() {
@@ -10685,7 +10686,7 @@
     showFeedbackStatus,
     buildFeedbackReport,
     sendFeedbackViaMail,
-    sbSetCount, sbSetTheme, sbSetTopic, sbSetUnreviewed, sbStart, sbResume, sbAnswer, sbNext, sbFinish, sbNew, sbSetting, sbSendMail, sbMailUrl, sbCsv,
+    sbSetCount, sbSetTheme, sbSetTopic, sbStart, sbResume, sbAnswer, sbNext, sbFinish, sbNew, sbSetting, sbSendMail, sbMailUrl, sbCsv,
     sendFeedbackViaWhatsApp,
     copyFeedbackToClipboard,
     getState: () => STATE,
