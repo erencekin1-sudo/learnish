@@ -1,6 +1,6 @@
 const test = require('node:test');
 const assert = require('node:assert');
-const { createEngine } = require('../sorubankasi.js');
+const { createEngine, buildReport, buildMailto, isValidEmail } = require('../sorubankasi.js');
 
 const mkStore = () => { const m = new Map(); return { get: k => m.has(k) ? m.get(k) : null, set: (k, v) => m.set(k, v) }; };
 const lcg = (seed = 1) => () => (seed = (seed * 1664525 + 1013904223) % 4294967296) / 4294967296;
@@ -108,4 +108,58 @@ test('resume yarım oturumu geri getirir', () => {
 test('themes sayar', () => {
   const { e, store } = mk({ qs: mkQs(2, 3) }); store.set('sb_seen', '[1,2,4]');
   assert.deepEqual(e.themes(), [{ id: 1, count: 3, seen: 2 }, { id: 2, count: 3, seen: 1 }]);
+});
+
+test('erken bitirme yalnız ulaşılan soruları sayar ve seen\'e yalnız onları yazar', () => {
+  const qs = mkQs(1, 20); const { e, store } = mk({ qs });
+  e.start({ theme: 1, count: 5 });
+  const v = e.current(); e.answer(v.options.find(o => o.text === 'o' + qs.find(q => q.id === v.id).answer).pick);
+  e.next();
+  const s = e.finish();
+  assert.equal(s.total, 1); assert.equal(s.items.length, 1); assert.equal(s.byTheme[1].total, 1);
+  assert.deepEqual(JSON.parse(store.get('sb_seen')), [v.id]);
+});
+test('sb_sessions son 200 oturumla sınırlıdır', () => {
+  const { e, store } = mk({ qs: mkQs(1, 5) });
+  for (let i = 0; i < 205; i++) { e.start({ theme: 1, count: 1 }); e.finish(); }
+  assert.equal(JSON.parse(store.get('sb_sessions')).length, 200);
+});
+test('next() soru bitmeden no-op', () => {
+  const { e } = mk({ qs: mkQs(1, 5) });
+  e.start({ theme: 1, count: 3 });
+  const v = e.current();
+  assert.deepEqual(e.next(), v); assert.equal(e.current().position, 1);
+});
+
+const sum = { theme: 1, total: 2, correctFirstTry: 1, correctEventually: 2, avgMs: 2500, byTheme: { 1: { total: 2, correctFirstTry: 1 } },
+  items: [{ qid: 5, ms: 1000, picks: [2], attempts: 1, correct: true }, { qid: 6, ms: 4000, picks: [1, 2], attempts: 2, correct: true }] };
+test('rapor Türkçe, yüzdesiz, seçimler harf', () => {
+  const r = buildReport(sum, { studentName: 'Ayşe' });
+  assert.ok(r.body.includes('Ayşe') && r.body.includes('1/2') && r.body.includes('2/2'));
+  assert.ok(!r.body.includes('%'));
+  assert.ok(r.body.includes('B → C'));
+  assert.ok(r.subject.includes('Ayşe'));
+});
+test('csv başlığı ve kaçış', () => {
+  const r = buildReport({ ...sum, items: [{ qid: 'a,"b"', ms: 1500, picks: [0, 3], attempts: 2, correct: true }] }, {});
+  const [h, row] = r.csv.split('\n');
+  assert.equal(h, 'soru,tema,süre_sn,deneme,ilk_denemede_doğru,seçimler');
+  assert.ok(row.startsWith('"a,""b""",'));
+  assert.ok(row.includes('A → D'));
+  assert.ok(!r.csv.startsWith('\uFEFF'));
+});
+test('mailto iki alıcıyı virgülle birleştirir', () => {
+  const m = buildMailto({ to: ['a@b.com', 'c@d.com'], subject: 'Konu ş', body: 'x\ny' });
+  assert.ok(m.url.startsWith('mailto:a@b.com,c@d.com?subject=' + encodeURIComponent('Konu ş') + '&body='));
+  assert.equal(m.truncated, false);
+});
+test('body 1800 karakteri aşınca truncated=true ve gövde kesilir', () => {
+  const body = Array.from({ length: 300 }, (_, i) => 'satır ' + i).join('\n');
+  const m = buildMailto({ to: ['a@b.com'], subject: 's', body });
+  assert.equal(m.truncated, true); assert.ok(m.url.length <= 1900);
+  assert.ok(decodeURIComponent(m.url).endsWith('… (tamamı için CSV indirin)'));
+});
+test('geçersiz adres isValidEmail=false', () => {
+  for (const s of ['', 'a@b', 'x y@z.com']) assert.equal(isValidEmail(s), false);
+  assert.equal(isValidEmail('a@b.co'), true);
 });

@@ -96,7 +96,7 @@
 
     function finish() {
       if (!S) return null;
-      var items = S.items.map(function (it) {
+      var items = S.items.filter(function (it) { return it.attempts > 0 || it.done; }).map(function (it) {
         return { qid: it.qid, ms: it.ms, picks: it.picks, attempts: it.attempts, correct: it.done };
       });
       var byTheme = {}, first = 0, ev = 0, msSum = 0;
@@ -107,7 +107,7 @@
         if (it.correct && it.attempts === 1) { first++; t.correctFirstTry++; }
       });
       var sum = {
-        theme: S.theme, total: S.total, correctFirstTry: first, correctEventually: ev,
+        theme: S.theme, total: items.length, correctFirstTry: first, correctEventually: ev,
         avgMs: ev ? Math.round(msSum / ev) : 0, items: items, byTheme: byTheme
       };
       write('sb_sessions', readArr('sb_sessions').concat([{ at: now(), summary: sum }]).slice(-200));
@@ -127,5 +127,42 @@
     return { themes: themes, start: start, current: current, answer: answer, next: next, finish: finish, resume: resume };
   }
 
-  return { createEngine: createEngine };
+  var L = 'ABCD', MAX_URL = 1900, MORE = '… (tamamı için CSV indirin)';
+  var letters = function (picks) { return picks.map(function (p) { return L[p]; }).join(' → '); };
+  var sec = function (ms) { return Math.round(ms / 100) / 10; };
+  var csvCell = function (v) { v = String(v); return /[",\n]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v; };
+
+  function buildReport(sum, opts) {
+    var name = opts && opts.studentName;
+    var rows = sum.items.map(function (it) { return { it: it, theme: sum.theme == null ? '' : sum.theme }; });
+    var lines = [];
+    if (name) lines.push('Öğrenci: ' + name);
+    if (sum.date) lines.push('Tarih: ' + sum.date);
+    lines.push('Tema: ' + (sum.theme == null ? 'Karışık' : sum.theme),
+      'Toplam soru: ' + sum.total,
+      'İlk denemede doğru: ' + sum.correctFirstTry + '/' + sum.total,
+      'Sonunda doğru: ' + sum.correctEventually + '/' + sum.total,
+      'Ortalama süre: ' + sec(sum.avgMs) + ' saniye', '',
+      'Sorular (soru no, süre sn, deneme, seçimler):');
+    sum.items.forEach(function (it) {
+      lines.push(it.qid + ' | ' + sec(it.ms) + ' sn | ' + it.attempts + ' deneme | ' + letters(it.picks));
+    });
+    var csv = ['soru,tema,süre_sn,deneme,ilk_denemede_doğru,seçimler'].concat(rows.map(function (r) {
+      return [r.it.qid, r.theme, sec(r.it.ms), r.it.attempts, r.it.correct && r.it.attempts === 1 ? 'evet' : 'hayır', letters(r.it.picks)].map(csvCell).join(',');
+    })).join('\n');
+    return { subject: 'Soru Bankası raporu' + (name ? ' - ' + name : ''), body: lines.join('\n'), csv: csv };
+  }
+
+  function buildMailto(m) {
+    var head = 'mailto:' + m.to.join(',') + '?subject=' + encodeURIComponent(m.subject) + '&body=';
+    var url = head + encodeURIComponent(m.body);
+    if (url.length <= MAX_URL) return { url: url, truncated: false };
+    var lines = m.body.split('\n');
+    do { lines.pop(); url = head + encodeURIComponent(lines.join('\n') + '\n' + MORE); } while (url.length > MAX_URL && lines.length);
+    return { url: url, truncated: true };
+  }
+
+  function isValidEmail(s) { return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(s); }
+
+  return { createEngine: createEngine, buildReport: buildReport, buildMailto: buildMailto, isValidEmail: isValidEmail };
 });
