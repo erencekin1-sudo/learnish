@@ -5117,6 +5117,7 @@
           <button type="button" class="home-qa-btn" title="Telaffuz Koçu" onclick="window.APP.openSpeechCoach('pronunciation')">${renderIcon('mic', 20)}<span>Telaffuz</span></button>
           <button type="button" class="home-qa-btn" onclick="window.APP.openPdfStudio()">${renderIcon('printer', 20)}<span>PDF</span></button>
           <button type="button" class="home-qa-btn" onclick="window.APP.switchView('grammar')">${renderIcon('bookOpen', 20)}<span>Gramer</span></button>
+          ${STATE.activeModule === 'maarif' ? `<button type="button" class="home-qa-btn" onclick="window.APP.switchView('sorubankasi')">${renderIcon('target', 20)}<span>Soru Bankası</span></button>` : ''}
         </div>
       </section>
 
@@ -8073,6 +8074,7 @@
   }
 
   function executeSwitchView(viewName, pushHash = true) {
+    if (viewName !== 'sorubankasi') { clearInterval(_sb.timer); _sb.timer = null; }
     if (viewName !== 'directory') {
       // Sözlükten çıkınca açık kitap/panel kalmasın; dönüşte yeniden açılmasın
       Object.assign(STATE.library, { bookId: null, searchOpen: false, filtersOpen: false, dirty: false });
@@ -8116,7 +8118,8 @@
       directory: 'KELİME HAVUZU • ARAMA',
       stats: 'ÖĞRENİM TELEMETRİSİ • ANALİZ',
       notebooks: 'RENKLİ DEFTERLER • KADEME',
-      grammar: 'GRAMER • YAPILAR'
+      grammar: 'GRAMER • YAPILAR',
+      sorubankasi: 'SORU BANKASI • TEMALAR'
     };
     const activeModName = modTitles[STATE.activeModule] || 'MEB Müfredatı';
     if (labelEl) {
@@ -8132,6 +8135,7 @@
       else if (viewName === 'stats') titleEl.textContent = `İstatistik (${activeModName})`;
       else if (viewName === 'notebooks') titleEl.textContent = `Renkli Defterler (${activeModName})`;
       else if (viewName === 'grammar') titleEl.textContent = `Gramer (${activeModName})`;
+      else if (viewName === 'sorubankasi') titleEl.textContent = `Soru Bankası (${activeModName})`;
     }
 
     // Trigger Context Canopy ("İşte Buradasınız" Tülü & Haber Verici Çizgisi)
@@ -8145,6 +8149,7 @@
     if (viewName === 'stats') renderStatsView();
     if (viewName === 'notebooks') renderNotebooksView();
     if (viewName === 'grammar') renderGrammarView();
+    if (viewName === 'sorubankasi') renderSoruBankasiView();
 
     if (typeof Buddy !== 'undefined' && Buddy.onView) Buddy.onView(viewName);
   }
@@ -9082,7 +9087,7 @@
     }
 
     // Hash routing — default landing page is #home (Kontrol Merkezi)
-    const validViews = ['home', 'daily', 'flashcard', 'quiz', 'directory', 'stats', 'notebooks', 'grammar'];
+    const validViews = ['home', 'daily', 'flashcard', 'quiz', 'directory', 'stats', 'notebooks', 'grammar', 'sorubankasi'];
     const viewAliases = { 'word-list': 'directory', 'words': 'directory' };
     const resolveView = (h) => {
       const clean = (h || '').replace('#', '').trim();
@@ -9207,6 +9212,255 @@
       }
     }
     window.APP.applySwUpdate = applySwUpdate;
+  }
+
+  // ==========================================================================
+  // SORU BANKASI (sorubankasi.js motoru + sorubankasi-data.js; kalıcı anahtarlar sb_*)
+  // ==========================================================================
+  const SB_THEME_NAMES = { 1: 'Okul Hayatı', 2: 'Sınıf Hayatı', 3: 'Kişisel Hayat', 4: 'Aile Hayatı', 5: 'Mahalle ve Şehir Hayatı', 6: 'Dünyada Hayat', 7: 'Doğada Hayat', 8: 'Evren ve Gelecek' };
+  let _sbEngine = null;
+  // Tek dosya sürümü görsel taşımaz (build.py bayrağı): resimli sorular elenir.
+  function sbEngine() {
+    if (!_sbEngine) {
+      const data = ((window.SORUBANKASI_DATA && window.SORUBANKASI_DATA.questions) || [])
+        .concat((window.SORUBANKASI_DATA_GRAMMAR && window.SORUBANKASI_DATA_GRAMMAR.questions) || []);
+      const usable = window.SORUBANKASI_NO_IMAGES
+        ? data.filter(q => !q.stemImage && q.options.every(o => !o.image)) : data;
+      _sbEngine = SORUBANKASI.createEngine({
+        questions: usable,
+        store: { get: k => lsGet(k, null), set: (k, v) => lsSet(k, v) }
+      });
+    }
+    return _sbEngine;
+  }
+  const sbThemeName = (t) => t == null ? 'Karışık' : (SB_THEME_NAMES[t] || (t + '. Tema'));
+  const sbLabel = (s) => s.topic || sbThemeName(s.theme);
+  const sbSec = (ms) => (Math.round(ms / 100) / 10).toLocaleString('tr-TR') + ' sn';
+  // Oturum içi arayüz durumu (kalıcı değil): ilerleme motorda, ayarlar sb_settings'te.
+  const _sb = { screen: 'start', theme: null, topic: null, count: 10, wrong: [], qStart: 0, sum: null, solved: null, focus: null, warn: '', timer: null, keysBound: false };
+
+  function sbSettings() {
+    const s = lsJSON('sb_settings', {});
+    return { student: s.student || '', teacher: s.teacher || '', name: s.name || '' };
+  }
+  function sbSaveSetting(key, value) {
+    const s = lsJSON('sb_settings', {}); s[key] = typeof value === 'boolean' ? value : String(value).trim();
+    lsSet('sb_settings', JSON.stringify(s));
+  }
+
+  function sbBindKeys() {
+    if (_sb.keysBound) return;
+    _sb.keysBound = true;
+    document.addEventListener('keydown', (e) => {
+      if (STATE.currentView !== 'sorubankasi' || _sb.screen !== 'q' || isAnyModalOpen() || e.ctrlKey || e.metaKey || e.altKey) return;
+      if (/^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName)) return;
+      const k = e.key.toLowerCase();
+      const idx = 'abcd'.indexOf(k) >= 0 ? 'abcd'.indexOf(k) : ('1234'.indexOf(k) >= 0 ? '1234'.indexOf(k) : -1);
+      if (idx < 0) return;
+      const btn = document.querySelector(`#view-sorubankasi .sb-option[data-pick="${idx}"]:not(:disabled)`);
+      if (btn) { e.preventDefault(); btn.click(); }
+    });
+  }
+
+  function renderSoruBankasiView() {
+    const container = document.getElementById('view-sorubankasi');
+    if (!container) return;
+    clearInterval(_sb.timer);
+    if (STATE.activeModule !== 'maarif' || typeof SORUBANKASI === 'undefined') {
+      container.innerHTML = `<div class="gv-empty"><div class="gv-empty-icon">${renderIcon('bookOpen', 32)}</div><h3>Soru Bankası hazırlanıyor</h3><p>Bu bölüm şimdilik MEB Müfredatı modülünde açılır.</p></div>`;
+      return;
+    }
+    sbBindKeys();
+    const engine = sbEngine();
+    if (_sb.screen === 'q' && !engine.current()) _sb.screen = 'start';
+    if (_sb.screen === 'q') container.innerHTML = sbQuestionHtml(engine);
+    else if (_sb.screen === 'sum' && _sb.sum) container.innerHTML = sbSummaryHtml();
+    else { _sb.screen = 'start'; container.innerHTML = sbStartHtml(engine); }
+    const f = _sb.focus; _sb.focus = null;
+    const target = f && container.querySelector(f);
+    if (target) target.focus({ preventScroll: false });
+    const clock = container.querySelector('#sb-clock');
+    if (clock) {
+      const tick = () => { if (!clock.isConnected) return clearInterval(_sb.timer); clock.textContent = sbSec(Date.now() - _sb.qStart); };
+      tick(); _sb.timer = setInterval(tick, 500);
+    }
+  }
+
+  function sbStartHtml(engine) {
+    const themes = engine.themes();
+    const total = themes.reduce((a, t) => a + t.count, 0), seen = themes.reduce((a, t) => a + t.seen, 0);
+    const hist = lsJSON('sb_sessions', []).slice(-10).reverse();
+    const resumable = engine.resume();
+    const topics = engine.topics();
+    if (_sb.topic != null && !topics.some(t => t.id === _sb.topic)) _sb.topic = null;
+    const hasGrammar = !!(window.SORUBANKASI_DATA_GRAMMAR && window.SORUBANKASI_DATA_GRAMMAR.questions.length);
+    const chip = (n) => `<button type="button" class="gv-grade-btn${_sb.count === n ? ' active' : ''}" aria-pressed="${_sb.count === n}" onclick="window.APP.sbSetCount(${n})">${n} soru</button>`;
+    const card = (id, title, cnt, sn) => cardHtml(_sb.topic == null && _sb.theme === id, `window.APP.sbSetTheme(${id === null ? 'null' : id})`, title, cnt, sn);
+    const cardHtml = (sel, onclick, title, cnt, sn) => `
+      <button type="button" class="gv-point-card sb-theme${sel ? ' is-selected' : ''}" aria-pressed="${sel}" onclick="${onclick}">
+        <span class="gv-point-text"><span class="gv-point-title">${escapeHtml(title)}</span><span class="gv-status gv-status-new">${cnt} soru · ${sn} tanesini gördün</span></span>
+        <span class="sb-theme-mark" aria-hidden="true">${sel ? renderIcon('check', 18) : ''}</span>
+      </button>`;
+    return `
+      <div class="gv-list sb-start">
+        <div class="gv-hero">
+          <div class="gv-hero-icon">${renderIcon('bookOpen', 32)}</div>
+          <h2 class="gv-hero-title">Soru Bankası</h2>
+          <p class="gv-hero-count"><strong>${seen}</strong> / ${total} soru görüldü</p>
+          ${resumable ? `<button type="button" class="gv-continue-btn" onclick="window.APP.sbResume()">Devam et (${resumable.total} soruluk oturum)</button>` : ''}
+        </div>
+        <div>
+          <h3 class="gv-unit-title" id="sb-theme-h">Tema seç</h3>
+          <div class="gv-point-grid" role="group" aria-labelledby="sb-theme-h">
+            ${card(null, 'Karışık', total, seen)}
+            ${themes.map(t => card(t.id, sbThemeName(t.id), t.count, t.seen)).join('')}
+          </div>
+        </div>
+        ${hasGrammar ? `<div>
+          <h3 class="gv-unit-title" id="sb-topic-h">Dilbilgisi konuları</h3>
+          ${topics.length ? `<div class="gv-point-grid" role="group" aria-labelledby="sb-topic-h">
+            ${topics.map((t, i) => cardHtml(_sb.topic === t.id, `window.APP.sbSetTopic(${i})`, t.id, t.count, t.seen)).join('')}
+          </div>` : ''}
+        </div>` : ''}
+        <div>
+          <h3 class="gv-unit-title" id="sb-count-h">Kaç soru?</h3>
+          <div class="gv-grade-switcher" role="group" aria-labelledby="sb-count-h">${[5, 10, 20].map(chip).join('')}</div>
+        </div>
+        <div><button type="button" class="gv-practice-btn" onclick="window.APP.sbStart()">Başla</button></div>
+        ${hist.length ? `<div><h3 class="gv-unit-title">Geçmiş</h3><ul class="sb-history">${hist.map(h => `<li><span>${new Date(h.at).toLocaleDateString('tr-TR')}</span><span>${escapeHtml(sbLabel(h.summary))}</span><strong>${h.summary.correctFirstTry}/${h.summary.total}</strong></li>`).join('')}</ul></div>` : ''}
+      </div>`;
+  }
+
+  function sbQuestionHtml(engine) {
+    const v = engine.current();
+    const last = v.position === v.total;
+    const hasImg = v.options.some(o => o.image);
+    const stem = v.stemImage
+      ? `<img class="sb-stem-img" src="${escapeHtml(v.stemImage)}" alt="${escapeHtml(v.stem)}">`
+      : `<p class="gv-practice-prompt">${escapeHtml(v.stem)}</p>`;
+    const opts = v.options.map((o, i) => {
+      const L = 'ABCD'[i];
+      const isWrong = _sb.wrong.includes(o.pick), isRight = _sb.solved === o.pick;
+      const cls = isRight ? ' gv-option-correct' : isWrong ? ' gv-option-incorrect' : (_sb.solved != null ? ' gv-option-dim' : '');
+      const body = o.image ? `<img class="sb-opt-img" src="${escapeHtml(o.image)}" alt="Seçenek ${L}">` : `<span>${escapeHtml(o.text || '')}</span>`;
+      return `<button type="button" class="gv-option sb-option${cls}" data-pick="${i}" ${isWrong || _sb.solved != null ? 'disabled' : ''} aria-label="${L} şıkkı${isWrong ? ', yanlış' : ''}" onclick="window.APP.sbAnswer(${i})">
+        <span class="sb-letter" aria-hidden="true">${L}</span>${body}<span class="gv-option-mark" aria-hidden="true">${isRight ? renderIcon('check', 16) : isWrong ? '×' : ''}</span></button>`;
+    }).join('');
+    const status = _sb.solved != null
+      ? `<div class="gv-feedback-explanation gv-feedback-correct" role="status"><p class="gv-feedback-title">Doğru!</p></div>`
+      : (_sb.wrong.length ? `<div class="gv-feedback-explanation" role="status"><p class="gv-feedback-title">Tekrar dene</p></div>` : '');
+    return `
+      <div class="gv-practice sb-question">
+        <div class="gv-practice-top">
+          <p class="gv-practice-progress"><span class="gv-practice-name" id="sb-pos" tabindex="-1">Soru ${v.position}/${v.total}</span><span id="sb-clock" aria-label="Geçen süre"></span></p>
+          <div class="gv-steps" aria-hidden="true">${Array.from({ length: v.total }, (_, i) => `<span class="gv-step${i < v.position - 1 ? ' is-done' : i === v.position - 1 ? ' is-current' : ''}"></span>`).join('')}</div>
+        </div>
+        ${stem}
+        <div class="gv-option-list sb-options${hasImg ? ' sb-options-grid' : ''}">${opts}</div>
+        ${status}
+        <div class="sb-actions">
+          ${_sb.solved != null ? `<button type="button" class="gv-practice-btn" id="sb-next" onclick="window.APP.sbNext()">${last ? 'Bitir' : 'Sonraki'}</button>` : ''}
+          <button type="button" class="gv-back-btn sb-finish" onclick="window.APP.sbFinish()">Oturumu bitir</button>
+        </div>
+      </div>`;
+  }
+
+  function sbSummaryHtml() {
+    const s = _sb.sum, set = sbSettings();
+    const rows = s.items.map((it, i) => `<li class="sb-row ${it.correct ? 'ok' : 'no'}"><span>${i + 1}. soru · ${escapeHtml(s.topic || sbThemeName(it.theme))}</span><span>${it.correct ? '✓ ' + it.attempts + '. denemede doğru' : '✗ çözülemedi'} · ${sbSec(it.ms)}</span></li>`).join('');
+    const field = (id, label, type, val, ac) => `<label class="sb-field" for="${id}"><span>${label}</span><input id="${id}" type="${type}" value="${escapeHtml(val)}" autocomplete="${ac}" onchange="window.APP.sbSetting('${id.slice(3)}', this.value)"></label>`;
+    return `
+      <div class="gv-practice sb-summary">
+        <h2 class="gv-hero-title" id="sb-sum-h" tabindex="-1">Oturum bitti</h2>
+        ${s.total ? `
+        <p class="gv-hero-count"><strong>${s.correctFirstTry}/${s.total}</strong> ilk denemede doğru · ortalama ${sbSec(s.avgMs)}</p>
+        <ul class="sb-rows">${rows}</ul>
+        <p class="sb-saved" role="status">Kaydedildi ✓</p>
+        <div class="sb-mail">
+          <h3 class="gv-unit-title">Raporu gönder</h3>
+          ${field('sb-name', 'Öğrenci adı', 'text', set.name, 'name')}
+          ${field('sb-student', 'Öğrenci e-postası', 'email', set.student, 'email')}
+          ${field('sb-teacher', 'Öğretmen e-postası', 'email', set.teacher, 'off')}
+          <p class="sb-warn" id="sb-warn" role="alert">${escapeHtml(_sb.warn)}</p>
+          <div class="sb-actions">
+            <button type="button" class="gv-practice-btn" onclick="window.APP.sbSendMail()">Mail ile gönder</button>
+            <button type="button" class="gv-grade-btn" onclick="window.APP.sbCsv()">CSV indir</button>
+          </div>
+        </div>` : '<p>Henüz soru çözülmedi.</p>'}
+        <div class="sb-actions"><button type="button" class="gv-continue-btn" onclick="window.APP.sbNew()">Yeni oturum</button></div>
+      </div>`;
+  }
+
+  function sbSetCount(n) { _sb.count = n; renderSoruBankasiView(); }
+  function sbSetTheme(t) { _sb.theme = t; _sb.topic = null; renderSoruBankasiView(); }
+  function sbSetTopic(i) { const t = sbEngine().topics()[i]; if (t) { _sb.topic = t.id; _sb.theme = null; } renderSoruBankasiView(); }
+  function sbBegin() {
+    // Devam edilen soruda daha önce denenen şıklar (ve çözüldüyse doğrusu) motordan alınır.
+    const c = sbEngine().current(), p = c ? c.picks : [];
+    _sb.wrong = c && c.done ? p.slice(0, -1) : p.slice(); _sb.solved = c && c.done ? p[p.length - 1] : null;
+    _sb.screen = 'q'; _sb.qStart = Date.now(); _sb.focus = '#sb-pos'; _sb.warn = '';
+    renderSoruBankasiView();
+  }
+  function sbStart() {
+    const engine = sbEngine();
+    const r = engine.start({ theme: _sb.theme, topic: _sb.topic, count: _sb.count });
+    if (!r.total) return;
+    sbBegin();
+  }
+  function sbResume() {
+    const engine = sbEngine();
+    if (!engine.resume()) return renderSoruBankasiView();
+    if (!engine.current()) return sbFinish();
+    sbBegin();
+  }
+  function sbAnswer(i) {
+    const engine = sbEngine();
+    const r = engine.answer(i);
+    if (r.correct) { _sb.solved = i; _sb.focus = '#sb-next'; }
+    else { _sb.wrong.push(i); _sb.focus = '.sb-option:not(:disabled)'; }
+    renderSoruBankasiView();
+  }
+  function sbNext() {
+    const engine = sbEngine();
+    if (engine.next()) { _sb.wrong = []; _sb.solved = null; _sb.qStart = Date.now(); _sb.focus = '#sb-pos'; renderSoruBankasiView(); }
+    else sbFinish();
+  }
+  function sbFinish() {
+    const sum = sbEngine().finish();
+    _sb.sum = sum; _sb.screen = 'sum'; _sb.warn = ''; _sb.focus = '#sb-sum-h';
+    if (sum) sum.date = new Date().toLocaleDateString('tr-TR');
+    renderSoruBankasiView();
+  }
+  function sbNew() { _sb.screen = 'start'; _sb.sum = null; renderSoruBankasiView(); }
+  function sbSetting(key, value) { sbSaveSetting(key, value); }
+
+  function sbReport() {
+    const set = sbSettings();
+    const s = Object.assign({}, _sb.sum, { theme: _sb.sum.theme == null ? null : sbThemeName(_sb.sum.theme) });
+    return { set, r: SORUBANKASI.buildReport(s, { studentName: set.name }) };
+  }
+  // Geçerliyse mailto adresini döndürür; değilse uyarıyı yazar ve null döner. (Test için de kullanılır.)
+  function sbMailUrl() {
+    const set = sbSettings();
+    const to = [set.student, set.teacher].filter(Boolean);
+    const bad = to.some(a => !SORUBANKASI.isValidEmail(a));
+    const warn = document.getElementById('sb-warn');
+    const msg = !to.length ? 'Lütfen en az bir e-posta adresi yaz.' : bad ? 'E-posta adresini kontrol et (örnek: ad@site.com).' : '';
+    _sb.warn = msg; if (warn) warn.textContent = msg;
+    if (msg) return null;
+    const { r } = sbReport();
+    const m = SORUBANKASI.buildMailto({ to, subject: r.subject, body: r.body });
+    if (m.truncated) { _sb.warn = 'Rapor uzun olduğu için kısaltıldı; tamamı için "CSV indir"i kullan.'; if (warn) warn.textContent = _sb.warn; }
+    return m.url;
+  }
+  function sbSendMail() { const url = sbMailUrl(); if (url) window.location.href = url; }
+  function sbCsv() {
+    const { r } = sbReport();
+    const blob = new Blob(['﻿' + r.csv], { type: 'text/csv;charset=utf-8' });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob); a.download = 'sorubankasi-raporu.csv';
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(a.href), 1000);
   }
 
   // ==========================================================================
@@ -10432,6 +10686,7 @@
     showFeedbackStatus,
     buildFeedbackReport,
     sendFeedbackViaMail,
+    sbSetCount, sbSetTheme, sbSetTopic, sbStart, sbResume, sbAnswer, sbNext, sbFinish, sbNew, sbSetting, sbSendMail, sbMailUrl, sbCsv,
     sendFeedbackViaWhatsApp,
     copyFeedbackToClipboard,
     getState: () => STATE,

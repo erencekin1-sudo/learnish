@@ -35,7 +35,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Nunito:ital,wght@0,400;0,600;0,700;0,800;0,900;1,400;1,700;1,900&display=swap" rel="stylesheet">
 
   <!-- Stylesheets -->
-  <link rel="stylesheet" href="app.css?v=931415f8">
+  <link rel="stylesheet" href="app.css?v=6386cba8">
 </head>
 <body>
   <div id="sr-live" class="sr-only" role="status" aria-live="polite" aria-atomic="true"></div>
@@ -155,6 +155,7 @@
       </section>
 
       <section id="view-grammar" class="view-section" aria-label="Gramer"><!-- Rendered by app.js --></section>
+      <section id="view-sorubankasi" class="view-section" aria-label="Soru Bankası"><!-- Rendered by app.js --></section>
 
     </main>
 
@@ -452,11 +453,15 @@
   <div id="learnish-printable-sheet" class="learnish-printable-sheet" aria-hidden="true"></div>
 
   <!-- Data & Application Logic -->
+  <script>window.SORUBANKASI_NO_IMAGES = true; /* görseller yayında yok: resimli sorular gizlenir. Telif kararı sonrası bu satırı kaldır. */</script>
   <script src="curriculum-data.js?v=200f20ae"></script>
   <script src="words-data.js?v=cf2acf3e"></script>
   <script src="grammar-data.js?v=987d4054"></script>
   <script src="mentor.js?v=9bb394ad"></script>
   <script src="grammar.js?v=468a46cb"></script>
-  <script src="app.js?v=7a692041"></script>
+  <script src="sorubankasi-data.js?v=a502ef06"></script>
+  <script src="sorubankasi-data-grammar.js?v=bc933c59"></script>
+  <script src="sorubankasi.js?v=e7607160"></script>
+  <script src="app.js?v=99424dd5"></script>
 </body>
 </html>

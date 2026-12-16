@@ -28,3 +28,6 @@ learnish_mobile_preview.png
 __pycache__/
 *.py[cod]
 build.py
+
+# Soru Bankası görselleri (telif kararı bekliyor)
+assets/sb/

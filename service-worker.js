@@ -3,7 +3,9 @@
  * Caches core assets for offline usage on mobile and desktop
  */
 
-const CACHE_NAME = 'learnish-3728ad2b';
+// Soru görselleri sürümden bağımsız sabit önbellekte: CACHE_NAME artınca ~18 MB yeniden inmesin.
+const SB_IMG_CACHE = 'learnish-sb-img-v1';
+const CACHE_NAME = 'learnish-8d8f4e5a';
 const ASSETS_TO_CACHE = [
   './',
   './index.html',
@@ -14,6 +16,9 @@ const ASSETS_TO_CACHE = [
   './grammar-data.js',
   './mentor.js',
   './grammar.js',
+  './sorubankasi-data.js',
+  './sorubankasi-data-grammar.js',
+  './sorubankasi.js',
   './manifest.json',
   './favicon.png',
   './icon-192.png',
@@ -37,7 +42,7 @@ self.addEventListener('activate', (event) => {
     caches.keys().then((keys) => {
       return Promise.all(
         keys.map((key) => {
-          if (key !== CACHE_NAME) {
+          if (key !== CACHE_NAME && key !== SB_IMG_CACHE) {
             return caches.delete(key);
           }
         })
@@ -61,6 +66,19 @@ self.addEventListener('message', (event) => {
 self.addEventListener('fetch', (event) => {
   const req = event.request;
   if (req.method !== 'GET' || new URL(req.url).origin !== self.location.origin) return;
+
+  // Soru görselleri (~18 MB): kurulumda değil, ilk görüntülemede önbelleğe alınır; sonra çevrimdışı açılır.
+  if (new URL(req.url).pathname.includes('/assets/sb/')) {
+    event.respondWith(
+      caches.open(SB_IMG_CACHE).then((cache) =>
+        cache.match(req).then((hit) => hit || fetch(req).then((res) => {
+          if (res && res.ok) cache.put(req, res.clone());
+          return res;
+        }))
+      )
+    );
+    return;
+  }
 
   event.respondWith(
     // cache: 'no-cache' → tarayıcının HTTP önbelleği de sunucuyla doğrulanır;
