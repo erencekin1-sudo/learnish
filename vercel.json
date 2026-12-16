@@ -31,7 +31,7 @@
       ]
     },
     {
-      "source": "/(words-data.js|app.css|app.js|favicon.png|icon-192.png|icon-512.png)",
+      "source": "/(words-data.js|curriculum-data.js|grammar-data.js|mentor.js|grammar.js|app.css|app.js|favicon.png|icon-192.png|icon-512.png|assets/.*)",
       "headers": [
         {
           "key": "Cache-Control",

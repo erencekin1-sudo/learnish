@@ -8,16 +8,16 @@ web
 
 ## Overview
 Learnish is an interactive English lexical acquisition and exam preparation instrument built for Turkish learners across three structured tracks:
-1. **MEB 5. Sınıf Maarif Modeli:** 815 müfredat kelimesi, 8 tematik ünite ve 82 günlük mikro-çalışma paketi (10 kelime/gün).
-2. **YDS & YÖKDİL Akademik:** 7.387 yüksek verimli akademik kelime ve kalıp (2020–2026 ÖSYM sınavları: isimler, fiiller, edatlı fiiller, phrasal verbs, edat alan sözcükler, edatlar, bağlaçlar, eşdizimler ve fiil tamamlama kalıpları).
-3. **The Oxford 5000:** 4.886 uluslararası CEFR seviyeli (A1–C1) temel kelime dağarcığı.
-*Genel Toplam: 9.234 benzersiz kelime ve kalıp (sıfır tekrar - tam tekilleştirilmiş birleşik havuz).*
+1. **MEB Maarif Modeli:** 817 müfredat kelimesi. Müfredat 1–12. sınıf için tanımlı, sınıf seçilebilir (varsayılan 5. sınıf: 8 tematik ünite ve 82 günlük mikro-çalışma paketi, 10 kelime/gün).
+2. **YDS & YÖKDİL Akademik:** 8.170 yüksek verimli akademik kelime ve kalıp (2020–2026 ÖSYM sınavları: isimler, fiiller, edatlı fiiller, phrasal verbs, edat alan sözcükler, edatlar, bağlaçlar, eşdizimler ve fiil tamamlama kalıpları).
+3. **The Oxford 5000:** 5.888 uluslararası CEFR seviyeli (A1–C1) temel kelime dağarcığı.
+*Genel Toplam: 11.000 benzersiz kelime ve kalıp (tekilleştirilmiş birleşik havuz; bir kelime birden fazla rotada yer alabildiği için rota toplamı 11.000'den büyüktür).*
 
 ## Core Workflows & Views
 - **`#daily` (Günlük Çalışma / Workout):** Structured daily lexical batches with Web Speech API native pronunciation (UK/US, variable speed), phonetic transcription, example context, and mastery state toggles (`Öğrendim`, `Tekrar`, `Favori`).
 - **`#flashcard` (Kart Çalışması):** Tactile two-sided lexical inspection cards with keyboard-first navigation (`Space`, `ArrowLeft`, `ArrowRight`, `P`, `1`, `2`).
 - **`#quiz` (Sınav & Test Simülatörü):** Multiple-choice, listening, definition-matching, and YDS Cloze tests with `localStorage` session persistence and mandatory pedagogical error review before advancing on incorrect answers.
-- **`#directory` (Kelime Havuzu):** Instant search and multi-facet filtering across all 9,234 entries by dataset, POS, CEFR level, and mastery state.
+- **`#directory` (Kelime Havuzu):** Instant search and multi-facet filtering across all 11,000 entries by dataset, POS, CEFR level, and mastery state.
 - **`#stats` (Telemetri & Analiz):** Quantitative breakdown of lexical acquisition across themes, CEFR tiers, and academic parts of speech.
 
 ## Users
@@ -28,7 +28,7 @@ Three audiences with equal priority (confirmed 2026-12-06):
 Turkish is the interface language for all three; the active module changes tone and content (Maarif copy avoids technical terms such as CEFR, %, or part-of-speech labels).
 
 ## Product Purpose
-Give Turkish learners one place to learn, practise, and retain English vocabulary (and, from 2026-12, grammar for Maarif 5th grade) in the exact order and format their school curriculum or exam demands. Success: the learner returns daily, knows what to study next, and sees words move from new → learned → retained.
+Give Turkish learners one place to learn, practise, and retain English vocabulary (and, from 2026-12, grammar for Maarif 5th and 6th grade) in the exact order and format their school curriculum or exam demands. Success: the learner returns daily, knows what to study next, and sees words move from new → learned → retained.
 
 ## Positioning
 - **Built by a working teacher** who saw what classroom learners lack and designed for those gaps.
@@ -40,12 +40,12 @@ Give Turkish learners one place to learn, practise, and retain English vocabular
 - Runs as `index.html`, an installable PWA (`service-worker.js`), or the single file `Learnish_Tek_Dosya_Web_App.html`; used on phones, tablets, and desktops.
 - Progress lives in `localStorage`; users back it up/restore it via export/import and can reset it.
 - Pronunciation uses the browser's Web Speech API.
-- Sections: Home, Daily, Flashcards, Quiz, Review, Mistakes, Notebooks, Directory, Pronunciation, PDF, Stats, Grammar (Maarif 5. sınıf), Mentor.
+- Sections: Home, Daily, Flashcards, Quiz, Review, Mistakes, Notebooks, Directory, Pronunciation, PDF, Stats, Grammar (Maarif 5. ve 6. sınıf), Mentor.
 
 ## Capabilities and Constraints
 - Plain client-side JavaScript (ES2017), no dependencies, no bundler; `build.py` produces the single-file build and stamps cache versions.
 - No network requests and no external services, ever.
-- Grammar content exists only for Maarif grade 5 (29 structures); grades 6/9/10 and YDS grammar are planned, and YDS grammar waits for a source book from the author.
+- Grammar content exists for Maarif grades 5 and 6 (61 topics, 305 practice items); grades 9/10 and YDS grammar are planned, and YDS grammar waits for a source book from the author.
 - Mentor never adds a word to `learned` on its own; vocabulary SRS, mistakes, grammar progress, and mentor logs are separate stores.
 
 ## Evidence on Hand

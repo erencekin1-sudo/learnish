@@ -1052,7 +1052,7 @@ if (typeof module !== 'undefined' && module.exports) {
 
 
 def append_extra_yds_to_pool():
-    log("Mevcut 9.186 kelime korunarak belgeler/yds_extra_sources.json ekleniyor...")
+    log("Mevcut kelimeler korunarak belgeler/yds_extra_sources.json ekleniyor...")
     if not os.path.exists(KELIMELER_HAVUZU_PATH):
         raise FileNotFoundError(f"{KELIMELER_HAVUZU_PATH} bulunamadı!")
     with open(KELIMELER_HAVUZU_PATH, 'r', encoding='utf-8') as f:
@@ -1096,7 +1096,7 @@ def append_extra_yds_to_pool():
 
 
 def append_dictionary_expansion():
-    log("Mevcut 9.994 kelime korunarak belgeler/dictionary_expansion.json ekleniyor...")
+    log("Mevcut kelimeler korunarak belgeler/dictionary_expansion.json ekleniyor...")
     if not os.path.exists(KELIMELER_HAVUZU_PATH):
         raise FileNotFoundError(f"{KELIMELER_HAVUZU_PATH} bulunamadı!")
     with open(KELIMELER_HAVUZU_PATH, 'r', encoding='utf-8') as f:
@@ -1439,8 +1439,8 @@ def main():
     parser.add_argument('--bundle', '-b', action='store_true', help="Hızlı tek dosya paketleme (~50ms, ETL çalıştırmaz)")
     parser.add_argument('--check', '-c', action='store_true', help="Learnish_Tek_Dosya_Web_App.html senkronizasyon kontrolü (senkron: exit 0, uyumsuz: exit 1)")
     parser.add_argument('--all', '--rebuild-db', action='store_true', help="Tam veritabanı ETL ve tek dosya derlemesi")
-    parser.add_argument('--append-extra-yds', action='store_true', help="Mevcut 9.186 kelimeyi bozmadan ek YDS/YÖKDİL kaynaklarını havuza ekler")
-    parser.add_argument('--append-dictionary', action='store_true', help="Mevcut 9.994 kelimeyi bozmadan belgeler/dictionary_expansion.json kaynaklarını ekler")
+    parser.add_argument('--append-extra-yds', action='store_true', help="Mevcut kelimeleri bozmadan ek YDS/YÖKDİL kaynaklarını havuza ekler")
+    parser.add_argument('--append-dictionary', action='store_true', help="Mevcut kelimeleri bozmadan belgeler/dictionary_expansion.json kaynaklarını ekler")
     parser.add_argument('--extract-grammar-candidates', action='store_true', help="curriculum-data.js'den 5/6/9/10. sınıf gramer adaylarını belgeler/grammar_candidates_meb.json'a çıkarır")
 
     args = parser.parse_args()
