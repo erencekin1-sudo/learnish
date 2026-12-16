@@ -3,7 +3,7 @@
  * Caches core assets for offline usage on mobile and desktop
  */
 
-const CACHE_NAME = 'learnish-af67e334';
+const CACHE_NAME = 'learnish-aa11a1f3';
 const ASSETS_TO_CACHE = [
   './',
   './index.html',
@@ -14,6 +14,8 @@ const ASSETS_TO_CACHE = [
   './grammar-data.js',
   './mentor.js',
   './grammar.js',
+  './sorubankasi-data.js',
+  './sorubankasi.js',
   './manifest.json',
   './favicon.png',
   './icon-192.png',
@@ -61,6 +63,19 @@ self.addEventListener('message', (event) => {
 self.addEventListener('fetch', (event) => {
   const req = event.request;
   if (req.method !== 'GET' || new URL(req.url).origin !== self.location.origin) return;
+
+  // Soru görselleri (~18 MB): kurulumda değil, ilk görüntülemede önbelleğe alınır; sonra çevrimdışı açılır.
+  if (new URL(req.url).pathname.includes('/assets/sb/')) {
+    event.respondWith(
+      caches.open(CACHE_NAME).then((cache) =>
+        cache.match(req).then((hit) => hit || fetch(req).then((res) => {
+          if (res && res.ok) cache.put(req, res.clone());
+          return res;
+        }))
+      )
+    );
+    return;
+  }
 
   event.respondWith(
     // cache: 'no-cache' → tarayıcının HTTP önbelleği de sunucuyla doğrulanır;
