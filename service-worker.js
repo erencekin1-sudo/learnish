@@ -3,7 +3,7 @@
  * Caches core assets for offline usage on mobile and desktop
  */
 
-const CACHE_NAME = 'learnish-aa11a1f3';
+const CACHE_NAME = 'learnish-fb217327';
 const ASSETS_TO_CACHE = [
   './',
   './index.html',
@@ -15,6 +15,7 @@ const ASSETS_TO_CACHE = [
   './mentor.js',
   './grammar.js',
   './sorubankasi-data.js',
+  './sorubankasi-data-grammar.js',
   './sorubankasi.js',
   './manifest.json',
   './favicon.png',

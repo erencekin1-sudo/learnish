@@ -8249,6 +8249,9 @@ html { scrollbar-color: var(--dp-color-sand) transparent; }
 .sb-field { display: flex; flex-direction: column; gap: 4px; margin-bottom: 12px; font-size: 14px; font-weight: 700; color: var(--dp-color-ink-muted); }
 .sb-field input { min-height: 44px; padding: 8px 12px; border: 1px solid var(--dp-color-border); border-radius: var(--dp-radius-bento); background: var(--dp-color-surface); color: var(--dp-color-ink); font: inherit; font-weight: 500; }
 .sb-field input:focus-visible { outline: 2px solid var(--dp-color-ink); outline-offset: 2px; }
+.sb-check { display: flex; align-items: center; gap: 10px; min-height: 44px; margin-top: 12px; font-size: 14px; cursor: pointer; }
+.sb-check input { width: 20px; height: 20px; accent-color: var(--dp-color-ink); }
+.sb-check small { color: var(--dp-color-ink-muted); }
 .sb-warn { min-height: 1.4em; margin: 0; color: var(--dp-color-red); font-weight: 700; font-size: 14px; }
 .sb-start .gv-practice-btn { min-width: 160px; }
 @media (max-width: 599px) { .sb-options-grid { gap: 8px; } .sb-opt-img { max-height: 110px; } }

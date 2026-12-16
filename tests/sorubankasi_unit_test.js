@@ -176,3 +176,37 @@ test('finish() her soruya theme ekler; CSV tema sütunu item.theme kullanır', (
 test('isValidEmail virgül, noktalı virgül, ? ve & içeren yerel kısmı reddeder', () => {
   for (const s of ['a,b@c.com', 'a;b@c.com', 'a?b@c.com', 'a&b@c.com']) assert.equal(isValidEmail(s), false);
 });
+
+test('isValidEmail alan kısmında ? & , ; reddeder', () => {
+  for (const s of ['a@b.com?cc=x', 'a@b.com&x', 'a@b.com,c@d.com', 'a@b.com;x']) assert.equal(isValidEmail(s), false);
+  assert.equal(isValidEmail('ad.soyad@okul.k12.tr'), true);
+});
+
+// Dilbilgisi: theme:null + topic; needsReview yalnız ayar açıkken
+const mkGrammar = () => mkQs(1, 4).concat([
+  ...[1, 2, 3].map(i => ({ id: 'g' + i, source: 'gc5', theme: null, topic: 'Will', test: null, no: i, stem: 'x ____', stemImage: null,
+    options: [{ text: 'o0', image: null }, { text: 'o1', image: null }], answer: 1, fixedOrder: false, needsReview: false })),
+  ...[1, 2].map(i => ({ id: 'v' + i, source: 'viva5', theme: null, topic: 'Nouns', test: null, no: i, stem: 'y ____', stemImage: null,
+    options: [{ text: 'c', image: null }, { text: 'd', image: null }], answer: 0, fixedOrder: false, needsReview: true }))
+]);
+test('themes yalnız sayısal temaları, topics dilbilgisi konularını sayar', () => {
+  const { e } = mk({ qs: mkGrammar() });
+  assert.deepEqual(e.themes().map(t => t.id), [1]);
+  assert.deepEqual(e.topics(), [{ id: 'Will', count: 3, seen: 0 }]);
+});
+test('start({topic}) yalnız o konudan; Karışık dilbilgisini almaz', () => {
+  const qs = mkGrammar(); const { e } = mk({ qs });
+  assert.equal(e.start({ topic: 'Will', count: 10 }).total, 3);
+  assert.ok(solve(e, qs).every(id => /^g/.test(id)));
+  const s = e.finish();
+  assert.equal(s.topic, 'Will');
+  assert.match(buildReport(s, {}).body, /Konu: Will/);
+  assert.equal(e.start({ theme: null, count: 50 }).total, 4);
+});
+test('onaysız sorular ayar açılınca havuza girer', () => {
+  const { e, store } = mk({ qs: mkGrammar() });
+  assert.equal(e.start({ topic: 'Nouns', count: 10 }).total, 0);
+  store.set('sb_settings', JSON.stringify({ showUnreviewed: true }));
+  assert.deepEqual(e.topics().map(t => t.id), ['Will', 'Nouns']);
+  assert.equal(e.start({ topic: 'Nouns', count: 10 }).total, 2);
+});

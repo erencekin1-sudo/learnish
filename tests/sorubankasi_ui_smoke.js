@@ -21,3 +21,18 @@ t('build.py iki JS dosyasını tek dosyaya gömer ve sürüm damgalar', () => {
 t('yürütme: switchView ve render bağlı', () => {
   assert.match(app, /viewName === 'sorubankasi'\) renderSoruBankasiView\(\)/);
 });
+t('dilbilgisi verisi: index, SW ve tek dosya', () => {
+  const i = n => html.indexOf('<script src="' + n);
+  assert.ok(i('sorubankasi-data-grammar.js') > 0 && i('sorubankasi.js') > i('sorubankasi-data-grammar.js'));
+  assert.match(sw, /'\.\/sorubankasi-data-grammar\.js'/);
+  assert.match(build, /sorubankasi-data-grammar\.js/);
+});
+t('dilbilgisi bölümü ve onaysız soru anahtarı', () => {
+  assert.match(app, /SORUBANKASI_DATA_GRAMMAR/);
+  assert.match(app, /Dilbilgisi konuları/);
+  assert.match(app, /Onaysız soruları da göster/);
+  assert.match(app, /showUnreviewed/);
+});
+t('sorubankasi dışına geçince sayaç durur', () => {
+  assert.match(app, /viewName !== 'sorubankasi'\) \{ clearInterval\(_sb\.timer\); _sb\.timer = null; \}/);
+});

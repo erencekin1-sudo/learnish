@@ -30,23 +30,34 @@
       return a;
     }
 
-    function themes() {
+    // needsReview (cevabı kaynakta doğrulanmamış) sorular yalnız sb_settings.showUnreviewed açıkken.
+    function visible() {
+      var all = read('sb_settings', {}).showUnreviewed === true;
+      return questions.filter(function (q) { return all || !q.needsReview; });
+    }
+    function group(key) {
       var seen = {}; readArr('sb_seen').forEach(function (id) { seen[id] = 1; });
-      var out = {};
-      questions.forEach(function (q) {
-        var t = out[q.theme] || (out[q.theme] = { id: q.theme, count: 0, seen: 0 });
+      var out = {}, order = [];
+      visible().forEach(function (q) {
+        if (q[key] == null || (key === 'topic' && q.theme != null)) return;
+        var t = out[q[key]] || (order.push(q[key]), out[q[key]] = { id: q[key], count: 0, seen: 0 });
         t.count++; if (seen[q.id]) t.seen++;
       });
-      return Object.keys(out).map(function (k) { return out[k]; }).sort(function (a, b) { return a.id - b.id; });
+      return order.map(function (k) { return out[k]; });
     }
+    function themes() { return group('theme').sort(function (a, b) { return a.id - b.id; }); }
+    function topics() { return group('topic'); }
 
     function persist() { write('sb_current', S); }
     function show() { shownAt = now(); }
 
     function start(opts) {
       var theme = opts && opts.theme != null ? opts.theme : null;
+      var topic = opts && opts.topic != null ? opts.topic : null;
       var count = opts && opts.count > 0 ? opts.count : 10;
-      var pool = questions.filter(function (q) { return theme == null || q.theme === theme; });
+      var pool = visible().filter(function (q) {
+        return topic != null ? q.theme == null && q.topic === topic : theme == null ? q.theme != null : q.theme === theme;
+      });
       var seen = {}; readArr('sb_seen').forEach(function (id) { seen[id] = 1; });
       var picked = shuffle(pool.filter(function (q) { return !seen[q.id]; })).slice(0, count);
       if (picked.length < count && picked.length < pool.length) {
@@ -56,7 +67,7 @@
         picked = picked.concat(shuffle(pool.filter(function (q) { return !got[q.id]; })).slice(0, count - picked.length));
       }
       S = {
-        theme: theme, total: picked.length, idx: 0,
+        theme: theme, topic: topic, total: picked.length, idx: 0,
         items: picked.map(function (q) {
           var order = q.options.map(function (_, i) { return i; });
           return { qid: q.id, order: q.fixedOrder ? order : shuffle(order), picks: [], attempts: 0, done: false, ms: 0 };
@@ -107,7 +118,7 @@
         if (it.correct && it.attempts === 1) { first++; t.correctFirstTry++; }
       });
       var sum = {
-        theme: S.theme, total: items.length, correctFirstTry: first, correctEventually: ev,
+        theme: S.theme, topic: S.topic, total: items.length, correctFirstTry: first, correctEventually: ev,
         avgMs: ev ? Math.round(msSum / ev) : 0, items: items, byTheme: byTheme
       };
       write('sb_sessions', readArr('sb_sessions').concat([{ at: now(), summary: sum }]).slice(-200));
@@ -124,7 +135,7 @@
       return { theme: S.theme, total: S.total };
     }
 
-    return { themes: themes, start: start, current: current, answer: answer, next: next, finish: finish, resume: resume };
+    return { themes: themes, topics: topics, start: start, current: current, answer: answer, next: next, finish: finish, resume: resume };
   }
 
   var L = 'ABCD', MAX_URL = 1900, MORE = '… (tamamı için CSV indirin)';
@@ -134,11 +145,11 @@
 
   function buildReport(sum, opts) {
     var name = opts && opts.studentName;
-    var rows = sum.items.map(function (it) { return { it: it, theme: it.theme != null ? it.theme : sum.theme != null ? sum.theme : '' }; });
+    var rows = sum.items.map(function (it) { return { it: it, theme: it.theme != null ? it.theme : sum.theme != null ? sum.theme : sum.topic || '' }; });
     var lines = [];
     if (name) lines.push('Öğrenci: ' + name);
     if (sum.date) lines.push('Tarih: ' + sum.date);
-    lines.push('Tema: ' + (sum.theme == null ? 'Karışık' : sum.theme),
+    lines.push(sum.topic ? 'Konu: ' + sum.topic : 'Tema: ' + (sum.theme == null ? 'Karışık' : sum.theme),
       'Toplam soru: ' + sum.total,
       'İlk denemede doğru: ' + sum.correctFirstTry + '/' + sum.total,
       'Sonunda doğru: ' + sum.correctEventually + '/' + sum.total,
@@ -162,7 +173,7 @@
     return { url: url, truncated: true };
   }
 
-  function isValidEmail(s) { return /^[^\s@,;?&]+@[^\s@]+\.[^\s@]+$/.test(s); }
+  function isValidEmail(s) { return /^[^\s@,;?&]+@[^\s@,;?&]+\.[^\s@,;?&]+$/.test(s); }
 
   return { createEngine: createEngine, buildReport: buildReport, buildMailto: buildMailto, isValidEmail: isValidEmail };
 });
