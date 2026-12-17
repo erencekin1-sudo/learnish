@@ -5,7 +5,7 @@
 
 // Soru görselleri sürümden bağımsız sabit önbellekte: CACHE_NAME artınca ~18 MB yeniden inmesin.
 const SB_IMG_CACHE = 'learnish-sb-img-v1';
-const CACHE_NAME = 'learnish-33249000';
+const CACHE_NAME = 'learnish-4cd6d184';
 const ASSETS_TO_CACHE = [
   './',
   './index.html',

@@ -114,11 +114,13 @@
   function maskWord(text, word) {
     if (!text || !word) return text || '';
     const w = word.toLowerCase();
-    // Sessiz -e ve -y düşen çekimler de yakalanır (make → making, happy → happier)
-    const stems = [w];
-    if (w.length > 3 && /e$/.test(w)) stems.push(w.slice(0, -1));
-    if (w.length > 3 && /y$/.test(w)) stems.push(w.slice(0, -1) + 'i');
-    const re = new RegExp('\\b(' + stems.map(escapeRe).join('|') + ')[a-z]*', 'gi');
+    // Kelimenin kendisi ve onunla başlayan çekimler (cat → cats, use → used)
+    const parts = [escapeRe(w) + '[a-z]*'];
+    // Sessiz -e ve -y düşen çekimler: yalnız bilinen eklerle, kısa kelimelerde de
+    // (use → using, make → making, happy → happier); "us" gibi ilgisiz öneklere dokunmaz
+    if (/e$/.test(w) && w.length > 2) parts.push(escapeRe(w.slice(0, -1)) + '(?:ing|ings|ed|er|ers|est|able|ation|ations)\\b');
+    if (/[^aeiou]y$/.test(w)) parts.push(escapeRe(w.slice(0, -1)) + 'i(?:es|ed|er|ers|est|ly|ness|ful)\\b');
+    const re = new RegExp('\\b(?:' + parts.join('|') + ')', 'gi');
     return String(text).replace(re, '_____');
   }
 
@@ -209,10 +211,18 @@
       .filter(Boolean);
   }
 
-  /** "can I have the definition please" → 'definition'; harf dizisiyse null */
-  function parseCommand(text) {
-    const tokens = tokenizeSpeech(text);
+  const isLetterToken = t => /^[a-z]$/.test(t) || Object.prototype.hasOwnProperty.call(LETTER_NAMES, t);
+
+  /**
+   * "can I have the definition please" → 'definition'; heceleme ise null.
+   * Hedef kelimenin kendisi (ör. "again a g a i n again") komut sayılmaz.
+   */
+  function parseCommand(text, target) {
+    const tgt = String(target || '').toLowerCase();
+    const tokens = tokenizeSpeech(text).filter(t => t !== tgt);
     if (!tokens.length || tokens.length > 8) return null;
+    const letterCount = tokens.filter(isLetterToken).length;
+    if (letterCount >= 3 && letterCount >= tokens.length * 0.6) return null;
     const joined = tokens.join(' ');
     for (const c of COMMANDS) if (c.re.test(joined)) return c.id;
     return null;
@@ -232,9 +242,23 @@
     if (tokens.length === 1 && tokens[0] === tgt && tgt.length > 1) {
       return { letters: '', kind: 'word', heard: tokens[0] };
     }
+    const raw = tokens.slice();
     while (tokens.length > 1 && tokens[0] === tgt && tgt.length > 1) tokens.shift();
     while (tokens.length > 1 && tokens[tokens.length - 1] === tgt && tgt.length > 1) tokens.pop();
 
+    let letters = lettersFromTokens(tokens);
+    // Hedef aynı zamanda bir harf adıysa ("bee", "tea", "you") baştaki/sondaki sözcük
+    // kelimenin kendisi değil, ilk/son harf olabilir: "bee ee ee" → B-E-E. İki yorumdan
+    // uzunluğu hedefe uyan seçilir.
+    if (raw.length !== tokens.length && LETTER_NAMES[tgt]) {
+      const all = lettersFromTokens(raw);
+      if (all.length === tgt.length && letters.length !== tgt.length) letters = all;
+    }
+    if (!letters) return { letters: '', kind: 'empty', heard: tokens.join(' ') };
+    return { letters, kind: 'letters', heard: letters.toUpperCase().split('').join('-') };
+  }
+
+  function lettersFromTokens(tokens) {
     let letters = '';
     let repeat = 1;
     for (let i = 0; i < tokens.length; i++) {
@@ -257,8 +281,7 @@
       }
       repeat = 1;
     }
-    if (!letters) return { letters: '', kind: 'empty', heard: tokens.join(' ') };
-    return { letters, kind: 'letters', heard: letters.toUpperCase().split('').join('-') };
+    return letters;
   }
 
   /** Tanıyıcının alternatiflerinden en iyi heceleme yorumunu seçer. */
@@ -497,6 +520,15 @@
       i = b.i; j = b.j;
     }
     pairs.reverse();
+    // Vurgu işareti hecenin ilk sesine bağlıdır; ünlüye (hece çekirdeğine) kadar yay:
+    // table /ˈteɪbl/ → t ve a birlikte vurgulu
+    for (let k = 0; k < pairs.length; k++) {
+      if (!pairs[k].stress) continue;
+      for (let q = k; q < pairs.length; q++) {
+        pairs[q].stress = pairs[q].stress || pairs[k].stress;
+        if (pairs[q].p.some(isVowelPhoneme)) { k = q; break; }
+      }
+    }
     const guesses = pairs.filter(p => p.guess).length;
     return { ok: guesses <= 1, pairs, phonemes: toks };
   }
@@ -722,7 +754,10 @@
       window.speechSynthesis.speak(u);
     } catch (e) {}
   }
+  let _sayTimer = null;
   function stopAudio() {
+    clearTimeout(_sayTimer);
+    _sayTimer = null;
     try { if (window.speechSynthesis) window.speechSynthesis.cancel(); } catch (e) {}
   }
 
@@ -730,8 +765,13 @@
   function current() { return U.session && U.session.current(); }
 
   function start(listId) {
-    const id = listId || U.listId || defaultList();
-    const pool = SB.buildPool(words(), id, store().reviewIds());
+    let id = listId || U.listId || defaultList();
+    let pool = SB.buildPool(words(), id, store().reviewIds());
+    if (!pool.length && id === 'review') {
+      // Tekrar listesi boşaldı: normal listeye dön ve bu seçimi kaydet
+      id = defaultList();
+      pool = SB.buildPool(words(), id);
+    }
     if (!pool.length) return;
     U.listId = id;
     store().saveSettings({ listId: id, count: U.count });
@@ -753,7 +793,15 @@
 
   function sayCurrentWord() {
     const it = current();
-    if (it) setTimeout(() => say(it.word.en), 250);
+    if (!it) return;
+    clearTimeout(_sayTimer);
+    _sayTimer = setTimeout(() => {
+      _sayTimer = null;
+      // Bu arada oturum, kelime ya da görünüm değiştiyse ya da dinleme başladıysa okuma
+      const st = app().getState ? app().getState() : null;
+      if (current() !== it || it.result || U.listening || (st && st.currentView !== 'spellingbee')) return;
+      say(it.word.en);
+    }, 250);
   }
 
   function help(kind) {
@@ -867,7 +915,7 @@
 
   function handleSpoken(alts, target) {
     if (!alts.length) return; // hata mesajı onError ile geldi
-    const cmd = SB.parseCommand(alts[0]);
+    const cmd = SB.parseCommand(alts[0], target);
     if (cmd) {
       const w = current().word;
       const available = cmd === 'repeat' || (cmd === 'definition' && SB.definitionFor(w)) || (cmd === 'sentence' && SB.sentenceFor(w)) ||
@@ -881,7 +929,7 @@
     if (best.kind === 'word') {
       const sameWord = best.heard === target.toLowerCase();
       U.micMsg = sameWord
-        ? `“${target}” kelimesini doğru söylediniz. Şimdi harfleri tek tek söyleyin (ör. “${target[0].toUpperCase()}… ${target[1].toUpperCase()}…”).`
+        ? 'Kelimeyi doğru söylediniz. Şimdi harfleri aralarında kısa duraklarla tek tek söyleyin.'
         : `“${best.heard}” duyuldu. Harfleri aralarında kısa duraklarla tek tek söyleyin.`;
       U.micErr = !sameWord;
       return;
@@ -930,6 +978,10 @@
       U.listId = s.listId || defaultList();
       if ([5, 10, 20].includes(s.count)) U.count = s.count;
     }
+    if (U.listId === 'review' && !store().reviewIds().length) {
+      U.listId = defaultList();
+      store().saveSettings({ listId: U.listId });
+    }
     if (U.screen === 'word' && !current()) U.screen = 'start';
     if (U.screen === 'word') el.innerHTML = wordHtml();
     else if (U.screen === 'summary' && U.summary) el.innerHTML = summaryHtml();
@@ -938,16 +990,28 @@
     const f = U.focus; U.focus = null;
     const target = f && el.querySelector(f);
     if (target) {
-      target.focus({ preventScroll: f === '#spb-input' });
+      // Sonuç ve özet ekranında yeni içeriğe kaydır; yerinde yeniden çizimde kaydırma
+      target.focus({ preventScroll: f !== '#spb-next' && f !== '#spb-sum-h' });
       if (f === '#spb-input' && target.setSelectionRange) { const n = target.value.length; target.setSelectionRange(n, n); }
     }
   }
 
   /** Yazılan harfleri koruyarak yeniden çiz (mikrofon sonucu, yardım açma) */
   function renderKeepInput() {
-    const input = document.getElementById('spb-input');
-    if (input && document.activeElement === input) U.focus = '#spb-input';
+    const el = container();
+    const active = document.activeElement;
+    if (!U.focus && el && active && el.contains(active)) U.focus = focusSelector(active);
     render();
+  }
+
+  /** Yeniden çizimden sonra aynı denetimi bulmak için seçici (klavye odağı kaybolmasın) */
+  function focusSelector(node) {
+    if (node.id) return '#' + node.id;
+    const act = node.getAttribute && node.getAttribute('data-spb');
+    if (!act) return null;
+    let sel = `[data-spb="${act}"]`;
+    ['data-kind', 'data-id', 'data-n'].forEach(a => { const v = node.getAttribute(a); if (v) sel += `[${a}="${v}"]`; });
+    return sel;
   }
 
   function startHtml() {
@@ -1067,7 +1131,7 @@
       phon = `<div class="spb-phon" role="table" aria-label="Harf ve ses eşlemesi">
         <div class="spb-phon-row" role="row">${a.pairs.map(p => `<span class="spb-phon-cell${p.stress === 'primary' ? ' is-stress' : ''}" role="cell"><span class="spb-g">${esc(p.g)}</span><span class="spb-p">${p.p.length ? '/' + esc(p.p.join('')) + '/' : '<em>sessiz</em>'}</span></span>`).join('')}</div>
       </div>
-      <p class="spb-muted spb-phon-note">Üstte harfler, altta okunuşları. Vurgulu hece koyu renkli. ${ipa ? `IPA: /${esc(ipa)}/` : ''}</p>`;
+      <p class="spb-muted spb-phon-note">Üstte harfler, altta okunuşları. Vurgulu hece çerçeveli. ${ipa ? `IPA: /${esc(ipa)}/` : ''}</p>`;
     } else {
       const chunks = SB.chunkGraphemes(w.en);
       const toks = SB.tokenizeIpa(w.phonetic).map(t => (t.stress === 'primary' ? 'ˈ' : '') + t.p);

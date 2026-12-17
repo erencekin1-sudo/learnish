@@ -133,6 +133,40 @@ t('tanım ve cümle kelimeyi ele vermez', () => {
   assert.strictEqual(SB.sentenceFor({ example: 'the head/assistant coach' }), 'the head or assistant coach');
 });
 
+t('Copilot incelemesi: kısa sessiz -e ve -y kelimeleri de maskelenir, ilgisiz önekler değil', () => {
+  assert.strictEqual(SB.maskWord('Using a pen. The bus is used.', 'use'), '_____ a pen. The bus is _____.');
+  assert.strictEqual(SB.maskWord('The flies are here. A flight.', 'fly'), 'The _____ are here. A flight.');
+  assert.strictEqual(SB.maskWord('I like making cakes.', 'make'), 'I like _____ cakes.');
+});
+
+t('Copilot incelemesi: harf adı olan hedeflerde baştaki harf korunur', () => {
+  assert.strictEqual(SB.parseSpokenSpelling('bee ee ee', 'bee').letters, 'bee');
+  assert.strictEqual(SB.parseSpokenSpelling('tea ee ay', 'tea').letters, 'tea');
+  assert.strictEqual(SB.parseSpokenSpelling('bee b e e bee', 'bee').letters, 'bee');
+  assert.strictEqual(SB.parseSpokenSpelling('cat c a t cat', 'cat').letters, 'cat');
+});
+
+t('Copilot incelemesi: komut sözcüğü olan kelimenin hecelenmesi komut sayılmaz', () => {
+  assert.strictEqual(SB.parseCommand('again a g a i n again', 'again'), null);
+  assert.strictEqual(SB.parseSpokenSpelling('again a g a i n again', 'again').letters, 'again');
+  assert.strictEqual(SB.parseCommand('can you repeat', 'cat'), 'repeat');
+  assert.strictEqual(SB.parseCommand('definition please', 'cat'), 'definition');
+});
+
+t('Copilot incelemesi: vurgu hece çekirdeğine kadar yayılır', () => {
+  const marks = SB.alignGraphemes('table', '/ˈteɪbl/').pairs.map(p => !!p.stress);
+  assert.deepStrictEqual(marks, [true, true, false, false]);
+});
+
+t('Copilot incelemesi: arayüz yanıtı ele vermez, ses zamanlayıcısı ve odak korunur', () => {
+  const ui = fs.readFileSync(path.join(__dirname, '..', 'spellingbee.js'), 'utf8');
+  assert.doesNotMatch(ui, /kelimesini doğru söylediniz/);
+  assert.doesNotMatch(ui, /target\[0\]\.toUpperCase\(\)/);
+  assert.match(ui, /clearTimeout\(_sayTimer\)/);
+  assert.match(ui, /function focusSelector\(node\)/);
+  assert.match(ui, /id === 'review'\) \{\s*\n\s*\/\/ Tekrar listesi boşaldı/);
+});
+
 t('sözcük türü: İngilizce ve Türkçe etiket', () => {
   assert.deepStrictEqual(SB.partOfSpeech({ pos: 'sıfat' }), { en: 'adjective', tr: 'sıfat' });
   assert.deepStrictEqual(SB.partOfSpeech({ pos: '', desc: 'Fiil (Verb)' }), { en: 'verb', tr: 'fiil' });
