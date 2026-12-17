@@ -16,7 +16,7 @@
 
 ## 📚 Bölümler
 
-Kontrol Merkezi, Günün Çalışması, Flashcard, Quiz & Test, Kelime Havuzu, Defterler, İstatistik, **Gramer** (5. ve 6. sınıf; 61 konu, 305 alıştırma) ve **Mentor** (çevrimdışı Türkçe koç). İlerleme `localStorage`'da tutulur; dışa/içe aktarılabilir. Telaffuz için tarayıcının Web Speech API'si kullanılır.
+Kontrol Merkezi, Günün Çalışması, Flashcard, Quiz & Test, Kelime Havuzu, Defterler, İstatistik, **Gramer** (5. ve 6. sınıf; 61 konu, 305 alıştırma) ve **Mentor** (çevrimdışı Türkçe koç). İlerleme `localStorage`'da tutulur; dışa/içe aktarılabilir. Telaffuz dinleme (TTS) için tarayıcının Web Speech API'si, telaffuz tanıma için çevrimdışı Vosk motoru (`learnish-mic.js`, `vendor/vosk-learnish.js`; model kurulumu için `models/README.md`) kullanılır.
 
 ---
 
