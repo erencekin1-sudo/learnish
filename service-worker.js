@@ -5,7 +5,7 @@
 
 // Soru görselleri sürümden bağımsız sabit önbellekte: CACHE_NAME artınca ~18 MB yeniden inmesin.
 const SB_IMG_CACHE = 'learnish-sb-img-v1';
-const CACHE_NAME = 'learnish-016f9a77';
+const CACHE_NAME = 'learnish-33249000';
 const ASSETS_TO_CACHE = [
   './',
   './index.html',
@@ -19,6 +19,8 @@ const ASSETS_TO_CACHE = [
   './sorubankasi-data.js',
   './sorubankasi-data-grammar.js',
   './sorubankasi.js',
+  './learnish-mic.js',
+  './vendor/vosk-learnish.js',
   './spellingbee.js',
   './manifest.json',
   './favicon.png',
@@ -67,6 +69,9 @@ self.addEventListener('message', (event) => {
 self.addEventListener('fetch', (event) => {
   const req = event.request;
   if (req.method !== 'GET' || new URL(req.url).origin !== self.location.origin) return;
+
+  // Konuşma modeli (~40 MB): Vosk kendi IndexedDB deposunda tutar; ikinci kez önbelleğe alma.
+  if (new URL(req.url).pathname.includes('/models/')) return;
 
   // Soru görselleri (~18 MB): kurulumda değil, ilk görüntülemede önbelleğe alınır; sonra çevrimdışı açılır.
   if (new URL(req.url).pathname.includes('/assets/sb/')) {

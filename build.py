@@ -1343,7 +1343,7 @@ def stamp_asset_versions():
     """index.html'deki ?v= etiketlerini ve service-worker önbellek adını dosya içeriğinden türetir.
     Sabit etiketler yüzünden Vercel'in 7 günlük önbelleği eski app.css/app.js/words-data.js sunabiliyordu."""
     import hashlib
-    assets = ['app.css', 'app.js', 'mentor.js', 'words-data.js', 'curriculum-data.js', 'grammar-data.js', 'grammar.js', 'sorubankasi-data.js', 'sorubankasi-data-grammar.js', 'sorubankasi.js', 'spellingbee.js']
+    assets = ['app.css', 'app.js', 'mentor.js', 'words-data.js', 'curriculum-data.js', 'grammar-data.js', 'grammar.js', 'sorubankasi-data.js', 'sorubankasi-data-grammar.js', 'sorubankasi.js', 'learnish-mic.js', 'spellingbee.js']
     digests = {}
     for name in assets:
         path = os.path.join(BASE_DIR, name)
