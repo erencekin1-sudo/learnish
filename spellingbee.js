@@ -185,6 +185,21 @@
     { id: 'repeat', re: /\b(repeat|again|say it|pardon|one more time|tekrar)\b/i }
   ];
 
+  /**
+   * Çevrimdışı tanıyıcı (Vosk) için dar sözlük: harfler, harf adları, komut sözcükleri ve
+   * hedef kelime. Serbest dikteye göre harf adlarını çok daha güvenilir tanır.
+   * ('aitch' modelin sözlüğünde yok; 'h' ve 'age' yeterli.)
+   */
+  function speechGrammar(target) {
+    const words = new Set('abcdefghijklmnopqrstuvwxyz'.split(''));
+    Object.keys(LETTER_NAMES).forEach(k => { if (/^[a-z]+$/.test(k) && !['aitch', 'haitch', 'emm'].includes(k)) words.add(k); });
+    ['double', 'definition', 'define', 'meaning', 'sentence', 'example', 'part', 'of', 'speech', 'type',
+      'repeat', 'again', 'please', 'turkish', 'capital'].forEach(w => words.add(w));
+    const t = String(target || '').toLowerCase();
+    if (/^[a-z]+$/.test(t)) words.add(t);
+    return Array.from(words);
+  }
+
   function tokenizeSpeech(text) {
     return String(text || '')
       .toLowerCase()
@@ -609,7 +624,7 @@
   const API = {
     LISTS, KEYS, isSpellable, buildPool, pickSession, shuffle,
     partOfSpeech, maskWord, sentenceFor, definitionFor,
-    tokenizeSpeech, parseCommand, parseSpokenSpelling, bestSpokenSpelling,
+    speechGrammar, tokenizeSpeech, parseCommand, parseSpokenSpelling, bestSpokenSpelling,
     normalizeTyped, levenshtein, similarity, diffSpelling, checkSpelling,
     primaryIpa, ipaVariants, tokenizeIpa, alignGraphemes, chunkGraphemes, letterSpeech,
     createStore, createSession
@@ -837,6 +852,7 @@
     const target = it.word.en;
     sp.start({
       lang: accent(),
+      grammar: SB.speechGrammar(target),
       onPhase: (p) => { U.phase = p; updateMicUi(); },
       onLevel: (lvl) => { const bars = document.getElementById('spb-wave'); if (bars && sp.renderLevelBars) sp.renderLevelBars(bars, lvl); },
       onInterim: (t) => { U.interim = t || ''; updateMicUi(); },

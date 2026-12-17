@@ -64,6 +64,17 @@ t('alternatifler: ilk sıradaki esas, harf dizisi kelimeye tercih edilir', () =>
   assert.strictEqual(SB.bestSpokenSpelling(['cat'], 'cat').kind, 'word');
 });
 
+t('Vosk sözlüğü: harfler, harf adları, komutlar ve hedef kelime', () => {
+  const g = SB.speechGrammar('cat');
+  for (const w of ['a', 'z', 'see', 'bee', 'double', 'definition', 'sentence', 'repeat', 'cat']) assert.ok(g.includes(w), w);
+  assert.ok(!g.includes('aitch'));
+  // Sözlükteki her sözcük çözümleyicide bir harfe, komuta ya da dolguya karşılık gelir
+  for (const w of g) {
+    const p = SB.parseSpokenSpelling(w, 'cat');
+    assert.ok(p.kind !== 'empty' || SB.parseCommand(w) || ['double', 'capital', 'of', 'please', 'type'].includes(w), w);
+  }
+});
+
 t('sesli komutlar', () => {
   assert.strictEqual(SB.parseCommand('Can I have the definition please'), 'definition');
   assert.strictEqual(SB.parseCommand('use it in a sentence'), 'sentence');
@@ -183,6 +194,7 @@ t('entegrasyon: mikrofon yalnız ortak motor üzerinden (kendi tanıyıcısı yo
   const spb = rd('spellingbee.js');
   assert.doesNotMatch(spb, /new\s+(webkit)?SpeechRecognition|getUserMedia/);
   assert.match(app, /speech: \{\s*\n\s*start: \(opts\) => startSpeechSession\(opts\)/);
+  assert.match(app, /mic\.listen\(Array\.isArray\(opts\.grammar\)/);
 });
 t('entegrasyon: yedekleme ve sıfırlama spb_* anahtarlarını kapsar', () => {
   assert.match(app, /spellingBeeReview: readJSONKey\('spb_review'\)/);

@@ -998,6 +998,7 @@
    *   onInterim(text),
    *   onError(code, message),
    *   onEnd(alternatives[], errored)
+   *   grammar          // isteğe bağlı: yalnız bu kelimeler tanınır (ör. Spelling Bee harf adları)
    * }
    * Her durumda onEnd tam olarak bir kez çağrılır (iptal hariç).
    */
@@ -1078,7 +1079,7 @@
           });
         }
         if (isStale()) { detach(); return; }
-        const r = await mic.listen({});
+        const r = await mic.listen(Array.isArray(opts.grammar) && opts.grammar.length ? { grammar: opts.grammar } : {});
         detach();
         if (isStale()) return;
         SPEECH_ENGINE.active = null;

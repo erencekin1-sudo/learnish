@@ -12904,6 +12904,21 @@ window.SORUBANKASI_DATA_GRAMMAR = {"questions": [{"id": "gc5-p13-D1", "source": 
     { id: 'repeat', re: /\b(repeat|again|say it|pardon|one more time|tekrar)\b/i }
   ];
 
+  /**
+   * Çevrimdışı tanıyıcı (Vosk) için dar sözlük: harfler, harf adları, komut sözcükleri ve
+   * hedef kelime. Serbest dikteye göre harf adlarını çok daha güvenilir tanır.
+   * ('aitch' modelin sözlüğünde yok; 'h' ve 'age' yeterli.)
+   */
+  function speechGrammar(target) {
+    const words = new Set('abcdefghijklmnopqrstuvwxyz'.split(''));
+    Object.keys(LETTER_NAMES).forEach(k => { if (/^[a-z]+$/.test(k) && !['aitch', 'haitch', 'emm'].includes(k)) words.add(k); });
+    ['double', 'definition', 'define', 'meaning', 'sentence', 'example', 'part', 'of', 'speech', 'type',
+      'repeat', 'again', 'please', 'turkish', 'capital'].forEach(w => words.add(w));
+    const t = String(target || '').toLowerCase();
+    if (/^[a-z]+$/.test(t)) words.add(t);
+    return Array.from(words);
+  }
+
   function tokenizeSpeech(text) {
     return String(text || '')
       .toLowerCase()
@@ -13328,7 +13343,7 @@ window.SORUBANKASI_DATA_GRAMMAR = {"questions": [{"id": "gc5-p13-D1", "source": 
   const API = {
     LISTS, KEYS, isSpellable, buildPool, pickSession, shuffle,
     partOfSpeech, maskWord, sentenceFor, definitionFor,
-    tokenizeSpeech, parseCommand, parseSpokenSpelling, bestSpokenSpelling,
+    speechGrammar, tokenizeSpeech, parseCommand, parseSpokenSpelling, bestSpokenSpelling,
     normalizeTyped, levenshtein, similarity, diffSpelling, checkSpelling,
     primaryIpa, ipaVariants, tokenizeIpa, alignGraphemes, chunkGraphemes, letterSpeech,
     createStore, createSession
@@ -13556,6 +13571,7 @@ window.SORUBANKASI_DATA_GRAMMAR = {"questions": [{"id": "gc5-p13-D1", "source": 
     const target = it.word.en;
     sp.start({
       lang: accent(),
+      grammar: SB.speechGrammar(target),
       onPhase: (p) => { U.phase = p; updateMicUi(); },
       onLevel: (lvl) => { const bars = document.getElementById('spb-wave'); if (bars && sp.renderLevelBars) sp.renderLevelBars(bars, lvl); },
       onInterim: (t) => { U.interim = t || ''; updateMicUi(); },
@@ -14868,6 +14884,7 @@ window.SORUBANKASI_DATA_GRAMMAR = {"questions": [{"id": "gc5-p13-D1", "source": 
    *   onInterim(text),
    *   onError(code, message),
    *   onEnd(alternatives[], errored)
+   *   grammar          // isteğe bağlı: yalnız bu kelimeler tanınır (ör. Spelling Bee harf adları)
    * }
    * Her durumda onEnd tam olarak bir kez çağrılır (iptal hariç).
    */
@@ -14948,7 +14965,7 @@ window.SORUBANKASI_DATA_GRAMMAR = {"questions": [{"id": "gc5-p13-D1", "source": 
           });
         }
         if (isStale()) { detach(); return; }
-        const r = await mic.listen({});
+        const r = await mic.listen(Array.isArray(opts.grammar) && opts.grammar.length ? { grammar: opts.grammar } : {});
         detach();
         if (isStale()) return;
         SPEECH_ENGINE.active = null;
