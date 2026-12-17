@@ -16,7 +16,7 @@
 
 ## 📚 Bölümler
 
-Kontrol Merkezi, Günün Çalışması, Flashcard, Quiz & Test, Kelime Havuzu, Defterler, İstatistik, **Gramer** (5. ve 6. sınıf; 61 konu, 305 alıştırma) ve **Mentor** (çevrimdışı Türkçe koç). İlerleme `localStorage`'da tutulur; dışa/içe aktarılabilir. Telaffuz dinleme (TTS) için tarayıcının Web Speech API'si, telaffuz tanıma için çevrimdışı Vosk motoru (`learnish-mic.js`, `vendor/vosk-learnish.js`; model kurulumu için `models/README.md`) kullanılır.
+Kontrol Merkezi, Günün Çalışması, Flashcard, Quiz & Test, Kelime Havuzu, Defterler, İstatistik, **Gramer** (5. ve 6. sınıf; 61 konu, 305 alıştırma), **Spelling Bee** (dinle, klavyeyle ya da sesle harf harf hecele; harf–ses eşlemesi ve tekrar listesi) ve **Mentor** (çevrimdışı Türkçe koç). İlerleme `localStorage`'da tutulur; dışa/içe aktarılabilir. Telaffuz dinleme (TTS) için tarayıcının Web Speech API'si, telaffuz tanıma için çevrimdışı Vosk motoru (`learnish-mic.js`, `vendor/vosk-learnish.js`; model kurulumu için `models/README.md`) kullanılır.
 
 ---
 
@@ -30,6 +30,7 @@ learnish/
 ├── curriculum-data.js              -> 1–12. sınıf MEB müfredatı ve ünite sınıflandırıcı
 ├── grammar-data.js / grammar.js    -> Gramer konuları, alıştırmalar ve DOM'suz gramer motoru
 ├── mentor.js                       -> Çevrimdışı Mentor motoru
+├── spellingbee.js                  -> Spelling Bee motoru + arayüzü (mikrofon: app.js ortak konuşma motoru)
 ├── build.py                        -> Veri derleyici ve tek dosya paketleyici
 ├── Learnish_Tek_Dosya_Web_App.html -> İnternetsiz çalışan tek dosya sürümü (build.py üretir)
 ├── manifest.json / service-worker.js -> PWA yapılandırması (önbellek sürümünü build.py damgalar)
@@ -61,6 +62,7 @@ python3 build.py --all      # tam veri tabanı derlemesi (ham kaynak belgeler ge
 
 node tests/grammar_unit_test.js
 node tests/mentor_unit_test.js
+node tests/spellingbee_unit_test.js
 node tests/e2e_test_runner.js
 ```
 
