@@ -69,6 +69,9 @@ self.addEventListener('fetch', (event) => {
   const req = event.request;
   if (req.method !== 'GET' || new URL(req.url).origin !== self.location.origin) return;
 
+  // Konuşma modeli (~40 MB): Vosk kendi IndexedDB deposunda tutar; ikinci kez önbelleğe alma.
+  if (new URL(req.url).pathname.includes('/models/')) return;
+
   // Soru görselleri (~18 MB): kurulumda değil, ilk görüntülemede önbelleğe alınır; sonra çevrimdışı açılır.
   if (new URL(req.url).pathname.includes('/assets/sb/')) {
     event.respondWith(

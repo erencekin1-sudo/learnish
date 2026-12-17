@@ -1,10 +1,7 @@
 # Çevrimdışı konuşma modeli
 
-Mikrofon (Speaking Koçu ve Quiz Speaking) Vosk ile tarayıcıda çalışır. Model dosyası depoda yoktur (~40 MB).
+`vosk-model-small-en-us-0.15.tar.gz` (~40 MB, Apache-2.0, kaynak: alphacephei.com/vosk/models) depoda hazır durur;
+kullanıcı hiçbir şey kurmaz. Uygulama ilk mikrofon kullanımında dosyayı indirip IndexedDB'ye yazar, sonrasında internet gerekmez.
 
-1. https://alphacephei.com/vosk/models adresinden **vosk-model-small-en-us-0.15** (zip) indirin.
-2. Zip'i açın ve `tar -czf vosk-model-small-en-us-0.15.tar.gz vosk-model-small-en-us-0.15` ile paketleyin.
-3. Dosyayı bu klasöre koyun (`models/vosk-model-small-en-us-0.15.tar.gz`); uygulama ilk kullanımda kendiliğinden kurar.
-   Koymazsanız uygulama "Modeli Kur" düğmesiyle dosyayı bir kez seçtirir.
-
-Kurulumdan sonra model IndexedDB'de kalır; internet gerekmez.
+Dosya bulunamazsa (ör. tek dosya sürümü) arayüz yedek olarak "Modeli Kur" düğmesiyle dosya seçtirir.
+Model değişirse `learnish-mic.js` içindeki `modelKey` değerini de değiştirin.
