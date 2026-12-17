@@ -1833,7 +1833,9 @@
           notebookDay: STATE.userData.notebookDay,
           mentorLog: readJSONKey('mk_mentor_log'),
           mentorFlags: readJSONKey('mk_mentor_flags'),
-          grammarProgress: readJSONKey('mk_grammar_progress')
+          grammarProgress: readJSONKey('mk_grammar_progress'),
+          spellingBeeReview: readJSONKey('spb_review'),
+          spellingBeeStats: readJSONKey('spb_stats')
         },
         currentDay: STATE.currentDay,
         activeModule: STATE.activeModule,
@@ -1881,7 +1883,7 @@
         STATE.userData.notebookDailyCount = typeof ud.notebookDailyCount === 'number' ? ud.notebookDailyCount : null;
         STATE.userData.notebookDay = ud.notebookDay && typeof ud.notebookDay === 'object' ? ud.notebookDay : null;
         // Mentor günlüğü/bayrakları: yedekte yoksa silinir ki Mentor içe aktarılan ilerlemeden yeniden kurulsun
-        [['mk_mentor_log', ud.mentorLog], ['mk_mentor_flags', ud.mentorFlags], ['mk_grammar_progress', ud.grammarProgress]].forEach(([k, v]) => {
+        [['mk_mentor_log', ud.mentorLog], ['mk_mentor_flags', ud.mentorFlags], ['mk_grammar_progress', ud.grammarProgress], ['spb_review', ud.spellingBeeReview], ['spb_stats', ud.spellingBeeStats]].forEach(([k, v]) => {
           try { if (v && typeof v === 'object') localStorage.setItem(k, JSON.stringify(v)); else localStorage.removeItem(k); } catch (_) {}
         });
 
@@ -1911,7 +1913,7 @@
   function resetProgress() {
     if (!confirm('Tüm öğrenme ilerlemeniz, hata defteriniz ve istatistikleriniz silinecek.\nBu işlem GERİ ALINAMAZ. Devam etmek istiyor musunuz?')) return;
     if (!confirm('Emin misiniz? Bu işlemi geri alamazsınız.')) return;
-    const keysToRemove = ['mk_learned', 'mk_review', 'mk_starred', 'mk_stats', 'mk_activity_log', 'mk_srs', 'mk_mistakes', 'mk_notebooks', 'mk_notebook_daily', 'mk_notebook_day', 'mk_current_day', 'mk_current_day_date', 'mk_schema_version', 'mk_mentor_log', 'mk_mentor_flags', 'mk_grammar_progress'];
+    const keysToRemove = ['mk_learned', 'mk_review', 'mk_starred', 'mk_stats', 'mk_activity_log', 'mk_srs', 'mk_mistakes', 'mk_notebooks', 'mk_notebook_daily', 'mk_notebook_day', 'mk_current_day', 'mk_current_day_date', 'mk_schema_version', 'mk_mentor_log', 'mk_mentor_flags', 'mk_grammar_progress', 'spb_review', 'spb_stats'];
     keysToRemove.forEach(k => { try { localStorage.removeItem(k); } catch (_) {} });
     _showToast('Tüm ilerleme sıfırlandı. Sayfa yenileniyor...', 'success');
     setTimeout(() => location.reload(), 1000);
@@ -5117,6 +5119,7 @@
           <button type="button" class="home-qa-btn" title="Telaffuz Koçu" onclick="window.APP.openSpeechCoach('pronunciation')">${renderIcon('mic', 20)}<span>Telaffuz</span></button>
           <button type="button" class="home-qa-btn" onclick="window.APP.openPdfStudio()">${renderIcon('printer', 20)}<span>PDF</span></button>
           <button type="button" class="home-qa-btn" onclick="window.APP.switchView('grammar')">${renderIcon('bookOpen', 20)}<span>Gramer</span></button>
+          <button type="button" class="home-qa-btn" title="Spelling Bee: dinle ve harf harf hecele" onclick="window.APP.switchView('spellingbee')">${renderIcon('headphones', 20)}<span>Spelling Bee</span></button>
           ${STATE.activeModule === 'maarif' ? `<button type="button" class="home-qa-btn" onclick="window.APP.switchView('sorubankasi')">${renderIcon('target', 20)}<span>Soru Bankası</span></button>` : ''}
         </div>
       </section>
@@ -8075,6 +8078,7 @@
 
   function executeSwitchView(viewName, pushHash = true) {
     if (viewName !== 'sorubankasi') { clearInterval(_sb.timer); _sb.timer = null; }
+    if (viewName !== 'spellingbee' && window.SPELLINGBEE_UI) window.SPELLINGBEE_UI.onLeave();
     if (viewName !== 'directory') {
       // Sözlükten çıkınca açık kitap/panel kalmasın; dönüşte yeniden açılmasın
       Object.assign(STATE.library, { bookId: null, searchOpen: false, filtersOpen: false, dirty: false });
@@ -8119,7 +8123,8 @@
       stats: 'ÖĞRENİM TELEMETRİSİ • ANALİZ',
       notebooks: 'RENKLİ DEFTERLER • KADEME',
       grammar: 'GRAMER • YAPILAR',
-      sorubankasi: 'SORU BANKASI • TEMALAR'
+      sorubankasi: 'SORU BANKASI • TEMALAR',
+      spellingbee: 'SPELLING BEE • HECELEME'
     };
     const activeModName = modTitles[STATE.activeModule] || 'MEB Müfredatı';
     if (labelEl) {
@@ -8136,6 +8141,7 @@
       else if (viewName === 'notebooks') titleEl.textContent = `Renkli Defterler (${activeModName})`;
       else if (viewName === 'grammar') titleEl.textContent = `Gramer (${activeModName})`;
       else if (viewName === 'sorubankasi') titleEl.textContent = `Soru Bankası (${activeModName})`;
+      else if (viewName === 'spellingbee') titleEl.textContent = 'Spelling Bee';
     }
 
     // Trigger Context Canopy ("İşte Buradasınız" Tülü & Haber Verici Çizgisi)
@@ -8150,6 +8156,7 @@
     if (viewName === 'notebooks') renderNotebooksView();
     if (viewName === 'grammar') renderGrammarView();
     if (viewName === 'sorubankasi') renderSoruBankasiView();
+    if (viewName === 'spellingbee' && window.SPELLINGBEE_UI) window.SPELLINGBEE_UI.render();
 
     if (typeof Buddy !== 'undefined' && Buddy.onView) Buddy.onView(viewName);
   }
@@ -8947,7 +8954,7 @@
       STATE.userData.notebookDailyCount = null;
       STATE.userData.notebookDay = null;
       STATE.currentDay = 1;
-      ['mk_mentor_log', 'mk_mentor_flags', 'mk_grammar_progress'].forEach(k => { try { localStorage.removeItem(k); } catch (_) {} });
+      ['mk_mentor_log', 'mk_mentor_flags', 'mk_grammar_progress', 'spb_review', 'spb_stats'].forEach(k => { try { localStorage.removeItem(k); } catch (_) {} });
       saveUserData();
       updateUI();
     }
@@ -9087,7 +9094,7 @@
     }
 
     // Hash routing — default landing page is #home (Kontrol Merkezi)
-    const validViews = ['home', 'daily', 'flashcard', 'quiz', 'directory', 'stats', 'notebooks', 'grammar', 'sorubankasi'];
+    const validViews = ['home', 'daily', 'flashcard', 'quiz', 'directory', 'stats', 'notebooks', 'grammar', 'sorubankasi', 'spellingbee'];
     const viewAliases = { 'word-list': 'directory', 'words': 'directory' };
     const resolveView = (h) => {
       const clean = (h || '').replace('#', '').trim();
@@ -10690,6 +10697,16 @@
     sendFeedbackViaWhatsApp,
     copyFeedbackToClipboard,
     getState: () => STATE,
+    playSound,
+    // Spelling Bee köprüsü: ortak konuşma tanıma motoru (motorun kendisi değişmez; çağrı anında çözülür)
+    speech: {
+      start: (opts) => startSpeechSession(opts),
+      stop: () => stopSpeechSession(),
+      cancel: () => cancelSpeechSession(),
+      environmentProblem: () => getSpeechEnvironmentProblem(),
+      renderLevelBars: (el, lvl) => renderLevelBars(el, lvl),
+      resetLevelBars: (el) => resetLevelBars(el)
+    },
     buddy: Buddy,
     applyMentorQuizResult,
     startMentorQuiz,
