@@ -12907,13 +12907,13 @@ window.SORUBANKASI_DATA_GRAMMAR = {"questions": [{"id": "gc5-p13-D1", "source": 
   ];
 
   /**
-   * Çevrimdışı tanıyıcı (Vosk) için dar sözlük: harfler, harf adları, komut sözcükleri ve
-   * hedef kelime. Serbest dikteye göre harf adlarını çok daha güvenilir tanır.
-   * ('aitch' modelin sözlüğünde yok; 'h' ve 'age' yeterli.)
+   * Çevrimdışı tanıyıcı (Vosk) için dar sözlük: 26 harf, "double", komut sözcükleri ve hedef
+   * kelime. Modelin sözlüğünde "c" zaten "see" diye okunur; "see/ee/owe" gibi eş sesli takma
+   * adlar eklemek çift harfleri tek sözcükte birleştiriyordu (canlı sitede sentetik sesle denendi:
+   * takma adlarla "bee ee ee", yalnız harflerle "b e e").
    */
   function speechGrammar(target) {
     const words = new Set('abcdefghijklmnopqrstuvwxyz'.split(''));
-    Object.keys(LETTER_NAMES).forEach(k => { if (/^[a-z]+$/.test(k) && !['aitch', 'haitch', 'emm'].includes(k)) words.add(k); });
     ['double', 'definition', 'define', 'meaning', 'sentence', 'example', 'part', 'of', 'speech', 'type',
       'repeat', 'again', 'please', 'turkish', 'capital'].forEach(w => words.add(w));
     const t = String(target || '').toLowerCase();
@@ -13751,7 +13751,7 @@ window.SORUBANKASI_DATA_GRAMMAR = {"questions": [{"id": "gc5-p13-D1", "source": 
     const envProblem = sp && sp.environmentProblem ? sp.environmentProblem() : 'unsupported';
     const micNote = envProblem
       ? `<p class="spb-note">${icon('mic', 16)} <span>Bu tarayıcıda sesle heceleme kullanılamıyor; harfleri klavyeyle yazabilirsiniz. ${envProblem === 'insecure' ? '(Mikrofon yalnızca https adreslerinde açılır.)' : '(Chrome, Edge veya Safari önerilir.)'}</span></p>`
-      : `<p class="spb-note">${icon('mic', 16)} <span>Harfleri klavyeyle yazabilir ya da mikrofona tek tek söyleyebilirsiniz: “see – ay – tee”. Mikrofona “definition”, “sentence”, “part of speech” veya “repeat” diyerek yardım isteyebilirsiniz.</span></p>`;
+      : `<p class="spb-note">${icon('mic', 16)} <span>Harfleri klavyeyle yazabilir ya da mikrofona tek tek, aralarında kısa duraklarla söyleyebilirsiniz: “C… A… T…”. Çift harflerde “double O” deyin. Mikrofona “definition”, “sentence”, “part of speech” veya “repeat” diyerek yardım isteyebilirsiniz.</span></p>`;
     const accuracy = stats.words ? Math.round(stats.correct / stats.words * 100) : 0;
     const hist = stats.sessions.slice(-5).reverse();
     const listLabel = (id) => id === 'review' ? 'Tekrar listem' : ((SB.LISTS.find(l => l.id === id) || {}).label || id);
