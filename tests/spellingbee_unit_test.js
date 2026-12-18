@@ -66,8 +66,9 @@ t('alternatifler: ilk sıradaki esas, harf dizisi kelimeye tercih edilir', () =>
 
 t('Vosk sözlüğü: harfler, harf adları, komutlar ve hedef kelime', () => {
   const g = SB.speechGrammar('cat');
-  for (const w of ['a', 'z', 'see', 'bee', 'double', 'definition', 'sentence', 'repeat', 'cat']) assert.ok(g.includes(w), w);
-  assert.ok(!g.includes('aitch'));
+  for (const w of ['a', 'z', 'double', 'definition', 'sentence', 'repeat', 'cat']) assert.ok(g.includes(w), w);
+  // Eş sesli takma adlar çift harfleri birleştiriyordu: sözlükte yalnız tek harfler
+  for (const w of ['see', 'bee', 'ee', 'owe', 'aitch']) assert.ok(!g.includes(w), w);
   // Sözlükteki her sözcük çözümleyicide bir harfe, komuta ya da dolguya karşılık gelir
   for (const w of g) {
     const p = SB.parseSpokenSpelling(w, 'cat');
