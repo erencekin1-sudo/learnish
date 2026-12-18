@@ -235,3 +235,19 @@ t('entegrasyon: yedekleme ve sıfırlama spb_* anahtarlarını kapsar', () => {
   assert.match(app, /\['spb_review', ud\.spellingBeeReview\]/);
   assert.ok((app.match(/'spb_review', 'spb_stats'\]/g) || []).length >= 2);
 });
+
+// ---- Mikrofon modeli: canlı sitede kendiliğinden yüklenmeli
+t('CSP Vosk motorunun çalışmasına izin verir (unsafe-eval), aksi halde model hiç yüklenmez', () => {
+  const vercel = JSON.parse(rd('vercel.json'));
+  const csp = vercel.headers.flatMap(h => h.headers).find(h => h.key === 'Content-Security-Policy').value;
+  assert.match(csp, /script-src [^;]*'unsafe-eval'/);
+  assert.match(csp, /worker-src [^;]*blob:/);
+});
+t('model arka planda önceden hazırlanır; bağlantı hatası "dosya seç" demez', () => {
+  assert.match(app, /function preloadSpeechModel\(\)/);
+  assert.match(app, /requestIdleCallback\(preloadSpeechModel/);
+  assert.match(app, /if \(c === 'MODEL_LOAD_FAILED'\) return 'model-failed';/);
+  const mic = rd('learnish-mic.js');
+  assert.match(mic, /e\.code = missing \? 'MODEL_MISSING' : 'MODEL_LOAD_FAILED'/);
+  assert.match(mic, /modelLoadTimeoutMs: 600000/);
+});

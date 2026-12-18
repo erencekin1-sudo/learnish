@@ -691,6 +691,7 @@
 
   const PHASE_TEXT = {
     preparing: 'Mikrofon hazırlanıyor…',
+    model: 'Konuşma modeli hazırlanıyor (yalnız ilk kullanımda, biraz sürebilir)…',
     permission: 'Tarayıcının mikrofon izin penceresini onaylayın',
     listening: 'Dinliyorum — harfleri tek tek söyleyin',
     speech: 'Sesiniz algılandı, devam edin…',

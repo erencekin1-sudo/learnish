@@ -819,6 +819,7 @@
 
   const COACH_PHASE_TEXT = {
     preparing: 'Mikrofon hazırlanıyor...',
+    model: 'Konuşma modeli hazırlanıyor (yalnız ilk kullanımda, biraz sürebilir)...',
     permission: 'Tarayıcının mikrofon izin penceresini onaylayın',
     listening: 'Dinliyorum — şimdi kelimeyi söyleyin',
     speech: 'Sesiniz algılandı, devam edin...',
@@ -891,6 +892,20 @@
     return SPEECH_ENGINE.loading;
   }
 
+  /**
+   * Konuşma modelini uygulama açılınca arka planda hazırlar: aile ilk mikrofon dokunuşunda
+   * beklemesin. Model bir kez indikten sonra IndexedDB'den gelir (internet gerekmez).
+   * Veri tasarrufu açıksa ya da tek dosya sürümündeyse (file://) atlanır; o zaman ilk
+   * mikrofon kullanımında yüklenir.
+   */
+  function preloadSpeechModel() {
+    try {
+      const conn = navigator.connection || {};
+      if (conn.saveData || window.location.protocol === 'file:' || !isSpeechRecognitionSupported()) return;
+      ensureMicEngine().then(mic => mic.ensureModel()).catch(() => { /* ilk dokunuşta yeniden denenir */ });
+    } catch (e) { /* yok say */ }
+  }
+
   /** Model kurulu değilse kullanıcının seçtiği vosk-model-*.tar.gz dosyasını kurar. */
   function pickAndInstallSpeechModel() {
     return new Promise((resolve, reject) => {
@@ -915,6 +930,7 @@
       'insecure': `⚠️ Mikrofon bu adreste engellendi (${host}). Tarayıcılar mikrofonu yalnızca https:// veya localhost üzerinden açar. Telefonda http://192.168… yerine uygulamanın https (GitHub Pages) adresini kullanın.`,
       'brave': '⚠️ Bu tarayıcıda mikrofon motoru çalışmıyor. Lütfen Google Chrome, Edge veya Safari kullanın.',
       'model-missing': '⚠️ Çevrimdışı konuşma modeli kurulu değil. “Modeli Kur” ile vosk-model-small-en-us-0.15.tar.gz dosyasını bir kez seçin; sonrasında internet gerekmez. Bu arada aşağıdan sesinizi kaydedip karşılaştırabilirsiniz.',
+      'model-failed': '⚠️ Konuşma modeli şu an yüklenemedi (bağlantı yavaş ya da kesik olabilir). İnternete bağlıyken mikrofona tekrar dokunun; model bir kez inince internet gerekmez. Bu arada aşağıdan sesinizi kaydedip karşılaştırabilirsiniz.',
       'engine-missing': '⚠️ Mikrofon motoru dosyaları yüklenemedi (vendor/vosk-learnish.js, learnish-mic.js). Uygulamayı bir sunucu üzerinden (https veya localhost) açın.',
       'not-allowed': 'Mikrofon izni reddedildi. Adres çubuğundaki kilit simgesinden Mikrofon → İzin Ver seçip sayfayı yenileyin. Mac’te ayrıca Sistem Ayarları → Gizlilik ve Güvenlik → Mikrofon’dan tarayıcıya izin verin.',
       'service-not-allowed': 'Mikrofon çalışıyor ama konuşma tanıma servisi kapalı. Safari’de: Sistem Ayarları → Klavye → Dikte açık olmalı. Chrome’da sayfayı yenileyip tekrar deneyin.',
@@ -935,7 +951,7 @@
 
   /** Kayıt & karşılaştırma yedeğinin önerilmesi gereken (tanıma servisi kaynaklı) hatalar */
   function isRecognitionServiceError(code) {
-    return ['unsupported', 'brave', 'model-missing', 'engine-missing', 'service-not-allowed', 'network', 'service-no-result', 'start-timeout', 'start-failed', 'language-not-supported'].includes(code);
+    return ['unsupported', 'brave', 'model-missing', 'model-failed', 'engine-missing', 'service-not-allowed', 'network', 'service-no-result', 'start-timeout', 'start-failed', 'language-not-supported'].includes(code);
   }
 
   function getSpeechEnvironmentProblem() {
@@ -983,6 +999,7 @@
   function micErrorToCode(e) {
     const c = e && e.code;
     if (c === 'MODEL_MISSING') return 'model-missing';
+    if (c === 'MODEL_LOAD_FAILED') return 'model-failed';
     if (c === 'ENGINE_MISSING') return 'engine-missing';
     if (c === 'NotAllowedError') return 'not-allowed';
     if (c === 'SecurityError') return 'insecure';
@@ -1023,7 +1040,8 @@
 
     let heardSpeech = false;
     let peak = 0;
-    let permissionTimer = setTimeout(() => phase('permission'), 1500);
+    // İzin ipucu ancak motor ve model hazır olunca kurulur (aşağıda); ilk yüklemede "izin ver" demesin
+    let permissionTimer = null;
     const clearPermission = () => { clearTimeout(permissionTimer); permissionTimer = null; };
 
     SPEECH_ENGINE.finishEmpty = () => {
@@ -1044,10 +1062,20 @@
 
     (async () => {
       let mic;
+      const firstUse = !SPEECH_ENGINE.mic || !SPEECH_ENGINE.mic._model;
+      if (firstUse) phase('model');
       try {
         mic = await ensureMicEngine();
       } catch (e) { fail(micErrorToCode(e)); return; }
       if (isStale()) return;
+
+      // Model henüz bellekte değilse (ilk kullanım) önce onu hazırla
+      if (!mic._model) {
+        try { await mic.ensureModel(); } catch (e) { fail(micErrorToCode(e)); return; }
+        if (isStale()) return;
+        phase('preparing');
+      }
+      permissionTimer = setTimeout(() => phase('permission'), 1500);
 
       const onState = (e) => {
         if (isStale()) return;
@@ -8438,6 +8466,7 @@
     if (initialLabel) initialLabel.textContent = 'HAZIRLANIYOR...';
 
     const quizPhaseText = {
+      model: ['MODEL HAZIRLANIYOR...', 'Konuşma modeli hazırlanıyor (yalnız ilk kullanımda)...'],
       permission: ['İZİN BEKLENİYOR...', 'Tarayıcının mikrofon izin penceresini onaylayın'],
       listening: ['DİNLENİYOR... ŞİMDİ KONUŞUN', 'Dinliyorum — hedef kelimeyi söyleyin.'],
       speech: ['SES ALGILANDI...', 'Sesiniz algılandı, devam edin...'],
@@ -8973,6 +9002,11 @@
   // INITIALIZATION & SETTINGS BINDINGS
   // ==========================================================================
   function initApp() {
+    // Ana ekran çizildikten sonra, boşta: konuşma modelini önceden hazırla
+    setTimeout(() => {
+      if ('requestIdleCallback' in window) window.requestIdleCallback(preloadSpeechModel, { timeout: 5000 });
+      else preloadSpeechModel();
+    }, 2500);
     document.documentElement.setAttribute('data-theme', STATE.settings.theme);
     const metaThemeColor = document.querySelector('meta[name="theme-color"]');
     if (metaThemeColor) {

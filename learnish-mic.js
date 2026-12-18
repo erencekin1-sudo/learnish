@@ -29,7 +29,7 @@
     noSpeechMs: 4500,       // hiç konuşma gelmezse bu süre sonunda bitir
     speechRms: 0.015,       // konuşma eşiği (0–1 arası RMS)
     finalTimeoutMs: 3000,   // son sonucu bekleme üst sınırı
-    modelLoadTimeoutMs: 120000,
+    modelLoadTimeoutMs: 600000, // yavaş mobil bağlantıda ~40 MB indirme + açma için geniş pay
     matchThreshold: 0.75,   // beklenen kelime ile benzerlik eşiği
     logLevel: -1
   };
@@ -190,8 +190,13 @@
     }, function (err) {
       self._modelPromise = null;                    // başarısız yükleme kilit bırakmaz; sonra tekrar denenebilir
       lsDel(STORAGE_FLAG + self.opts.modelKey);
-      var e = new Error('Çevrimdışı konuşma modeli kurulu değil. Model dosyasını (.tar.gz) bir kez seçin.');
-      e.code = 'MODEL_MISSING'; e.cause = err;
+      // Dosya gerçekten yoksa (404 ya da tek dosya sürümü file://) seçtirmek gerekir; diğer hatalar
+      // (bağlantı, zaman aşımı, bellek) geçicidir ve yeniden denenir — kullanıcıya dosya seçtirilmez.
+      var msg = String((err && err.message) || err || '');
+      var missing = /status: 404/.test(msg) || (global.location && global.location.protocol === 'file:');
+      var e = new Error(missing ? 'Çevrimdışı konuşma modeli bulunamadı. Model dosyasını (.tar.gz) bir kez seçin.'
+                                : 'Konuşma modeli yüklenemedi: ' + msg);
+      e.code = missing ? 'MODEL_MISSING' : 'MODEL_LOAD_FAILED'; e.cause = err;
       self._emit('model', { phase: 'missing', error: e });
       throw e;
     });
