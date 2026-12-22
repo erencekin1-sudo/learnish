@@ -1499,7 +1499,7 @@ registerTest(2, 'Library Review Fixes', 'test_library_css_stays_in_palette_and_t
   const rest = css.slice(start + 1);
   const nextBanner = rest.search(/\/\* ={10,}/);
   const lib = nextBanner === -1 ? css.slice(start) : css.slice(start, start + 1 + nextBanner);
-  const palette = ['#171e19', '#47524c', '#899690', '#b7c6c2', '#d8d3c5', '#f5f3ed', '#eeebe3', '#ffffff', '#ca0013', '#000'];
+  const palette = ['#1b2747', '#48526e', '#8a94ab', '#b3c3e3', '#d3d7e1', '#f8f6f1', '#eef0f6', '#ffffff', '#ca0013', '#000'];
   // The colorful bookshelf (wood cabinet + CEFR leather spines) is sanctioned ONLY via named
   // --lib-* tokens defined in this section. Any raw off-palette hex used inline still fails,
   // so arbitrary color drift is still caught.

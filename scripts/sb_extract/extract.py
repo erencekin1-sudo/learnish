@@ -233,7 +233,7 @@ def main(pdf, source_id):
     out_dir = os.path.join(ROOT, 'assets', 'sb', source_id)
     notes = {}
     recs = extract_source(pdf, source_id, out_dir, notes=notes)
-    write_data_js(recs, os.path.join(ROOT, 'sorubankasi-data.js'))
+    write_data_js(recs, os.path.join(ROOT, 'belgeler', 'hiz5_sorular.js'))
     themes = Counter(r['theme'] for r in recs)
     du = subprocess.run(['du', '-sh', os.path.join(ROOT, 'assets', 'sb')],
                         capture_output=True, text=True).stdout.split()[0]

@@ -143,7 +143,7 @@ test('rapor Türkçe, yüzdesiz, seçimler harf', () => {
 test('csv başlığı ve kaçış', () => {
   const r = buildReport({ ...sum, items: [{ qid: 'a,"b"', ms: 1500, picks: [0, 3], attempts: 2, correct: true }] }, {});
   const [h, row] = r.csv.split('\n');
-  assert.equal(h, 'soru,tema,süre_sn,deneme,ilk_denemede_doğru,kitaptaki_şık');
+  assert.equal(h, 'soru,tema,süre_sn,deneme,ilk_denemede_doğru,seçilen_şık');
   assert.ok(row.startsWith('"a,""b""",'));
   assert.ok(row.includes('A → D'));
   assert.ok(!r.csv.startsWith('\uFEFF'));
@@ -247,7 +247,7 @@ test('rapor: okunur soru etiketleri, virgüllü saniye, çözülmedi, tema adı'
   assert.ok(r.body.includes('Test 11 · Soru 10 | çözülmedi'));
   assert.ok(r.body.includes('Will · s. 20 · Soru B1'));
   assert.ok(r.body.includes('Ortalama süre: 2,5 saniye'));
-  assert.ok(r.body.includes('kitaptaki şık'));
+  assert.ok(r.body.includes('seçilen şıklar):'));
   const rows = r.csv.split('\n');
   assert.equal(rows[1], 'Test 3 · Soru 7,Sınıf Hayatı,"2,5",1,evet,B');
   assert.equal(rows[2].split(',')[2], 'çözülmedi');
@@ -256,4 +256,43 @@ test('rapor: okunur soru etiketleri, virgüllü saniye, çözülmedi, tema adı'
 
 test('isValidEmail # ve % içeren adresleri reddeder', () => {
   for (const s of ['a#b@c.com', 'a%b@c.com', 'a@b#c.com', 'a@b%c.com']) assert.equal(isValidEmail(s), false);
+});
+
+// Özgün havuz (scripts/soru_uretici)
+const fs = require('fs'), path = require('path');
+const SB = require('../sorubankasi.js');
+const load = (file, name) => { const window = {}; new Function('window', fs.readFileSync(path.join(__dirname, '..', file), 'utf8'))(window); return window[name]; };
+const shipped = load('sorubankasi-data.js', 'SORUBANKASI_DATA'), grammar = load('sorubankasi-data-grammar.js', 'SORUBANKASI_DATA_GRAMMAR');
+test('yayındaki havuz özgün üreticinin denetimden geçmiş çıktısıdır; yayınevi sorusu yok', () => {
+  assert.deepEqual(shipped, JSON.parse(JSON.stringify(require('../scripts/soru_uretici/build.js').build())));
+  assert.ok(shipped.questions.every(q => q.source === 'maarif5'));
+  const n = [0, 1, 2, 3].map(a => shipped.questions.filter(q => q.answer === a).length);
+  assert.ok(Math.max(...n) - Math.min(...n) <= 8, String(n));
+});
+test('dilbilgisi soruları özgün üreticinin çıktısıdır; 6 konu, dengeli cevaplar', () => {
+  assert.deepEqual(grammar, JSON.parse(JSON.stringify(require('../scripts/soru_uretici/grammar.js').buildGrammar())));
+  assert.ok(grammar.questions.every(q => q.source === 'maarif5' && q.theme === null && q.options.length === 4 && q.explain));
+  assert.equal(createEngine({ questions: grammar.questions, store: mkStore() }).topics().length, 6);
+  const n = [0, 1, 2, 3].map(a => grammar.questions.filter(q => q.answer === a).length);
+  assert.ok(Math.max(...n) - Math.min(...n) <= 2, String(n));
+});
+test('her soru görseli çizilir ve metin HTML olarak kaçırılır', () => {
+  [...shipped.questions, ...grammar.questions].forEach(q => assert.doesNotMatch(SB.visualHtml(q.visual, () => '<svg></svg>'), /undefined|----|NaN/, q.id));
+  assert.match(SB.visualHtml({ kind: 'situation', text: '<img onerror=1> ----' }, () => ''), /&lt;img onerror=1&gt; <span class="sbv-blank">/);
+});
+test('tür ve zorluk süzer; kâğıt oturumu ve görülenleri değiştirmez', () => {
+  const store = mkStore(), e = createEngine({ questions: shipped.questions, store, rng: lcg(3) });
+  const o = { theme: 2, type: 'table', level: 2, count: 20 };
+  const qs = e.sheet(o);
+  assert.equal(qs.length, 20); assert.equal(new Set(qs.map(q => q.id)).size, 20);
+  assert.ok(qs.every(q => q.theme === 2 && q.type === 'table' && q.level === 2));
+  assert.equal(store.get('sb_seen'), null); assert.equal(e.current(), null);
+  assert.equal(new Set(e.sheet({ count: 20 }).map(q => q.tpl)).size, 20);
+  assert.equal(e.count({ theme: 2, type: 'social', level: 3 }), 0);
+  assert.equal(e.start(o).total, 20);
+  assert.ok(e.current().visual && e.current().explain);
+});
+test('rapor özgün soruyu oturumdaki sırasıyla adlandırır', () => {
+  const r = buildReport({ ...sum, items: [{ qid: 'm5-t1-abc', theme: 1, ms: 1000, picks: [2], attempts: 1, correct: true }] }, {});
+  assert.ok(r.body.includes('Soru 1 | 1 sn') && r.csv.split('\n')[1].startsWith('Soru 1,'));
 });

@@ -2,37 +2,41 @@
 name: Learnish
 description: "Sophisticated Playful: a warm paper study desk for learning English vocabulary, by day and by night"
 colors:
-  charcoal: "#171e19"
+  charcoal: "#1b2747"
   red: "#ca0013"
   red-hover: "#b00010"
   red-deep: "#8f000d"
-  red-light: "#fbe9e8"
-  sage: "#b7c6c2"
-  sage-bg: "#e9eeec"
-  sand: "#d8d3c5"
-  ground: "#eeebe3"
+  red-light: "#fbe6e6"
+  sage: "#b3c3e3"
+  sage-bg: "#e4ebf9"
+  sand: "#d3d7e1"
+  ground: "#f1eee7"
   surface: "#ffffff"
-  surface-1: "#f7f5f0"
-  surface-2: "#e6e2d8"
-  surface-3: "#d8d3c5"
-  track: "#e2ded3"
-  ink: "#171e19"
-  ink-muted: "#47524c"
-  ink-subtle: "#56615b"
+  surface-1: "#f8f6f1"
+  surface-2: "#e6e6e8"
+  surface-3: "#d3d7e1"
+  track: "#dcdfe7"
+  ink: "#1b2747"
+  ink-muted: "#48526e"
+  ink-subtle: "#566079"
   accent-ink: "#b80012"
   ink-green: "#1c6b4c"
-  green-bg: "#e2eee7"
+  green-bg: "#dcefe5"
   green-mid: "#6fa58c"
+  ink-blue: "#2450a4"
+  blue-bg: "#dde7fb"
   ink-amber: "#80470a"
-  amber-bg: "#f8ecd6"
-  night-ground: "#141a16"
-  night-surface: "#1c241f"
-  night-surface-1: "#212a25"
-  night-surface-2: "#242e28"
-  night-surface-3: "#324039"
-  night-ink: "#eeebe3"
-  night-ink-muted: "#bcc7c1"
-  night-ink-subtle: "#a3b0a9"
+  amber-bg: "#fbe7c6"
+  night-ground: "#10182c"
+  night-surface: "#18223c"
+  night-surface-1: "#1c2744"
+  night-surface-2: "#212d4c"
+  night-surface-3: "#2e3c61"
+  night-ink: "#eef0f6"
+  night-ink-muted: "#bcc5da"
+  night-ink-subtle: "#a5b0c9"
+  night-ink-blue: "#a3c0ff"
+  night-blue-bg: "#22356a"
   night-accent-ink: "#ff9a9f"
   night-ink-green: "#86d3ab"
   notebook-red: "#9c2731"
@@ -224,12 +228,13 @@ The source of truth is `app.css`. Its tokens use the `--dp-*` prefix and flip un
 
 ## Colors
 
-- **Charcoal ink (`#171e19`)** carries text, secondary solid buttons and selected outlines. Pure black is never used for text, borders or surfaces; the wooden shelf's shadows use transparent black.
+- **Navy ink (`#1b2747`, token `charcoal`)** carries text, secondary solid buttons and selected outlines. Pure black is never used for text, borders or surfaces; the wooden shelf's shadows use transparent black.
 - **Red (`#ca0013`)** is reserved for the primary action and for critical signals: due counts, mistakes, wrong answers. Aim for one red action per view. Red text uses `--dp-color-accent-ink`.
-- **Sage** marks selection and hover (`--dp-color-sage-bg`), never status.
+- **Pale blue** (the `sage` tokens; the name predates the navy palette) marks selection and hover (`--dp-color-sage-bg`), never status.
+- **Module groups** each own one hue on their icons, in the same order in the rail, the home stations and "Tüm Modüller": blue for `Bugün ve Pratik`, honey for `Dil ve Kaynaklar`, green for `Tekrar ve Analiz`. Blue (`--dp-color-blue-bg`) also fills the "today" panel and the active rail item. Do not add a fourth hue or colour other panels.
 - **Green** means learned or correct. **Amber** means the middle notebook grade.
 - **Surfaces** step up from the ground: `ground`, then `surface-1` (rail, quiet panels), then `surface` (working sheets). `surface-2` and `surface-3` are recessed or tonal areas such as bands, tracks and segmented controls.
-- **Night** is a built theme, not an inversion: `#141a16`, `#1c241f`, `#242e28`. Primary red stays the same, while red, green and amber text move to lighter values.
+- **Night** is a built theme, not an inversion: `#10182c`, `#18223c`, `#212d4c`. Primary red stays the same, while red, green and amber text move to lighter values.
 - **Fixed objects:** the bookshelf, the CEFR spine colours and the notebook covers keep their colours at night. Only the notebooks' paper edge is dimmed.
 
 - **Print** has its own slate palette (`print-*`). It belongs to the worksheets only and never appears on screen.

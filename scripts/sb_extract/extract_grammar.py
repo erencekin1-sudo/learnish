@@ -261,7 +261,7 @@ def write_outputs(recs, data_path, pending_path):
 
 def main(gc_pdf, viva_pdf):
     recs = extract_grammar(gc_pdf, 'gc5') + extract_grammar(viva_pdf, 'viva5')
-    ok, pending = write_outputs(recs, os.path.join(ROOT, 'sorubankasi-data-grammar.js'),
+    ok, pending = write_outputs(recs, os.path.join(ROOT, 'belgeler', 'gc5_dilbilgisi_sorulari.js'),
                                 os.path.join(ROOT, 'belgeler', 'viva5_onay_bekleyen.json'))
     print('shipped', len(ok), dict(Counter(r['topic'] for r in ok)))
     print('onay bekleyen (belgeler/viva5_onay_bekleyen.json)', len(pending))

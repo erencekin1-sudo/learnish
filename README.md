@@ -16,7 +16,7 @@
 
 ## 📚 Bölümler
 
-Kontrol Merkezi, Günün Çalışması, Flashcard, Quiz & Test, Kelime Havuzu, Defterler, İstatistik, **Gramer** (5. ve 6. sınıf; 61 konu, 305 alıştırma) ve **Mentor** (çevrimdışı Türkçe koç). İlerleme `localStorage`'da tutulur; dışa/içe aktarılabilir. Telaffuz için tarayıcının Web Speech API'si kullanılır.
+Kontrol Merkezi, Günün Çalışması, Flashcard, Quiz & Test, Kelime Havuzu, Defterler, İstatistik, **Gramer** (5. ve 6. sınıf; 61 konu, 305 alıştırma), **Soru Bankası** (5. sınıf, 8 temada 2.560, 6 dilbilgisi konusunda 170 özgün soru; A4 sınav kâğıdı ve cevap anahtarı PDF olarak kaydedilebilir) ve **Mentor** (çevrimdışı Türkçe koç). İlerleme `localStorage`'da tutulur; dışa/içe aktarılabilir. Telaffuz için tarayıcının Web Speech API'si kullanılır.
 
 ---
 
@@ -29,6 +29,8 @@ learnish/
 ├── words-data.js                   -> 11.000 kelimelik birleşik veri tabanı
 ├── curriculum-data.js              -> 1–12. sınıf MEB müfredatı ve ünite sınıflandırıcı
 ├── grammar-data.js / grammar.js    -> Gramer konuları, alıştırmalar ve DOM'suz gramer motoru
+├── sorubankasi-data.js / sorubankasi-data-grammar.js -> Özgün soru havuzu ve dilbilgisi soruları (scripts/soru_uretici/build.js üretir, elle düzenlenmez)
+├── sorubankasi.js                 -> DOM'suz soru bankası motoru
 ├── mentor.js                       -> Çevrimdışı Mentor motoru
 ├── build.py                        -> Veri derleyici ve tek dosya paketleyici
 ├── Learnish_Tek_Dosya_Web_App.html -> İnternetsiz çalışan tek dosya sürümü (build.py üretir)
@@ -59,6 +61,10 @@ python3 build.py --bundle   # tek dosya sürümünü yeniden üretir, önbellek 
 python3 build.py --check    # tek dosya sürümü kaynaklarla senkron mu? (uyumsuzsa çıkış kodu 1)
 python3 build.py --all      # tam veri tabanı derlemesi (ham kaynak belgeler gerekir)
 
+node scripts/soru_uretici/build.js   # soru havuzunu yeniden üretir; sonra build.py --bundle
+
+node tests/sorubankasi_unit_test.js
+node tests/sorubankasi_ui_smoke.js
 node tests/grammar_unit_test.js
 node tests/mentor_unit_test.js
 node tests/e2e_test_runner.js

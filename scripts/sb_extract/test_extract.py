@@ -98,7 +98,7 @@ class ExtractFullTest(unittest.TestCase):
 
 class KnownBadTest(unittest.TestCase):
     def test_shipped_data_flags_known_bad(self):
-        txt = open(os.path.join(ROOT, 'sorubankasi-data.js'), encoding='utf-8').read()
+        txt = open(os.path.join(ROOT, 'belgeler', 'hiz5_sorular.js'), encoding='utf-8').read()
         qs = json.loads(txt[txt.index('{'):txt.rindex('}') + 1])['questions']
         self.assertLessEqual(KNOWN_BAD, {q['id'] for q in qs if q['needsReview']})
 
