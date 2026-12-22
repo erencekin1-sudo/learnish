@@ -12,32 +12,29 @@
 
   // Fallback tema metaverisi (words-data.js yeniden üretildiğinde THEMES_DATA eksik kalırsa devreye girer)
   const THEMES_DATA = (typeof window !== 'undefined' && window.THEMES_DATA) ? window.THEMES_DATA : {
-    "1": { num: 1, code: "THEME 1", title: "SCHOOL LIFE", titleTr: "Okul Yaşamı", full: "THEME 1: SCHOOL LIFE", color: "#1e3a8a", badgeBg: "#1d4ed8", border: "#3b82f6" },
-    "2": { num: 2, code: "THEME 2", title: "CLASSROOM LIFE", titleTr: "Sınıf Yaşamı", full: "THEME 2: CLASSROOM LIFE", color: "#0f766e", badgeBg: "#0d9488", border: "#14b8a6" },
-    "3": { num: 3, code: "THEME 3", title: "PERSONAL LIFE", titleTr: "Kişisel Yaşam", full: "THEME 3: PERSONAL LIFE", color: "#b45309", badgeBg: "#d97706", border: "#f59e0b" },
-    "4": { num: 4, code: "THEME 4", title: "FAMILY LIFE", titleTr: "Aile Yaşamı", full: "THEME 4: FAMILY LIFE", color: "#be123c", badgeBg: "#e11d48", border: "#f43f5e" },
-    "5": { num: 5, code: "THEME 5", title: "LIFE IN THE NEIGHBOURHOOD AND CITY", titleTr: "Mahalle ve Şehirde Yaşam", full: "THEME 5: LIFE IN THE NEIGHBOURHOOD AND CITY", color: "#4338ca", badgeBg: "#4f46e5", border: "#6366f1" },
-    "6": { num: 6, code: "THEME 6", title: "LIFE IN THE WORLD", titleTr: "Dünyada Yaşam — Beslenme & Kültür", full: "THEME 6: LIFE IN THE WORLD", color: "#15803d", badgeBg: "#16a34a", border: "#22c55e" },
-    "7": { num: 7, code: "THEME 7", title: "LIFE IN NATURE", titleTr: "Doğada Yaşam — Hayvanlar, Bitkiler & Çevre", full: "THEME 7: LIFE IN NATURE", color: "#047857", badgeBg: "#059669", border: "#10b981" },
-    "8": { num: 8, code: "THEME 8", title: "LIFE IN THE UNIVERSE AND FUTURE", titleTr: "Evrende ve Gelecekte Yaşam & İleri Kavramlar", full: "THEME 8: LIFE IN THE UNIVERSE AND FUTURE", color: "#6b21a8", badgeBg: "#9333ea", border: "#a855f7" },
-    "9": { num: 9, code: "KÜTÜPHANE", title: "KELİME KÜTÜPHANESİ", titleTr: "Kelime Kütüphanesi (A1–C1)", full: "KELİME KÜTÜPHANESİ (A1-C1)", color: "#0284c7", badgeBg: "#0284c7", border: "#38bdf8" },
-    "10": { num: 10, code: "YDS/YÖKDİL", title: "YDS & YÖKDİL AKADEMİK", titleTr: "YDS & YÖKDİL Akademik Sınav Hazırlık (2020–2026)", full: "YDS & YÖKDİL AKADEMİK (B2-C1)", color: "#7c3aed", badgeBg: "#8b5cf6", border: "#a78bfa" }
-  };
-
-  // Geometric 2px-stroke square-cap SVG icons
-  const ICONS = {
-    speaker: `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path><path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path></svg>`,
-    check: `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>`,
-    repeat: `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true"><polyline points="17 1 21 5 17 9"></polyline><path d="M3 11V9a4 4 0 0 1 4-4h14"></path><polyline points="7 23 3 19 7 15"></polyline><path d="M21 13v2a4 4 0 0 1-4 4H3"></path></svg>`,
-    starOutline: `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>`,
-    starFilled: `<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>`,
-    shuffle: `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true"><polyline points="16 3 21 3 21 8"></polyline><line x1="4" y1="20" x2="21" y2="3"></line><polyline points="21 16 21 21 16 21"></polyline><line x1="15" y1="15" x2="21" y2="21"></line><line x1="4" y1="4" x2="9" y2="9"></line></svg>`,
-    search: `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>`,
-    mic: `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"></path><path d="M19 10v2a7 7 0 0 1-14 0v-2"></path><line x1="12" y1="19" x2="12" y2="23"></line><line x1="8" y1="23" x2="16" y2="23"></line></svg>`
+    "1": { num: 1, code: "THEME 1", title: "SCHOOL LIFE", titleTr: "Okul Yaşamı", full: "THEME 1: SCHOOL LIFE" },
+    "2": { num: 2, code: "THEME 2", title: "CLASSROOM LIFE", titleTr: "Sınıf Yaşamı", full: "THEME 2: CLASSROOM LIFE" },
+    "3": { num: 3, code: "THEME 3", title: "PERSONAL LIFE", titleTr: "Kişisel Yaşam", full: "THEME 3: PERSONAL LIFE" },
+    "4": { num: 4, code: "THEME 4", title: "FAMILY LIFE", titleTr: "Aile Yaşamı", full: "THEME 4: FAMILY LIFE" },
+    "5": { num: 5, code: "THEME 5", title: "LIFE IN THE NEIGHBOURHOOD AND CITY", titleTr: "Mahalle ve Şehirde Yaşam", full: "THEME 5: LIFE IN THE NEIGHBOURHOOD AND CITY" },
+    "6": { num: 6, code: "THEME 6", title: "LIFE IN THE WORLD", titleTr: "Dünyada Yaşam — Beslenme & Kültür", full: "THEME 6: LIFE IN THE WORLD" },
+    "7": { num: 7, code: "THEME 7", title: "LIFE IN NATURE", titleTr: "Doğada Yaşam — Hayvanlar, Bitkiler & Çevre", full: "THEME 7: LIFE IN NATURE" },
+    "8": { num: 8, code: "THEME 8", title: "LIFE IN THE UNIVERSE AND FUTURE", titleTr: "Evrende ve Gelecekte Yaşam & İleri Kavramlar", full: "THEME 8: LIFE IN THE UNIVERSE AND FUTURE" },
+    "9": { num: 9, code: "KÜTÜPHANE", title: "KELİME KÜTÜPHANESİ", titleTr: "Kelime Kütüphanesi (A1–C1)", full: "KELİME KÜTÜPHANESİ (A1-C1)" },
+    "10": { num: 10, code: "YDS/YÖKDİL", title: "YDS & YÖKDİL AKADEMİK", titleTr: "YDS & YÖKDİL Akademik Sınav Hazırlık (2020–2026)", full: "YDS & YÖKDİL AKADEMİK (B2-C1)" }
   };
 
   // Minimalist Monochrome Vector Iconography System (Sophisticated Playful)
   const UI_ICONS = {
+    gear: '<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-2.9 1.2V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-2.9-1.2l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1A1.7 1.7 0 0 0 3.1 14H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.2-2.9l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.9.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 2.9 1.2l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.9V9a1.7 1.7 0 0 0 1.5 1h.1a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/>',
+    panel: '<rect x="3" y="4" width="18" height="16" rx="3"/><line x1="9" y1="4" x2="9" y2="20"/>',
+    home: '<path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/>',
+    cards: '<rect x="2" y="4" width="20" height="16" rx="3"/><path d="M7 15h10"/><path d="M7 9h6"/>',
+    quiz: '<path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/>',
+    download: '<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/>',
+    upload: '<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/>',
+    copy: '<rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>',
+    play: '<polygon points="7 4 20 12 7 20 7 4" fill="currentColor"/>',
     school: '<path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/>',
     target: '<circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/>',
     book: '<path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1-2.5-2.5Z"/><path d="M6 6h10"/><path d="M6 10h10"/>',
@@ -73,7 +70,16 @@
     lock: '<rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>',
     printer: '<path d="M6 9V2h12v7"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/>',
     mail: '<path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/>',
-    chevronDown: '<polyline points="6 9 12 15 18 9"/>'
+    chevronDown: '<polyline points="6 9 12 15 18 9"/>',
+    arrowLeft: '<line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/>',
+    list: '<line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/>',
+    chevronLeft: '<polyline points="15 18 9 12 15 6"/>',
+    shuffle: '<polyline points="16 3 21 3 21 8"/><line x1="4" y1="20" x2="21" y2="3"/><polyline points="21 16 21 21 16 21"/><line x1="15" y1="15" x2="21" y2="21"/><line x1="4" y1="4" x2="9" y2="9"/>',
+    chevronRight: '<polyline points="9 18 15 12 9 6"/>',
+    arrowRight: '<line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/>',
+    expand: '<polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/>',
+    grid: '<rect x="3" y="3" width="7" height="7" rx="1.8"/><rect x="14" y="3" width="7" height="7" rx="1.8"/><rect x="3" y="14" width="7" height="7" rx="1.8"/><rect x="14" y="14" width="7" height="7" rx="1.8"/>',
+    notebook: '<path d="M4 4.5A2.5 2.5 0 0 1 6.5 2H20v15H6.5A2.5 2.5 0 0 0 4 19.5z"/><path d="M8 7h8"/><path d="M8 11h5"/>'
   };
 
   function renderIcon(name, size = 18, className = '', strokeWidth = 2.2) {
@@ -783,11 +789,7 @@
   function _showNoTtsHint() {
     if (_noTtsHintShown) return;
     _noTtsHintShown = true;
-    const banner = document.createElement('div');
-    banner.style.cssText = 'position:fixed;bottom:80px;left:50%;transform:translateX(-50%);background:var(--dp-color-surface-1);border:1px solid var(--dp-color-border);color:var(--dp-color-ink);padding:10px 18px;border-radius:8px;font-size:0.85rem;z-index:var(--z-toast);box-shadow:0 4px 16px rgba(0,0,0,.18);';
-    banner.textContent = 'Bu cihazda telaffuz sesi desteklenmiyor.';
-    document.body.appendChild(banner);
-    setTimeout(() => banner.remove(), 4000);
+    _showToast('Bu cihazda telaffuz sesi desteklenmiyor.');
   }
 
   // ==========================================================================
@@ -861,22 +863,22 @@
   function getSpeechErrorMessage(code) {
     const host = (window.location && window.location.origin) || '';
     const messages = {
-      'unsupported': '⚠️ Bu tarayıcı konuşma tanımayı desteklemiyor (ör. Firefox). Lütfen Google Chrome, Microsoft Edge veya Safari kullanın. Aşağıdan kendi sesinizi kaydedip doğru telaffuzla karşılaştırabilirsiniz.',
-      'insecure': `⚠️ Mikrofon bu adreste engellendi (${host}). Tarayıcılar mikrofonu yalnızca https:// veya localhost üzerinden açar. Telefonda http://192.168… yerine uygulamanın https (GitHub Pages) adresini kullanın.`,
-      'brave': '⚠️ Brave tarayıcısı konuşma tanıma servisini engeller. Lütfen Google Chrome, Edge veya Safari kullanın.',
-      'not-allowed': 'Mikrofon izni reddedildi. Adres çubuğundaki kilit simgesinden Mikrofon → İzin Ver seçip sayfayı yenileyin. Mac’te ayrıca Sistem Ayarları → Gizlilik ve Güvenlik → Mikrofon’dan tarayıcıya izin verin.',
-      'service-not-allowed': 'Mikrofon çalışıyor ama konuşma tanıma servisi kapalı. Safari’de: Sistem Ayarları → Klavye → Dikte açık olmalı. Chrome’da sayfayı yenileyip tekrar deneyin.',
+      'unsupported': 'Bu tarayıcı konuşma tanımayı desteklemiyor (ör. Firefox). Lütfen Google Chrome, Microsoft Edge veya Safari kullanın. Aşağıdan kendi sesinizi kaydedip doğru telaffuzla karşılaştırabilirsiniz.',
+      'insecure': `Mikrofon bu adreste engellendi (${host}). Tarayıcılar mikrofonu yalnızca https:// veya localhost üzerinden açar. Telefonda http://192.168… yerine uygulamanın https (GitHub Pages) adresini kullanın.`,
+      'brave': 'Brave tarayıcısı konuşma tanıma servisini engeller. Lütfen Google Chrome, Edge veya Safari kullanın.',
+      'not-allowed': 'Mikrofon izni reddedildi. Adres çubuğundaki kilit simgesinden Mikrofon > İzin Ver seçip sayfayı yenileyin. Mac’te ayrıca Sistem Ayarları > Gizlilik ve Güvenlik > Mikrofon’dan tarayıcıya izin verin.',
+      'service-not-allowed': 'Mikrofon çalışıyor ama konuşma tanıma servisi kapalı. Safari’de: Sistem Ayarları > Klavye > Dikte açık olmalı. Chrome’da sayfayı yenileyip tekrar deneyin.',
       'audio-capture': 'Mikrofona erişilemedi. Mikrofonun bağlı/açık olduğundan ve sistem ayarlarında tarayıcıya izin verildiğinden emin olun.',
       'no-mic': 'Bu cihazda mikrofon bulunamadı. Mikrofon/kulaklık bağlayıp tekrar deneyin.',
       'mic-busy': 'Mikrofon başka bir uygulama veya sekme tarafından kullanılıyor (Zoom, Meet, WhatsApp vb.). Kapatıp tekrar deneyin.',
       'network': 'Konuşma tanıma sunucusuna ulaşılamadı. Chrome/Edge konuşmayı tanımak için internet gerektirir. Bağlantınızı kontrol edin; VPN veya reklam engelleyici açıksa kapatmayı deneyin.',
       'no-speech': 'Ses algılanamadı. Mikrofona yakın ve net şekilde kelimeyi söyleyip tekrar deneyin.',
-      'no-audio': 'Mikrofondan hiç ses gelmedi. Doğru mikrofonun seçili olduğunu kontrol edin (Mac: Sistem Ayarları → Ses → Giriş; Chrome: adres çubuğundaki mikrofon simgesi) ve tekrar deneyin.',
-      'service-no-result': '⚠️ Sesiniz mikrofona ulaşıyor ama tarayıcının konuşma tanıma servisi yanıt vermedi. Chrome/Edge internet ister (VPN/reklam engelleyiciyi kapatın); Safari’de Dikte açık olmalı. Arc, Opera, Vivaldi gibi tarayıcılarda bu servis çalışmayabilir — Google Chrome deneyin. Bu arada aşağıdan sesinizi kaydedip karşılaştırabilirsiniz.',
+      'no-audio': 'Mikrofondan hiç ses gelmedi. Doğru mikrofonun seçili olduğunu kontrol edin (Mac: Sistem Ayarları > Ses > Giriş; Chrome: adres çubuğundaki mikrofon simgesi) ve tekrar deneyin.',
+      'service-no-result': 'Sesiniz mikrofona ulaşıyor ama tarayıcının konuşma tanıma servisi yanıt vermedi. Chrome/Edge internet ister (VPN/reklam engelleyiciyi kapatın); Safari’de Dikte açık olmalı. Arc, Opera, Vivaldi gibi tarayıcılarda bu servis çalışmayabilir — Google Chrome deneyin. Bu arada aşağıdan sesinizi kaydedip karşılaştırabilirsiniz.',
       'aborted': 'Dinleme yarıda kesildi. Tekrar denemek için mikrofona dokunun.',
-      'language-not-supported': '⚠️ Seçilen aksan bu cihazda desteklenmiyor. UK/US aksanını değiştirip tekrar deneyin.',
-      'start-timeout': '⚠️ Mikrofon başlatılamadı. İzin penceresini onaylayın veya sayfayı yenileyip tekrar deneyin.',
-      'start-failed': '⚠️ Mikrofon başlatılamadı. Sayfayı yenileyip tekrar deneyin.'
+      'language-not-supported': 'Seçilen aksan bu cihazda desteklenmiyor. UK/US aksanını değiştirip tekrar deneyin.',
+      'start-timeout': 'Mikrofon başlatılamadı. İzin penceresini onaylayın veya sayfayı yenileyip tekrar deneyin.',
+      'start-failed': 'Mikrofon başlatılamadı. Sayfayı yenileyip tekrar deneyin.'
     };
     return messages[code] || `Mikrofon hatası (${code}). Tekrar denemek için mikrofona dokunun.`;
   }
@@ -1445,40 +1447,21 @@
   function openSpeechCoach(wordOrEn) {
     const word = resolveWordObject(wordOrEn);
     if (!word) return;
-
-    COACH_STATE.targetWord = word;
-    COACH_STATE.active = true;
-    COACH_STATE.lastEvaluation = null;
-    COACH_STATE.interimTranscript = '';
-    COACH_STATE.finalTranscript = '';
-    COACH_STATE.errorMessage = '';
-    COACH_STATE.errorCode = '';
-    COACH_STATE.phase = 'idle';
-    COACH_STATE.recordState = 'idle';
-    COACH_STATE.recordUrl = null;
     discardSelfRecording();
     cancelSpeechSession();
-    COACH_STATE.isListening = false;
-
+    Object.assign(COACH_STATE, {
+      targetWord: word, active: true, lastEvaluation: null, interimTranscript: '', finalTranscript: '',
+      errorMessage: '', errorCode: '', phase: 'idle', recordState: 'idle', recordUrl: null, isListening: false
+    });
     renderSpeechCoachDialog();
-
-    const backdrop = document.getElementById('speech-coach-backdrop');
-    const dialog = document.getElementById('speech-coach-dialog');
-    if (backdrop) backdrop.classList.add('active');
-    if (dialog) dialog.classList.add('active');
+    setDialog('speech-coach', true);
   }
 
   function closeSpeechCoach() {
     cancelSpeechSession();
     discardSelfRecording();
-    COACH_STATE.recordState = 'idle';
-    COACH_STATE.recordUrl = null;
-    COACH_STATE.isListening = false;
-    COACH_STATE.active = false;
-    const backdrop = document.getElementById('speech-coach-backdrop');
-    const dialog = document.getElementById('speech-coach-dialog');
-    if (backdrop) backdrop.classList.remove('active');
-    if (dialog) dialog.classList.remove('active');
+    Object.assign(COACH_STATE, { recordState: 'idle', recordUrl: null, isListening: false, active: false });
+    setDialog('speech-coach', false);
   }
 
   function toggleCoachAccent() {
@@ -1494,187 +1477,57 @@
   function renderSpeechCoachDialog() {
     const dialog = document.getElementById('speech-coach-dialog');
     if (!dialog || !COACH_STATE.targetWord) return;
-
-    const w = COACH_STATE.targetWord;
-    const isSupported = isSpeechRecognitionSupported();
-    const accentCode = (STATE.settings.accent || 'en-GB').includes('US') ? 'US' : 'UK';
-
-    const evalResult = COACH_STATE.lastEvaluation;
-    let evalHtml = '';
-
-    if (evalResult) {
-      let tierColor = 'var(--dp-color-emphasis)';
-      let tierBadgeClass = 'score-good';
-      if (evalResult.tier === 'excellent') {
-        tierColor = '#008744';
-        tierBadgeClass = 'score-excellent';
-      } else if (evalResult.tier === 'retry') {
-        tierColor = 'var(--dp-color-red)';
-        tierBadgeClass = 'score-retry';
-      }
-
-      evalHtml = `
-        <div class="speech-eval-result-card ${tierBadgeClass}">
-          <div class="speech-eval-header">
-            <div class="speech-score-ring" style="border-color:${tierColor}; color:${tierColor};">
-              <span class="speech-score-number">%${evalResult.score}</span>
-              <span class="speech-score-label">DOĞRULUK</span>
-            </div>
-            <div class="speech-eval-details">
-              <div class="speech-eval-title" style="color:${tierColor};">${evalResult.title}</div>
-              <div class="speech-eval-msg">${evalResult.message}</div>
-            </div>
-          </div>
-
-          <div class="speech-comparison-box">
-            <div class="comparison-row">
-              <span class="comparison-label">HEDEF:</span>
-              <span class="comparison-val target">${escapeHtml(w.en)}</span>
-            </div>
-            <div class="comparison-row">
-              <span class="comparison-label">DUYULAN:</span>
-              <span class="comparison-val heard">${escapeHtml(evalResult.spoken)}</span>
-            </div>
-          </div>
-
-          <div class="speech-eval-actions">
-            <button type="button" class="ctrl-btn" onclick="window.APP.startCoachListening()">
-              ${renderIcon('mic', 15)} <span>Yeniden Söyle</span>
-            </button>
-            <button type="button" class="ctrl-btn" onclick="window.APP.speakWord('${escapeHtml(w.en)}')">
-              ${renderIcon('speaker', 15)} <span>Doğruyu Dinle</span>
-            </button>
-            <button type="button" class="fc-action-btn learned-btn" onclick="window.APP.closeSpeechCoach()" style="padding: 0 18px; min-height: 42px;">
-              ${renderIcon('check', 15)} <span>Tamamla</span>
-            </button>
-          </div>
-        </div>
-      `;
-    }
+    const w = COACH_STATE.targetWord, c = COACH_STATE, ev = c.lastEvaluation;
+    const supported = isSpeechRecognitionSupported();
+    const accent = (STATE.settings.accent || 'en-GB').includes('US') ? 'US' : 'UK';
+    const maarif = STATE.activeModule === 'maarif';
+    const ex = displayExample(w.example);
+    const hadFocus = dialog.contains && dialog.contains(document.activeElement) && document.activeElement.id === 'coach-record-btn';
 
     dialog.innerHTML = `
-      <div class="speech-coach-header">
-        <div class="speech-coach-title-wrap">
-          <div class="speech-coach-icon-badge">${renderIcon('mic', 18)}</div>
-          <div>
-            <h3 id="speech-coach-title" class="speech-coach-title">Speaking &amp; Telaffuz Koçu</h3>
-            <p class="speech-coach-sub">Sesli Telaffuz Değerlendirmesi</p>
-          </div>
-        </div>
-        <div style="display:flex; align-items:center; gap:8px;">
-          <button type="button" class="coach-accent-btn" onclick="window.APP.toggleCoachAccent()" title="Aksanı Değiştir (UK / US)">
-            ${accentCode} (${accentCode === 'US' ? 'en-US' : 'en-GB'})
-          </button>
-          <button type="button" class="coach-close-btn" onclick="window.APP.closeSpeechCoach()" aria-label="Kapat">${renderIcon('cross', 18)}</button>
-        </div>
-      </div>
-
-      <div class="speech-coach-body">
-        
-        <!-- Word Target Banner -->
-        <div class="coach-target-card">
-          <div class="coach-target-top">
-            <div class="coach-target-en">${escapeHtml(w.en)}</div>
-            <button type="button" class="coach-listen-btn" onclick="window.APP.speakWord('${escapeHtml(w.en)}')" title="Doğru Telaffuzu Dinle" aria-label="Dinle">
-              ${ICONS.speaker} <span>Dinle (${accentCode})</span>
-            </button>
-          </div>
-          ${w.phonetic ? `<div class="coach-target-phonetic">${escapeHtml(w.phonetic)}</div>` : ''}
-          <div class="coach-target-meta">
-            ${w.tr ? `<span class="coach-target-tr">${escapeHtml(w.tr)}</span>` : ''}
-            ${w.desc ? `<span class="coach-target-pos">[${escapeHtml(w.desc)}]</span>` : ''}
-            ${w.cefr ? getCefrBadgeHtml(w.cefr) : ''}
-          </div>
-          ${displayExample(w.example) ? `<div class="coach-target-example">“${highlightWordInText(displayExample(w.example), w.en)}”</div>` : ''}
-        </div>
-
-        ${!isSupported ? `
-          <div class="coach-unsupported-alert">
-            <span style="display:inline-flex;">${renderIcon('alert', 22)}</span>
-            <div>
-              <strong>Web Speech API Desteği Gerekli</strong>
-              <p>Tarayıcınız mikrofonla konuşma tanıma API'sini doğrudan desteklemiyor olabilir. En iyi deneyim için Chrome, Edge veya Safari kullanabilirsiniz. Yine de yukarıdaki butonla doğru telaffuzu dinleyebilirsiniz!</p>
-            </div>
-          </div>
-        ` : `
-          <!-- Interactive Microphone Stage -->
-          <div class="coach-mic-stage ${COACH_STATE.isListening ? 'listening' : ''}">
-            <div class="coach-mic-pulse-rings">
-              <span class="pulse-ring ring-1"></span>
-              <span class="pulse-ring ring-2"></span>
-              <span class="pulse-ring ring-3"></span>
-            </div>
-
-            <button type="button" class="coach-mic-record-btn ${COACH_STATE.isListening ? 'active' : ''}" id="coach-record-btn" onclick="window.APP.toggleCoachListening()" title="${COACH_STATE.isListening ? 'Dinlemeyi Durdur' : 'Konuşmak İçin Dokunun'}" aria-label="Mikrofon">
-              <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"></path>
-                <path d="M19 10v2a7 7 0 0 1-14 0v-2"></path>
-                <line x1="12" y1="19" x2="12" y2="23"></line>
-                <line x1="8" y1="23" x2="16" y2="23"></line>
-              </svg>
-            </button>
-
-            <!-- Audio Waveform Visualizer -->
-            <div class="coach-waveform ${COACH_STATE.isListening ? 'active' : ''}" aria-hidden="true">
-              <span class="wave-bar bar-1"></span>
-              <span class="wave-bar bar-2"></span>
-              <span class="wave-bar bar-3"></span>
-              <span class="wave-bar bar-4"></span>
-              <span class="wave-bar bar-5"></span>
-              <span class="wave-bar bar-6"></span>
-              <span class="wave-bar bar-7"></span>
-            </div>
-
-            <div class="coach-status-text" id="coach-status-text" ${(!COACH_STATE.isListening && COACH_STATE.errorMessage) ? 'role="alert" style="color: var(--dp-color-accent-ink); font-weight: 600;"' : 'aria-live="polite"'}>
-              ${COACH_STATE.isListening 
-                ? (COACH_PHASE_TEXT[COACH_STATE.phase] || COACH_PHASE_TEXT.preparing) 
-                : (COACH_STATE.errorMessage ? escapeHtml(COACH_STATE.errorMessage) : 'Mikrofona dokunun ve kelimeyi okuyun')}
-            </div>
-
-            <div class="coach-live-transcript ${COACH_STATE.interimTranscript ? 'has-text' : ''}" id="coach-live-transcript">
-              ${COACH_STATE.interimTranscript 
-                ? `“${escapeHtml(COACH_STATE.interimTranscript)}”` 
-                : '<span style="color:var(--dp-color-ink-muted); font-size:0.85rem;">[ Telaffuz algılanınca burada belirecek ]</span>'}
-            </div>
-          </div>
-        `}
-
-        <div id="speech-eval-slot">
-          ${evalHtml}
-        </div>
-
-        ${renderSelfRecordBlock(isSupported)}
-
-      </div>
-    `;
+      <header class="sheet-head">
+        <div><h2 id="speech-coach-title">Telaffuz Koçu</h2><p>Dinle, söyle, karşılaştır.</p></div>
+        <button type="button" class="btn btn-soft btn-sm" onclick="window.APP.toggleCoachAccent()" aria-label="Aksan: ${accent === 'US' ? 'Amerikan' : 'İngiliz'}. Değiştir">${accent}</button>
+        <button type="button" class="btn-icon" id="speech-coach-close-btn" onclick="window.APP.closeSpeechCoach()" aria-label="Kapat">${renderIcon('cross', 20)}</button>
+      </header>
+      <div class="sheet-body coach">
+        <section class="word-head">
+          <div><h3 lang="en">${escapeHtml(w.en)}</h3><p><span class="ipa">${escapeHtml(w.phonetic || '')}</span> ${escapeHtml(w.tr || '')}</p></div>
+          <button type="button" class="btn-icon is-filled" data-word="${escapeHtml(w.en)}" onclick="window.APP.speakWord(this.dataset.word)" aria-label="Doğru telaffuzu dinle">${renderIcon('speaker', 20)}</button>
+        </section>
+        ${ex ? `<p class="entry-ex" lang="en">${highlightWordInText(ex, w.en)}</p>` : ''}
+        ${supported ? `
+        <section class="coach-mic-stage${c.isListening ? ' listening' : ''}">
+          <button type="button" class="q-mic is-round${c.isListening ? ' active' : ''}" id="coach-record-btn" onclick="window.APP.toggleCoachListening()" aria-label="${c.isListening ? 'Dinlemeyi durdur' : 'Mikrofonu aç'}">${renderIcon('mic', 30)}</button>
+          <div class="wave coach-waveform${c.isListening ? ' active' : ''}" aria-hidden="true">${'<span class="wave-bar"></span>'.repeat(7)}</div>
+          <p id="coach-status-text" class="${!c.isListening && c.errorMessage ? 'is-error' : ''}" ${!c.isListening && c.errorMessage ? 'role="alert"' : 'aria-live="polite"'}>${c.isListening ? (COACH_PHASE_TEXT[c.phase] || COACH_PHASE_TEXT.preparing) : (c.errorMessage ? escapeHtml(c.errorMessage) : 'Mikrofona dokun ve kelimeyi oku.')}</p>
+          <p id="coach-live-transcript" class="coach-heard" lang="en">${escapeHtml(c.interimTranscript || '')}</p>
+        </section>` : `
+        <section class="explain"><h3>Bu tarayıcı konuşmayı tanımıyor</h3><p>Kelimeyi dinleyip kendi sesini kaydedebilirsin. Puanlama için Chrome, Edge ya da Safari kullan.</p></section>`}
+        <div id="speech-eval-slot">${ev ? `
+          <section class="explain${ev.score >= 70 ? ' is-right' : ''}">
+            <h3>${escapeHtml(ev.title)}${maarif ? '' : ` <span>${ev.score}/100</span>`}</h3>
+            <p>${escapeHtml(ev.message)}</p>
+            <dl class="entry-facts"><div><dt>Hedef</dt><dd lang="en">${escapeHtml(w.en)}</dd></div><div><dt>Duyulan</dt><dd lang="en">${escapeHtml(ev.spoken)}</dd></div></dl>
+            <footer><button type="button" class="btn btn-ink btn-sm" onclick="window.APP.startCoachListening()">${renderIcon('mic', 16)} Yeniden söyle</button><button type="button" class="btn btn-ghost btn-sm" onclick="window.APP.closeSpeechCoach()">Tamam</button></footer>
+          </section>` : ''}</div>
+        ${renderSelfRecordBlock(supported)}
+      </div>`;
+    if (hadFocus) document.getElementById('coach-record-btn')?.focus({ preventScroll: true });
   }
 
   function renderSelfRecordBlock(isSupported) {
-    const show = isSelfRecordingSupported() && (
-      !isSupported ||
-      isRecognitionServiceError(COACH_STATE.errorCode) ||
-      COACH_STATE.recordState !== 'idle'
-    );
+    const show = isSelfRecordingSupported() && (!isSupported || isRecognitionServiceError(COACH_STATE.errorCode) || COACH_STATE.recordState !== 'idle');
     if (!show || !COACH_STATE.targetWord) return '';
-    const w = COACH_STATE.targetWord;
     const isRec = COACH_STATE.recordState === 'recording';
     const hasRec = COACH_STATE.recordState === 'ready' && COACH_STATE.recordUrl;
     return `
-      <div class="coach-self-record">
-        <div class="coach-self-record-head">
-          <strong>${renderIcon('headphones', 14)} Kaydet &amp; Karşılaştır</strong>
-          <span>Otomatik puanlama çalışmasa da kendi sesinizi kaydedip doğru telaffuzla karşılaştırabilirsiniz.</span>
-        </div>
-        <div class="coach-self-record-actions">
-          <button type="button" class="ctrl-btn ${isRec ? 'is-recording' : ''}" onclick="window.APP.toggleCoachSelfRecording()">
-            ${isRec ? `${renderIcon('cross', 13)} Kaydı Bitir` : (hasRec ? `${renderIcon('repeat', 13)} Yeniden Kaydet` : `${renderIcon('mic', 13)} Sesimi Kaydet`)}
-          </button>
-          <button type="button" class="ctrl-btn" onclick="window.APP.speakWord('${escapeHtml(w.en)}')">${renderIcon('speaker', 14)} Doğruyu Dinle</button>
-        </div>
-        ${isRec ? '<div class="coach-self-record-note">Kayıt yapılıyor... kelimeyi söyleyin (en fazla 5 sn)</div>' : ''}
-        ${hasRec ? `<audio class="coach-self-record-audio" controls src="${COACH_STATE.recordUrl}"></audio>` : ''}
-      </div>
-    `;
+      <section class="coach-self">
+        <h3>Kaydet ve karşılaştır</h3>
+        <p>${isRec ? 'Kayıt sürüyor. Kelimeyi söyle, en fazla 5 saniye.' : 'Kendi sesini kaydet, doğru telaffuzla yan yana dinle.'}</p>
+        <button type="button" class="btn btn-soft btn-sm" onclick="window.APP.toggleCoachSelfRecording()">${isRec ? `${renderIcon('cross', 16)} Kaydı bitir` : `${renderIcon('mic', 16)} ${hasRec ? 'Yeniden kaydet' : 'Sesimi kaydet'}`}</button>
+        ${hasRec ? `<audio controls src="${COACH_STATE.recordUrl}"></audio>` : ''}
+      </section>`;
   }
 
   function toggleCoachSelfRecording() {
@@ -1735,8 +1588,7 @@
         COACH_STATE.interimTranscript = text;
         const transcriptEl = document.getElementById('coach-live-transcript');
         if (transcriptEl && text) {
-          transcriptEl.textContent = `“${text}”`;
-          transcriptEl.classList.add('has-text');
+          transcriptEl.textContent = text;
         }
       },
       onError: (code, message) => {
@@ -1919,8 +1771,8 @@
 
   function _showToast(msg, type = 'info') {
     const el = document.createElement('div');
-    const bg = type === 'success' ? '#047857' : type === 'error' ? '#ca0013' : '#374151';
-    el.style.cssText = `position:fixed;bottom:88px;left:50%;transform:translateX(-50%);background:${bg};color:#fff;padding:10px 20px;border-radius:8px;font-size:0.88rem;font-weight:600;z-index:var(--z-toast);box-shadow:0 4px 16px rgba(0,0,0,.22);white-space:nowrap;`;
+    el.className = `toast is-${type}`;
+    el.setAttribute('role', 'status');
     el.textContent = msg;
     document.body.appendChild(el);
     setTimeout(() => el.remove(), 3500);
@@ -1944,88 +1796,40 @@
 
   function updateWordCardDOM(wordId) {
     wordId = parseInt(wordId, 10);
-    const isLearned = STATE.userData.learned.has(wordId);
-    const isReview = STATE.userData.review.has(wordId);
-    const isStarred = STATE.userData.starred.has(wordId);
-
     syncLibrarySpine(wordId);
-
-    // 1. Directory word cards & feed cards (match on data-id)
-    const cards = document.querySelectorAll(`[data-id="${wordId}"]`);
-    cards.forEach(card => {
-      if (card.classList && card.classList.contains('secondary-feed-card')) {
-        card.classList.toggle('is-learned', isLearned);
-      }
-
-      const buttons = card.querySelectorAll ? card.querySelectorAll('button') : [];
-      buttons.forEach(btn => {
-        const onclickAttr = btn.getAttribute ? (btn.getAttribute('onclick') || '') : '';
-
-        if (onclickAttr.includes('toggleLearned')) {
-          if (btn.classList && btn.classList.contains('status-badge-btn')) {
-            btn.classList.toggle('learned', isLearned);
-            btn.innerHTML = `${ICONS.check} <span>${isLearned ? 'ÖĞRENDİM' : 'ÖĞREN'}</span>`;
-          } else if (btn.classList && btn.classList.contains('feed-trailing-btn')) {
-            btn.classList.toggle('checked', isLearned);
-            btn.title = isLearned ? 'Öğrenildi' : 'Öğrenildi Olarak İşaretle';
-          }
-        }
-
-        if (onclickAttr.includes('toggleReview')) {
-          if (btn.classList && btn.classList.contains('status-badge-btn')) {
-            btn.classList.toggle('review', isReview);
-            btn.innerHTML = `${ICONS.repeat} <span>${isReview ? 'TEKRARDA' : 'TEKRAR'}</span>`;
-          }
-        }
-
-        if (onclickAttr.includes('toggleStarred')) {
-          if (btn.classList && btn.classList.contains('star-btn')) {
-            btn.classList.toggle('starred', isStarred);
-            btn.innerHTML = isStarred ? ICONS.starFilled : ICONS.starOutline;
-          } else if (btn.classList && btn.classList.contains('feed-trailing-btn')) {
-            btn.classList.toggle('active', isStarred);
-            btn.title = isStarred ? 'Favorilerden Çıkar' : 'Favorilere Ekle';
-            btn.innerHTML = renderIcon(isStarred ? 'starFilled' : 'starOutline', 16);
-            btn.setAttribute('aria-pressed', String(!!isStarred));
-          }
-        }
-      });
+    const on = { learned: STATE.userData.learned.has(wordId), review: STATE.userData.review.has(wordId), star: STATE.userData.starred.has(wordId) };
+    document.querySelectorAll(`[data-id="${wordId}"]`).forEach(card => {
+      if (card.classList && card.classList.contains('entry')) card.classList.toggle('is-learned', on.learned);
     });
-
-    // 2. Also check any loose buttons across the DOM
-    const allButtons = document.querySelectorAll('button');
-    allButtons.forEach(btn => {
-      const onclickAttr = btn.getAttribute ? (btn.getAttribute('onclick') || '') : '';
-      if (onclickAttr.includes(`toggleLearned(${wordId})`)) {
-        if (btn.classList && btn.classList.contains('status-badge-btn')) {
-          btn.classList.toggle('learned', isLearned);
-          btn.innerHTML = `${ICONS.check} <span>${isLearned ? 'ÖĞRENDİM' : 'ÖĞREN'}</span>`;
-        } else if (btn.classList && btn.classList.contains('feed-trailing-btn')) {
-          btn.classList.toggle('checked', isLearned);
-          btn.title = isLearned ? 'Öğrenildi' : 'Öğrenildi Olarak İşaretle';
-        }
-      }
-      if (onclickAttr.includes(`toggleReview(${wordId})`)) {
-        if (btn.classList && btn.classList.contains('status-badge-btn')) {
-          btn.classList.toggle('review', isReview);
-          btn.innerHTML = `${ICONS.repeat} <span>${isReview ? 'TEKRARDA' : 'TEKRAR'}</span>`;
-        }
-      }
-      if (onclickAttr.includes(`toggleStarred(${wordId})`)) {
-        if (btn.classList && btn.classList.contains('star-btn')) {
-          btn.classList.toggle('starred', isStarred);
-          btn.innerHTML = isStarred ? ICONS.starFilled : ICONS.starOutline;
-        } else if (btn.classList && btn.classList.contains('feed-trailing-btn')) {
-          btn.classList.toggle('active', isStarred);
-          btn.title = isStarred ? 'Favorilerden Çıkar' : 'Favorilere Ekle';
-          btn.innerHTML = renderIcon(isStarred ? 'starFilled' : 'starOutline', 16);
-            btn.setAttribute('aria-pressed', String(!!isStarred));
-        }
-      }
+    document.querySelectorAll(`[data-word-id="${wordId}"]`).forEach(btn => {
+      const kind = btn.getAttribute('data-toggle');
+      btn.setAttribute('aria-pressed', String(!!on[kind]));
+      const svg = kind === 'star' && btn.querySelector('svg');
+      if (svg) svg.setAttribute('fill', on.star ? 'currentColor' : 'none');
     });
-
-    // 3. Update status chips counts in directory controls
+    if (STATE.currentView === 'daily') syncDailyProgress();
+    syncCommandBar();
     syncDirectoryStatusChips();
+  }
+
+  function dayStepsHtml(day) {
+    const done = day.words.length > 0 && day.learned === day.words.length;
+    return `
+      <p><span>${done ? 'Günün kelimeleri tamam' : 'Günün ilerlemesi'}</span><b>${day.learned}/${day.words.length}</b></p>
+      <div class="steps" role="progressbar" aria-label="Günün ilerlemesi" aria-valuemin="0" aria-valuemax="${day.words.length}" aria-valuenow="${day.learned}">${day.words.map(w => `<i class="${STATE.userData.learned.has(w.id) ? 'is-on' : ''}"></i>`).join('')}</div>`;
+  }
+
+  function syncDailyProgress() {
+    const day = getDayPack(), el = document.getElementById('daily-steps');
+    if (el) el.innerHTML = dayStepsHtml(day);
+    // Günün tüm kelimeleri bitince Mentor bir kez kutlar (modül+gün başına)
+    if (!day.words.length || day.learned < day.words.length) return;
+    const key = 'mk_buddy_dayDone_' + STATE.activeModule + '_' + STATE.currentDay;
+    try {
+      if (localStorage.getItem(key) === '1') return;
+      localStorage.setItem(key, '1');
+    } catch (e) {}
+    setTimeout(() => Buddy.react('dailyDone'), 700);
   }
 
   function toggleLearned(wordId) {
@@ -2524,6 +2328,7 @@
     STATE.activeFlashcardIndex = 0;
     STATE.flashcardFlipped = false;
     STATE.flashcardIsShuffled = false;
+    STATE.flashcardFocus = true;
     switchView('flashcard');
   }
 
@@ -2593,9 +2398,9 @@
 
   // --- Renkli Defterler görünümü ---
   const NOTEBOOK_COLOR_META = {
-    red:    { key: 'red',    label: 'Zor',   emoji: '🔴', desc: 'Henüz oturmamış, en çok tekrar isteyen kelimeler.' },
-    yellow: { key: 'yellow', label: 'Orta',  emoji: '🟡', desc: 'İlerleme kaydeden, pekişmekte olan kelimeler.' },
-    green:  { key: 'green',  label: 'Kolay', emoji: '🟢', desc: 'Ustalaşılan kelimeler; uzun aralıklarla tekrar eder.' }
+    red:    { key: 'red',    label: 'Kırmızı', stage: 'Yeni ve zor',  every: 'Her gün sorulur',      desc: 'Henüz oturmamış, en sık tekrar edilen kelimeler.' },
+    yellow: { key: 'yellow', label: 'Sarı',    stage: 'Gelişen',      every: '3 günde bir sorulur',  desc: 'Tanıdık gelmeye başlayan, pekişen kelimeler.' },
+    green:  { key: 'green',  label: 'Yeşil',   stage: 'Rahat',        every: '5 günde bir sorulur',  desc: 'Rahat hatırladığın, seyrek sorulan kelimeler.' }
   };
 
   /** Aktif modülün (maarifte sınıfın), arşivlenmemiş kelimelerini renge göre gruplar. */
@@ -2631,23 +2436,21 @@
     return groups;
   }
 
-  function _notebookCard(item) {
-    const w = item.word, rec = item.rec;
-    const ex = displayExample(w.example) || displayExample(w.ydsExample);
-    const eligible = !!(rec && rec.candidate && !rec.archived);
+  function _notebookRow(item) {
+    const w = item.word, rec = item.rec, streak = Math.min(5, rec.kolayStreak || 0);
     return `
-      <article class="notebook-card" data-notebook-color="${rec.color || 'red'}">
-        <div class="nb-card-head">
-          <strong class="nb-card-en">${escapeHtml(w.en)}</strong>
-          <span class="nb-card-tr">${escapeHtml(w.tr || '')}</span>
-        </div>
-        ${ex ? `<p class="nb-card-ex">“${escapeHtml(ex)}”</p>` : ''}
-        <div class="nb-card-foot">
-          <span class="nb-card-good" title="Üst üste kolay">${renderIcon('check', 12)} ${rec.kolayStreak || 0}/5</span>
-          ${eligible ? `<span class="nb-card-eligible">${renderIcon('zap', 12)} Teste hazır</span>` : ''}
-          ${w.cefr ? `<span class="nb-card-cefr">${escapeHtml(w.cefr)}</span>` : ''}
-        </div>
-      </article>`;
+      <li class="nb-row">
+        <button type="button" class="entry-say" data-word="${escapeHtml(w.en)}" onclick="window.APP.speakWord(this.dataset.word)" aria-label="Dinle: ${escapeHtml(w.en)}">${renderIcon('speaker', 16)}</button>
+        <strong lang="en">${escapeHtml(w.en)}</strong>
+        <span>${escapeHtml(w.tr || '')}</span>
+        ${rec.candidate ? '<span class="badge is-ink">Sınava hazır</span>' : `<span class="nb-streak" role="img" aria-label="Üst üste kolay: ${streak}/5">${[1, 2, 3, 4, 5].map(n => `<i class="${n <= streak ? 'is-on' : ''}"></i>`).join('')}</span>`}
+      </li>`;
+  }
+
+  function toggleNotebook(color) {
+    STATE.openNotebook = STATE.openNotebook === color ? null : color;
+    renderNotebooksView();
+    document.querySelector(`.nb-cover[data-notebook-color="${color}"]`)?.focus();
   }
 
   function renderNotebooksView() {
@@ -2655,100 +2458,79 @@
     if (!container) return;
     const buckets = _notebookWordsByColor();
     const total = buckets.red.length + buckets.yellow.length + buckets.green.length;
-    const eligibleCount = getNotebookCandidates().length;
+    const ready = getNotebookCandidates().length;
     const dailyCount = getNotebookDailyCount();
-    const offerTest = shouldOfferLevelUpTest();
-    const studyMode = getNotebookStudyMode();
-    const reviewDueCount = getNotebookReviewDueCount();
-    const newAvailableCount = getNotebookNewAvailableCount();
+    const reviewDue = getNotebookReviewDueCount();
+    const mode = getNotebookStudyMode();
+    const open = NOTEBOOK_COLOR_META[STATE.openNotebook] || null;
+    const openItems = open ? buckets[open.key] : [];
 
-    const bucketHtml = ['red', 'yellow', 'green'].map(color => {
-      const meta = NOTEBOOK_COLOR_META[color];
-      const items = buckets[color];
-      const cards = items.slice(0, 60).map(_notebookCard).join('');
+    const cover = key => {
+      const m = NOTEBOOK_COLOR_META[key], n = buckets[key].length, isOpen = !!open && open.key === key;
       return `
-        <section class="notebook-bucket" data-notebook-color="${color}">
-          <header class="nb-bucket-head">
-            <span class="nb-bucket-title">${meta.emoji} ${meta.label}</span>
-            <span class="nb-bucket-count">${items.length}</span>
-          </header>
-          <p class="nb-bucket-desc">${meta.desc}</p>
-          <div class="nb-bucket-cards">
-            ${cards || `<p class="nb-bucket-empty">Bu defterde henüz kelime yok.</p>`}
-          </div>
-          ${items.length > 60 ? `<p class="nb-bucket-more">+${items.length - 60} kelime daha</p>` : ''}
-        </section>`;
-    }).join('');
+        <button type="button" class="nb-cover" data-notebook-color="${key}" aria-expanded="${isOpen}" aria-controls="nb-pages" onclick="window.APP.toggleNotebook('${key}')">
+          <span class="nb-plate"><strong>${m.label}</strong><small>${m.stage}</small></span>
+          <b>${n}</b><small class="nb-unit">kelime</small>
+          <span class="nb-when">${m.every}</span>
+        </button>`;
+    };
 
-    const archiveGroups = _notebookArchiveGroups();
-    const archiveLabels = Object.keys(archiveGroups);
-    const archiveTotal = archiveLabels.reduce((n, l) => n + archiveGroups[l].length, 0);
-    const archiveHtml = archiveLabels.length === 0 ? '' : `
-      <section class="notebooks-archive">
-        <header class="nb-archive-header">
-          <span class="nb-archive-title">${renderIcon('book', 14)} Arşiv — Ustalaşılan Kelimeler (${archiveTotal})</span>
-        </header>
-        ${archiveLabels.map(label => {
-          const items = archiveGroups[label];
-          const date = (items[0] && items[0].rec && items[0].rec.archiveDate) || '';
-          return `
-          <div class="nb-archive-group" data-nb-archive-group="${escapeHtml(label)}">
-            <div class="nb-archive-group-head">
-              <span class="nb-archive-group-label">${escapeHtml(label)}</span>
-              <span class="nb-archive-group-meta">${items.length} kelime${date ? ' · ' + escapeHtml(date) : ''}</span>
-            </div>
-            <div class="nb-archive-words">
-              ${items.slice(0, 60).map(it => `<span class="nb-archive-word">${escapeHtml(it.word.en)}</span>`).join('')}
-              ${items.length > 60 ? `<span class="nb-archive-more">+${items.length - 60}</span>` : ''}
-            </div>
-          </div>`;
-        }).join('')}
-      </section>`;
-
+    const archive = _notebookArchiveGroups();
+    const labels = Object.keys(archive);
     container.innerHTML = `
-      <div class="notebooks-view">
-        <header class="notebooks-hero">
-          <div class="nb-hero-main">
-            <h2 class="nb-hero-title">Renkli Defterler</h2>
-            <p class="nb-hero-sub">Açılmış kelimeleri kendi zorluk kademene göre işaretle (🔴/🟡/🟢); ustalaştığın kelimeler Seviye Geçme Testi'nden geçip arşive geçer.</p>
-          </div>
-          <div class="nb-hero-stats">
-            <span class="nb-stat"><strong>${total}</strong> kelime</span>
-            <span class="nb-stat"><strong>${eligibleCount}</strong> teste hazır</span>
-          </div>
-        </header>
-
-        <div class="notebooks-controls">
-          <label class="nb-daily-label" for="nb-daily-count">Bugün kaç kelime?</label>
-          <input type="number" id="nb-daily-count" class="nb-daily-input" min="1" max="50" value="${dailyCount}"
-            onchange="window.APP.setNotebookDailyCount(this.value); window.APP.renderNotebooksView();" aria-label="Günlük kelime adedi">
-          <div class="nb-study-mode-group" role="group" aria-label="Çalışma Modu">
-            <button type="button" class="fc-action-btn nb-study-btn nb-mode-btn ${studyMode === 'mixed' ? 'active' : ''}"
-              onclick="window.APP.startNotebookFlashcards('mixed')" title="Tekrarı gelen eski kelimelerle kalan kotayı yeni kelime tamamlar">
-              ${renderIcon('layers', 15)} <span>Karışık Çalış (${dailyCount})</span>
-            </button>
-            <button type="button" class="fc-action-btn nb-study-btn nb-mode-btn ${studyMode === 'new' ? 'active' : ''}"
-              onclick="window.APP.startNotebookFlashcards('new')" title="Eski tekrarları atlar, yalnızca hiç çalışılmamış yeni kelimeleri getirir">
-              ${renderIcon('sparkles', 15)} <span>Yeni Kelimelerle Çalış (${newAvailableCount})</span>
-            </button>
-            <button type="button" class="fc-action-btn nb-study-btn nb-mode-btn ${studyMode === 'review' ? 'active' : ''}"
-              onclick="window.APP.startNotebookFlashcards('review')" title="Hiç yeni kelime eklemez; yalnızca daha önce çalıştığın (seviye geçme testine gidecekler dahil) eski kelimeleri tekrar ettirir">
-              ${renderIcon('refresh', 15)} <span>Geçmiş Kelimelerle Tekrar Et (${reviewDueCount})</span>
-            </button>
-          </div>
-          ${offerTest ? `
-            <button type="button" class="fc-action-btn nb-levelup-btn" onclick="window.APP.startNotebookLevelUpTest()" title="${eligibleCount} kelime teste hazır">
-              ${renderIcon('zap', 15)} <span>Seviye Geçme Testi (${eligibleCount}) &rarr;</span>
-            </button>` : `
-            <span class="nb-levelup-hint">${renderIcon('alert', 13)} Seviye Geçme Testi, 20 kelime teste hazır olunca açılır (${eligibleCount}/20).</span>`}
+      <section class="panel nb-desk">
+        <div class="nb-intro">
+          <h2>Kelimelerin hangi defterde?</h2>
+          <p>Kartlarda verdiğin her puan kelimeyi bir deftere taşır. Beş kez üst üste kolay dediğin kelime sınava hazır olur.</p>
         </div>
+        <div class="nb-shelf">${['red', 'yellow', 'green'].map(cover).join('')}</div>
+        <section class="nb-pages" id="nb-pages" ${open ? '' : 'hidden'}>
+          ${open ? `
+          <h3>${open.label} defteri</h3>
+          <p>${open.desc}</p>
+          ${openItems.length ? `<ul>${openItems.slice(0, 60).map(_notebookRow).join('')}</ul>${openItems.length > 60 ? `<p>${openItems.length - 60} kelime daha var.</p>` : ''}` : '<p class="nb-none">Bu defter boş. Kartlarda puan verdikçe dolacak.</p>'}` : ''}
+        </section>
+      </section>
 
-        <div class="notebooks-buckets">
-          ${bucketHtml}
-        </div>
+      <section class="nb-work">
+        <article class="panel nb-start">
+          <header><h3>Bugünün kümesi</h3><p>Tekrarı gelen kelimeler önce gelir, kalan yer yeni kelimelerle dolar.</p></header>
+          <div class="stepper">
+            <label for="nb-daily-count">Günlük kelime</label>
+            <input type="number" id="nb-daily-count" class="nb-daily-input" min="1" max="50" value="${dailyCount}" onchange="window.APP.setNotebookDailyCount(this.value); window.APP.renderNotebooksView();">
+          </div>
+          <footer class="desk-actions">
+            <button type="button" class="btn btn-primary" onclick="window.APP.startNotebookFlashcards('mixed')" ${mode === 'mixed' ? 'aria-current="true"' : ''}>${renderIcon('play', 16)} Karışık çalış (${dailyCount})</button>
+            <button type="button" class="btn btn-soft" onclick="window.APP.startNotebookFlashcards('new')" ${mode === 'new' ? 'aria-current="true"' : ''}>Yalnız yeni (${getNotebookNewAvailableCount()})</button>
+            <button type="button" class="btn btn-soft" onclick="window.APP.startNotebookFlashcards('review')" ${mode === 'review' ? 'aria-current="true"' : ''}>Yalnız tekrar (${reviewDue})</button>
+          </footer>
+        </article>
+        <article class="panel nb-exam${ready >= 20 ? ' is-open' : ''}">
+          <header><h3>Seviye Atlama Sınavı</h3><p>${ready >= 20
+            ? `${ready} kelime sınava hazır. Doğru bildiklerin arşive kalkar, bilemediklerin defterinde kalır.`
+            : `Sınav 20 hazır kelimeyle açılır. ${20 - ready} kelime kaldı.`}</p></header>
+          <progress max="20" value="${Math.min(20, ready)}" aria-label="Sınava hazır kelime"></progress>
+          <footer>
+            <b>${Math.min(ready, 999)}/20</b>
+            ${shouldOfferLevelUpTest() ? `<button type="button" class="btn btn-ink" onclick="window.APP.startNotebookLevelUpTest()">${renderIcon('rocket', 18)} Sınava gir</button>` : ''}
+          </footer>
+        </article>
+      </section>
 
-        ${archiveHtml}
-      </div>`;
+      ${total === 0 ? `<p class="hint-line">${renderIcon('zap', 16)} Defterlerin boş. "Karışık çalış" ile ilk kartını puanla.</p>` : ''}
+
+      ${labels.length ? `
+      <section class="panel nb-archive">
+        <h3>Arşiv: ${labels.reduce((n, l) => n + archive[l].length, 0)} kelime sınavı geçti</h3>
+        ${labels.map(label => {
+          const items = archive[label], date = (items[0].rec && items[0].rec.archiveDate) || '';
+          return `
+          <details data-nb-archive-group="${escapeHtml(label)}">
+            <summary><strong>${escapeHtml(label)}</strong><span>${items.length} kelime${date ? `, ${escapeHtml(date)}` : ''}</span>${renderIcon('chevronDown', 18)}</summary>
+            <p lang="en">${items.slice(0, 60).map(it => `<span class="badge">${escapeHtml(it.word.en)}</span>`).join(' ')}${items.length > 60 ? ` <span>ve ${items.length - 60} kelime daha</span>` : ''}</p>
+          </details>`;
+        }).join('')}
+      </section>` : ''}`;
   }
 
   /**
@@ -2840,6 +2622,15 @@
   }
 
   function getMentorStudiedDays() { return Buddy.studiedDays(); }
+
+  function getStudyStreak() {
+    const days = getMentorStudiedDays(), d = new Date();
+    const key = () => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+    if (!days.has(key())) d.setDate(d.getDate() - 1); // bugün henüz çalışılmadıysa seri dünden sayılır
+    let n = 0;
+    while (days.has(key())) { n += 1; d.setDate(d.getDate() - 1); }
+    return n;
+  }
 
   /**
    * Bugün aralıklı tekrarı gelmiş kelimeleri listeler
@@ -3052,20 +2843,7 @@
    * Kurtarma başarısı bildirimi (Toast)
    */
   function showRecoveryToast(word) {
-    const toast = document.createElement('div');
-    toast.className = 'recovery-toast-alert';
-    toast.innerHTML = `
-      <div class="recovery-toast-icon">${renderIcon('sparkles', 20)}</div>
-      <div class="recovery-toast-content">
-        <strong>KURTARMA BAŞARILI!</strong>
-        <span><strong>${word.en.toUpperCase()}</strong> 2 kez doğru bilindi ve Hata Defterinden temizlendi!</span>
-      </div>
-    `;
-    document.body.appendChild(toast);
-    setTimeout(() => {
-      toast.classList.add('fade-out');
-      setTimeout(() => toast.remove(), 400);
-    }, 3500);
+    _showToast(`${word.en} iki kez doğru bilindi, Hata Defteri'nden çıktı.`, 'success');
   }
 
   // ==========================================================================
@@ -3351,6 +3129,54 @@
     return `<span class="theme-pill">${themeCode} • ${themeTitle}</span>`;
   }
 
+  /* Öğrendim / Tekrar / Favori anahtarları: tek işaretleme, updateWordCardDOM bunları yerinde günceller. */
+  function wordToggleHtml(kind, wordId, withLabel = false) {
+    const t = {
+      learned: { on: STATE.userData.learned.has(wordId), fn: 'toggleLearned', icon: 'check', label: 'Öğrendim' },
+      review: { on: STATE.userData.review.has(wordId), fn: 'toggleReview', icon: 'repeat', label: 'Tekrar' },
+      star: { on: STATE.userData.starred.has(wordId), fn: 'toggleStarred', icon: 'star', label: 'Favori' }
+    }[kind];
+    const icon = kind === 'star' ? (t.on ? 'starFilled' : 'starOutline') : t.icon;
+    return `<button type="button" class="word-toggle is-${kind}${withLabel ? ' has-label' : ''}" data-toggle="${kind}" data-word-id="${wordId}" aria-pressed="${t.on}" ${withLabel ? '' : `aria-label="${t.label}" title="${t.label}"`} onclick="window.APP.${t.fn}(${wordId})">${renderIcon(icon, 18)}${withLabel ? `<span>${t.label}</span>` : ''}</button>`;
+  }
+
+  /* Günün Çalışması'ndaki sözlük maddesi. */
+  function wordEntryHtml(w, no = '') {
+    const maarif = STATE.activeModule === 'maarif';
+    const isLearned = STATE.userData.learned.has(w.id);
+    const prep = maarif ? '' : extractPreposition(w), syn = maarif ? '' : getWordSynonym(w);
+    const srs = getWordSRSData(w.id), mistake = getWordMistakeData(w.id);
+    const example = displayExample(w.example);
+    const meta = maarif ? gradeWordMeta(w.id) : null;
+    const sched = meta && meta.weekNum && window.CURRICULUM_CLASSIFIER ? window.CURRICULUM_CLASSIFIER.getWeekByNumber(getActiveGrade(), meta.weekNum) : null;
+    const outcome = sched && sched.outcomesList && sched.outcomesList[0];
+    const def = w.definition && w.definition.toLowerCase().trim() !== (w.tr || '').toLowerCase().trim() ? w.definition : '';
+    return `
+      <article class="entry word-card-item${isLearned ? ' is-learned' : ''}" data-id="${w.id}">
+        ${no ? `<span class="entry-no" aria-hidden="true">${no}</span>` : ''}
+        <header class="entry-head">
+          <h4 lang="en">${escapeHtml(w.en)}</h4>
+          <p><button type="button" class="entry-say speak-btn" data-word="${escapeHtml(w.en)}" onclick="window.APP.speakWord(this.dataset.word)" aria-label="Dinle: ${escapeHtml(w.en)}">${renderIcon('speaker', 16)}</button><span class="ipa">${escapeHtml(w.phonetic || '')}</span></p>
+          <p class="entry-tags">${maarif ? '' : getCefrBadgeHtml(w.cefr)}${mistake && !mistake.cleared ? `<span class="badge is-red">${mistake.wrongCount} hata</span>` : ''}${srs ? `<span class="badge">${srs.state === 'mastered' ? 'Kalıcı' : `${srs.interval || 1} gün arayla`}</span>` : ''}</p>
+        </header>
+        <div class="entry-body">
+          <p class="entry-tr">${escapeHtml(w.tr || 'Anlamı ekleniyor')}</p>
+          ${example ? `<p class="entry-ex" lang="en">${highlightWordInText(example, w.en)}</p>` : (def ? `<p class="entry-ex" lang="en">${escapeHtml(def)}</p>` : '')}
+          ${syn || prep || outcome ? `<dl class="entry-facts">
+            ${syn ? `<div><dt>Eş anlam</dt><dd lang="en">${escapeHtml(syn)}</dd></div>` : ''}
+            ${prep ? `<div><dt>Edat</dt><dd lang="en">${escapeHtml(prep.replace('+ ', '').toLowerCase())}</dd></div>` : ''}
+            ${outcome ? `<div><dt>Kazanım</dt><dd>${escapeHtml(outcome.code)}</dd></div>` : ''}
+          </dl>` : ''}
+        </div>
+        <footer class="entry-acts">
+          ${wordToggleHtml('learned', w.id, true)}
+          ${wordToggleHtml('review', w.id)}
+          ${wordToggleHtml('star', w.id)}
+          <button type="button" class="word-toggle" data-word="${escapeHtml(w.en)}" onclick="window.APP.openSpeechCoach(this.dataset.word)" aria-label="Telaffuz koçu: ${escapeHtml(w.en)}" title="Telaffuz koçu">${renderIcon('mic', 18)}</button>
+        </footer>
+      </article>`;
+  }
+
   // ==========================================================================
   // TOP MODULE SWITCHER
   // ==========================================================================
@@ -3359,7 +3185,7 @@
   // BAUHAUS MOBİL PENCERELERİ (MODÜL & MÜFREDAT MODAL DIALOGLARI)
   // ==========================================================================
   function isAnyModalOpen() {
-    const modalIds = ['settings-dialog', 'grade-dialog', 'classifier-dialog', 'pdf-dialog', 'feedback-dialog', 'speech-coach-dialog'];
+    const modalIds = ['settings-dialog', 'modules-dialog', 'grade-dialog', 'classifier-dialog', 'pdf-dialog', 'feedback-dialog', 'speech-coach-dialog'];
     return modalIds.some(id => {
       const el = document.getElementById(id);
       return !!(el && el.classList && el.classList.contains('active'));
@@ -3372,20 +3198,187 @@
     }
   }
 
-  function openSettingsModal() {
-    const backdrop = document.getElementById('settings-modal-backdrop');
-    const dialog = document.getElementById('settings-dialog');
-    if (backdrop) backdrop.classList.add('active');
-    if (dialog) dialog.classList.add('active');
+  function setDialog(name, open) {
+    const dialog = document.getElementById(`${name}-dialog`);
+    const backdrop = document.getElementById(name === 'speech-coach' ? 'speech-coach-backdrop' : `${name}-modal-backdrop`);
+    const wasOpen = !!(dialog && dialog.classList.contains('active'));
+    if (backdrop) backdrop.classList.toggle('active', open);
+    if (dialog) dialog.classList.toggle('active', open);
     syncBodyModalLock();
+    if (!dialog || wasOpen === open) return;
+    if (open) {
+      dialog._returnFocus = document.activeElement;
+      if (dialog.focus) dialog.focus({ preventScroll: true });
+    } else {
+      const back = dialog._returnFocus;
+      dialog._returnFocus = null;
+      if (back && back.isConnected && back.focus && !isAnyModalOpen()) back.focus({ preventScroll: true });
+    }
+  }
+
+  function trapDialogFocus(e) {
+    const open = [...document.querySelectorAll('.sheet.active')].pop();
+    if (!open) return;
+    const items = [...open.querySelectorAll('button, a[href], input, select, textarea, summary, [tabindex="0"]')].filter(el => !el.disabled && el.offsetParent !== null);
+    if (!items.length) return;
+    const first = items[0], last = items[items.length - 1], at = document.activeElement;
+    if (e.shiftKey && (at === first || at === open || !open.contains(at))) { e.preventDefault(); last.focus(); }
+    else if (!e.shiftKey && (at === last || !open.contains(at))) { e.preventDefault(); first.focus(); }
+  }
+
+  function syncModulesHeaderBadge() {
+    const srs = getSRSDueWords().length, mistakes = getActiveMistakeWords().length;
+    const dot = document.getElementById('header-modules-due-dot');
+    if (dot) dot.hidden = srs + mistakes === 0;
+    [['rail-srs-count', srs], ['rail-mistakes-count', mistakes]].forEach(([id, n]) => {
+      const el = document.getElementById(id);
+      if (el) { el.textContent = n > 99 ? '99+' : String(n); el.hidden = n === 0; }
+    });
+  }
+
+  function getDayPack() {
+    const { targetPool: pool, batchSize: size } = _activeModuleTargetAndBatch();
+    const num = STATE.currentDay > Math.ceil(pool.length / size) ? 1 : (STATE.currentDay || 1);
+    const words = pool.slice((num - 1) * size, num * size);
+    return { pool, size, num, words, learned: words.filter(w => STATE.userData.learned.has(w.id)).length };
+  }
+
+  function syncCommandBar() {
+    syncModulesHeaderBadge();
+    const goal = document.getElementById('cmd-goal');
+    if (goal) {
+      const day = getDayPack();
+      goal.hidden = !day.words.length;
+      goal.innerHTML = `<span>Bugün <b>${day.learned}/${day.words.length}</b></span><progress max="${day.words.length || 1}" value="${day.learned}" aria-label="Günlük hedef"></progress>`;
+    }
+    syncFocusMode();
+  }
+
+  function focusSession() {
+    const v = STATE.currentView;
+    if (v === 'quiz') return !!STATE.quizState.active;
+    if (v === 'sorubankasi') return _sb.screen === 'q' && STATE.activeModule === 'maarif';
+    if (v === 'grammar') return STATE.grammarView.practiceItems.length > 0;
+    if (v === 'flashcard') return !!STATE.flashcardFocus;
+    return false;
+  }
+
+  function syncFocusMode() {
+    document.body.classList.toggle('is-focus', focusSession());
+  }
+
+  function exitFocusSession() {
+    const v = STATE.currentView;
+    if (v === 'quiz') quitQuiz();
+    else if (v === 'sorubankasi') sbFinish();
+    else if (v === 'grammar') closeGrammarPractice();
+    else if (v === 'flashcard') setFlashcardFocus(false);
+    syncFocusMode();
+  }
+
+  function setFlashcardFocus(on) {
+    STATE.flashcardFocus = !!on;
+    if (STATE.currentView === 'flashcard') renderFlashcardView();
+    syncFocusMode();
+  }
+
+  function toggleRail() {
+    const compact = document.documentElement.classList.toggle('rail-compact');
+    try { localStorage.setItem('learnish_rail_compact', compact ? '1' : '0'); } catch (e) {}
+    syncRailToggle();
+  }
+
+  function syncRailToggle() {
+    const btn = document.getElementById('rail-toggle-btn');
+    if (!btn) return;
+    const compact = document.documentElement.classList.contains('rail-compact');
+    const label = compact ? 'Kenar çubuğunu genişlet' : 'Kenar çubuğunu daralt';
+    btn.setAttribute('aria-pressed', String(compact));
+    btn.setAttribute('aria-label', label);
+    btn.title = label;
+  }
+
+  function openReviewQueue(kind) {
+    if (kind === 'mistakes') {
+      if (getActiveMistakeWords().length) startMistakeQuiz();
+      else _showToast('Hata defterin temiz. Yanlış yaptığın kelimeler burada toplanır.');
+    } else if (getSRSDueWords().length) startSRSDueFlashcards();
+    else _showToast('Bugün bekleyen tekrarın yok.');
+  }
+
+  function renderModulesModalContent() {
+    const body = document.getElementById('modules-dialog-body');
+    if (body) body.innerHTML = `<section class="stations">${stationsHtml(true)}</section>`;
+  }
+
+  function moduleStations(inSheet) {
+    const mod = STATE.activeModule, grade = getActiveGrade(), day = getDayPack();
+    const srs = getSRSDueWords().length, mistakes = getActiveMistakeWords().length;
+    const nb = Object.keys((STATE.userData && STATE.userData.notebooks) || {}).length;
+    const learned = getUnlockedModuleWords().filter(w => STATE.userData.learned.has(w.id)).length;
+    const go = v => `window.APP.${inSheet ? 'switchViewAndClose' : 'switchView'}('${v}')`;
+    let grammarSub = 'Konu anlatımı ve alıştırma', sbSub = 'Tema ve dilbilgisi soruları';
+    try {
+      const pts = GRAMMAR_POINTS.filter(p => p.grade === grade), g = grammarEngine();
+      if (mod === 'maarif' && pts.length) grammarSub = `${pts.filter(p => g.getProgress(p.id).mastered).length}/${pts.length} yapı pekişti`;
+      const themes = sbEngine().themes();
+      const total = themes.reduce((a, t) => a + t.count, 0);
+      if (total) sbSub = `${themes.reduce((a, t) => a + t.seen, 0)}/${total} soru görüldü`;
+    } catch (_) {}
+    const practice = [
+      { view: 'daily', icon: 'calendar', title: 'Günün Çalışması', sub: `Gün ${day.num}, ${day.learned}/${day.words.length} öğrenildi`, run: go('daily') },
+      { view: 'flashcard', icon: 'cards', title: 'Kartlar', sub: `${day.pool.length.toLocaleString('tr-TR')} kartlık havuz`, run: go('flashcard') },
+      { view: 'quiz', icon: 'quiz', title: 'Quiz ve Test', sub: 'Çoktan seçmeli, dinleme, boşluk doldurma', run: go('quiz') }
+    ];
+    if (mod === 'maarif') practice.push({ view: 'sorubankasi', icon: 'target', title: 'Soru Bankası', sub: sbSub, run: go('sorubankasi') });
+    return [
+      { title: 'Bugün ve Pratik', items: practice },
+      { title: 'Dil ve Kaynaklar', items: [
+        { view: 'directory', icon: 'book', title: 'Kelime Havuzu', sub: `${WORDS_DATA.length.toLocaleString('tr-TR')} kelime, anında arama`, run: go('directory') },
+        { view: 'grammar', icon: 'bookOpen', title: 'Gramer', sub: grammarSub, run: go('grammar') },
+        { icon: 'mic', title: 'Telaffuz Koçu', sub: 'UK ve US okuma pratiği', run: "window.APP.closeModulesModal(); window.APP.openSpeechCoach('pronunciation')" },
+        { icon: 'printer', title: 'PDF Stüdyosu', sub: 'A4 çalışma kağıdı ve test', run: 'window.APP.closeModulesModal(); window.APP.openPdfStudio()' }
+      ] },
+      { title: 'Tekrar ve Analiz', items: [
+        { icon: 'repeat', title: 'Bekleyen Tekrar', sub: srs ? 'Bugün zamanı gelen kelimeler' : 'Tüm kelimelerin güncel', count: srs, run: "window.APP.closeModulesModal(); window.APP.openReviewQueue('srs')" },
+        { icon: 'alert', title: 'Hata Defteri', sub: mistakes ? 'Yanıldığın kelimeler' : 'Defterin temiz', count: mistakes, run: "window.APP.closeModulesModal(); window.APP.openReviewQueue('mistakes')" },
+        { view: 'notebooks', icon: 'notebook', title: 'Renkli Defterler', sub: nb ? `${nb} kayıtlı kelime` : 'Kırmızı, sarı ve yeşil defter', run: go('notebooks') },
+        { view: 'stats', icon: 'chart', title: 'İstatistik', sub: `${learned.toLocaleString('tr-TR')} kelime öğrenildi`, run: go('stats') }
+      ] }
+    ];
+  }
+
+  function stationsHtml(inSheet) {
+    return moduleStations(inSheet).map((g, i) => `
+      <article class="station">
+        <h3>${g.title}</h3>
+        <div class="list">${g.items.map(it => `
+          <button type="button" class="list-row${it.view && it.view === STATE.currentView ? ' is-current' : ''}" onclick="${it.run}">
+            <span class="tile-icon">${renderIcon(it.icon, 20)}</span>
+            <span class="list-copy"><strong>${it.title}</strong><small>${it.sub}</small></span>
+            ${it.count ? `<b class="count-badge">${it.count}</b>` : renderIcon('chevronRight', 16)}
+          </button>`).join('')}
+        </div>
+      </article>`).join('');
+  }
+
+  function openModulesModal() {
+    renderModulesModalContent();
+    setDialog('modules', true);
+    document.getElementById('header-modules-btn')?.setAttribute('aria-expanded', 'true');
+  }
+
+  function closeModulesModal() {
+    setDialog('modules', false);
+    document.getElementById('header-modules-btn')?.setAttribute('aria-expanded', 'false');
+  }
+
+  function openSettingsModal() {
+    setDialog('settings', true);
   }
 
   function closeSettingsModal() {
-    const backdrop = document.getElementById('settings-modal-backdrop');
-    const dialog = document.getElementById('settings-dialog');
-    if (backdrop) backdrop.classList.remove('active');
-    if (dialog) dialog.classList.remove('active');
-    syncBodyModalLock();
+    setDialog('settings', false);
   }
 
   function openCurriculumModal() {
@@ -3393,11 +3386,12 @@
   }
 
   function openModesModal() {
-    openSettingsModal();
+    openModulesModal();
   }
 
   function closeModals() {
     closeSettingsModal();
+    closeModulesModal();
     closeGradeModal();
     closeClassifierModal();
     closePdfStudio();
@@ -3441,120 +3435,26 @@
     }
   }
 
-  function updateMobileTriggerLabels() {
-    const titleEl = document.getElementById('header-user-title');
-    const gNum = STATE.selectedGrade || 5;
-    const gData = (typeof window !== 'undefined' && window.CURRICULUM_DATA && window.CURRICULUM_DATA[gNum]) || { name: `${gNum}. Sınıf` };
-    const modTitles = {
-      maarif: `${gData.name} Müfredatı`,
-      yds: 'YDS & YÖKDİL Akademik',
-      oxford: 'Kelime Kütüphanesi',
-      all: 'Tüm Kütüphane'
-    };
-    if (titleEl && STATE.currentView === 'home') {
-      titleEl.textContent = modTitles[STATE.activeModule] || `${gData.name} Müfredatı`;
-    }
-  }
-
   function switchModule(moduleName) {
     STATE.activeModule = moduleName;
     localStorage.setItem('learnish_active_module', moduleName);
 
-    // Update active tab buttons in horizontal scroll selector
-    document.querySelectorAll('.module-btn').forEach(btn => {
-      const isActive = btn.getAttribute('data-module') === moduleName;
-      btn.classList.toggle('active', isActive);
-      btn.setAttribute('aria-selected', isActive ? 'true' : 'false');
-    });
-
-    const gNum = STATE.selectedGrade || 5;
-    const gData = (typeof window !== 'undefined' && window.CURRICULUM_DATA && window.CURRICULUM_DATA[gNum]) || { name: `${gNum}. Sınıf`, units: [] };
-
-    const modTitles = {
-      maarif: `${gData.name} Müfredatı`,
-      yds: 'YDS & YÖKDİL Akademik',
-      oxford: 'Kelime Kütüphanesi',
-      all: 'Tüm Kütüphane'
-    };
-    const titleEl = document.getElementById('header-user-title');
-    if (titleEl && STATE.currentView === 'home') {
-      titleEl.textContent = modTitles[moduleName] || `${gData.name} Müfredatı`;
-    }
-
-    // Update brand info subtitle - Architectural micro-goal telemetry
-    const brandSub = document.getElementById('app-brand-subtitle');
-    if (brandSub) {
-      if (moduleName === 'maarif') brandSub.innerText = `MEB Müfredatı • ${gData.name} (${gData.units.length} Ünite • 36 Hafta Planı)`;
-      else if (moduleName === 'yds') brandSub.innerText = 'YDS & YÖKDİL Akademik • Günlük Hedef: 20 Kelime';
-      else if (moduleName === 'oxford') brandSub.innerText = 'Kelime Kütüphanesi • Günlük Hedef: 25 Kelime';
-      else brandSub.innerText = 'Tüm Kütüphane • Akademik Kelime Arşivi';
-    }
-
-    const mebMeta = document.getElementById('mod-tab-meb-meta');
-    if (mebMeta) {
-      mebMeta.innerText = `${gData.name} • Planlı`;
-    }
-
-    // Update Header Route Pill
-    const hrIcon = document.getElementById('header-route-icon');
-    const hrLabel = document.getElementById('header-route-label');
-    const hrPill = document.getElementById('header-route-pill-btn');
-    if (hrIcon) {
-      const iconKey = moduleName === 'maarif' ? 'school' : (moduleName === 'yds' ? 'target' : 'book');
-      hrIcon.innerHTML = renderIcon(iconKey, 18, 'hrp-svg-icon');
-      hrIcon.setAttribute('data-icon', iconKey);
-    }
-    if (hrLabel) {
-      if (moduleName === 'maarif') hrLabel.textContent = `${gData.name} MEB`;
-      else if (moduleName === 'yds') hrLabel.textContent = 'YDS / YÖKDİL';
-      else if (moduleName === 'oxford') hrLabel.textContent = 'Kütüphane';
-      else hrLabel.textContent = 'Tüm Kütüphane';
-    }
-    if (hrPill) hrPill.setAttribute('data-active-module', moduleName);
-
-    // Dynamic Navigation Labels
-    const dailyText = document.getElementById('tab-daily-text');
-    const flashText = document.getElementById('tab-flashcard-text');
-    const quizText = document.getElementById('tab-quiz-text');
-    const dirText = document.getElementById('tab-directory-text');
-    const statsText = document.getElementById('tab-stats-text');
-
     if (moduleName === 'yds') {
-      if (dailyText) dailyText.innerText = "Günün YDS Çalışması";
-      if (flashText) flashText.innerText = "Sınav Kartları";
-      if (quizText) quizText.innerText = "YDS Simülatör";
-      if (dirText) dirText.innerText = "Akademik Havuz";
-      if (statsText) statsText.innerText = "YDS Analizi";
       STATE.directoryFilters.dataset = 'yds';
       STATE.directoryFilters.cefr = 'all';
       STATE.directoryFilters.search = '';
       STATE.flashcardSource = 'yds_all';
     } else if (moduleName === 'maarif') {
-      if (dailyText) dailyText.innerText = `${gData.name} Takibi`;
-      if (flashText) flashText.innerText = `${gData.name} Kartları`;
-      if (quizText) quizText.innerText = `${gData.name} Sınavı`;
-      if (dirText) dirText.innerText = "Kelime Kütüphanesi";
-      if (statsText) statsText.innerText = "Kazanım Analizi";
       STATE.directoryFilters.dataset = 'all';
       STATE.directoryFilters.cefr = 'all';
       STATE.directoryFilters.search = '';
       STATE.flashcardSource = 'daily';
     } else if (moduleName === 'oxford') {
-      if (dailyText) dailyText.innerText = "Günün Kelimeleri";
-      if (flashText) flashText.innerText = "Kütüphane Kartları";
-      if (quizText) quizText.innerText = "Seviye Testi";
-      if (dirText) dirText.innerText = "Kütüphane";
-      if (statsText) statsText.innerText = "Kütüphane Analizi";
       STATE.directoryFilters.dataset = 'oxford';
       STATE.directoryFilters.cefr = 'all';
       STATE.directoryFilters.search = '';
       STATE.flashcardSource = 'daily';
     } else {
-      if (dailyText) dailyText.innerText = "Günün 10'lusu";
-      if (flashText) flashText.innerText = "Flashcard";
-      if (quizText) quizText.innerText = "Quiz & Test";
-      if (dirText) dirText.innerText = "Kelime Havuzu";
-      if (statsText) statsText.innerText = "İstatistik";
       STATE.directoryFilters.dataset = 'all';
       STATE.directoryFilters.cefr = 'all';
       STATE.directoryFilters.search = '';
@@ -3569,126 +3469,32 @@
   // ==========================================================================
   function openGradeModal() {
     const dialog = document.getElementById('grade-dialog');
-    const backdrop = document.getElementById('grade-modal-backdrop');
     const body = document.getElementById('grade-dialog-body');
-    if (!dialog || !backdrop || !body) return;
-
-    const curGrade = STATE.selectedGrade || 5;
-    const curMod = STATE.activeModule;
-
-    const stages = [
-      {
-        id: 'ilkokul',
-        title: 'İLKOKUL',
-        badge: '1 - 4. SINIF',
-        badgeClass: 'stage-badge-ilkokul',
-        grades: [1, 2, 3, 4]
-      },
-      {
-        id: 'ortaokul',
-        title: 'ORTAOKUL & LGS',
-        badge: '5 - 8. SINIF',
-        badgeClass: 'stage-badge-ortaokul',
-        grades: [5, 6, 7, 8]
-      },
-      {
-        id: 'lise',
-        title: 'LİSE & YDT',
-        badge: '9 - 12. SINIF',
-        badgeClass: 'stage-badge-lise',
-        grades: [9, 10, 11, 12]
-      }
-    ];
-
-    let html = `
-      <div class="stage-group-card">
-        <div class="stage-group-header">
-          <span class="stage-group-title">AKADEMİK &amp; GENEL HAVUZLAR</span>
-          <span class="stage-group-badge stage-badge-akademik">SINAV &amp; DÜNYA</span>
-        </div>
-        <div class="stage-grade-grid">
-          <button type="button" class="stage-grade-btn ${curMod === 'yds' ? 'active' : ''}" onclick="window.APP.switchModuleAndClose('yds')">
-            <div class="sgb-info">
-              <span class="sgb-name">YDS &amp; YÖKDİL</span>
-              <span class="sgb-meta">B2–C1 • ${WORDS_DATA.filter(isYDSWord).length.toLocaleString('tr-TR')} Kelime</span>
-            </div>
-            <span class="sgb-check">${renderIcon('check', 14, '', 3)}</span>
-          </button>
-          <button type="button" class="stage-grade-btn ${curMod === 'oxford' ? 'active' : ''}" onclick="window.APP.switchModuleAndClose('oxford')">
-            <div class="sgb-info">
-              <span class="sgb-name">Kelime Kütüphanesi</span>
-              <span class="sgb-meta">A1–C1 • ${WORDS_DATA.filter(isOxfordWord).length.toLocaleString('tr-TR')} Kelime</span>
-            </div>
-            <span class="sgb-check">${renderIcon('check', 14, '', 3)}</span>
-          </button>
-          <button type="button" class="stage-grade-btn ${curMod === 'all' ? 'active' : ''}" onclick="window.APP.switchModuleAndClose('all')">
-            <div class="sgb-info">
-              <span class="sgb-name">Tüm Kütüphane</span>
-              <span class="sgb-meta">Birleşik ${WORDS_DATA.length.toLocaleString('tr-TR')} Kelime</span>
-            </div>
-            <span class="sgb-check">${renderIcon('check', 14, '', 3)}</span>
-          </button>
-        </div>
-      </div>
-    `;
-
-    for (const st of stages) {
-      html += `
-        <div class="stage-group-card">
-          <div class="stage-group-header">
-            <span class="stage-group-title">${st.title}</span>
-            <span class="stage-group-badge ${st.badgeClass}">${st.badge}</span>
-          </div>
-          <div class="stage-grade-grid">
-      `;
-
-      for (const gNum of st.grades) {
-        const gData = (window.CURRICULUM_DATA && window.CURRICULUM_DATA[gNum]) || { name: `${gNum}. Sınıf`, cefr: 'A1', units: [] };
-        const isCurrentActive = (curMod === 'maarif' && curGrade === gNum);
-        const hasPlan = gData.hasPlan !== false;
-
-        html += hasPlan ? `
-          <button type="button" class="stage-grade-btn ${isCurrentActive ? 'active' : ''}" onclick="window.APP.switchGrade(${gNum})">
-            <div class="sgb-info">
-              <span class="sgb-name">${gData.name}</span>
-              <span class="sgb-meta">CEFR ${gData.cefr} • ${gData.units.length} Ünite</span>
-            </div>
-            <span class="sgb-check">${renderIcon('check', 14, '', 3)}</span>
-          </button>
-        ` : `
-          <button type="button" class="stage-grade-btn disabled" disabled style="opacity:.45;cursor:not-allowed">
-            <div class="sgb-info">
-              <span class="sgb-name">${gData.name}</span>
-              <span class="sgb-meta">Plan Yok</span>
-            </div>
-          </button>
-        `;
-      }
-
-      html += `
-          </div>
-        </div>
-      `;
-    }
-
-    body.innerHTML = html;
+    if (!dialog || !body) return;
+    const curGrade = STATE.selectedGrade || 5, curMod = STATE.activeModule;
+    const n = ws => ws.length.toLocaleString('tr-TR');
+    const opt = (active, onclick, name, meta) => `
+      <button type="button" class="pick${active ? ' is-selected' : ''}" aria-pressed="${active}" onclick="${onclick}"><strong>${name}</strong><small>${meta}</small>${active ? renderIcon('check', 18) : ''}</button>`;
+    const group = (title, items) => `<section class="route-group"><h3>${title}</h3><div class="picks">${items}</div></section>`;
+    const stages = [['İLKOKUL', [2, 3, 4]], ['ORTAOKUL &amp; LGS', [5, 6, 7, 8]], ['LİSE &amp; YDT', [9, 10, 11, 12]]];
+    body.innerHTML = group('AKADEMİK &amp; GENEL HAVUZLAR',
+      opt(curMod === 'yds', "window.APP.switchModuleAndClose('yds')", 'YDS &amp; YÖKDİL', `${n(WORDS_DATA.filter(isYDSWord))} akademik kelime`) +
+      opt(curMod === 'oxford', "window.APP.switchModuleAndClose('oxford')", 'Kelime Kütüphanesi', `${n(WORDS_DATA.filter(isOxfordWord))} kelime`) +
+      opt(curMod === 'all', "window.APP.switchModuleAndClose('all')", 'Tüm Kütüphane', `${n(WORDS_DATA)} kelime`)
+    ) + stages.map(([title, grades]) => group(title, grades.map(g => {
+      const d = (window.CURRICULUM_DATA && window.CURRICULUM_DATA[g]) || { name: `${g}. Sınıf`, units: [] };
+      return d.hasPlan === false
+        ? `<button type="button" class="pick" disabled><strong>${d.name}</strong><small>Plan hazırlanıyor</small></button>`
+        : opt(curMod === 'maarif' && curGrade === g, `window.APP.switchGrade(${g})`, d.name, `${d.units.length} ünite`);
+    }).join(''))).join('');
     body.style.overflowY = 'auto';
     body.style.maxHeight = 'calc(86vh - 82px)';
-    body.style.flex = '1 1 auto';
-    body.style.minHeight = '0';
-    body.style.overscrollBehavior = 'contain';
     body.scrollTop = 0;
-    backdrop.classList.add('active');
-    dialog.classList.add('active');
-    syncBodyModalLock();
+    setDialog('grade', true);
   }
 
   function closeGradeModal() {
-    const dialog = document.getElementById('grade-dialog');
-    const backdrop = document.getElementById('grade-modal-backdrop');
-    if (dialog) dialog.classList.remove('active');
-    if (backdrop) backdrop.classList.remove('active');
-    syncBodyModalLock();
+    setDialog('grade', false);
   }
 
   function switchGrade(gradeNum) {
@@ -3717,84 +3523,30 @@
   // SEMANTİK BAĞLAMA MOTORU MODAL (Curriculum Context Classifier Modal)
   // ==========================================================================
   function openClassifierForWord(wordInput) {
-    const dialog = document.getElementById('classifier-dialog');
-    const backdrop = document.getElementById('classifier-modal-backdrop');
     const body = document.getElementById('classifier-dialog-body');
-    if (!dialog || !backdrop || !body || !window.CURRICULUM_CLASSIFIER) return;
-
-    let wordObj = null;
-    let wordStr = '';
-    if (typeof wordInput === 'object') {
-      wordObj = wordInput;
-      wordStr = wordObj.en || '';
-    } else {
-      wordStr = String(wordInput || '').trim();
-      wordObj = WORDS_DATA.find(w => w.en.toLowerCase() === wordStr.toLowerCase()) || { en: wordStr, tr: '', phonetic: '', cefr: '' };
-    }
-
-    const result = window.CURRICULUM_CLASSIFIER.classify(wordObj);
-    const scorePercent = Math.round(result.confidence * 100);
-
-    let alternatesHtml = '';
-    if (result.alternateMatches && result.alternateMatches.length > 0) {
-      alternatesHtml = `
-        <div class="classifier-alternates-section">
-          <span class="cas-title">DİĞER İLİŞKİLİ KADEME VE ÜNİTELER:</span>
-          ${result.alternateMatches.map(alt => `
-            <div class="cas-item">
-              <span class="cas-item-name">${alt.gradeName} • ${alt.unitTitle} (${alt.unitTitleTr || ''})</span>
-              <span class="cas-item-score">%${Math.round(alt.confidence * 100)} UYUM</span>
-            </div>
-          `).join('')}
-        </div>
-      `;
-    }
-
+    if (!body || !window.CURRICULUM_CLASSIFIER) return;
+    const str = typeof wordInput === 'object' ? '' : String(wordInput || '').trim();
+    const w = typeof wordInput === 'object' ? wordInput : (WORDS_DATA.find(x => x.en.toLowerCase() === str.toLowerCase()) || { en: str, tr: '', phonetic: '', cefr: '' });
+    const r = window.CURRICULUM_CLASSIFIER.classify(w);
+    const fit = c => c >= 0.85 ? 'Güçlü eşleşme' : c >= 0.6 ? 'Olası eşleşme' : 'Zayıf eşleşme';
+    const alts = r.alternateMatches || [];
     body.innerHTML = `
-      <div class="classifier-word-banner">
-        <div class="cwb-left">
-          <span class="cwb-word">${escapeHtml(wordObj.en)}</span>
-          <span class="cwb-meta">${escapeHtml(wordObj.phonetic ? `/${wordObj.phonetic}/ • ` : '')}${escapeHtml(wordObj.tr || 'Türkçe karşılık')}</span>
-        </div>
-        <button type="button" class="s-action-circle" onclick="window.APP.speakWord('${escapeHtml(wordObj.en)}')" title="Dinle">
-          ${ICONS.speaker}
-        </button>
-      </div>
-
-      <div class="classifier-result-card">
-        <div class="crc-badge-row">
-          <span class="crc-tag">${result.matchType === 'canonical_curriculum' ? '★ RESMİ MEB MÜFREDAT HEDEFİ' : `${renderIcon('sparkles', 12)} SEMANTİK BAĞLAM EŞLEŞMESİ`}</span>
-          <span class="crc-score">%${scorePercent} GÜVEN</span>
-        </div>
-        <h3 class="crc-title">${result.gradeName} • ${result.unitTitle}</h3>
-        <p class="crc-desc">${result.unitTitleTr}</p>
-      </div>
-
-      <div class="classifier-rationale-box">
-        <strong>Bağlam Gerekçesi:</strong>
-        <p style="margin: 4px 0 0 0;">${result.rationale}</p>
-      </div>
-
-      ${alternatesHtml}
-
-      <div class="classifier-action-row">
-        <button type="button" class="classifier-go-btn" onclick="window.APP.goToCurriculumUnit(${result.grade}, ${result.unitNum})">
-          ${renderIcon('school', 15)} ${result.gradeName} Bu Ünitenin Haftalık Planına Git
-        </button>
-      </div>
-    `;
-
-    backdrop.classList.add('active');
-    dialog.classList.add('active');
-    syncBodyModalLock();
+      <header class="word-head">
+        <div><h3 lang="en">${escapeHtml(w.en)}</h3><p>${w.phonetic ? `<span class="ipa">${escapeHtml(w.phonetic)}</span> ` : ''}${escapeHtml(w.tr || '')}</p></div>
+        <button type="button" class="btn-icon is-filled" data-word="${escapeHtml(w.en)}" onclick="window.APP.speakWord(this.dataset.word)" aria-label="Dinle">${renderIcon('speaker', 20)}</button>
+      </header>
+      <section class="fit">
+        <h3>${escapeHtml(r.gradeName)}: ${escapeHtml(r.unitTitleTr || r.unitTitle)}</h3>
+        <p class="entry-tags"><span class="badge is-ink">${r.matchType === 'canonical_curriculum' ? 'Müfredatta var' : fit(r.confidence)}</span><span class="badge" lang="en">${escapeHtml(r.unitTitle)}</span></p>
+        <p>${r.rationale}</p>
+        <footer><button type="button" class="btn btn-primary" onclick="window.APP.goToCurriculumUnit(${r.grade}, ${r.unitNum})">${renderIcon('arrowRight', 18)} Bu ünitenin planına git</button></footer>
+      </section>
+      ${alts.length ? `<section><h3>Geçebileceği diğer üniteler</h3><ul class="fit-alts">${alts.map(a => `<li><span>${escapeHtml(a.gradeName)}: ${escapeHtml(a.unitTitleTr || a.unitTitle)}</span><span class="badge">${fit(a.confidence)}</span></li>`).join('')}</ul></section>` : ''}`;
+    setDialog('classifier', true);
   }
 
   function closeClassifierModal() {
-    const dialog = document.getElementById('classifier-dialog');
-    const backdrop = document.getElementById('classifier-modal-backdrop');
-    if (dialog) dialog.classList.remove('active');
-    if (backdrop) backdrop.classList.remove('active');
-    syncBodyModalLock();
+    setDialog('classifier', false);
   }
 
   function goToCurriculumUnit(grade, unitNum) {
@@ -3825,21 +3577,10 @@
   function toggleCurriculumOutcomes(btn) {
     const drawer = document.getElementById('cocAllOutcomesDrawer');
     if (!drawer) return;
-    const isHidden = drawer.style.display === 'none';
-    if (isHidden) {
-      drawer.style.display = 'flex';
-      if (btn) {
-        btn.classList.add('expanded');
-        btn.innerHTML = `<span>Kazanımları Gizle</span> ▴`;
-      }
-    } else {
-      drawer.style.display = 'none';
-      if (btn) {
-        btn.classList.remove('expanded');
-        const total = btn.getAttribute('data-total') || '';
-        btn.innerHTML = `<span>Tüm Kazanımları Gör (${total} Kazanım)</span> ▾`;
-      }
-    }
+    drawer.hidden = !drawer.hidden;
+    if (!btn) return;
+    btn.setAttribute('aria-expanded', String(!drawer.hidden));
+    btn.textContent = drawer.hidden ? `Tüm kazanımları gör (${btn.getAttribute('data-total') || ''})` : 'Kazanımları gizle';
   }
 
   // ==========================================================================
@@ -4081,7 +3822,7 @@
             <span class="ws-wc-pos">${escapeHtml(posText)}</span>
             ${w.cefr ? `<span class="ws-wc-pos" style="background:#fef3c7; border-color:#fde68a; color:#b45309;">${escapeHtml(w.cefr)}</span>` : ''}
           </div>
-          ${state.template === 'mistakes' ? `<span class="ws-wc-badge">⚠️ ${mistakeCount}x Yanlış Yapıldı</span>` : ''}
+          ${state.template === 'mistakes' ? `<span class="ws-wc-badge">${mistakeCount}x Yanlış Yapıldı</span>` : ''}
         </div>
 
         ${state.showTr ? `<div class="ws-wc-tr"><strong>Türkçe Anlamı:</strong> ${escapeHtml(w.tr || '—')}</div>` : ''}
@@ -4268,7 +4009,7 @@
       bannerHtml = `
         <div class="ws-banner banner-flashcards">
           <span class="ws-banner-title">${renderIcon('scissors', 15)} KULLANIM KILAVUZU:</span>
-          <span class="ws-banner-desc">Yazdırırken yazıcı ayarlarından <strong>“Çift Taraflı Yazdır” (Duplex) → “Uzun Kenardan Çevir”</strong> seçeneğini kullanın: her ÖN YÜZ sayfasının arkasına, aynı konumda doğru Türkçe karşılığını taşıyan ARKA YÜZ otomatik gelir. Ardından köşe işaretlerinden kartları kesiniz — katlama gerekmez. Çift taraflı yazıcınız yoksa önce ÖN YÜZ sayfalarını, sonra kağıtları ters besleyip ARKA YÜZ sayfalarını yazdırabilirsiniz.</span>
+          <span class="ws-banner-desc">Yazdırırken yazıcı ayarlarından <strong>“Çift Taraflı Yazdır” (Duplex) ve “Uzun Kenardan Çevir”</strong> seçeneğini kullanın: her ÖN YÜZ sayfasının arkasına, aynı konumda doğru Türkçe karşılığını taşıyan ARKA YÜZ otomatik gelir. Ardından köşe işaretlerinden kartları kesiniz — katlama gerekmez. Çift taraflı yazıcınız yoksa önce ÖN YÜZ sayfalarını, sonra kağıtları ters besleyip ARKA YÜZ sayfalarını yazdırabilirsiniz.</span>
         </div>
       `;
     }
@@ -4392,23 +4133,13 @@
       PDF_STUDIO_STATE.scope = defaultScopeForTemplate('flashcards', PDF_STUDIO_STATE.grade);
     }
 
-    const dialog = document.getElementById('pdf-dialog');
-    const backdrop = document.getElementById('pdf-modal-backdrop');
-    if (!dialog || !backdrop) return;
-
     renderPdfStudio();
-    backdrop.classList.add('active');
-    dialog.classList.add('active');
+    setDialog('pdf', true);
     fitPdfPreview();
-    syncBodyModalLock();
   }
 
   function closePdfStudio() {
-    const dialog = document.getElementById('pdf-dialog');
-    const backdrop = document.getElementById('pdf-modal-backdrop');
-    if (dialog) dialog.classList.remove('active');
-    if (backdrop) backdrop.classList.remove('active');
-    syncBodyModalLock();
+    setDialog('pdf', false);
   }
 
   function updatePdfStudioOption(key, value) {
@@ -4448,25 +4179,18 @@
     const gNum = parseInt(state.grade, 10);
     const gData = (gNum >= 1 && gNum <= 12) ? (window.CURRICULUM_DATA && window.CURRICULUM_DATA[gNum]) : null;
     if (state.scope !== 'unit' || !gData || !gData.units || !gData.units.length) return '';
-    const opts = gData.units.map(u =>
-      `<option value="${u.unitNum}" ${state.unitNum == u.unitNum ? 'selected' : ''}>${escapeHtml(u.code || ('UNIT ' + u.unitNum))} — ${escapeHtml(u.titleTr || u.title || '')}</option>`
-    ).join('');
     return `
-      <div class="pdf-form-row" style="margin-top:8px;">
-        <div class="pdf-field-wrap" style="flex:1 1 100%;">
-          <span class="pdf-field-title">Ünite Seçimi (geçmiş haftalar dahil):</span>
-          <select id="pdf-unit-select" class="pdf-select" onchange="window.APP.updatePdfStudioOption('unitNum', this.value)">
-            ${opts}
-          </select>
-        </div>
-      </div>
-    `;
+      <div class="field is-wide">
+        <label for="pdf-unit-select">Ünite Seçimi (geçmiş haftalar dahil)</label>
+        <select id="pdf-unit-select" class="select" onchange="window.APP.updatePdfStudioOption('unitNum', this.value)">${gData.units.map(u =>
+          `<option value="${u.unitNum}" ${state.unitNum == u.unitNum ? 'selected' : ''}>${escapeHtml(u.code || ('UNIT ' + u.unitNum))} — ${escapeHtml(u.titleTr || u.title || '')}</option>`).join('')}</select>
+      </div>`;
   }
 
   // İçerik ayarları şablona göre değişir: her seçenek yalnızca etkisi olan şablonda gösterilir.
   function pdfSettingsHtml(state) {
     const cb = (key, label) =>
-      `<label class="pdf-checkbox-label"><input type="checkbox" ${state[key] ? 'checked' : ''} onchange="window.APP.updatePdfStudioOption('${key}', this.checked)"><span>${label}</span></label>`;
+      `<label class="check"><input type="checkbox" ${state[key] ? 'checked' : ''} onchange="window.APP.updatePdfStudioOption('${key}', this.checked)"><span>${label}</span></label>`;
     let rows = '';
     if (state.template === 'mistakes' || state.template === 'curriculum') {
       rows = cb('showTr', 'Türkçe Anlamları Göster')
@@ -4481,7 +4205,7 @@
            + cb('showExamples', 'Örnek Cümleleri Ekle');
     } else if (state.template === 'quiz') {
       rows = cb('includeAnswerKey', 'Cevap Anahtarı Ekle')
-           + `<button type="button" class="pdf-reshuffle-btn" onclick="window.APP.reshufflePdfQuiz()">${renderIcon('refresh', 15)}<span>Şıkları Yeniden Karıştır</span></button>`;
+           + `<button type="button" class="btn btn-soft btn-sm" onclick="window.APP.reshufflePdfQuiz()">${renderIcon('refresh', 15)}<span>Şıkları Yeniden Karıştır</span></button>`;
     }
     return rows;
   }
@@ -4489,144 +4213,42 @@
   function renderPdfStudio() {
     const body = document.getElementById('pdf-dialog-body');
     if (!body) return;
-    const state = PDF_STUDIO_STATE;
-
+    const s = PDF_STUDIO_STATE, quiz = s.template === 'quiz';
+    const templates = [['mistakes', 'alert', 'Hatalar ve Yanlışlar', 'Yanıldığın kelimeler, yazım alanıyla'], ['curriculum', 'book', 'Sınıf Müfredat Föyü', 'Haftanın ya da ünitenin kelimeleri'], ['quiz', 'fileText', 'Yazdırılabilir Test', 'Çoktan seçmeli, cevap anahtarlı'], ['flashcards', 'scissors', 'Kes ve Ayır Kartları', 'Önlü arkalı cep kartları']];
+    const o = (v, t) => `<option value="${v}" ${String(s.grade) === String(v) ? 'selected' : ''}>${t}</option>`;
+    const l = (v, t) => `<option value="${v}" ${String(s.limit) === String(v) ? 'selected' : ''}>${t}</option>`;
+    const unit = quiz ? 'soru' : 'kelime';
     body.innerHTML = `
-      <div class="pdf-studio-layout">
-        <!-- Sol Kontrol Paneli -->
-        <div class="pdf-controls-pane">
-          <!-- 1. Şablon Seçimi -->
-          <div class="pdf-form-group">
-            <label class="pdf-group-label">1. ÇALIŞMA ŞABLONU SEÇİN</label>
-            <div class="pdf-template-grid">
-              <button type="button" class="pdf-template-btn ${state.template === 'mistakes' ? 'active' : ''}" onclick="window.APP.updatePdfStudioOption('template', 'mistakes')">
-                <span class="ptb-icon">${renderIcon('alert', 22)}</span>
-                <div class="ptb-info">
-                  <span class="ptb-title">Hatalar ve Yanlışlar</span>
-                  <span class="ptb-desc">Yanlış yapılan kelimeler, 3x yazım &amp; kurtarma</span>
-                </div>
-              </button>
-              <button type="button" class="pdf-template-btn ${state.template === 'curriculum' ? 'active' : ''}" onclick="window.APP.updatePdfStudioOption('template', 'curriculum')">
-                <span class="ptb-icon">${renderIcon('book', 22)}</span>
-                <div class="ptb-info">
-                  <span class="ptb-title">Sınıf Müfredat Föyü</span>
-                  <span class="ptb-desc">Seçilen sınıf ve haftanın hedef kelimeleri</span>
-                </div>
-              </button>
-              <button type="button" class="pdf-template-btn ${state.template === 'quiz' ? 'active' : ''}" onclick="window.APP.updatePdfStudioOption('template', 'quiz')">
-                <span class="ptb-icon">${renderIcon('fileText', 22)}</span>
-                <div class="ptb-info">
-                  <span class="ptb-title">Yazdırılabilir Test &amp; Quiz</span>
-                  <span class="ptb-desc">Çoktan seçmeli sınav kağıdı + Cevap Anahtarı</span>
-                </div>
-              </button>
-              <button type="button" class="pdf-template-btn ${state.template === 'flashcards' ? 'active' : ''}" onclick="window.APP.updatePdfStudioOption('template', 'flashcards')">
-                <span class="ptb-icon">${renderIcon('scissors', 22)}</span>
-                <div class="ptb-info">
-                  <span class="ptb-title">Kes &amp; Ayır Kartları</span>
-                  <span class="ptb-desc">Çift taraflı (önlü-arkalı) basılan, kesilen cep kartları</span>
-                </div>
-              </button>
-            </div>
+      <div class="pdf-studio">
+        <section class="pdf-controls">
+          <h3 id="pdf-tpl-h">ÇALIŞMA ŞABLONU</h3>
+          <div class="picks" role="group" aria-labelledby="pdf-tpl-h">${templates.map(([v, ic, t, d]) => `<button type="button" class="pick has-icon${s.template === v ? ' is-selected' : ''}" aria-pressed="${s.template === v}" onclick="window.APP.updatePdfStudioOption('template', '${v}')">${renderIcon(ic, 20)}<strong>${t}</strong><small>${d}</small></button>`).join('')}</div>
+          <h3>Kapsam</h3>
+          <div class="fields">
+            <div class="field"><label for="pdf-grade-select">Sınıf ya da havuz</label>
+              <select id="pdf-grade-select" class="select" onchange="window.APP.updatePdfStudioOption('grade', this.value)">
+                <optgroup label="İlkokul">${[2, 3, 4].map(g => o(g, `${g}. Sınıf`)).join('')}</optgroup>
+                <optgroup label="Ortaokul ve LGS">${[5, 6, 7, 8].map(g => o(g, `${g}. Sınıf`)).join('')}</optgroup>
+                <optgroup label="Lise ve YDT">${[9, 10, 11, 12].map(g => o(g, `${g}. Sınıf`)).join('')}</optgroup>
+                <optgroup label="Akademik ve genel">${o('yds', 'YDS ve YÖKDİL')}${o('oxford', 'Kelime Kütüphanesi')}</optgroup>
+              </select></div>
+            <div class="field"><label for="pdf-scope-select">Hangi kelimeler</label><select id="pdf-scope-select" class="select" onchange="window.APP.updatePdfStudioOption('scope', this.value)">${pdfScopeOptionsHtml(s)}</select></div>
+            ${pdfUnitSelectHtml(s)}
+            <div class="field"><label for="pdf-limit-select">Kaç ${unit}</label><select id="pdf-limit-select" class="select" onchange="window.APP.updatePdfStudioOption('limit', this.value)">${l(10, `10 ${unit} (1 sayfa)`)}${l(15, `15 ${unit}`)}${l(20, `20 ${unit} (2 sayfa)`)}${l(30, `30 ${unit}`)}${l('all', 'Hepsi')}</select></div>
+            <div class="field"><label for="pdf-student-input">Öğrenci adı (isteğe bağlı)</label><input type="text" id="pdf-student-input" class="input" autocomplete="off" value="${escapeHtml(s.studentName)}" oninput="window.APP.updatePdfStudioOption('studentName', this.value)"></div>
           </div>
-
-          <!-- 2. Sınıf ve Kapsam -->
-          <div class="pdf-form-group">
-            <label class="pdf-group-label">2. SINIF VE KAPSAM AYARI</label>
-            <div class="pdf-form-row">
-              <div class="pdf-field-wrap">
-                <span class="pdf-field-title">Sınıf / Havuz:</span>
-                <select id="pdf-grade-select" class="pdf-select" onchange="window.APP.updatePdfStudioOption('grade', this.value)">
-                  <optgroup label="İlkokul (MEB)">
-                    <option value="2" ${state.grade == 2 ? 'selected' : ''}>2. Sınıf</option>
-                    <option value="3" ${state.grade == 3 ? 'selected' : ''}>3. Sınıf</option>
-                    <option value="4" ${state.grade == 4 ? 'selected' : ''}>4. Sınıf</option>
-                  </optgroup>
-                  <optgroup label="Ortaokul &amp; LGS (MEB)">
-                    <option value="5" ${state.grade == 5 ? 'selected' : ''}>5. Sınıf (Maarif Modeli)</option>
-                    <option value="6" ${state.grade == 6 ? 'selected' : ''}>6. Sınıf (Maarif Modeli)</option>
-                    <option value="7" ${state.grade == 7 ? 'selected' : ''}>7. Sınıf</option>
-                    <option value="8" ${state.grade == 8 ? 'selected' : ''}>8. Sınıf (LGS)</option>
-                  </optgroup>
-                  <optgroup label="Lise &amp; YDT (MEB)">
-                    <option value="9" ${state.grade == 9 ? 'selected' : ''}>9. Sınıf</option>
-                    <option value="10" ${state.grade == 10 ? 'selected' : ''}>10. Sınıf</option>
-                    <option value="11" ${state.grade == 11 ? 'selected' : ''}>11. Sınıf</option>
-                    <option value="12" ${state.grade == 12 ? 'selected' : ''}>12. Sınıf</option>
-                  </optgroup>
-                  <optgroup label="Akademik &amp; Kütüphane">
-                    <option value="yds" ${state.grade === 'yds' ? 'selected' : ''}>YDS &amp; YÖKDİL (${WORDS_DATA.filter(isYDSWord).length.toLocaleString('tr-TR')} Kelime)</option>
-                    <option value="oxford" ${state.grade === 'oxford' ? 'selected' : ''}>Kelime Kütüphanesi (A1-C1)</option>
-                  </optgroup>
-                </select>
-              </div>
-
-              <div class="pdf-field-wrap">
-                <span class="pdf-field-title">Kapsam:</span>
-                <select id="pdf-scope-select" class="pdf-select" onchange="window.APP.updatePdfStudioOption('scope', this.value)">
-                  ${pdfScopeOptionsHtml(state)}
-                </select>
-              </div>
-            </div>
-            ${pdfUnitSelectHtml(state)}
-          </div>
-
-          <!-- 3. Kelime Limiti & Öğrenci Adı -->
-          <div class="pdf-form-group">
-            <div class="pdf-form-row">
-              <div class="pdf-field-wrap">
-                <span class="pdf-field-title">${state.template === 'quiz' ? 'Soru Sayısı:' : 'Kelime Sayısı Limiti:'}</span>
-                <select id="pdf-limit-select" class="pdf-select" onchange="window.APP.updatePdfStudioOption('limit', this.value)">
-                  <option value="10" ${state.limit == 10 ? 'selected' : ''}>${state.template === 'quiz' ? '10 Soru (1 Sayfa İdeal)' : '10 Kelime (1 Sayfa İdeal)'}</option>
-                  <option value="15" ${state.limit == 15 ? 'selected' : ''}>${state.template === 'quiz' ? '15 Soru' : '15 Kelime'}</option>
-                  <option value="20" ${state.limit == 20 ? 'selected' : ''}>${state.template === 'quiz' ? '20 Soru (2 Sayfa İdeal)' : '20 Kelime (2 Sayfa)'}</option>
-                  <option value="30" ${state.limit == 30 ? 'selected' : ''}>${state.template === 'quiz' ? '30 Soru' : '30 Kelime'}</option>
-                  <option value="all" ${state.limit === 'all' ? 'selected' : ''}>Tüm Liste</option>
-                </select>
-              </div>
-              <div class="pdf-field-wrap">
-                <span class="pdf-field-title">Öğrenci Adı (Opsiyonel):</span>
-                <input type="text" id="pdf-student-input" class="pdf-input" placeholder="Örn: Ahmet Yılmaz" value="${escapeHtml(state.studentName)}" oninput="window.APP.updatePdfStudioOption('studentName', this.value)">
-              </div>
-            </div>
-          </div>
-
-          <!-- 4. İçerik Ayarları -->
-          <div class="pdf-form-group">
-            <label class="pdf-group-label">3. ÇALIŞMA KAĞIDI AYARLARI</label>
-            <div class="pdf-checkbox-grid">
-              ${pdfSettingsHtml(state)}
-            </div>
-          </div>
-
-          <!-- Eylem Butonları -->
-          <div class="pdf-actions-footer">
-            <button type="button" class="pdf-cta-print-btn" onclick="window.APP.printWorksheet()">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><path d="M6 9V2h12v7"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
-              <span>PDF Olarak Kaydet / Yazdır</span>
-            </button>
-            <button type="button" class="pdf-secondary-download-btn" onclick="window.APP.downloadWorksheetHtml()">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-              <span>HTML İndir</span>
-            </button>
-          </div>
-        </div>
-
-        <!-- Sağ Canlı Önizleme Paneli -->
-        <div class="pdf-preview-pane">
-          <div class="pdf-preview-header">
-            <span class="pph-title">${renderIcon('fileText', 16)} Canlı A4 Baskı Önizlemesi</span>
-            <span class="pph-badge" id="pdf-preview-page-count">Standart A4 • 210 x 297 mm</span>
-          </div>
-          <div class="pdf-preview-scroll-wrap">
-            <div class="pdf-a4-preview-viewport" id="pdf-live-preview-viewport">
-              <!-- Rendered dynamically -->
-            </div>
-          </div>
-        </div>
-      </div>
-    `;
-
+          <h3>İçerik</h3>
+          <div class="checks">${pdfSettingsHtml(s)}</div>
+        </section>
+        <section class="pdf-preview">
+          <header><h3>Önizleme</h3><span class="badge" id="pdf-preview-page-count"></span></header>
+          <div class="pdf-preview-scroll-wrap"><div class="pdf-a4-preview-viewport" id="pdf-live-preview-viewport"></div></div>
+        </section>
+        <footer class="pdf-foot">
+          <button type="button" class="btn btn-soft" onclick="window.APP.downloadWorksheetHtml()">${renderIcon('download', 18)} HTML indir</button>
+          <button type="button" class="btn btn-primary" onclick="window.APP.printWorksheet()">${renderIcon('printer', 18)} PDF kaydet ya da yazdır</button>
+        </footer>
+      </div>`;
     renderPdfPreview();
   }
 
@@ -4637,7 +4259,7 @@
     const pageCountBadge = document.getElementById('pdf-preview-page-count');
     if (pageCountBadge) {
       const n = previewContainer.querySelectorAll('.ws-doc-page').length;
-      pageCountBadge.textContent = n > 1 ? `Standart A4 • ${n} Sayfa` : 'Standart A4 • 210 x 297 mm';
+      pageCountBadge.textContent = `A4, ${Math.max(1, n)} sayfa`;
     }
     fitPdfPreview();
   }
@@ -4710,7 +4332,7 @@
     // Reset status toast
     const statusBanner = document.getElementById('feedback-status-banner');
     if (statusBanner) {
-      statusBanner.style.display = 'none';
+      statusBanner.hidden = true;
       statusBanner.textContent = '';
       statusBanner.className = 'feedback-status-banner';
     }
@@ -4737,9 +4359,7 @@
     // Update telemetry diagnostics preview
     updateFeedbackTelemetryPreview();
 
-    backdrop.classList.add('active');
-    dialog.classList.add('active');
-    syncBodyModalLock();
+    setDialog('feedback', true);
 
     // Auto-focus message textarea after transition
     setTimeout(() => {
@@ -4749,18 +4369,11 @@
   }
 
   function closeFeedbackModal() {
-    const backdrop = document.getElementById('feedback-modal-backdrop');
-    const dialog = document.getElementById('feedback-dialog');
-    if (backdrop) backdrop.classList.remove('active');
-    if (dialog) dialog.classList.remove('active');
-    syncBodyModalLock();
+    setDialog('feedback', false);
   }
 
   function toggleTelemetryInReport(isChecked) {
-    const previewBox = document.getElementById('feedback-telemetry-preview');
-    if (previewBox) {
-      previewBox.style.opacity = isChecked ? '1' : '0.4';
-    }
+    document.getElementById('feedback-telemetry-preview')?.classList.toggle('is-off', !isChecked);
   }
 
   function getFeedbackTelemetryString() {
@@ -4812,6 +4425,7 @@
     if (!banner) return;
     banner.className = `feedback-status-banner status-${type}`;
     banner.textContent = message;
+    banner.hidden = false;
     banner.style.display = 'block';
   }
 
@@ -4827,7 +4441,7 @@
     const includeTelemetry = includeTelemetryEl ? includeTelemetryEl.checked : true;
 
     if (!message || message.length < 5) {
-      showFeedbackStatus('⚠️ Lütfen iletmek istediğiniz hata veya deneyim açıklamasını en az 5 karakter olarak yazınız.', 'warning');
+      showFeedbackStatus('Lütfen iletmek istediğiniz hata veya deneyim açıklamasını en az 5 karakter olarak yazınız.', 'warning');
       if (messageEl) messageEl.focus();
       return null;
     }
@@ -4978,319 +4592,115 @@
     switchView('daily');
   }
 
-  // Masaüstü sekme çubuğunda aktif sekmenin koyu hapı sekmeler arasında kayar
-  function moveNavPill() {
-    const bar = document.querySelector('.desktop-nav-bar');
-    const pill = bar && bar.querySelector('.dnav-pill');
-    const btn = bar && bar.querySelector('.desktop-nav-btn.active');
-    if (!pill) return;
-    // Hap yerine oturana kadar aktif sekme beyaz yazıyla beyaz çubuğa karışmasın
-    if (!btn || !btn.offsetWidth) { pill.style.opacity = '0'; bar.classList.remove('is-pill-ready'); return; }
-    pill.style.opacity = '1';
-    pill.style.width = btn.offsetWidth + 'px';
-    pill.style.height = btn.offsetHeight + 'px';
-    pill.style.transform = `translate(${btn.offsetLeft}px, ${btn.offsetTop}px)`;
-    bar.classList.add('is-pill-ready');
-  }
-  window.addEventListener('resize', moveNavPill);
-  if (document.fonts && document.fonts.ready) document.fonts.ready.then(moveNavPill);
 
   function renderHomeView() {
     const container = document.getElementById('view-home');
     if (!container) return;
 
-    const module = STATE.activeModule;
+    const module = STATE.activeModule, activeGrade = getActiveGrade(), day = getDayPack();
+    const srsDue = getSRSDueWords().length, mistakeWords = getActiveMistakeWords(), srsStats = getSRSStats();
+    const streak = getStudyStreak();
+    const learnedSet = STATE.userData.learned;
+    const deckWord = day.words.find(w => !learnedSet.has(w.id)) || day.words[0];
+    const isDone = day.words.length > 0 && day.learned === day.words.length;
 
-    const moduleLabels = {
-      maarif: `MEB ${getActiveGrade()}. Sınıf`,
-      yds: 'YDS/YÖKDİL Akademik',
-      oxford: 'Kelime Kütüphanesi (A1–C1)',
-      all: `Tüm Kütüphane (${WORDS_DATA.length.toLocaleString('tr-TR')} kelime)`
-    };
-
-    const quizStats = STATE.userData.stats || { quizzesPlayed: 0, correctAnswers: 0, totalQuestions: 0, bestStreak: 0 };
-    const streakDays = Math.max(STATE.quizState.streak || 0, quizStats.bestStreak || 0);
-
-    const srsDueWords = getSRSDueWords();
-    const activeMistakes = getActiveMistakeWords();
-    const srsStats = getSRSStats();
-
-    // Günün destesi: renderDailyView ile aynı havuz ve paket boyutu
-    const dayPool = module === 'yds' ? WORDS_DATA.filter(isYDSWord)
-      : module === 'oxford' ? WORDS_DATA.filter(isOxfordWord)
-      : module === 'all' ? WORDS_DATA : getActiveGradePool();
-    const daySize = module === 'yds' ? 20 : (module === 'oxford' || module === 'all') ? 25 : 10;
-    const dayNum = STATE.currentDay > Math.ceil(dayPool.length / daySize) ? 1 : (STATE.currentDay || 1);
-    const dayWords = dayPool.slice((dayNum - 1) * daySize, dayNum * daySize);
-    const dayLearned = dayWords.filter(w => STATE.userData.learned.has(w.id)).length;
-    const deckWord = dayWords.find(w => !STATE.userData.learned.has(w.id)) || dayWords[0];
-    const deckIdx = deckWord ? dayWords.indexOf(deckWord) + 1 : 0;
-    let unitChip = `Gün ${dayNum} · ${dayWords.length} kelime`;
-    if (module === 'maarif' && dayWords[0]) {
-      const meta = gradeWordMeta(dayWords[0].id);
-      if (meta && meta.unitNum) unitChip = `Tema ${meta.unitNum} · ${meta.unitTitleTr || meta.unitTitle} · Gün ${dayNum}`;
+    let title = { yds: 'YDS ve YÖKDİL Akademik', oxford: 'Kelime Kütüphanesi', all: 'Tüm Kütüphane' }[module] || `${activeGrade}. Sınıf İngilizce`;
+    let place = `Gün ${day.num}, ${day.words.length} kelime`;
+    if (module === 'maarif' && day.words[0]) {
+      const meta = gradeWordMeta(day.words[0].id);
+      if (meta && meta.unitNum) { title = meta.unitTitleTr || meta.unitTitle; place = `${activeGrade}. Sınıf, Tema ${meta.unitNum}, Gün ${day.num}`; }
     }
+    const packName = { 10: "10'lusunu", 20: "20'sini", 25: "25'lisini" }[day.size];
 
-    // Haftalık şerit: Mentor günlüğündeki çalışılan günler dolu gösterilir (Mentor serisiyle aynı kaynak).
     const pad2 = n => String(n).padStart(2, '0');
-    const isoDay = d => `${d.getFullYear()}-${pad2(d.getMonth() + 1)}-${pad2(d.getDate())}`;
-    const activeDays = getMentorStudiedDays();
-    const today = new Date();
-    const monday = new Date(today);
-    monday.setDate(today.getDate() - ((today.getDay() + 6) % 7));
-    const weekHtml = ['P', 'S', 'Ç', 'P', 'C', 'C', 'P'].map((l, i) => {
-      const d = new Date(monday);
-      d.setDate(monday.getDate() + i);
-      const cls = [activeDays.has(isoDay(d)) ? 'is-done' : '', i === (today.getDay() + 6) % 7 ? 'is-today' : ''].join(' ');
-      return `<span class="hw-day ${cls}">${l}</span>`;
+    const activeDays = getMentorStudiedDays(), today = new Date(), todayIdx = (today.getDay() + 6) % 7;
+    const weekHtml = [['Pt', 'Pazartesi'], ['Sa', 'Salı'], ['Ça', 'Çarşamba'], ['Pe', 'Perşembe'], ['Cu', 'Cuma'], ['Ct', 'Cumartesi'], ['Pz', 'Pazar']].map(([l, full], i) => {
+      const d = new Date(today);
+      d.setDate(today.getDate() - todayIdx + i);
+      const done = activeDays.has(`${d.getFullYear()}-${pad2(d.getMonth() + 1)}-${pad2(d.getDate())}`);
+      return `<li class="hw-day ${done ? 'is-done' : ''} ${i === todayIdx ? 'is-today' : ''}"><span aria-hidden="true">${l}</span><span class="sr-only">${full}${done ? ', çalışıldı' : ''}</span></li>`;
     }).join('');
 
+    const queue = (icon, name, count, idle, busy, mainRun, mainLabel, altRun, altLabel) => `
+      <article class="queue${count ? ' has-items' : ''}">
+        <span class="queue-count">${count}</span>
+        <div class="queue-copy"><h4>${name}</h4><p>${count ? busy : idle}</p></div>
+        ${count ? `<footer><button type="button" class="btn btn-ink btn-sm" onclick="${mainRun}">${renderIcon(icon, 16)} ${mainLabel}</button><button type="button" class="btn btn-ghost btn-sm" onclick="${altRun}">${altLabel}</button></footer>` : ''}
+      </article>`;
+
+    const routes = [
+      { id: 'maarif', icon: 'school', title: 'MEB Türkiye Yüzyılı Maarif Modeli', sub: `${activeGrade}. Sınıf, ${getActiveGradePool().length.toLocaleString('tr-TR')} kelime`, desc: '36 haftalık resmi takvim, kazanım kodları ve Soru Bankası. Okul dersine paralel ilerler.', extra: `<button type="button" class="btn btn-ghost btn-sm" onclick="window.APP.openGradeModal()">Sınıf değiştir</button>` },
+      { id: 'yds', icon: 'target', title: 'YDS, YÖKDİL, YDT &amp; TIPDİL', sub: `${WORDS_DATA.filter(isYDSWord).length.toLocaleString('tr-TR')} kelime ve kalıp`, desc: '2020–2026 sınav bağlamları, edat kalıpları ve eş anlamlılar. Günde 20 kelime.', extra: '' },
+      { id: 'oxford', icon: 'book', title: 'Kelime Kütüphanesi (A1–C1)', sub: `${WORDS_DATA.filter(isOxfordWord).length.toLocaleString('tr-TR')} kelime`, desc: 'Genel İngilizce için seviye seviye ilerleyen kelime havuzu. Günde 25 kelime.', extra: '' }
+    ];
+
     container.innerHTML = `
-      <!-- HERO: Aktif Rota + Günün Destesi + CTA + 4 Metrik -->
-      <article class="hero-feature-card home-orientation-hero">
-        <svg class="hero-organic-blob" viewBox="0 0 200 200" aria-hidden="true"><path d="M44.7,-58.5C57.4,-49.9,66.9,-36.1,71.2,-20.6C75.5,-5.1,74.6,12.1,67.5,26.2C60.4,40.3,47.1,51.4,32.2,59.5C17.3,67.6,0.8,72.8,-16.9,71.5C-34.6,70.2,-53.5,62.4,-63.8,48.4C-74.1,34.4,-75.8,14.2,-72.1,-4.1C-68.4,-22.4,-59.3,-38.8,-46.2,-47.6C-33.1,-56.4,-16.6,-57.6,-0.3,-57.2C15.9,-56.8,32,-67.1,44.7,-58.5Z" transform="translate(100 100)"/></svg>
-        <div style="position:relative;z-index:1;">
-          <div class="home-hero-grid">
-            <div class="home-hero-main">
-              <span class="home-unit-chip">${renderIcon('target', 14)} ${escapeHtml(unitChip)}</span>
-              <h2 class="hero-card-title home-hero-title">${escapeHtml(moduleLabels[module] || moduleLabels.maarif)}</h2>
-              <div class="home-day-progress">
-                <div class="hdp-top"><span>Günün ilerlemesi</span><span class="num">${dayLearned} / ${dayWords.length}</span></div>
-                <div class="hdp-segs" role="progressbar" aria-label="Günün ilerlemesi" aria-valuemin="0" aria-valuemax="${dayWords.length}" aria-valuenow="${dayLearned}">
-                  ${dayWords.length <= 25 ? dayWords.map((w, i) => `<i class="${STATE.userData.learned.has(w.id) ? 'on' : ''}"></i>`).join('') : ''}
-                </div>
-              </div>
-              <button type="button" class="hero-primary-cta-btn" onclick="window.APP.switchView('daily')">
-                <span>${module === 'yds' ? "GÜNÜN 20'SİNİ BAŞLAT" : "GÜNÜN 10'LUSUNU BAŞLAT"}</span>
-                <span class="cta-arrow" aria-hidden="true">→</span>
-              </button>
-            </div>
-            ${deckWord ? `
-            <div class="home-deck" aria-label="Bugünün destesi">
-              <div class="hd-card hd-back2" aria-hidden="true"></div>
-              <div class="hd-card hd-back1" aria-hidden="true"></div>
-              <div class="hd-card hd-front">
-                <div class="hd-meta"><span>Bugünün destesi</span><span class="num hd-count">${deckIdx} / ${dayWords.length}</span></div>
-                <div class="hd-word" lang="en">${escapeHtml(deckWord.en)}</div>
-                ${deckWord.phonetic ? `<div class="hd-ipa">${escapeHtml(deckWord.phonetic)}</div>` : ''}
-                <div class="hd-tr">${escapeHtml(deckWord.tr || '')}</div>
-                <button type="button" class="hd-say" onclick="window.APP.speakWord(this.dataset.word)" data-word="${escapeHtml(deckWord.en)}" aria-label="Dinle: ${escapeHtml(deckWord.en)}">${renderIcon('speaker', 18)}</button>
-              </div>
-            </div>` : ''}
-          </div>
+      <section class="desk">
+        <article class="panel desk-main">
+          <header>
+            <h2>${escapeHtml(title)}</h2>
+            <p class="desk-place">${escapeHtml(place)}</p>
+          </header>
+          <div class="day-steps">${dayStepsHtml(day)}</div>
+          <footer class="desk-actions">
+            ${isDone
+              ? `<button type="button" class="btn btn-primary btn-lg hd-start" onclick="window.APP.startDailyQuiz()">${renderIcon('quiz', 20)} Günün testini çöz</button>`
+              : `<button type="button" class="btn btn-primary btn-lg hd-start" onclick="window.APP.switchView('daily')">${renderIcon('play', 18)} Günün ${packName} ${day.learned ? 'sürdür' : 'başlat'}</button>`}
+            ${srsDue
+              ? `<button type="button" class="btn btn-soft btn-lg" onclick="window.APP.startSRSDueFlashcards()">${renderIcon('repeat', 18)} ${srsDue} tekrarı yap</button>`
+              : mistakeWords.length
+                ? `<button type="button" class="btn btn-soft btn-lg" onclick="window.APP.startMistakeQuiz()">${renderIcon('alert', 18)} ${mistakeWords.length} hatayı çöz</button>`
+                : `<button type="button" class="btn btn-soft btn-lg" onclick="window.APP.startDailyFlashcards()">${renderIcon('cards', 18)} Kartlarla incele</button>`}
+          </footer>
+        </article>
 
-          <div class="bento-metrics-grid home-metrics">
-            <div class="bento-metric-card">
-              <span class="bento-card-title">${renderIcon('flame', 14)} GÜNLÜK SERİ</span>
-              <span class="bento-val num">${streakDays}<small>gün</small></span>
-              <div class="home-week" aria-label="Bu haftaki çalışma günleri">${weekHtml}</div>
+        <aside class="desk-side">
+          ${deckWord ? `
+          <article class="deck" aria-label="Bugünün Destesi">
+            <header><h3>Bugünün Destesi</h3><span>${day.words.indexOf(deckWord) + 1}/${day.words.length}</span></header>
+            <p class="deck-word" lang="en">${escapeHtml(deckWord.en)}</p>
+            <p class="deck-ipa">${escapeHtml(deckWord.phonetic || '')}</p>
+            <details class="deck-tr"><summary>Anlamını göster</summary><p>${escapeHtml(deckWord.tr || '')}</p></details>
+            <footer>
+              <button type="button" class="btn btn-soft btn-sm" onclick="window.APP.speakWord(this.dataset.word)" data-word="${escapeHtml(deckWord.en)}" aria-label="Dinle: ${escapeHtml(deckWord.en)}">${renderIcon('speaker', 18)} Dinle</button>
+              <button type="button" class="btn btn-ghost btn-sm" onclick="window.APP.startDailyFlashcards()">Kartlara geç ${renderIcon('arrowRight', 16)}</button>
+            </footer>
+          </article>` : ''}
+          <article class="week">
+            <div class="week-figs">
+              <p><b>${streak}</b> günlük seri</p>
+              <p>${module === 'maarif' ? `<b>${srsStats.masteredCount}</b> kalıcı kelime` : `<b>%${srsStats.retentionRate}</b> hafıza kalıcılığı`}</p>
             </div>
-            <div class="bento-metric-card">
-              <span class="bento-card-title">${renderIcon('brain', 14)} HAFIZA KALICILIĞI</span>
-              <span class="bento-val num">%${srsStats.retentionRate}</span>
-              <span class="bento-sub">${srsStats.masteredCount} kelime öğrenildi</span>
-            </div>
-            <div class="bento-metric-card ${srsDueWords.length > 0 ? 'metric-highlight-due' : ''}">
-              <span class="bento-card-title">${renderIcon('repeat', 14)} ARALIKLI TEKRAR</span>
-              <span class="bento-val num">${srsDueWords.length}<small>bekleyen</small></span>
-              <span class="bento-sub">${srsDueWords.length > 0 ? 'Tekrar zamanı geldi' : 'Bekleyen tekrar yok'}</span>
-            </div>
-            <div class="bento-metric-card ${activeMistakes.length > 0 ? 'metric-highlight-mistake' : ''}">
-              <span class="bento-card-title">${renderIcon('alert', 14)} HATA DEFTERİ</span>
-              <span class="bento-val num">${activeMistakes.length}<small>zayıf nokta</small></span>
-              <span class="bento-sub">${activeMistakes.length > 0 ? 'Hatalar ile pekiştir' : 'Henüz hata yok'}</span>
-            </div>
-          </div>
-        </div>
-      </article>
+            <ol class="week-days" aria-label="Bu haftaki çalışma günleri">${weekHtml}</ol>
+          </article>
+        </aside>
+      </section>
 
-      <!-- HIZLI ERİŞİM -->
-      <section class="home-guide-section" aria-label="Hızlı Erişim">
-        <div class="home-quick-actions-grid">
-          <button type="button" class="home-qa-btn" onclick="window.APP.switchView('daily')">${renderIcon('calendar', 20)}<span>Günlük</span></button>
-          <button type="button" class="home-qa-btn" onclick="window.APP.switchView('flashcard')">${renderIcon('layers', 20)}<span>Kartlar</span></button>
-          <button type="button" class="home-qa-btn" onclick="window.APP.switchView('quiz')">${renderIcon('zap', 20)}<span>Quiz</span></button>
-          <button type="button" class="home-qa-btn" onclick="window.APP.startSRSDueFlashcards()">${renderIcon('repeat', 20)}<span>Tekrar</span></button>
-          <button type="button" class="home-qa-btn" onclick="window.APP.startMistakeQuiz()">${renderIcon('alert', 20)}<span>Hatalar</span></button>
-          <button type="button" class="home-qa-btn" onclick="window.APP.switchView('notebooks')">${renderIcon('book', 20)}<span>Defterler</span></button>
-          <button type="button" class="home-qa-btn" onclick="window.APP.switchView('directory')">${renderIcon('search', 20)}<span>Sözlük</span></button>
-          <button type="button" class="home-qa-btn" title="Telaffuz Koçu" onclick="window.APP.openSpeechCoach('pronunciation')">${renderIcon('mic', 20)}<span>Telaffuz</span></button>
-          <button type="button" class="home-qa-btn" onclick="window.APP.openPdfStudio()">${renderIcon('printer', 20)}<span>PDF</span></button>
-          <button type="button" class="home-qa-btn" onclick="window.APP.switchView('grammar')">${renderIcon('bookOpen', 20)}<span>Gramer</span></button>
-          ${STATE.activeModule === 'maarif' ? `<button type="button" class="home-qa-btn" onclick="window.APP.switchView('sorubankasi')">${renderIcon('target', 20)}<span>Soru Bankası</span></button>` : ''}
+      <section class="home-block" aria-labelledby="home-review-h">
+        <h3 id="home-review-h">Tekrar ve Hata Defteri</h3>
+        <div class="queues">
+          ${queue('cards', 'Zamanı gelen tekrarlar', srsDue, 'Bugün bekleyen tekrarın yok; tüm kelimelerin güncel.', 'Unutmadan önce bir kez daha görmen gereken kelimeler.', 'window.APP.startSRSDueFlashcards()', 'Kartlarla tekrar et', 'window.APP.startSRSDueQuiz()', 'Testle')}
+          ${queue('quiz', 'Yanıldığın kelimeler', mistakeWords.length, 'Defterin temiz. Yanlış yaptığın kelimeler burada toplanır.', `Üst üste iki doğru cevapla silinir: ${mistakeWords.slice(0, 3).map(w => `<span lang="en">${escapeHtml(w.en)}</span>`).join(', ')}${mistakeWords.length > 3 ? '…' : ''}`, 'window.APP.startMistakeQuiz()', 'Hata sınavı', "window.APP.openPdfStudio('mistakes')", 'PDF yazdır')}
         </div>
       </section>
 
-      <!-- ÖĞRENME ROTALARI -->
-      <section class="home-guide-section" aria-label="Öğrenim Rotaları">
-        <div class="home-section-header">
-          <div class="hsh-left">
-            <h3 class="home-section-title">Aktif Rotanı Seç</h3>
-          </div>
-          <p class="home-section-meta num">3 rota · ${WORDS_DATA.length.toLocaleString('tr-TR')} kelime</p>
-        </div>
-
-        <div class="home-routes-grid">
-          <!-- Rota 1: MEB Maarif Modeli -->
-          <article class="home-route-card ${module === 'maarif' ? 'is-active-route' : ''}">
-            ${module === 'maarif' ? `<span class="hrc-active-tag">${renderIcon('check', 13)} Aktif</span>` : ''}
-            <div class="hrc-header">
-              <span class="hrc-tag tag-maarif">1. – 12. SINIFLAR • K-12 MÜFREDAT</span>
-              <div class="hrc-icon-circle">${renderIcon('school', 26)}</div>
-            </div>
-            <h4 class="hrc-title">MEB Türkiye Yüzyılı Maarif Modeli</h4>
-            <div class="hrc-count num">${getActiveGradePool().length.toLocaleString('tr-TR')}<small>kelime · ${getActiveGrade()}. sınıf</small></div>
-            <p class="hrc-desc">
-              İlkokul (1-4), ortaokul (5-8) ve lise (9-12) düzeyindeki tüm MEB İngilizce müfredatına tam uyumludur. 36 haftalık resmi akademik takvime göre haftanın odak teması, hedef kelimeleri ve resmi kazanım kodları (<code>ENG.5.2.L1</code>) ile çalışılır.
-            </p>
-            <div class="hrc-target-pill">
-              <strong>Kimler İçin:</strong> Okul derslerine destek, LGS &amp; YKS hazırlığı, MEB kazanımlarıyla adım adım ilerlemek isteyen öğrenciler ve veliler.
-            </div>
-            <ul class="hrc-features-list">
-              <li><span>${renderIcon('check', 13)}</span> 36 haftalık resmi çerçeve planı ve haftanın odağı</li>
-              <li><span>${renderIcon('check', 13)}</span> Kazanım kodları (Listening, Speaking, Reading, Writing)</li>
-              <li><span>${renderIcon('check', 13)}</span> Sınıfa özel haftalık kelime listesi, kartlar ve testler</li>
-              <li><span>${renderIcon('check', 13)}</span> MEB Maarif formatında A4 yazdırılabilir çalışma kağıdı</li>
-            </ul>
-            <div class="hrc-actions">
-              <button type="button" class="hrc-primary-btn" onclick="window.APP.selectModuleAndGo('maarif')">
-                ${module === 'maarif' ? '✓ Aktif Rota • Müfredata Git' : 'Müfredat Moduna Geç →'}
-              </button>
-              <button type="button" class="hrc-secondary-btn" onclick="window.APP.openGradeModal()">
-                ${renderIcon('school', 15)} Sınıf Değiştir (${STATE.selectedGrade || 5}. Sınıf)
-              </button>
-            </div>
-          </article>
-
-          <!-- Rota 2: YDS & YÖKDİL -->
-          <article class="home-route-card ${module === 'yds' ? 'is-active-route' : ''}">
-            ${module === 'yds' ? `<span class="hrc-active-tag">${renderIcon('check', 13)} Aktif</span>` : ''}
-            <div class="hrc-header">
-              <span class="hrc-tag tag-yds">ÖSYM B2–C1 • AKADEMİK SINAVLAR</span>
-              <div class="hrc-icon-circle">${renderIcon('target', 26)}</div>
-            </div>
-            <h4 class="hrc-title">YDS, YÖKDİL, YDT &amp; TIPDİL</h4>
-            <div class="hrc-count num">${WORDS_DATA.filter(isYDSWord).length.toLocaleString('tr-TR')}<small>kelime ve kalıp</small></div>
-            <p class="hrc-desc">
-              ÖSYM sınavlarında yüksek puan hedefleyenler için B2–C1 seviye yoğun kelime ve kalıp antrenmanıdır. 2020–2026 sınavlarında çıkmış gerçek soru kökleri, akademik paragraf bağlamları, sık sorulan edatlar ve eş anlamlılar içerir.
-            </p>
-            <div class="hrc-target-pill">
-              <strong>Kimler İçin:</strong> Yüksek lisans, doktora, doçentlik, kamu personeli veya üniversite dil sınavlarına hazırlanan yetişkinler ve adaylar.
-            </div>
-            <ul class="hrc-features-list">
-              <li><span>${renderIcon('check', 13)}</span> 2020–2026 ÖSYM çıkmış cümle ve akademik kaynak etiketleri</li>
-              <li><span>${renderIcon('check', 13)}</span> Sık sorulan edat kalıpları (Prepositions: in, on, at, by...)</li>
-              <li><span>${renderIcon('check', 13)}</span> Kritik eş anlamlılar (Synonyms) ve çeldirici analizleri</li>
-              <li><span>${renderIcon('check', 13)}</span> Günde 20 kelimelik yoğun antrenman &amp; kümülatif sınavlar</li>
-            </ul>
-            <div class="hrc-actions">
-              <button type="button" class="hrc-primary-btn" onclick="window.APP.selectModuleAndGo('yds')">
-                ${module === 'yds' ? '✓ Aktif Rota • YDS Çalışması' : 'YDS Moduna Geç →'}
-              </button>
-            </div>
-          </article>
-
-          <!-- Rota 3: Kelime Kütüphanesi -->
-          <article class="home-route-card ${module === 'oxford' ? 'is-active-route' : ''}">
-            ${module === 'oxford' ? `<span class="hrc-active-tag">${renderIcon('check', 13)} Aktif</span>` : ''}
-            <div class="hrc-header">
-              <span class="hrc-tag tag-oxford">CEFR A1–C1 • KÜTÜPHANE</span>
-              <div class="hrc-icon-circle">${renderIcon('book', 26)}</div>
-            </div>
-            <h4 class="hrc-title">Kelime Kütüphanesi (A1–C1)</h4>
-            <div class="hrc-count num">${WORDS_DATA.filter(isOxfordWord).length.toLocaleString('tr-TR')}<small>Oxford 5000</small></div>
-            <p class="hrc-desc">
-              İngilizce konuşulan ve yazılan tüm metinlerin %90'ından fazlasını kapsayan, A1'den C1'e uluslararası standartlarda ${WORDS_DATA.filter(isOxfordWord).length.toLocaleString('tr-TR')} temel ve ileri düzey kelimelik zengin başvuru kütüphanesidir.
-            </p>
-            <div class="hrc-target-pill">
-              <strong>Kimler İçin:</strong> Genel İngilizce konuşma ve anlama becerisini geliştirmek, uluslararası standartta kelime dağarcığı oluşturmak isteyenler.
-            </div>
-            <ul class="hrc-features-list">
-              <li><span>${renderIcon('check', 13)}</span> CEFR A1, A2, B1, B2 ve C1 seviye etiketleri</li>
-              <li><span>${renderIcon('check', 13)}</span> Tam IPA fonetik telaffuz transkripsiyonu ve seslendirme</li>
-              <li><span>${renderIcon('check', 13)}</span> ${WORDS_DATA.length.toLocaleString('tr-TR')} kelimelik birleşik arama ve filtreleme kütüphanesi</li>
-              <li><span>${renderIcon('check', 13)}</span> Serbest tempolu flashcard ve test antrenmanları</li>
-            </ul>
-            <div class="hrc-actions">
-              <button type="button" class="hrc-primary-btn" onclick="window.APP.selectModuleAndGo('oxford')">
-                ${module === 'oxford' ? '✓ Aktif Rota • Kütüphane' : 'Kütüphane Moduna Geç →'}
-              </button>
-              <button type="button" class="hrc-secondary-btn" onclick="window.APP.switchView('directory')">
-                ${renderIcon('search', 15)} Sözlükte Ara
-              </button>
-            </div>
-          </article>
-        </div>
+      <section class="home-block" aria-labelledby="home-stations-h">
+        <h3 id="home-stations-h">Çalışma istasyonları</h3>
+        <div class="stations">${stationsHtml()}</div>
       </section>
 
-      <!-- PEDAGOJİ İSTASYONU -->
-      <section class="pedagogy-station-section" aria-label="Tekrar ve Hata Defteri">
-        <div class="pedagogy-station-header">
-          <div>
-            <span class="pedagogy-station-badge">${renderIcon('brain', 13)} TEKRAR VE HATA DEFTERİ</span>
-            <h3 class="pedagogy-station-title">Tekrar ve Hata Defteri</h3>
-          </div>
-          <span class="pedagogy-station-subtitle">Aralıklı tekrar ve hata defteri</span>
-        </div>
-
-        <div class="pedagogy-station-grid">
-          <!-- Kart 1: Aralıklı Tekrar -->
-          <div class="pedagogy-card srs-card ${srsDueWords.length > 0 ? 'has-due' : ''}">
-            <div class="ped-card-top">
-              <span class="ped-tag">${renderIcon('repeat', 13)} BİLİŞSEL TEKRAR KUYRUĞU</span>
-              <div class="ped-count-badge ${srsDueWords.length > 0 ? 'active' : ''}">${srsDueWords.length} KELİME</div>
-            </div>
-            <h4 class="ped-card-title">Bugün Zamanı Gelen Aralıklı Tekrarlar</h4>
-            <p class="ped-card-desc">
-              ${srsDueWords.length > 0
-                ? `Unutma eğrisine göre bugün gözden geçirilmesi gereken <strong>${srsDueWords.length} kelime</strong> var. Kalıcı belleğe aktarmak için hemen drill başlatın.`
-                : `Bugün için bekleyen tekrarın yok. Tüm kelimelerin güncel.`}
-            </p>
-            <div class="ped-card-actions">
-              <button type="button" class="ped-btn ped-btn-primary" onclick="window.APP.startSRSDueFlashcards()" ${srsDueWords.length === 0 ? 'disabled' : ''}>
-                ${renderIcon('layers', 15)} Kartlarla Tekrar Et (${srsDueWords.length})
-              </button>
-              <button type="button" class="ped-btn ped-btn-secondary" onclick="window.APP.startSRSDueQuiz()" ${srsDueWords.length === 0 ? 'disabled' : ''}>
-                ${renderIcon('zap', 15)} Hızlı SRS Testi
-              </button>
-            </div>
-          </div>
-
-          <!-- Kart 2: Akıllı Hata Defteri -->
-          <div class="pedagogy-card mistake-card ${activeMistakes.length > 0 ? 'has-mistakes' : ''}">
-            <div class="ped-card-top">
-              <span class="ped-tag">${renderIcon('alert', 13)} ZAYIF NOKTALAR &amp; GELİŞİM</span>
-              <div class="ped-count-badge mistake ${activeMistakes.length > 0 ? 'active' : ''}">${activeMistakes.length} KRİTİK</div>
-            </div>
-            <h4 class="ped-card-title">Hata Defteri</h4>
-            <p class="ped-card-desc">
-              ${activeMistakes.length > 0
-                ? `Test ve kartlarda yanıldığınız <strong>${activeMistakes.length} kelime</strong> tespit edildi. 2 ardışık doğru cevapla kelimeleri Hata Defterinden temizleyin.`
-                : `Hata Defteriniz tertemiz! Yanlış yaptığınız kelimeler otomatik olarak burada hedeflenir.`}
-            </p>
-
-            ${activeMistakes.length > 0 ? `
-              <div class="mistake-chips-preview">
-                ${activeMistakes.slice(0, 3).map(w => {
-                  const m = STATE.userData.mistakes[w.id];
-                  return `<button type="button" class="mistake-preview-pill" onclick="window.APP.retestDebugWord('${w.en.replace(/'/g, "\\'")}')" title="Bu kelimeyi test et"><strong>${w.en}</strong> (${m ? m.wrongCount : 1}x hata) ↺</button>`;
-                }).join('')}
-              </div>
-            ` : ''}
-
-            <div class="ped-card-actions">
-              <button type="button" class="ped-btn ped-btn-mistake" onclick="window.APP.startMistakeQuiz()" ${activeMistakes.length === 0 ? 'disabled' : ''}>
-                ${renderIcon('target', 15)} Hata Tekrar Sınavı
-              </button>
-              <button type="button" class="ped-btn ped-btn-secondary" onclick="window.APP.startMistakeFlashcards()" ${activeMistakes.length === 0 ? 'disabled' : ''}>
-                ${renderIcon('layers', 15)} Hata Kartları
-              </button>
-              <button type="button" class="ped-btn ped-btn-pdf" onclick="window.APP.openPdfStudio('mistakes')" title="Yanlışlarımı PDF / Yazdırılabilir Çalışma Kağıdı Olarak İndir">
-                ${renderIcon('fileText', 15)} Yanlışları PDF Çıkart
-              </button>
-            </div>
-          </div>
-        </div>
+      <section class="home-block" aria-labelledby="home-routes-h">
+        <h3 id="home-routes-h">Aktif Rotanı Seç</h3>
+        <div class="routes">${routes.map(r => {
+          const on = module === r.id;
+          return `
+          <article class="route${on ? ' is-active' : ''}">
+            <header><span class="tile-icon">${renderIcon(r.icon, 20)}</span><h4>${r.title}</h4>${on ? `<span class="badge is-ink">${renderIcon('check', 13)} Aktif</span>` : ''}</header>
+            <p><b>${r.sub}</b></p>
+            <p>${r.desc}</p>
+            <footer><button type="button" class="btn ${on ? 'btn-soft' : 'btn-ink'} btn-sm" onclick="window.APP.selectModuleAndGo('${r.id}')">${on ? 'Çalışmaya git' : 'Bu rotaya geç'}</button>${on || r.id === 'maarif' ? r.extra : ''}</footer>
+          </article>`;
+        }).join('')}</div>
       </section>
     `;
   }
@@ -5301,405 +4711,92 @@
   function renderDailyView() {
     const container = document.getElementById('view-daily');
     if (!container) return;
+    const module = STATE.activeModule, maarif = module === 'maarif', grade = getActiveGrade();
+    const today = getMEBCalendarInfo();
+    // Bugünün okul gününü her render'da tazele: tarayıcı açık kalsa da gün değişince otomatik ilerler.
+    if (maarif && localStorage.getItem('mk_current_day_date') !== mkLocalDateKey()) STATE.currentDay = today.day;
 
-    const module = STATE.activeModule;
-
-    // Not: Eskiden burada MEB müfredatı için haftalık (hafta/tema bazlı) ayrı bir görünüm vardı.
-    // Artık tüm modüller (maarif dahil) aşağıdaki GÜNLÜK (Gün N / toplam gün) akışını kullanıyor;
-    // böylece MEB öğrencisi de her okul günü 10 yeni kelime görür, hafta sonunda değil.
-    if (module === 'maarif') {
-      // Bugünün okul gününü her render'da tazele: tarayıcı açık kalsa da gün değişince otomatik ilerler.
-      const todayInfo = getMEBCalendarInfo();
-      const savedDate = localStorage.getItem('mk_current_day_date');
-      if (savedDate !== mkLocalDateKey()) {
-        STATE.currentDay = todayInfo.day;
-      }
-    }
-
-    // YDS / OXFORD / TÜM KÜTÜPHANE / MEB GÜNLÜK ÇALIŞMA AKIŞI (ortak günlük gösterim)
-    let targetPool = [];
-    let batchSize = 10;
-    let bannerTitle = '';
-    let bannerDesc = '';
-    let dayWordMeta = null;
-
-    if (module === 'yds') {
-      targetPool = WORDS_DATA.filter(isYDSWord);
-      batchSize = 20;
-      bannerTitle = `GÜN ${STATE.currentDay} • YDS & YÖKDİL AKADEMİK WORKOUT`;
-      bannerDesc = `Günde ${batchSize} hedef akademik kelime ile B2–C1 seviye sınav hazırlığı.`;
-    } else if (module === 'oxford') {
-      targetPool = WORDS_DATA.filter(isOxfordWord);
-      batchSize = 25;
-      bannerTitle = `GÜN ${STATE.currentDay} • THE OXFORD 5000`;
-      bannerDesc = `Günde ${batchSize} hedef kelime ile uluslararası A1–C1 kelime standardı.`;
-    } else if (module === 'all') {
-      targetPool = WORDS_DATA;
-      batchSize = 25;
-      bannerTitle = `GÜN ${STATE.currentDay} • TÜM KÜTÜPHANE BİRLEŞİK HAVUZ`;
-      bannerDesc = `Günde ${batchSize} hedef kelime ile ${WORDS_DATA.length.toLocaleString('tr-TR')} kelimelik kapsamlı çalışma.`;
-    } else {
-      targetPool = getActiveGradePool();
-      batchSize = 10;
-      const gNum = getActiveGrade();
-      const firstWord = targetPool[(STATE.currentDay - 1) * batchSize];
-      dayWordMeta = firstWord ? gradeWordMeta(firstWord.id, gNum) : null;
-      const unitLabel = dayWordMeta && dayWordMeta.unitNum ? `TEMA ${dayWordMeta.unitNum}: ${(dayWordMeta.unitTitleTr || dayWordMeta.unitTitle).toLocaleUpperCase('tr')}` : 'MÜFREDAT';
-      const weekLabel = dayWordMeta && dayWordMeta.weekNum ? ` • ${dayWordMeta.weekNum}. HAFTA` : '';
-      bannerTitle = `GÜN ${STATE.currentDay} • ${gNum}. SINIF MEB${weekLabel} • ${unitLabel}`;
-      bannerDesc = `MEB ${gNum}. Sınıf İngilizce yıllık plan kelimeleri, hafta sırasıyla günlük ${batchSize} kelimelik odaklı çalışma.`;
-    }
+    const { targetPool, batchSize } = _activeModuleTargetAndBatch();
     const totalDays = Math.ceil(targetPool.length / batchSize) || 1;
     if (STATE.currentDay > totalDays) STATE.currentDay = 1;
+    const day = getDayPack();
+    const unitOf = d => {
+      const w = maarif && targetPool[(d - 1) * batchSize], m = w && gradeWordMeta(w.id);
+      return m && m.unitNum ? m : null;
+    };
+    const unit = unitOf(STATE.currentDay);
+    const sched = unit && unit.weekNum && window.CURRICULUM_CLASSIFIER ? window.CURRICULUM_CLASSIFIER.getWeekByNumber(grade, unit.weekNum) : null;
+    const heading = unit ? (unit.unitTitleTr || unit.unitTitle) : (maarif ? `${grade}. Sınıf İngilizce` : { yds: 'YDS ve YÖKDİL Akademik', oxford: 'Kelime Kütüphanesi' }[module] || 'Tüm Kütüphane');
+    const isToday = STATE.currentDay === today.day;
+    const place = maarif
+      ? `${grade}. Sınıf${unit ? `, Tema ${unit.unitNum}` : ''}${unit && unit.weekNum ? `, ${unit.weekNum}. hafta` : ''}`
+      : `${(day.num - 1) * batchSize + 1}–${Math.min(day.num * batchSize, targetPool.length)}. kelimeler, toplam ${targetPool.length.toLocaleString('tr-TR')}`;
 
-    // Günün kelimeleri, yıllık planda belirli bir haftaya denk geliyorsa (yeni eklenen dolgu
-    // kelimeler hariç) o haftanın kazanımlarını ve önemli gün/etkinlik bilgisini göster.
-    let outcomesHtml = '';
-    if (module === 'maarif' && dayWordMeta && dayWordMeta.weekNum && window.CURRICULUM_CLASSIFIER) {
-      const weekSched = window.CURRICULUM_CLASSIFIER.getWeekByNumber(getActiveGrade(), dayWordMeta.weekNum);
-      if (weekSched) {
-        outcomesHtml = `
-          <div class="curriculum-outcomes-card">
-            <div class="coc-item coc-focus-row">
-              <strong class="coc-label">Haftanın Odağı:</strong>
-              <span class="coc-focus-text">${escapeHtml(weekSched.focus || '')}</span>
-            </div>
-            ${weekSched.outcomesList && weekSched.outcomesList.length > 0 ? `
-              <div class="coc-item coc-outcomes-block">
-                <div class="coc-outcomes-header">
-                  <strong class="coc-label">Kazanımlar &amp; İletişimsel İşlevler:</strong>
-                  <span class="coc-count-pill">${weekSched.outcomesList.length} Kazanım</span>
-                </div>
-                <div class="coc-outcomes-preview">
-                  ${weekSched.outcomesList.slice(0, 2).map(o => `
-                    <div class="coc-outcome-row">
-                      <span class="coc-code-badge">${escapeHtml(o.code)}</span>
-                      <span class="coc-skill-badge skill-${escapeHtml(o.skill.toLowerCase())}">${escapeHtml(o.skill)}</span>
-                      <span class="coc-outcome-text">${escapeHtml(o.text)}</span>
-                    </div>
-                  `).join('')}
-                </div>
-                ${weekSched.outcomesList.length > 2 ? `
-                  <div id="cocAllOutcomesDrawer" class="coc-outcomes-drawer" style="display: none;">
-                    ${weekSched.outcomesList.slice(2).map(o => `
-                      <div class="coc-outcome-row">
-                        <span class="coc-code-badge">${escapeHtml(o.code)}</span>
-                        <span class="coc-skill-badge skill-${escapeHtml(o.skill.toLowerCase())}">${escapeHtml(o.skill)}</span>
-                        <span class="coc-outcome-text">${escapeHtml(o.text)}</span>
-                      </div>
-                    `).join('')}
-                  </div>
-                  <button type="button" class="coc-toggle-btn" onclick="window.APP.toggleCurriculumOutcomes(this)" data-total="${weekSched.outcomesList.length}" data-remaining="${weekSched.outcomesList.length - 2}">
-                    <span>Tüm Kazanımları Gör (${weekSched.outcomesList.length} Kazanım)</span> ▾
-                  </button>
-                ` : ''}
-              </div>
-            ` : ''}
-            ${weekSched.importantDays ? `
-              <div class="coc-item coc-celebration">
-                <strong class="coc-label">Önemli Gün &amp; Etkinlik:</strong>
-                <span>${escapeHtml(weekSched.importantDays)}</span>
-              </div>
-            ` : ''}
-          </div>
-        `;
-      }
-    }
-
-    // MEB Annual Calendar Anchor Banner
-    let mebCalendarHtml = '';
-    const todayMEB = getMEBCalendarInfo();
-    if (module === 'maarif') {
-      const isViewingToday = (STATE.currentDay === todayMEB.day);
-      if (isViewingToday) {
-        mebCalendarHtml = `
-          <div class="daily-meb-calendar-banner is-today">
-            <div class="dmc-left">
-              <span class="dmc-icon-badge">${renderIcon('calendar', 16)}</span>
-              <div class="dmc-info">
-                <span class="dmc-tag">MEB 2026-2027 YILLIK ÇERÇEVE PLANI • BUGÜNÜN DERSİ</span>
-                <span class="dmc-title">${todayMEB.dateFormatted} • Hafta ${todayMEB.weekNum} • ${todayMEB.themeName} (Gün ${todayMEB.day})</span>
-              </div>
-            </div>
-            <div style="font-size:12px; font-weight:800; color:var(--dp-color-accent, #008744); display:flex; align-items:center; gap:6px;">
-              <span>●</span> Bugünün Planı Aktif
-            </div>
-          </div>
-        `;
-      } else {
-        mebCalendarHtml = `
-          <div class="daily-meb-calendar-banner not-today">
-            <div class="dmc-left">
-              <span class="dmc-icon-badge">${renderIcon('pin', 16)}</span>
-              <div class="dmc-info">
-                <span class="dmc-tag">ÖZEL SEÇİM İNCELENİYOR (GÜN ${STATE.currentDay})</span>
-                <span class="dmc-title">Şu an seçtiğiniz günün kelimelerini inceliyorsunuz. MEB takvimine göre bugünün dersi: Gün ${todayMEB.day} (${todayMEB.dateFormatted})</span>
-              </div>
-            </div>
-            <button type="button" class="dmc-return-btn" onclick="window.APP.goToTodayMEBDay()">
-              ${renderIcon('pin', 14)} <span>Bugünün MEB Planına Dön (Gün ${todayMEB.day})</span>
-            </button>
-          </div>
-        `;
-      }
-    }
-
-    // Cumulative Past Days Review & Quiz Card
-    let cumulativeCardHtml = '';
-    const cumulativeCount = Math.min(STATE.currentDay * batchSize, targetPool.length);
-    if (STATE.currentDay > 1) {
-      cumulativeCardHtml = `
-        <section class="daily-cumulative-card">
-          <div class="dcr-header-row">
-            <span class="dcr-tag-badge">${renderIcon('book', 12)} KÜMÜLATİF TEKRAR & PEKİŞTİRME</span>
-            <span class="dcr-meta-badge">1. GÜN &rarr; ${STATE.currentDay}. GÜN TOPLAMI (${cumulativeCount} KELİME)</span>
-          </div>
-          <div class="dcr-body">
-            <h3 class="dcr-title">Geçmiş Günlerin Kelimelerini Tekrar Et & Test Ol</h3>
-            <p class="dcr-desc">
-              1. günden ${STATE.currentDay}. güne kadar işlenen tüm geçmiş kelimeleri (${cumulativeCount} kelime) hafızada kalıcı hale getirmek için kartları baştan sona gözden geçirebilir veya kümülatif değerlendirme testine katılabilirsiniz.
-            </p>
-            <div class="dcr-actions-row">
-              <button type="button" class="fc-action-btn dcr-action-btn" onclick="window.APP.startPastDaysFlashcards(false)">
-                ${renderIcon('layers', 15)} <span>Geçmiş Kartları Tekrar Et (${cumulativeCount})</span>
-              </button>
-              <button type="button" class="fc-action-btn dcr-action-btn" onclick="window.APP.startPastDaysFlashcards(true)" title="Geçmiş günlerin tüm kelimelerini rastgele karıştırarak kart çalışması başlat">
-                ${renderIcon('repeat', 15)} <span>Karışık Kart Tekrarı</span>
-              </button>
-              <button type="button" class="fc-action-btn learned-btn dcr-action-btn" onclick="window.APP.startPastDaysQuiz()">
-                ${renderIcon('zap', 15)} <span>Geçmiş Günlerin Testi (Kümülatif Sınav) &rarr;</span>
-              </button>
-            </div>
-          </div>
-        </section>
-      `;
-    }
-
-    const startIndex = (STATE.currentDay - 1) * batchSize;
-    const dayWords = targetPool.slice(startIndex, startIndex + batchSize);
-    const dayLearnedCount = dayWords.filter(w => STATE.userData.learned.has(w.id)).length;
-    const dayPercent = Math.round((dayLearnedCount / (dayWords.length || 1)) * 100);
-
-    // Günün tüm kelimeleri bitince Mentor bir kez kutlar (modül+gün başına)
-    if (dayPercent === 100 && dayWords.length) {
-      const dk = 'mk_buddy_dayDone_' + STATE.activeModule + '_' + STATE.currentDay;
-      let celebrated = false; try { celebrated = localStorage.getItem(dk) === '1'; } catch (e) {}
-      if (!celebrated) {
-        try { localStorage.setItem(dk, '1'); } catch (e) {}
-        if (typeof Buddy !== 'undefined' && Buddy.react) setTimeout(() => Buddy.react('dailyDone'), 700);
-      }
-    }
-
-    // Build Day options dropdown
-    let dayOptionsHtml = '';
+    let options = '';
     for (let d = 1; d <= totalDays; d++) {
-      let dayThemeTitle = '';
-      if (module === 'maarif') {
-        const dStart = (d - 1) * batchSize;
-        const dWords = targetPool.slice(dStart, dStart + batchSize);
-        const tNum = (dWords[0] && dWords[0].themeNum) ? dWords[0].themeNum : Math.min(8, Math.max(1, Math.ceil(d / 10)));
-        const t = (typeof THEMES_DATA !== 'undefined' && THEMES_DATA[tNum]) ? THEMES_DATA[tNum].titleTr : '';
-        dayThemeTitle = t ? ` (${t})` : '';
-      }
-      dayOptionsHtml += `<option value="${d}" ${d === STATE.currentDay ? 'selected' : ''}>Gün ${d}${dayThemeTitle}</option>`;
+      const u = unitOf(d);
+      options += `<option value="${d}" ${d === STATE.currentDay ? 'selected' : ''}>Gün ${d}${u ? ` · ${escapeHtml(u.unitTitleTr || u.unitTitle)}` : ''}</option>`;
     }
 
-    let celebrationHtml = '';
-    if (dayLearnedCount === dayWords.length && dayWords.length > 0) {
-      celebrationHtml = `
-        <div class="hero-alert-box" style="margin-bottom: 20px; background: rgba(0, 135, 68, 0.12); border: 1px solid rgba(0, 135, 68, 0.3);">
-          <span class="alert-icon">${renderIcon('sparkles', 16)}</span>
-          <span class="alert-text"><strong>Tebrikler!</strong> Günün tüm kelimelerini öğrendiniz (%100). Kazanımı pekiştirmek için günün testini başlatın.</span>
-        </div>
-      `;
-    }
-
-    let cardsHtml = '';
-    if (dayWords.length === 0) {
-      cardsHtml = `
-        <div class="secondary-feed-card" style="justify-content: center; text-align: center; padding: 36px 20px;">
-          <div class="feed-content-wrap">
-            <h4 class="feed-card-title">Bu gün için kelime bulunamadı</h4>
-            <p class="feed-card-desc">Lütfen yukarıdaki seçiciden başka bir çalışma günü seçin.</p>
-          </div>
-        </div>
-      `;
-    } else {
-      dayWords.forEach(w => {
-        const isLearned = STATE.userData.learned.has(w.id);
-        const isStarred = STATE.userData.starred.has(w.id);
-        const prepBadge = extractPreposition(w);
-        const syn = getWordSynonym(w);
-        const curSRS = getWordSRSData(w.id);
-        const curMistake = getWordMistakeData(w.id);
-
-        cardsHtml += `
-          <article class="secondary-feed-card word-card-item ${isLearned ? 'is-learned' : ''}" data-id="${w.id}">
-            <!-- 56px Audio & Speaking Action Cluster -->
-            <div class="feed-audio-cluster" style="display: flex; flex-direction: column; gap: 6px; align-items: center; justify-content: center;">
-              <button type="button" class="feed-icon-box speak-btn" data-word="${w.en}" title="Sesli Telaffuz (${STATE.settings.accent})" aria-label="Dinle: ${w.en}">
-                ${renderIcon('speaker', 15)}
-              </button>
-              <button type="button" class="feed-icon-box coach-mic-btn" onclick="event.stopPropagation(); window.APP.openSpeechCoach('${escapeHtml(w.en)}')" title="Speaking Koçu ile Telaffuz Et" aria-label="Telaffuz Koçu: ${w.en}" style="background: rgba(202, 0, 19, 0.08); color: var(--dp-color-accent-ink); border-color: rgba(202, 0, 19, 0.2);">
-                ${renderIcon('mic', 15)}
-              </button>
-            </div>
-
-            <!-- Content Wrap -->
-            <div class="feed-content-wrap">
-              <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
-                <h4 class="feed-card-title">${w.en}</h4>
-                ${w.phonetic ? `<span class="feed-card-meta">${w.phonetic}</span>` : ''}
-                ${getCefrBadgeHtml(w.cefr)}
-                ${prepBadge ? `<span class="yds-prep-tag" title="Sık kullanılan edat">${prepBadge}</span>` : ''}
-                ${curMistake && !curMistake.cleared ? `<span class="pedagogy-badge mistake-badge" title="Hata Defterinde (${curMistake.wrongCount}x Yanlış)">${renderIcon('alert', 12)} ${curMistake.wrongCount}x Hata</span>` : ''}
-                ${curSRS ? `<span class="pedagogy-badge srs-badge ${curSRS.state}" title="Aralıklı Tekrar Aralığı: ${curSRS.interval} gün">${renderIcon('repeat', 12)} ${curSRS.state === 'mastered' ? 'Kalıcı' : (curSRS.interval || 1) + 'g'}</span>` : ''}
-              </div>
-              <div class="feed-card-tr">${w.tr || '<span style="color:var(--dp-color-ink-muted); font-style:italic;">(Anlamı ekleniyor)</span>'}</div>
-              <div class="feed-card-meta">${w.desc || ''} ${w.cat ? '• ' + w.cat : ''}</div>
-              ${w.definition && w.definition.toLowerCase().trim() !== (w.tr || '').toLowerCase().trim() ? `<div class="feed-card-desc">"${w.definition}"</div>` : ''}
-              ${syn ? `<div class="feed-card-meta" style="color:var(--dp-color-accent-ink);"><strong>EŞ ANLAM:</strong> ${syn}</div>` : ''}
-              ${displayExample(w.example) ? `<div class="feed-card-example">“${highlightWordInText(displayExample(w.example), w.en)}”</div>` : ''}
-            </div>
-
-            <!-- Trailing Action Buttons -->
-            <div style="display: flex; flex-direction: column; gap: 8px; align-items: center;">
-              <!-- 40px Circular Trailing Learned Checkbox Button -->
-              <button type="button" class="feed-trailing-btn ${isLearned ? 'checked' : ''}" onclick="window.APP.toggleLearned(${w.id})" title="${isLearned ? 'Öğrenildi' : 'Öğrenildi Olarak İşaretle'}" aria-label="Öğrenildi"></button>
-              <!-- Star / Repeat toggle -->
-              <button type="button" class="feed-trailing-btn ${isStarred ? 'active' : ''}" onclick="window.APP.toggleStarred(${w.id})" title="${isStarred ? 'Favorilerden Çıkar' : 'Favorilere Ekle'}" aria-label="Favori" aria-pressed="${isStarred ? 'true' : 'false'}" style="font-size: 14px;">
-                ${renderIcon(isStarred ? 'starFilled' : 'starOutline', 16)}
-              </button>
-            </div>
-          </article>
-        `;
-      });
-    }
+    const outcomeRow = o => `<li><code>${escapeHtml(o.code)}</code><span class="badge">${escapeHtml(o.skill)}</span><span>${escapeHtml(o.text)}</span></li>`;
+    const outcomes = (sched && sched.outcomesList) || [];
+    const cumulative = Math.min(STATE.currentDay * batchSize, targetPool.length);
 
     container.innerHTML = `
-      ${celebrationHtml}
-      ${mebCalendarHtml}
-      ${outcomesHtml}
-
-      <!-- DAILY HEADER CARD (40px Radius & Soft Atmospheric Depth) -->
-      <section class="daily-header-card">
-        <div class="daily-header-top">
-          <div>
-            <span class="hero-tag-label">ÇALIŞMA PLANI • GÜN ${STATE.currentDay} / ${totalDays}</span>
-            <h2 class="hero-card-title" style="font-size: 26px; margin-top: 4px;">${bannerTitle}</h2>
-            <p class="hero-card-desc">${bannerDesc}</p>
-          </div>
-
-          <div class="daily-select-wrap">
-            <div style="display:flex; align-items:center; gap:8px;">
-              <button type="button" class="fc-action-btn" id="prev-day-btn" ${STATE.currentDay <= 1 ? 'disabled' : ''} aria-label="Önceki Gün" style="min-height: 42px; padding: 0 14px;">← Önceki</button>
-              <select id="day-select-dropdown" aria-label="Çalışma Günü Seçimi">
-                ${dayOptionsHtml}
-              </select>
-              <button type="button" class="fc-action-btn" id="next-day-btn" ${STATE.currentDay >= totalDays ? 'disabled' : ''} aria-label="Sonraki Gün" style="min-height: 42px; padding: 0 14px;">Sonraki →</button>
-            </div>
-          </div>
+      <section class="panel daily-head" data-day="GÜN ${STATE.currentDay}">
+        <div class="daily-title">
+          <h2>${escapeHtml(heading)}</h2>
+          <p class="desk-place">${escapeHtml(place)}</p>
+          ${maarif ? `<p class="daily-date">${isToday
+            ? `${renderIcon('calendar', 16)} ${escapeHtml(today.dateFormatted)}, bugünün dersi`
+            : `${renderIcon('pin', 16)} Seçtiğin günü inceliyorsun. <button type="button" class="link-btn" onclick="window.APP.goToTodayMEBDay()">Bugüne dön (Gün ${today.day})</button>`}</p>` : ''}
         </div>
-
-        <!-- Bento Metrics Grid -->
-        <div class="bento-metrics-grid" style="margin-top: 18px;">
-          <div class="bento-metric-card">
-            <span class="bento-card-title">GÜNLÜK İLERLEME</span>
-            <div class="bento-card-content">
-              <div class="bento-circular-icon">${renderIcon('target', 18)}</div>
-              <span class="bento-val">${dayLearnedCount} / ${dayWords.length} KELİME</span>
-            </div>
-          </div>
-
-          <div class="bento-metric-card">
-            <span class="bento-card-title">BAŞARI YÜZDESİ</span>
-            <div class="bento-card-content">
-              <div class="bento-circular-icon">${renderIcon('zap', 18)}</div>
-              <span class="bento-val">%${dayPercent} TAMAMLANDI</span>
-            </div>
-          </div>
-
-          <div class="bento-metric-card">
-            <span class="bento-card-title">KÜTÜPHANE İNDEKSİ</span>
-            <div class="bento-card-content">
-              <div class="bento-circular-icon">${renderIcon('book', 18)}</div>
-              <span class="bento-val">${startIndex + 1}–${Math.min(startIndex + batchSize, targetPool.length)} / ${targetPool.length}</span>
-            </div>
-          </div>
-
-          <div class="bento-metric-card">
-            <span class="bento-card-title">HEDEF ZAMANLAMA</span>
-            <div class="bento-card-content">
-              <div class="bento-circular-icon">${renderIcon('calendar', 18)}</div>
-              <span class="bento-val">~10 DAKİKA</span>
-            </div>
-          </div>
-        </div>
-
-        <!-- Progress Bar Wrap -->
-        <div class="daily-progress-bar-wrap">
-          <div class="daily-progress-fill" style="width: ${dayPercent}%;"></div>
-        </div>
-
-        <!-- Quick Action Buttons -->
-        <div style="display: flex; gap: 10px; margin-top: 18px; flex-wrap: wrap;">
-          <button type="button" class="fc-action-btn" onclick="window.APP.startDailyFlashcards(false)">
-            ${renderIcon('layers', 15)} <span>Günün Kartlarıyla Çalış</span>
-          </button>
-          <button type="button" class="fc-action-btn" onclick="window.APP.startDailyFlashcards(true)" title="Kelimeleri rastgele karıştırarak başlat">
-            ${renderIcon('repeat', 15)} <span>Karışık Başlat</span>
-          </button>
-          <button type="button" class="fc-action-btn learned-btn" onclick="window.APP.startDailyQuiz()">
-            ${renderIcon('zap', 15)} <span>Günün Testini Başlat →</span>
-          </button>
-          <button type="button" class="fc-action-btn pdf-btn" onclick="window.APP.openPdfStudio('daily')" title="Bu günün çalışma föyünü PDF olarak çıkart" style="background: rgba(202, 0, 19, 0.08); color: var(--dp-color-accent-ink); border-color: rgba(202, 0, 19, 0.25);">
-            ${renderIcon('fileText', 15)} <span>Föyü İndir (PDF)</span>
-          </button>
-        </div>
+        <nav class="day-nav" aria-label="Çalışma günü">
+          <button type="button" class="btn-icon is-filled" id="prev-day-btn" ${STATE.currentDay <= 1 ? 'disabled' : ''} aria-label="Önceki gün">${renderIcon('chevronLeft', 20)}</button>
+          <select class="select" id="day-select-dropdown" aria-label="Çalışma günü seç">${options}</select>
+          <button type="button" class="btn-icon is-filled" id="next-day-btn" ${STATE.currentDay >= totalDays ? 'disabled' : ''} aria-label="Sonraki gün">${renderIcon('chevronRight', 20)}</button>
+        </nav>
+        <div class="day-steps" id="daily-steps">${dayStepsHtml(day)}</div>
+        <footer class="desk-actions">
+          <button type="button" class="btn btn-primary" onclick="window.APP.startDailyFlashcards(false)">${renderIcon('cards', 18)} Kartlarla çalış</button>
+          <button type="button" class="btn btn-soft" onclick="window.APP.startDailyQuiz()">${renderIcon('quiz', 18)} Günün testi</button>
+          <button type="button" class="btn btn-ghost" onclick="window.APP.startDailyFlashcards(true)">${renderIcon('shuffle', 18)} Karışık kartlar</button>
+          <button type="button" class="btn btn-ghost" onclick="window.APP.openPdfStudio('daily')">${renderIcon('printer', 18)} PDF föyü</button>
+        </footer>
       </section>
 
-      ${cumulativeCardHtml}
-
-      <!-- SECONDARY FEED LIST (WORDS) -->
-      <section class="secondary-feed-section" aria-label="Günün Kelimeleri Listesi">
-        <div class="feed-section-heading">
-          <span>GÜNÜN KELİMELERİ (${dayWords.length})</span>
-          <span class="feed-section-badge">%${dayPercent} TAMAMLANDI</span>
-        </div>
-        ${cardsHtml}
+      <section class="panel entries" aria-label="Günün kelimeleri">
+        ${day.words.length ? day.words.map((w, i) => wordEntryHtml(w, i + 1)).join('') : `<div class="empty"><h3>Bu gün için kelime yok</h3><p>Yukarıdan başka bir gün seç.</p></div>`}
       </section>
+
+      ${sched ? `
+      <section class="panel week-focus curriculum-outcomes-card">
+        <h3>Haftanın odağı${outcomes.length ? ` <span class="badge">${outcomes.length} Kazanım</span>` : ''}</h3>
+        <p>${escapeHtml(sched.focus || '')}</p>
+        ${outcomes.length ? `
+          <ul class="outcomes">${outcomes.slice(0, 2).map(outcomeRow).join('')}</ul>
+          ${outcomes.length > 2 ? `
+            <ul class="outcomes" id="cocAllOutcomesDrawer" hidden>${outcomes.slice(2).map(outcomeRow).join('')}</ul>
+            <button type="button" class="btn btn-ghost btn-sm" aria-expanded="false" aria-controls="cocAllOutcomesDrawer" data-total="${outcomes.length}" onclick="window.APP.toggleCurriculumOutcomes(this)">Tüm kazanımları gör (${outcomes.length})</button>` : ''}` : ''}
+        ${sched.importantDays ? `<p class="week-event">${renderIcon('calendar', 16)} ${escapeHtml(sched.importantDays)}</p>` : ''}
+      </section>` : ''}
+
+      ${STATE.currentDay > 1 ? `
+      <section class="band">
+        <div><h3>Geçmiş günleri pekiştir</h3><p>1. günden bugüne ${cumulative.toLocaleString('tr-TR')} kelime birikti. Karıştırıp tekrar et ya da toplu testle kendini dene.</p></div>
+        <footer>
+          <button type="button" class="btn btn-ink btn-sm" onclick="window.APP.startPastDaysQuiz()">${renderIcon('quiz', 16)} Toplu test</button>
+          <button type="button" class="btn btn-ghost btn-sm" onclick="window.APP.startPastDaysFlashcards(false)">Sırayla kartlar</button>
+          <button type="button" class="btn btn-ghost btn-sm" onclick="window.APP.startPastDaysFlashcards(true)">Karışık kartlar</button>
+        </footer>
+      </section>` : ''}
     `;
 
-    // Event Bindings
-    document.getElementById('prev-day-btn')?.addEventListener('click', () => {
-      if (STATE.currentDay > 1) {
-        STATE.currentDay--;
-        saveUserData();
-        updateUI();
-      }
-    });
-
-    document.getElementById('next-day-btn')?.addEventListener('click', () => {
-      if (STATE.currentDay < totalDays) {
-        STATE.currentDay++;
-        saveUserData();
-        updateUI();
-      }
-    });
-
-    document.getElementById('day-select-dropdown')?.addEventListener('change', (e) => {
-      STATE.currentDay = parseInt(e.target.value, 10);
-      saveUserData();
-      updateUI();
-    });
-
-    container.querySelectorAll('.speak-btn').forEach(btn => {
-      btn.addEventListener('click', (e) => {
-        e.stopPropagation();
-        const word = btn.getAttribute('data-word');
-        speakWord(word);
-      });
-    });
+    const goTo = d => { STATE.currentDay = d; saveUserData(); updateUI(); };
+    document.getElementById('prev-day-btn')?.addEventListener('click', () => { if (STATE.currentDay > 1) goTo(STATE.currentDay - 1); });
+    document.getElementById('next-day-btn')?.addEventListener('click', () => { if (STATE.currentDay < totalDays) goTo(STATE.currentDay + 1); });
+    document.getElementById('day-select-dropdown')?.addEventListener('change', (e) => goTo(parseInt(e.target.value, 10)));
+    syncDailyProgress();
   }
   
 
@@ -5838,221 +4935,114 @@
       <option value="starred" ${sourceVal === 'starred' ? 'selected' : ''}>Favorilerim (${STATE.userData.starred.size})</option>
     `;
 
+    const maarif = STATE.activeModule === 'maarif';
+    const toolbar = `
+      <header class="stage-bar">
+        <select class="select" id="fc-source-select" onchange="window.APP.renderFlashcardView(false, true)" aria-label="Kart kaynağı">${flashcardSourceOptions}</select>
+        ${pool.length ? `
+        <progress max="${pool.length}" value="${STATE.activeFlashcardIndex + 1}" aria-label="Kart ilerlemesi"></progress>
+        <b class="stage-count">${STATE.activeFlashcardIndex + 1}/${pool.length.toLocaleString('tr-TR')}</b>
+        <button type="button" class="btn-icon" onclick="window.APP.shuffleFlashcards()" aria-label="Kartları karıştır" title="Karıştır" aria-pressed="${!!STATE.flashcardIsShuffled}">${renderIcon('shuffle', 18)}</button>
+        ${STATE.flashcardIsShuffled ? `<button type="button" class="btn-icon" onclick="window.APP.unshuffleFlashcards()" aria-label="İlk sıraya dön" title="İlk sıraya dön">${renderIcon('refresh', 18)}</button>` : ''}
+        ${STATE.flashcardFocus ? '' : `<button type="button" class="btn-icon" onclick="window.APP.setFlashcardFocus(true)" aria-label="Odak moduna geç" title="Odak modu">${renderIcon('expand', 18)}</button>`}` : ''}
+      </header>`;
+
     if (pool.length === 0) {
       const nbComplete = sourceVal === 'notebook';
+      const mode = getNotebookStudyMode();
       container.innerHTML = `
-        <div class="flashcard-wrapper">
-          <div class="flashcard-toolbar">
-            <select class="filter-source-select" id="fc-source-select" onchange="window.APP.renderFlashcardView(false, true)" aria-label="Kart Kaynağı Seçimi">
-              ${flashcardSourceOptions}
-            </select>
-          </div>
+        <section class="stage">
+          ${toolbar}
           ${nbComplete ? `
-          <div class="glass-panel nb-complete" style="padding: 48px 24px; text-align: center; width: 100%;">
-            <div style="margin-bottom: 12px; font-size: 32px;">✓</div>
-            <h3>Bugünlük bitti</h3>
-            <p style="color: var(--dp-color-ink-muted); margin-top: 6px;">${
-              getNotebookStudyMode() === 'new'
-                ? 'Açılmış yeni kelimelerin hepsini çalıştın. Yarın yeni kelimeler gelecek — bu arada "Geçmiş Kelimelerle Tekrar Et"i deneyebilirsin.'
-                : getNotebookStudyMode() === 'review'
-                  ? 'Tekrarı gelen eski kelimen kalmadı. Yeni kelimeler için "Yeni Kelimelerle Çalış"ı dene.'
-                  : 'Bugünün Renkli Defterler kotasını tamamladın. Yeni kelimeler ve tekrarlar yarın gelecek.'
-            }</p>
-            ${shouldOfferLevelUpTest() ? `<button type="button" class="fc-action-btn nb-levelup-btn" style="margin-top:14px;" onclick="window.APP.startNotebookLevelUpTest()">${renderIcon('zap', 15)} <span>Seviye Geçme Testi (${getNotebookCandidates().length}) &rarr;</span></button>` : ''}
-          </div>` : `
-          <div class="glass-panel" style="padding: 48px 24px; text-align: center; width: 100%;">
-            <div style="margin-bottom: 12px; color: var(--dp-color-ink-muted);">${renderIcon('layers', 40)}</div>
-            <h3>${sourceVal === 'srs_due' ? 'Bugün için bekleyen aralıklı tekrarınız yok. Harika!' : (sourceVal === 'mistakes' ? 'Hata Defteriniz tertemiz! Zayıf nokta bulunmuyor.' : 'Bu filtre grubunda henüz kelime bulunmuyor.')}</h3>
-            <p style="color: var(--dp-color-ink-muted); margin-top: 6px;">Lütfen yukarıdaki menüden başka bir kelime havuzu seçin.</p>
-          </div>`}
-        </div>
-      `;
+          <article class="panel empty nb-complete">
+            ${renderIcon('check', 40)}
+            <h2>Bugünlük bitti</h2>
+            <p>${mode === 'new'
+              ? 'Açılmış yeni kelimelerin hepsini çalıştın. Yarın yeni kelimeler gelecek; bu arada geçmiş kelimelerle tekrar edebilirsin.'
+              : mode === 'review' ? 'Tekrarı gelen eski kelimen kalmadı. Yeni kelimelerle çalışmayı dene.' : 'Bugünün defter kotasını tamamladın. Yeni kelimeler ve tekrarlar yarın gelecek.'}</p>
+            <footer>${shouldOfferLevelUpTest() ? `<button type="button" class="btn btn-primary" onclick="window.APP.startNotebookLevelUpTest()">${renderIcon('rocket', 18)} Seviye atlama sınavı (${getNotebookCandidates().length})</button>` : ''}<button type="button" class="btn btn-soft" onclick="window.APP.switchView('notebooks')">Defterlere dön</button></footer>
+          </article>` : `
+          <article class="panel empty">
+            ${renderIcon('cards', 40)}
+            <h2>${sourceVal === 'srs_due' ? 'Bugün bekleyen tekrarın yok' : (sourceVal === 'mistakes' ? 'Hata defterin temiz' : 'Bu destede henüz kelime yok')}</h2>
+            <p>Yukarıdaki listeden başka bir deste seç ya da günün kelimeleriyle başla.</p>
+            <footer><button type="button" class="btn btn-primary" onclick="window.APP.startDailyFlashcards()">${renderIcon('play', 16)} Günün kartları</button></footer>
+          </article>`}
+        </section>`;
       return;
     }
 
-    const currentWord = pool[STATE.activeFlashcardIndex];
-    const isLearned = STATE.userData.learned.has(currentWord.id);
-    const isReview = STATE.userData.review.has(currentWord.id);
-    const prepBadge = extractPreposition(currentWord);
-    const syn = getWordSynonym(currentWord);
-    const curSRS = getWordSRSData(currentWord.id);
-    const curMistake = getWordMistakeData(currentWord.id);
-
-    let nextGoodDays = 3;
-    let nextEasyDays = 6;
-    if (!curSRS || curSRS.repetitions === 0) {
-      nextGoodDays = 1;
-      nextEasyDays = 3;
-    } else if (curSRS.repetitions === 1) {
-      nextGoodDays = 3;
-      nextEasyDays = 6;
-    } else {
-      nextGoodDays = Math.max(4, Math.round(curSRS.interval * curSRS.easeFactor));
-      nextEasyDays = Math.max(7, Math.round(curSRS.interval * curSRS.easeFactor * 1.35));
+    const w = pool[STATE.activeFlashcardIndex];
+    const prep = maarif ? '' : extractPreposition(w), syn = maarif ? '' : getWordSynonym(w);
+    const srs = getWordSRSData(w.id), mistake = getWordMistakeData(w.id);
+    const example = displayExample(w.example);
+    const def = w.definition && w.definition.toLowerCase().trim() !== (w.tr || '').toLowerCase().trim() ? w.definition : '';
+    let good = 1, easy = 3;
+    if (srs && srs.repetitions === 1) { good = 3; easy = 6; }
+    else if (srs && srs.repetitions > 1) {
+      good = Math.max(4, Math.round(srs.interval * srs.easeFactor));
+      easy = Math.max(7, Math.round(srs.interval * srs.easeFactor * 1.35));
     }
+    const tools = `
+      <div class="fc-tools">
+        <button type="button" class="btn-icon" data-word="${escapeHtml(w.en)}" onclick="event.stopPropagation(); window.APP.speakCurrentWord(this.dataset.word)" aria-label="Dinle" title="Dinle (P)">${renderIcon('speaker', 20)}</button>
+        <button type="button" class="btn-icon" data-word="${escapeHtml(w.en)}" onclick="event.stopPropagation(); window.APP.openSpeechCoach(this.dataset.word)" aria-label="Telaffuz koçu" title="Telaffuz koçu (S)">${renderIcon('mic', 20)}</button>
+      </div>`;
+    const flip = label => `<button type="button" class="fc-flip">${renderIcon('refresh', 16)} ${label} <kbd>Space</kbd></button>`;
+    const rate = (cls, run, label, days, key) => `
+      <button type="button" class="rate ${cls}" onclick="${run}"><strong>${label}</strong><small>${days} gün sonra</small><kbd>${key}</kbd></button>`;
+    const rates = sourceVal === 'notebook'
+      ? rate('nb-rate-red', `window.APP.rateNotebookColor(${w.id}, 'red')`, 'Zor', 1, 1) + rate('nb-rate-yellow', `window.APP.rateNotebookColor(${w.id}, 'yellow')`, 'Orta', 3, 2) + rate('nb-rate-green', `window.APP.rateNotebookColor(${w.id}, 'green')`, 'Kolay', 5, 3)
+      : rate('is-hard', `window.APP.rateFlashcard(${w.id}, 1)`, 'Zor', 1, 1) + rate('is-good', `window.APP.rateFlashcard(${w.id}, 4)`, 'Hatırladım', good, 2) + rate('is-easy', `window.APP.rateFlashcard(${w.id}, 5)`, 'Kolay', easy, 3);
 
     container.innerHTML = `
-      <div class="flashcard-wrapper">
-        <div class="flashcard-toolbar">
-          <select class="filter-source-select" id="fc-source-select" onchange="window.APP.renderFlashcardView(false, true)" aria-label="Kart Kaynağı Seçimi">
-            ${flashcardSourceOptions}
-          </select>
-
-          <div class="flashcard-counter">
-            ${STATE.activeFlashcardIndex + 1} / ${pool.length}
-          </div>
-
-          <div class="fc-shuffle-group" style="display:inline-flex; align-items:center; gap:6px;">
-            <button class="ctrl-btn ${STATE.flashcardIsShuffled ? 'active' : ''}" onclick="window.APP.shuffleFlashcards()" title="${STATE.flashcardIsShuffled ? 'Yeniden Karıştır' : 'Destedeki Kartları Karıştır'}">
-              ${ICONS.shuffle} <span>${STATE.flashcardIsShuffled ? 'YENİDEN KARIŞTIR' : 'KARIŞTIR'}</span>
-            </button>
-            ${STATE.flashcardIsShuffled ? `
-              <button class="ctrl-btn" onclick="window.APP.unshuffleFlashcards()" title="Orijinal Alfabetik Sıraya Dön" style="padding:0 8px; font-size:0.75rem;">
-                A→Z
-              </button>
-            ` : ''}
-          </div>
-        </div>
-
-        <div class="card-scene" id="flashcard-scene" tabindex="0" role="button" aria-label="Kartı çevirmek için tıklayın veya Space tuşuna basın">
+      <section class="stage">
+        ${toolbar}
+        <div class="card-scene" id="flashcard-scene">
           <div class="flashcard-inner ${STATE.flashcardFlipped ? 'flipped' : ''}" id="flashcard-inner">
-            
-            <!-- Front Face -->
-            <div class="card-face card-face-front">
-              <div class="fc-header">
-                <div class="fc-badges">
-                  ${getCefrBadgeHtml(currentWord.cefr)}
-                  ${currentWord.themeCode ? getThemeBadgeHtml(currentWord.themeCode, currentWord.themeTitle) : ''}
-                  ${prepBadge ? `<span class="yds-prep-tag">${prepBadge}</span>` : ''}
-                  ${curMistake && !curMistake.cleared ? `<span class="pedagogy-badge mistake-badge" title="Hata Defterinde">${renderIcon('alert', 12)} ${curMistake.wrongCount}x HATA</span>` : ''}
-                  ${curSRS ? `<span class="pedagogy-badge srs-badge ${curSRS.state}" title="Aralıklı Tekrar Aralığı: ${curSRS.interval} gün">${renderIcon('repeat', 12)} ${curSRS.state === 'mastered' ? 'Öğrenildi' : (curSRS.interval || 1) + 'g sonra'}</span>` : ''}
-                </div>
-                <div class="fc-audio-action-group" style="display:inline-flex; gap:6px; align-items:center;">
-                  <button class="speak-btn" data-word="${currentWord.en}" onclick="event.stopPropagation(); window.APP.speakCurrentWord('${currentWord.en}')" title="Dinle" aria-label="Dinle">
-                    ${ICONS.speaker}
-                  </button>
-                  <button class="speak-btn coach-mic-btn" onclick="event.stopPropagation(); window.APP.openSpeechCoach('${escapeHtml(currentWord.en)}')" title="Speaking Koçu ile Telaffuz Et" aria-label="Telaffuz Koçu">
-                    ${ICONS.mic}
-                  </button>
-                </div>
-              </div>
-
+            <article class="card-face card-face-front">
+              <header><p class="entry-tags">${maarif ? '' : getCefrBadgeHtml(w.cefr)}${mistake && !mistake.cleared ? `<span class="badge is-red">${mistake.wrongCount} hata</span>` : ''}${srs ? `<span class="badge">${srs.state === 'mastered' ? 'Kalıcı' : `${srs.interval || 1} gün arayla`}</span>` : ''}</p>${tools}</header>
               <div class="fc-main">
-                <div class="fc-word-en">${currentWord.en}</div>
-                ${currentWord.phonetic ? `<div class="word-phonetic" style="font-size:1.05rem; margin-bottom:8px;">${currentWord.phonetic}</div>` : ''}
-                <div class="fc-category-desc">${currentWord.desc || ''} ${currentWord.cat ? '• ' + currentWord.cat : ''}</div>
-                ${syn ? `<div class="yds-syn-tag" style="margin-top:10px; font-size:0.85rem;"><strong>EŞ ANLAM:</strong> ${syn}</div>` : ''}
+                <h2 class="fc-word" lang="en">${escapeHtml(w.en)}</h2>
+                ${w.phonetic ? `<p class="ipa">${escapeHtml(w.phonetic)}</p>` : ''}
+                ${prep ? `<p class="fc-note">Edatı: <b lang="en">${escapeHtml(prep.replace('+ ', '').toLowerCase())}</b></p>` : ''}
               </div>
-
-              <div class="fc-footer">
-                <span class="fc-hint">
-                  <span class="fc-hint-desktop">ÇEVİRMEK İÇİN TIKLA <span class="fc-kbd-inline">SPACE</span></span>
-                  <span class="fc-hint-mobile">ÇEVİRMEK İÇİN DOKUNUN</span>
-                </span>
-                <span>#${currentWord.no || currentWord.id}</span>
-              </div>
-            </div>
-
-            <!-- Back Face -->
-            <div class="card-face card-face-back">
-              <div class="fc-header">
-                <span class="cefr-pill">TÜRKÇE ANLAMI</span>
-                <div class="fc-audio-action-group" style="display:inline-flex; gap:6px; align-items:center;">
-                  <button class="speak-btn" data-word="${currentWord.en}" onclick="event.stopPropagation(); window.APP.speakCurrentWord('${currentWord.en}')" title="Dinle" aria-label="Dinle">
-                    ${ICONS.speaker}
-                  </button>
-                  <button class="speak-btn coach-mic-btn" onclick="event.stopPropagation(); window.APP.openSpeechCoach('${escapeHtml(currentWord.en)}')" title="Speaking Koçu ile Telaffuz Et" aria-label="Telaffuz Koçu">
-                    ${ICONS.mic}
-                  </button>
-                </div>
-              </div>
-
+              <footer>${flip('Anlamını gör')}</footer>
+            </article>
+            <article class="card-face card-face-back">
+              <header><p class="fc-small" lang="en">${escapeHtml(w.en)}</p>${tools}</header>
               <div class="fc-main">
-                <div class="fc-word-tr">${currentWord.tr || '(Anlamı yakında eklenecek)'}</div>
-                <div style="font-size: 0.9rem; color: var(--dp-color-ink-muted); font-weight: 600; margin-bottom: 8px;">
-                  ${currentWord.en} — ${currentWord.desc || ''}
-                </div>
-
-                <!-- Pedagogical Memory Retention Bar (notebook kaynağında gizli) -->
-                ${sourceVal === 'notebook' ? '' : `
-                <div class="srs-card-pedagogy-meta">
-                  <span class="srs-pill-item">${renderIcon('repeat', 12)} <strong>Tekrar Aralığı:</strong> ${curSRS ? (curSRS.interval || 1) + ' Gün' : 'Yeni'}</span>
-                  <span class="srs-pill-item">${renderIcon('zap', 12)} <strong>Hatırlama:</strong> ${curSRS ? (curSRS.easeFactor >= 2.5 ? 'Kolay' : curSRS.easeFactor >= 2.1 ? 'Orta' : 'Zorlu') : 'Yeni'}</span>
-                  ${curMistake && !curMistake.cleared ? `
-                    <span class="srs-pill-item srs-pill-mistake">${renderIcon('alert', 12)} <strong>Hata Geçmişi:</strong> ${curMistake.wrongCount}x Yanlış (${Math.max(0, 2 - (curMistake.consecutiveCorrect || 0))} doğru sonra temizlenir)</span>
-                  ` : ''}
-                </div>`}
-
-                ${currentWord.definition && currentWord.definition.toLowerCase().trim() !== (currentWord.tr || '').toLowerCase().trim() ? `<div class="word-def" style="max-width: 52ch;">“${currentWord.definition}”</div>` : ''}
-                ${displayExample(currentWord.example) ? `<div class="word-example" style="max-width: 52ch;">“${highlightWordInText(displayExample(currentWord.example), currentWord.en)}”</div>` : ''}
+                <h2 class="fc-tr">${escapeHtml(w.tr || 'Anlamı yakında eklenecek')}</h2>
+                ${example ? `<p class="fc-ex" lang="en">${highlightWordInText(example, w.en)}</p>` : ''}
+                ${def ? `<p class="fc-note" lang="en">${escapeHtml(def)}</p>` : ''}
+                ${syn ? `<p class="fc-note">Eş anlam: <b lang="en">${escapeHtml(syn)}</b></p>` : ''}
               </div>
-
-              <div class="fc-footer">
-                <span class="fc-hint">
-                  <span class="fc-hint-desktop">İNGİLİZCE YÜZE DÖN <span class="fc-kbd-inline">SPACE</span></span>
-                  <span class="fc-hint-mobile">İNGİLİZCE YÜZE DÖNÜN</span>
-                </span>
-                <span>${currentWord.cat || ''}</span>
-              </div>
-            </div>
-
+              <footer>${flip('Kelimeye dön')}</footer>
+            </article>
           </div>
         </div>
+        <footer class="fc-controls">
+          <button type="button" class="btn-icon is-filled" onclick="window.APP.prevFlashcard()" aria-label="Önceki kart" title="Önceki kart">${renderIcon('chevronLeft', 22)}</button>
+          <div class="rates">${rates}</div>
+          <button type="button" class="btn-icon is-filled" onclick="window.APP.nextFlashcard()" aria-label="Sonraki kart" title="Sonraki kart">${renderIcon('chevronRight', 22)}</button>
+        </footer>
+        <p class="key-hints" aria-hidden="true"><span><kbd>Space</kbd> çevir</span><span><kbd>${renderIcon('chevronLeft', 12)}</kbd><kbd>${renderIcon('chevronRight', 12)}</kbd> gez</span><span><kbd>1</kbd><kbd>2</kbd><kbd>3</kbd> puanla</span><span><kbd>P</kbd> dinle</span></p>
+      </section>`;
+    document.getElementById('flashcard-scene')?.addEventListener('click', flipFlashcard);
+    syncFlashcardFaces();
+  }
 
-        ${sourceVal === 'notebook' ? `
-        <div class="fc-controls fc-controls-notebook">
-          <button class="fc-action-btn fc-btn-prev" onclick="window.APP.prevFlashcard()" title="Önceki Kart">&larr; ÖNCEKİ</button>
-          <button class="fc-action-btn nb-rate nb-rate-red" onclick="window.APP.rateNotebookColor(${currentWord.id}, 'red')" title="Zor — 1 günde bir">
-            <span class="fc-btn-top">🔴 ZOR</span>
-            <span class="fc-btn-sub">1 gün</span>
-            <span class="kbd-badge">1</span>
-          </button>
-          <button class="fc-action-btn nb-rate nb-rate-yellow" onclick="window.APP.rateNotebookColor(${currentWord.id}, 'yellow')" title="Orta — 3 günde bir">
-            <span class="fc-btn-top">🟡 ORTA</span>
-            <span class="fc-btn-sub">3 gün</span>
-            <span class="kbd-badge">2</span>
-          </button>
-          <button class="fc-action-btn nb-rate nb-rate-green" onclick="window.APP.rateNotebookColor(${currentWord.id}, 'green')" title="Kolay — 5 günde bir">
-            <span class="fc-btn-top">🟢 KOLAY</span>
-            <span class="fc-btn-sub">5 gün</span>
-            <span class="kbd-badge">3</span>
-          </button>
-          <button class="fc-action-btn fc-btn-next" onclick="window.APP.nextFlashcard()" title="Sonraki Kart">SONRAKİ &rarr;</button>
-        </div>` : `
-        <div class="fc-controls fc-controls-srs">
-          <button class="fc-action-btn fc-btn-prev" onclick="window.APP.prevFlashcard()" title="Önceki Kart">
-            &larr; ÖNCEKİ
-          </button>
+  function flipFlashcard() {
+    STATE.flashcardFlipped = !STATE.flashcardFlipped;
+    playSound('flip');
+    document.getElementById('flashcard-inner')?.classList.toggle('flipped', STATE.flashcardFlipped);
+    syncFlashcardFaces();
+  }
 
-          <button class="fc-action-btn fc-btn-again ${isReview ? 'active' : ''}" onclick="window.APP.rateFlashcard(${currentWord.id}, 1)" title="Zorlandım / Hatırlamadım (1 gün sonra tekrar sor)">
-            <span class="fc-btn-top">${renderIcon('alert', 13)} ZOR / TEKRAR</span>
-            <span class="fc-btn-sub">1 gün sonra</span>
-            <span class="kbd-badge">1</span>
-          </button>
-
-          <button class="fc-action-btn fc-btn-good ${isLearned ? 'active' : ''}" onclick="window.APP.rateFlashcard(${currentWord.id}, 4)" title="İyi / Hatırladım">
-            <span class="fc-btn-top">${renderIcon('zap', 13)} İYİ / HATIRLADIM</span>
-            <span class="fc-btn-sub">${nextGoodDays} gün sonra</span>
-            <span class="kbd-badge">2</span>
-          </button>
-
-          <button class="fc-action-btn fc-btn-easy" onclick="window.APP.rateFlashcard(${currentWord.id}, 5)" title="Çok Kolay / Zihnimde">
-            <span class="fc-btn-top">${renderIcon('check', 13)} KOLAY / ZİHNİMDE</span>
-            <span class="fc-btn-sub">${nextEasyDays} gün sonra</span>
-            <span class="kbd-badge">3</span>
-          </button>
-
-          <button class="fc-action-btn fc-btn-next" onclick="window.APP.nextFlashcard()" title="Sonraki Kart">
-            SONRAKİ &rarr;
-          </button>
-        </div>`}
-      </div>
-    `;
-
-    document.getElementById('flashcard-scene')?.addEventListener('click', () => {
-      STATE.flashcardFlipped = !STATE.flashcardFlipped;
-      playSound('flip');
-      document.getElementById('flashcard-inner')?.classList.toggle('flipped', STATE.flashcardFlipped);
+  function syncFlashcardFaces() {
+    document.querySelectorAll('.card-face').forEach(face => {
+      const hidden = face.classList.contains('card-face-back') !== !!STATE.flashcardFlipped;
+      if (hidden) face.setAttribute('inert', ''); else face.removeAttribute('inert');
     });
   }
 
@@ -6062,346 +5052,202 @@
   function renderQuizView() {
     const container = document.getElementById('view-quiz');
     if (!container) return;
-
-    if (!STATE.quizState.active) {
-      const isYds = STATE.activeModule === 'yds';
-
-      // Check saved quiz
-      const savedQuizJson = localStorage.getItem('learnish_active_quiz');
-      let resumeCardHtml = '';
-      if (savedQuizJson) {
-        try {
-          const sq = JSON.parse(savedQuizJson);
-          if (sq && sq.questions && sq.currentIndex < sq.questions.length) {
-            resumeCardHtml = `
-              <div class="resume-quiz-card glass-panel">
-                <div class="resume-quiz-info">
-                  <span class="resume-quiz-badge">${renderIcon('pin', 12)} OTURUM KAYDEDİLDİ</span>
-                  <div class="resume-quiz-title">Yarım kalan bir test oturumunuz bulunuyor</div>
-                  <div class="resume-quiz-meta">
-                    SORU ${sq.currentIndex + 1} / ${sq.questions.length} • MEVCUT SKOR: ${sq.score}
-                  </div>
-                </div>
-                <div class="resume-quiz-actions">
-                  <button class="ctrl-btn resume-continue-btn" onclick="window.APP.resumeQuiz()">
-                    OTURUMA DEVAM ET &rarr;
-                  </button>
-                  <button class="ctrl-btn resume-discard-btn" onclick="window.APP.discardSavedQuiz()">
-                    YENİ TEST BAŞLAT
-                  </button>
-                </div>
-              </div>
-            `;
-          }
-        } catch (e) {
-          localStorage.removeItem('learnish_active_quiz');
-        }
-      }
-
-      container.innerHTML = `
-        <div class="quiz-wrapper">
-          ${resumeCardHtml}
-          <div class="quiz-setup-card glass-panel">
-            <h2>${isYds ? 'YDS & YÖKDİL AKADEMİK SINAV SİMÜLATÖRÜ' : 'KELİME DEĞERLENDİRME & TEST MODÜLÜ'}</h2>
-            <p>${isYds ? 'ÖSYM sınav formatında cümle tamamlama (cloze), akademik tanım eşleştirme ve kelime soruları.' : 'Kelime kazanımlarınızı çoktan seçmeli sorularla doğrulayın. Yanlış cevaplanan kelimeler otomatik olarak tekrar listesine alınır.'}</p>
-
-            <div class="quiz-config-grid">
-              <div class="config-group">
-                <label for="quiz-mode-select">Soru Türü</label>
-                <select id="quiz-mode-select">
-                  <option value="en-tr">İngilizce &rarr; Türkçe (Anlamını Bul)</option>
-                  <option value="tr-en">Türkçe &rarr; İngilizce (Kelimeyi Bul)</option>
-                  ${isYds ? `
-                    <option value="cloze">Cümle Tamamlama (YDS Cloze Test)</option>
-                    <option value="definition">İngilizce Tanımdan Kelimeyi Bulma</option>
-                  ` : ''}
-                  <option value="listening">Dinleme &amp; Anlama (Sesli Telaffuz)</option>
-                  <option value="speaking">Telaffuz &amp; Speaking Sınavı (Mikrofonla Oku)</option>
-                </select>
-              </div>
-
-              <div class="config-group">
-                <label for="quiz-source-select">Soru Kaynağı</label>
-                <select id="quiz-source-select">
-                  <optgroup label="Tekrar ve Hata Defteri">
-                    <option value="srs_due">Aralıklı Tekrar: Bugün Bekleyenler (${getSRSDueWords().length} Kelime)</option>
-                    <option value="mistakes">Hata Defteri (${getActiveMistakeWords().length} Kelime)</option>
-                  </optgroup>
-                  ${isYds ? `
-                    <option value="yds_all">Tüm YDS/YÖKDİL Havuzu (${WORDS_DATA.filter(isYDSWord).length.toLocaleString('tr-TR')} Kelime)</option>
-                    <option value="yds_verbs">Akademik Fiiller (Verbs)</option>
-                    <option value="yds_nouns">Akademik İsimler (Nouns)</option>
-                    <option value="yds_adj_adv">Sıfatlar &amp; Zarflar</option>
-                    <option value="daily">Günün 20 Hedefi (YDS Gün ${STATE.currentDay})</option>
-                    <option value="past_cumulative">Geçmiş Günler Havuzu (1–${STATE.currentDay}. Gün)</option>
-                  ` : `
-                    <option value="daily">Günün 10 Kelimesi (Gün ${STATE.currentDay})</option>
-                    <option value="past_cumulative">Geçmiş Günler Havuzu (1–${STATE.currentDay}. Gün)</option>
-                    <option value="maarif">MEB: ${getActiveGrade()}. Sınıf Müfredatı</option>
-                    <option value="oxford_all">Kelime Kütüphanesi (Tüm Havuz)</option>
-                    <option value="all">Tüm Kelime Havuzu (${WORDS_DATA.length})</option>
-                  `}
-                  <option value="review">Tekrar Edilecekler (${STATE.userData.review.size})</option>
-                </select>
-              </div>
-
-              <div class="config-group">
-                <label for="quiz-count-select">Soru Sayısı</label>
-                <select id="quiz-count-select">
-                  <option value="10">10 Soru</option>
-                  <option value="20">20 Soru</option>
-                  <option value="all">Tüm Uygun Kelimeler</option>
-                </select>
-              </div>
-
-              <div class="config-group">
-                <label for="quiz-level-select">Zorluk Seviyesi</label>
-                <select id="quiz-level-select">
-                  <option value="all">Tüm Seviyeler</option>
-                  <option value="A1">A1 Başlangıç</option>
-                  <option value="A2">A2 Temel</option>
-                  <option value="B1">B1 Orta</option>
-                  <option value="B2">B2 Orta-İleri</option>
-                  <option value="C1">C1 İleri / Akademik</option>
-                </select>
-              </div>
-            </div>
-
-            <button class="start-quiz-btn" onclick="window.APP.startQuiz()">
-              TEST OTURUMUNU BAŞLAT &rarr;
-            </button>
-          </div>
-        </div>
-      `;
-      return;
-    }
-
-    // Active Quiz View
     const qState = STATE.quizState;
+    syncFocusMode();
+    if (!qState.active) { renderQuizSetup(container); return; }
     if (qState.currentIndex >= qState.questions.length) {
-      const totalQ = qState.questions.length;
-      const accuracy = Math.round((qState.score / (totalQ || 1)) * 100);
-      const earnedXP = qState.score * 15;
-
-      if (qState.active) {
-        qState.active = false;
-        // Renkli Defterler Seviye Geçme Testi tamamlandı: doğru bilinenleri arşivle.
-        if (qState.source === 'notebook_levelup' && Array.isArray(qState.notebookArchiveQueue)) {
-          qState.notebookArchiveQueue.forEach(id => archiveNotebookWord(id));
-        }
-        localStorage.removeItem('learnish_active_quiz');
-        STATE.userData.stats.quizzesPlayed++;
-        STATE.userData.stats.correctAnswers += qState.score;
-        STATE.userData.stats.totalQuestions += totalQ;
-        if (qState.streak > STATE.userData.stats.bestStreak) {
-          STATE.userData.stats.bestStreak = qState.streak;
-        }
-        logActivity(
-          STATE.activeModule === 'yds' ? 'YDS SİMÜLATÖR TESTİ' : 'DEĞERLENDİRME TESTİ',
-          `OTURUM TAMAMLANDI — ${qState.score}/${totalQ} DOĞRU (%${accuracy})`
-        );
-        saveUserData();
-
-        // Mentor test sonu: kutlama + zorlanılan grup + "Yanlışları çalış" (quizPass'in yerine)
-        const mentorSummary = { sid: qState.mentorSid, total: totalQ, correct: qState.score, wrongIds: qState.mentorWrong || [] };
-        // 700 ms içinde yeni test/kart çalışması başladıysa konuşmaz (çalışma sırasında düğmeli balon yok)
-        setTimeout(() => { if (!STATE.quizState.active && STATE.currentView !== 'flashcard') Buddy.onQuizEnd(mentorSummary); }, 700);
-      }
-
-      let statusCode = '[ OTURUM TAMAMLANDI ]';
-      let titleMessage = 'DEĞERLENDİRME TAMAMLANDI';
-      let subMessage = 'Yanlış cevaplanan kelimeler tekrar listesine eklendi.';
-      if (accuracy >= 90) {
-        statusCode = '[ ÜSTÜN BAŞARI • %' + accuracy + ' ]';
-        titleMessage = 'YÜKSEK DOĞRULUK ORANI';
-        subMessage = 'Hedef kelimelerin tamamına yakını doğrulandı.';
-      } else if (accuracy >= 70) {
-        statusCode = '[ HEDEF ONAYLANDI • %' + accuracy + ' ]';
-        titleMessage = 'BAŞARILI PERFORMANS';
-        subMessage = 'Hedef kelimelerin büyük çoğunluğu kalıcı olarak pekiştirildi.';
-      }
-
-      container.innerHTML = `
-        <div class="quiz-wrapper">
-          <div class="quiz-setup-card glass-panel" style="text-align: center;">
-            <div style="font-family: var(--dp-typography-mono); font-size: 0.9rem; font-weight: 700; color: var(--dp-color-accent-ink); margin-bottom: 10px; letter-spacing: 0.06em;">${statusCode}</div>
-            <h2>${titleMessage}</h2>
-            <p>${subMessage}</p>
-
-            <div class="stats-summary-grid" style="margin: 20px 0;">
-              <div class="stat-metric-card glass-panel">
-                <div class="metric-val">${qState.score} / ${totalQ}</div>
-                <div class="metric-title">DOĞRU SAYISI</div>
-              </div>
-              <div class="stat-metric-card glass-panel">
-                <div class="metric-val" style="color: var(--dp-color-accent-ink);">%${accuracy}</div>
-                <div class="metric-title">BAŞARI ORANI</div>
-              </div>
-              <div class="stat-metric-card glass-panel">
-                <div class="metric-val" style="color: var(--dp-color-emphasis);">+${earnedXP}</div>
-                <div class="metric-title">KAZANIM PUANI</div>
-              </div>
-            </div>
-
-            <div class="quiz-finished-actions" style="display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; margin-top: 24px;">
-              <button class="fc-action-btn" onclick="window.APP.goHome()" style="min-height: 48px; min-width: 160px; font-weight: 700;">
-                ANA SAYFAYA DÖN
-              </button>
-              <button class="fc-action-btn" onclick="window.APP.quitQuiz()" style="min-height: 48px; min-width: 160px;">
-                YENİ TEST BAŞLAT
-              </button>
-              <button class="fc-action-btn" onclick="window.APP.switchView('daily')" style="min-height: 48px; min-width: 160px;">
-                GÜNLÜK ÇALIŞMA
-              </button>
-              ${(STATE.userData.mistakes && Object.keys(STATE.userData.mistakes).length > 0) ? `
-                <button class="fc-action-btn pdf-btn" onclick="window.APP.openPdfStudio('mistakes')" style="min-height: 48px; min-width: 160px; background: rgba(202, 0, 19, 0.08); color: var(--dp-color-accent-ink); border-color: rgba(202, 0, 19, 0.25);">
-                  ${renderIcon('fileText', 14)} <span>Yanlışları PDF Çıkart</span>
-                </button>
-              ` : `
-                <button class="fc-action-btn pdf-btn" onclick="window.APP.openPdfStudio('quiz')" style="min-height: 48px; min-width: 160px; background: rgba(202, 0, 19, 0.08); color: var(--dp-color-accent-ink); border-color: rgba(202, 0, 19, 0.25);">
-                  ${renderIcon('fileText', 14)} <span>Test Föyünü İndir (PDF)</span>
-                </button>
-              `}
-            </div>
-          </div>
-        </div>
-      `;
+      finishQuiz(qState);
+      renderQuizResult(container, qState);
       return;
     }
 
-    const currentQ = qState.questions[qState.currentIndex];
-    const targetWord = currentQ.targetWord;
-
-    const modeLabels = {
-      'cloze': 'CÜMLE TAMAMLAMA',
-      'definition': 'TANIM EŞLEŞTİRME',
-      'listening': 'DİNLEME TESTİ',
-      'speaking': 'TELAFFUZ & SPEAKING',
-      'tr-en': 'TR → EN',
-      'en-tr': 'EN → TR'
-    };
-    const activeModeTitle = modeLabels[qState.mode] || 'EN → TR';
-
-    let questionContentHtml = '';
-    if (qState.mode === 'cloze') {
-      const regex = new RegExp(`\\b${targetWord.en}[a-z]*\\b`, 'i');
-      const clozeText = currentQ.clozeSentence || (displayExample(targetWord.example) ? displayExample(targetWord.example).replace(regex, '<span class="cloze-blank">_______</span>') : `${targetWord.tr} anlamına gelen kelimeyi seçiniz: <span class="cloze-blank">_______</span>`);
-      questionContentHtml = `
-        <div class="quiz-cloze-sentence">“${clozeText}”</div>
-        <div style="font-family:var(--dp-typography-mono); font-size:0.78rem; color:var(--dp-color-ink-muted); margin-top:10px;">[${targetWord.desc} • ${targetWord.cefr}]</div>
-      `;
-    } else if (qState.mode === 'definition') {
-      questionContentHtml = `
-        <div style="font-size: 1.15rem; color: var(--dp-color-ink); line-height: 1.5; font-style: italic;">“${targetWord.definition || targetWord.tr}”</div>
-        <div style="font-family:var(--dp-typography-mono); font-size:0.78rem; color:var(--dp-color-ink-muted); margin-top:10px;">[${targetWord.desc} • ${targetWord.cefr}]</div>
-      `;
-    } else if (qState.mode === 'listening') {
-      questionContentHtml = `
-        <button class="speak-btn" style="width: 56px; height: 56px; margin: 8px auto;" onclick="window.APP.replayQuizAudio()" aria-label="Sesi Tekrar Dinle">
-          ${ICONS.speaker}
-        </button>
-        <div style="font-family:var(--dp-typography-mono); font-size:0.82rem; color:var(--dp-color-ink-muted); margin-top:8px;">SESİ TEKRAR DİNLEMEK İÇİN TIKLAYIN <span class="quiz-kbd-hint">(VEYA <span class="fc-kbd-inline">R</span> TUŞU)</span></div>
-      `;
-    } else if (qState.mode === 'speaking') {
-      questionContentHtml = `
-        <div style="font-family:var(--dp-typography-mono); font-size:0.8rem; color:var(--dp-color-emphasis); margin-bottom:6px; letter-spacing:0.04em;">[ MİKROFONLA SESLENDİRİN ]</div>
-        <div class="quiz-target-word">${escapeHtml(targetWord.en)}</div>
-        ${targetWord.phonetic ? `<div class="word-phonetic" style="font-size:1.15rem; margin-top:4px;">${escapeHtml(targetWord.phonetic)}</div>` : ''}
-        <div style="font-family:var(--dp-typography-mono); font-size:0.82rem; color:var(--dp-color-ink-muted); margin-top:8px;">${escapeHtml(targetWord.desc || '')} • ${escapeHtml(targetWord.tr || '')}</div>
-      `;
-    } else if (qState.mode === 'tr-en') {
-      questionContentHtml = `
-        <div class="quiz-target-word">${targetWord.tr}</div>
-        <div style="font-family:var(--dp-typography-mono); font-size:0.8rem; color:var(--dp-color-ink-muted);">${targetWord.desc} • ${targetWord.cefr}</div>
-      `;
-    } else {
-      questionContentHtml = `
-        <div class="quiz-target-word">${targetWord.en}</div>
-        <div style="font-family:var(--dp-typography-mono); font-size:0.8rem; color:var(--dp-color-ink-muted);">${targetWord.desc} • ${targetWord.cefr}</div>
-      `;
-    }
-
-    let interactiveAreaHtml = '';
-    if (qState.mode === 'speaking') {
-      interactiveAreaHtml = `
-        <div class="quiz-speaking-panel">
-          <div class="quiz-speaking-controls-row">
-            <button type="button" class="quiz-speaking-mic-btn" id="quiz-mic-btn" onclick="window.APP.triggerQuizSpeaking()" title="Konuşmak İçin Dokunun (veya Space)">
-              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"></path>
-                <path d="M19 10v2a7 7 0 0 1-14 0v-2"></path>
-                <line x1="12" y1="19" x2="12" y2="23"></line>
-                <line x1="8" y1="23" x2="16" y2="23"></line>
-              </svg>
-              <span id="quiz-mic-btn-label">MİKROFONA DOKUN &amp; OKU</span>
-            </button>
-            <button type="button" class="ctrl-btn" onclick="window.APP.speakWord('${escapeHtml(targetWord.en)}')" title="Doğru Telaffuzu Dinle" style="min-height:50px; padding:0 18px;">
-              ${ICONS.speaker} <span>Doğruyu Dinle</span>
-            </button>
-          </div>
-
-          <div class="quiz-speaking-waveform" id="quiz-speaking-waveform" aria-hidden="true">
-            <span class="wave-bar"></span>
-            <span class="wave-bar"></span>
-            <span class="wave-bar"></span>
-            <span class="wave-bar"></span>
-            <span class="wave-bar"></span>
-          </div>
-
-          <div class="quiz-speaking-status" id="quiz-speaking-status">
-            Mikrofona dokunun ve kelimeyi net seslendirin <span class="quiz-kbd-hint">(veya <span class="fc-kbd-inline">SPACE</span> tuşuna basın)</span>
-          </div>
-
-          <div class="quiz-speaking-heard" id="quiz-speaking-heard"></div>
-          <div class="quiz-speaking-feedback" id="quiz-speaking-feedback"></div>
-        </div>
-      `;
-    } else {
-      const optionsHtml = currentQ.options.map((opt, idx) => `
-        <button class="quiz-opt-btn" onclick="window.APP.handleQuizAnswer(${idx})">
-          <span class="kbd-badge">${String.fromCharCode(65 + idx)}</span>
-          <span>${opt.text}</span>
-        </button>
-      `).join('');
-
-      interactiveAreaHtml = `
-        <div class="quiz-options-grid">
-          ${optionsHtml}
-        </div>
-      `;
-    }
+    const q = qState.questions[qState.currentIndex], w = q.targetWord;
+    const title = qState.source === 'notebook_levelup' ? 'Seviye Atlama Sınavı'
+      : ({ cloze: 'Cümle tamamlama', definition: 'Tanım', listening: 'Dinleme', speaking: 'Telaffuz' }[qState.mode] || 'Test');
+    const answers = qState.mode === 'speaking' ? `
+      <section class="speak-box">
+        <button type="button" class="q-mic" id="quiz-mic-btn" onclick="window.APP.triggerQuizSpeaking()">${renderIcon('mic', 28)}<span id="quiz-mic-btn-label">Dokun ve oku</span></button>
+        <div class="wave" id="quiz-speaking-waveform" aria-hidden="true"><span class="wave-bar"></span><span class="wave-bar"></span><span class="wave-bar"></span><span class="wave-bar"></span><span class="wave-bar"></span></div>
+        <p id="quiz-speaking-status" role="status">Mikrofona dokun ve kelimeyi net söyle.</p>
+        <div id="quiz-speaking-heard"></div>
+        <div id="quiz-speaking-feedback"></div>
+        <button type="button" class="btn btn-ghost btn-sm" data-word="${escapeHtml(w.en)}" onclick="window.APP.speakWord(this.dataset.word)">${renderIcon('speaker', 16)} Doğrusunu dinle</button>
+      </section>` : `
+      <div class="opts">
+        ${q.options.map((opt, i) => `
+        <button type="button" class="opt quiz-opt-btn" onclick="window.APP.handleQuizAnswer(${i})"><span class="opt-key">${String.fromCharCode(65 + i)}</span><span class="opt-text">${escapeHtml(opt.text)}</span><span class="opt-mark" aria-hidden="true"></span></button>`).join('')}
+      </div>`;
 
     container.innerHTML = `
-      <div class="quiz-wrapper">
-        <div class="quiz-active-card glass-panel">
-          <div class="quiz-top-bar">
-            <span style="font-family:var(--dp-typography-mono); font-size:0.85rem; color:var(--dp-color-ink-muted); font-weight:700;">
-              SORU ${qState.currentIndex + 1} / ${qState.questions.length} • ${activeModeTitle}
-            </span>
-            <div style="display: flex; gap: 8px; align-items: center;">
-              <span class="theme-pill" style="color:var(--dp-color-emphasis);">SKOR: ${qState.score}</span>
-              <button class="ctrl-btn" style="min-height: 36px; padding: 0 12px; font-size:0.75rem;" onclick="window.APP.quitQuiz()">ÇIKIŞ</button>
-            </div>
-          </div>
-
-          <div class="progress-track" style="margin-bottom: 20px;">
-            <div class="progress-fill" style="width: ${((qState.currentIndex) / qState.questions.length) * 100}%;"></div>
-          </div>
-
-          <div class="quiz-target-box">
-            ${questionContentHtml}
-          </div>
-
-          ${interactiveAreaHtml}
-
+      <section class="stage">
+        ${stageBarHtml(title, qState.currentIndex, qState.questions.length, `<span class="badge">${qState.score} doğru</span>`)}
+        <article class="panel q-card">
+          <div class="q-prompt">${quizPromptHtml(q, qState.mode)}</div>
+          ${answers}
           <div id="quiz-feedback-container"></div>
-        </div>
-      </div>
-    `;
+        </article>
+        <p class="key-hints" aria-hidden="true">${qState.mode === 'speaking' ? '<span><kbd>Space</kbd> konuş</span>' : '<span><kbd>1</kbd><kbd>2</kbd><kbd>3</kbd><kbd>4</kbd> şık seç</span><span><kbd>Enter</kbd> devam</span>'}</p>
+      </section>`;
+    if (qState.mode === 'listening') setTimeout(() => speakWord(w.en), 200);
+  }
 
-    if (qState.mode === 'listening') {
-      setTimeout(() => speakWord(targetWord.en), 200);
+  /* Soru sahnesinin üst çubuğu: Test, Soru Bankası ve Gramer alıştırması ortak kullanır. */
+  function stageBarHtml(title, index, total, right = '') {
+    return `
+      <header class="stage-bar">
+        <strong class="stage-title">${title}</strong>
+        <progress max="${total}" value="${index}" aria-label="Soru ilerlemesi"></progress>
+        <b class="stage-count">${index + 1}/${total}</b>
+        ${right}
+      </header>`;
+  }
+
+  function quizPromptHtml(q, mode) {
+    const w = q.targetWord, sub = STATE.activeModule === 'maarif' || !w.cefr ? '' : getCefrBadgeHtml(w.cefr);
+    if (mode === 'cloze') {
+      const blank = '<span class="cloze-blank">_______</span>';
+      const ex = displayExample(w.example);
+      const text = q.clozeSentence || (ex ? ex.replace(new RegExp(`\\b${w.en}[a-z]*\\b`, 'i'), blank) : `${w.tr} anlamına gelen kelimeyi seç: ${blank}`);
+      return `<p class="q-ask">Boşluğa hangi kelime gelir?</p><h2 class="q-text" lang="en">${text}</h2>`;
     }
+    if (mode === 'definition') return `<p class="q-ask">Hangi kelimenin tanımı?</p><h2 class="q-text" lang="en">${escapeHtml(w.definition || w.tr)}</h2>`;
+    if (mode === 'listening') return `
+      <p class="q-ask">Duyduğun kelimenin anlamını seç</p>
+      <h2 class="sr-only">Dinleme sorusu</h2>
+      <button type="button" class="q-listen" onclick="window.APP.replayQuizAudio()" aria-label="Sesi tekrar dinle">${renderIcon('speaker', 30)}</button>
+      <p class="key-hints"><span><kbd>R</kbd> tekrar dinle</span></p>`;
+    if (mode === 'speaking') return `<p class="q-ask">Kelimeyi sesli oku</p><h2 class="q-word" lang="en">${escapeHtml(w.en)}</h2><p class="ipa">${escapeHtml(w.phonetic || '')}</p><p class="q-sub">${escapeHtml(w.tr || '')}</p>`;
+    if (mode === 'tr-en') return `<p class="q-ask">İngilizcesi hangisi?</p><h2 class="q-word">${escapeHtml(w.tr)}</h2><p class="q-sub">${sub}</p>`;
+    return `<p class="q-ask">Anlamı hangisi?</p><h2 class="q-word" lang="en">${escapeHtml(w.en)}</h2><p class="q-sub">${sub}<span class="ipa">${escapeHtml(w.phonetic || '')}</span></p>`;
+  }
+
+  function renderQuizSetup(container) {
+    const isYds = STATE.activeModule === 'yds', maarif = STATE.activeModule === 'maarif';
+    let resume = '';
+    try {
+      const sq = JSON.parse(localStorage.getItem('learnish_active_quiz') || 'null');
+      if (sq && sq.questions && sq.currentIndex < sq.questions.length) resume = `
+        <section class="band">
+          <div><h3>Yarım kalan testin var</h3><p>${sq.currentIndex + 1}/${sq.questions.length}. sorudasın, ${sq.score} doğrun var.</p></div>
+          <footer>
+            <button type="button" class="btn btn-ink btn-sm" onclick="window.APP.resumeQuiz()">Devam et</button>
+            <button type="button" class="btn btn-ghost btn-sm" onclick="window.APP.discardSavedQuiz()">Sil</button>
+          </footer>
+        </section>`;
+    } catch (e) { localStorage.removeItem('learnish_active_quiz'); }
+
+    const due = getSRSDueWords().length, mistakes = getActiveMistakeWords().length;
+    const modes = [
+      ['en-tr', 'İngilizceden Türkçeye', 'Anlamı bul', 'book'],
+      ['tr-en', 'Türkçeden İngilizceye', 'Kelimeyi bul', 'repeat'],
+      ...(isYds ? [['cloze', 'Cümle tamamlama', 'Boşluğu doldur', 'fileText'], ['definition', 'Tanımdan kelime', 'İngilizce tanımı oku', 'search']] : []),
+      ['listening', 'Dinleme', 'Duyduğunu seç', 'speaker'],
+      ['speaking', 'Telaffuz', 'Mikrofona oku', 'mic']
+    ];
+    const n = f => WORDS_DATA.filter(f).length.toLocaleString('tr-TR');
+    container.innerHTML = `
+      ${resume}
+      <section class="panel quiz-setup">
+        <h2>Nasıl bir test istersin?</h2>
+        <div class="mode-pick" role="group" aria-label="Soru türü">
+          ${modes.map(([v, t, d, ic], i) => `<button type="button" class="mode" data-mode="${v}" aria-pressed="${i === 0}" onclick="window.APP.pickQuizMode('${v}')">${renderIcon(ic, 20)}<strong>${t}</strong><small>${d}</small></button>`).join('')}
+        </div>
+        <select id="quiz-mode-select" hidden aria-label="Test türü">${modes.map(m => `<option value="${m[0]}">${m[1]}</option>`).join('')}</select>
+        <div class="fields">
+          <div class="field">
+            <label for="quiz-source-select">Kelimeler nereden gelsin?</label>
+            <select class="select" id="quiz-source-select">
+              <option value="daily" selected>Günün kelimeleri (Gün ${STATE.currentDay})</option>
+              <option value="past_cumulative">Geçmiş günler (1–${STATE.currentDay}. gün)</option>
+              <optgroup label="Tekrar ve Hata Defteri">
+                <option value="srs_due" ${due ? '' : 'disabled'}>Bekleyen tekrarlar (${due})</option>
+                <option value="mistakes" ${mistakes ? '' : 'disabled'}>Hata Defteri (${mistakes})</option>
+                <option value="review" ${STATE.userData.review.size ? '' : 'disabled'}>Tekrar edilecekler (${STATE.userData.review.size})</option>
+              </optgroup>
+              <optgroup label="Tüm havuz">
+                ${isYds ? `
+                  <option value="yds_all">YDS ve YÖKDİL (${n(isYDSWord)})</option>
+                  <option value="yds_verbs">Akademik fiiller</option>
+                  <option value="yds_nouns">Akademik isimler</option>
+                  <option value="yds_adj_adv">Sıfatlar ve zarflar</option>` : `
+                  <option value="maarif">MEB ${getActiveGrade()}. sınıf</option>
+                  <option value="oxford_all">Kelime Kütüphanesi (${n(isOxfordWord)})</option>
+                  <option value="all">Bütün kelimeler (${WORDS_DATA.length.toLocaleString('tr-TR')})</option>`}
+              </optgroup>
+            </select>
+          </div>
+          <div class="field">
+            <label for="quiz-count-select">Kaç soru?</label>
+            <select class="select" id="quiz-count-select">
+              <option value="10">10 soru</option>
+              <option value="20">20 soru</option>
+              <option value="all">Uygun kelimelerin hepsi</option>
+            </select>
+          </div>
+          <div class="field" ${maarif ? 'hidden' : ''}>
+            <label for="quiz-level-select">Seviye</label>
+            <select class="select" id="quiz-level-select">
+              <option value="all">Tüm seviyeler</option>
+              ${maarif ? '' : [['A1', 'Başlangıç'], ['A2', 'Temel'], ['B1', 'Orta'], ['B2', 'Orta-ileri'], ['C1', 'İleri']].map(([v, t]) => `<option value="${v}">${v} ${t}</option>`).join('')}
+            </select>
+          </div>
+        </div>
+        <footer class="desk-actions"><button type="button" class="btn btn-primary btn-lg" onclick="window.APP.startQuiz()">${renderIcon('play', 18)} Testi başlat</button></footer>
+      </section>`;
+  }
+
+  function pickQuizMode(mode) {
+    const select = document.getElementById('quiz-mode-select');
+    if (select) select.value = mode;
+    document.querySelectorAll('.mode').forEach(b => b.setAttribute('aria-pressed', String(b.getAttribute('data-mode') === mode)));
+  }
+
+  function finishQuiz(qState) {
+    const totalQ = qState.questions.length;
+    qState.active = false;
+    syncFocusMode();
+    // Seviye Atlama Sınavı bitti: doğru bilinenleri arşivle.
+    if (qState.source === 'notebook_levelup' && Array.isArray(qState.notebookArchiveQueue)) {
+      qState.notebookArchiveQueue.forEach(id => archiveNotebookWord(id));
+    }
+    localStorage.removeItem('learnish_active_quiz');
+    STATE.userData.stats.quizzesPlayed++;
+    STATE.userData.stats.correctAnswers += qState.score;
+    STATE.userData.stats.totalQuestions += totalQ;
+    if (qState.streak > STATE.userData.stats.bestStreak) STATE.userData.stats.bestStreak = qState.streak;
+    logActivity(STATE.activeModule === 'yds' ? 'YDS SİMÜLATÖR TESTİ' : 'DEĞERLENDİRME TESTİ', `OTURUM TAMAMLANDI — ${qState.score}/${totalQ} DOĞRU (%${Math.round((qState.score / (totalQ || 1)) * 100)})`);
+    saveUserData();
+    // Mentor test sonu: kutlama + zorlanılan grup + "Yanlışları çalış"
+    const summary = { sid: qState.mentorSid, total: totalQ, correct: qState.score, wrongIds: qState.mentorWrong || [] };
+    // 700 ms içinde yeni test/kart çalışması başladıysa konuşmaz (çalışma sırasında düğmeli balon yok)
+    setTimeout(() => { if (!STATE.quizState.active && STATE.currentView !== 'flashcard') Buddy.onQuizEnd(summary); }, 700);
+  }
+
+  function renderQuizResult(container, qState) {
+    const total = qState.questions.length, wrong = total - qState.score, levelUp = qState.source === 'notebook_levelup';
+    const ratio = qState.score / (total || 1);
+    const title = levelUp ? `${qState.score} kelime arşive kalktı` : ratio === 1 ? 'Hepsi doğru' : ratio >= 0.7 ? 'Güçlü bir tur' : 'Bu tur öğretti';
+    const text = levelUp
+      ? (wrong ? `${wrong} kelime defterinde kaldı. Biraz daha çalışıp yeniden deneyebilirsin.` : 'Sınava giren bütün kelimeler kalıcı oldu.')
+      : (wrong ? `${wrong} kelime Hata Defteri'ne eklendi, yarın yeniden karşına çıkacak.` : 'Hata yapmadın. Kelimeler bir sonraki tekrara kadar güvende.');
+    const wrongWords = (qState.mentorWrong || []).map(id => WORDS_DATA.find(w => w.id === id)).filter(Boolean);
+    container.innerHTML = `
+      <section class="stage">
+        <article class="panel result">
+          <p class="result-score"><b>${qState.score}</b><span>/ ${total} doğru</span></p>
+          <div class="steps is-result" role="img" aria-label="${qState.score} doğru, ${wrong} yanlış"><i class="is-on" data-n="${qState.score}"></i>${wrong ? `<i class="is-off" data-n="${wrong}"></i>` : ''}</div>
+          <h2>${title}</h2>
+          <p>${text}</p>
+          ${wrongWords.length ? `<ul class="result-words">${wrongWords.slice(0, 8).map(w => `<li><b lang="en">${escapeHtml(w.en)}</b><span>${escapeHtml(w.tr || '')}</span></li>`).join('')}</ul>` : ''}
+          <footer class="desk-actions">
+            ${wrong && !levelUp ? `<button type="button" class="btn btn-primary" onclick="${(qState.mentorWrong || []).length ? "window.APP.buddy.runAction('mentor-quiz', { wordIds: window.APP.getState().quizState.mentorWrong })" : "window.APP.openReviewQueue('mistakes')"}">${renderIcon('repeat', 18)} Yanlışları çalış</button>` : `<button type="button" class="btn btn-primary" onclick="window.APP.${levelUp ? "switchView('notebooks')" : 'quitQuiz()'}">${levelUp ? 'Defterlere dön' : 'Yeni test'}</button>`}
+            ${wrong && !levelUp ? '<button type="button" class="btn btn-soft" onclick="window.APP.quitQuiz()">Yeni test</button>' : ''}
+            <button type="button" class="btn btn-ghost" onclick="window.APP.openPdfStudio('${Object.keys(STATE.userData.mistakes || {}).length ? 'mistakes' : 'quiz'}')">${renderIcon('printer', 18)} PDF föyü</button>
+            <button type="button" class="btn btn-ghost" onclick="window.APP.goHome()">Ana sayfa</button>
+          </footer>
+        </article>
+      </section>`;
+    container.querySelectorAll('.is-result i').forEach(i => { i.style.flexGrow = i.getAttribute('data-n'); });
   }
 
   // ==========================================================================
@@ -6562,9 +5408,9 @@
 
   // Kısa ve sade kelime türü rozeti etiketleri
   const POS_LABELS = {
-    noun: 'NOUN', verb: 'VERB', adjective: 'ADJ', adverb: 'ADV',
-    adj_adv: 'ADJ/ADV', preposition: 'PREP', pronoun: 'PRON',
-    conjunction: 'CONJ', determiner: 'DET', phrase: 'PHRASE', idiom: 'IDIOM'
+    noun: 'isim', verb: 'fiil', adjective: 'sıfat', adverb: 'zarf',
+    adj_adv: 'sıfat, zarf', preposition: 'edat', pronoun: 'zamir',
+    conjunction: 'bağlaç', determiner: 'belirteç', phrase: 'kalıp', idiom: 'deyim'
   };
 
   function syncDirectoryStatusChips() {
@@ -6573,14 +5419,15 @@
     const buttons = container.querySelectorAll ? container.querySelectorAll('button') : [];
     for (const btn of buttons) {
       const val = btn.getAttribute ? btn.getAttribute('data-val') : null;
-      if (val === 'learned') btn.innerText = `ÖĞRENİLENLER (${STATE.userData.learned.size})`;
-      if (val === 'review') btn.innerText = `TEKRAR EDİLECEKLER (${STATE.userData.review.size})`;
-      if (val === 'starred') btn.innerText = `FAVORİLER (${STATE.userData.starred.size})`;
+      if (val === 'learned') btn.innerText = `Öğrenilenler (${STATE.userData.learned.size})`;
+      if (val === 'review') btn.innerText = `Tekrar edilecekler (${STATE.userData.review.size})`;
+      if (val === 'starred') btn.innerText = `Favoriler (${STATE.userData.starred.size})`;
     }
   }
 
   function clearDirectoryFilters() {
     STATE.directoryFilters = { search: '', dataset: 'all', theme: 'all', cefr: 'all', status: 'all', pos: 'all' };
+    STATE.library.q = '';
     renderDirectoryView(false);
   }
 
@@ -6623,6 +5470,73 @@
     return `<button type="button" class="${cls}" data-id="${w.id}" style="height:${spineHeightPx(w)}px;width:${spineWidthPx(w)}px" aria-label="${escapeHtml(label)}">${deco}<span class="lib-spine-text">${escapeHtml(spineLabel(w.en))}</span>${vol}</button>`;
   }
 
+  function libraryPillGroups() {
+    const isYds = STATE.activeModule === 'yds', maarif = STATE.activeModule === 'maarif';
+    return [
+      ...(isYds ? [] : [['dataset', 'Veri seti', [['all', 'Tüm kütüphaneler'], ['maarif', `MEB ${getActiveGrade()}. sınıf`], ['yds', 'YDS ve YÖKDİL'], ['oxford', 'Kütüphane']]]]),
+      ['pos', 'Tür', [['all', 'Tüm türler'], ['verb', 'Fiiller'], ['noun', 'İsimler'], ['adj_adv', 'Sıfat ve zarf']]],
+      ['cefr', maarif ? 'Seviye' : 'CEFR', [['all', 'Tüm seviyeler'], ...['A1', 'A2', 'B1', 'B2', 'C1'].map(c => [c, c])]],
+      ['status', 'Durum', [['all', 'Hepsi'], ['learned', 'Öğrenilenler'], ['review', 'Tekrar edilecekler'], ['starred', 'Favoriler']]]
+    ];
+  }
+
+  function libraryPillsHtml() {
+    return libraryPillGroups().map(([group, label, opts]) => {
+      const cur = STATE.directoryFilters[group] || 'all';
+      return `<label class="pill${cur !== 'all' ? ' is-on' : ''}"><span>${label}</span><select data-pill="${group}" onchange="window.APP.setLibraryFilter('${group}', this.value)">${opts.map(([v, t]) => `<option value="${v}" ${v === cur ? 'selected' : ''}>${t}</option>`).join('')}</select></label>`;
+    }).join('');
+  }
+
+  function libraryStage() {
+    return document.getElementById('lib-shelf') || document.getElementById('lib-list');
+  }
+
+  function setLibraryView(view) {
+    STATE.library.view = view;
+    lsSet('learnish_library_view', view);
+    renderDirectoryView();
+    document.querySelector(`[data-lib-view="${view}"]`)?.focus();
+  }
+
+  function libraryListWords() {
+    const words = getFilteredDirectoryWords();
+    const q = String(STATE.library.q || '').trim().toLocaleLowerCase('tr-TR');
+    if (!q) return words.slice().sort((a, b) => a.en.localeCompare(b.en, 'en'));
+    const rank = w => {
+      const en = w.en.toLowerCase(), tr = String(w.tr || '').toLocaleLowerCase('tr-TR');
+      return en === q ? 0 : en.startsWith(q) ? 1 : tr.startsWith(q) ? 2 : en.includes(q) || tr.includes(q) ? 3 : -1;
+    };
+    return words.map(w => [rank(w), w]).filter(x => x[0] >= 0).sort((a, b) => a[0] - b[0] || a[1].en.localeCompare(b[1].en, 'en')).map(x => x[1]);
+  }
+
+  function libraryRowHtml(w) {
+    return `
+      <article class="lw" data-id="${w.id}">
+        <button type="button" class="lw-main" data-open-word="${w.id}"><strong lang="en">${escapeHtml(w.en)}</strong><span class="ipa">${escapeHtml(w.phonetic || '')}</span><span class="lw-tr">${escapeHtml(w.tr || '')}</span></button>
+        ${getCefrBadgeHtml(w.cefr)}
+        ${wordToggleHtml('learned', w.id)}
+        ${wordToggleHtml('star', w.id)}
+      </article>`;
+  }
+
+  function fillLibraryList(reset) {
+    const list = document.getElementById('lib-list'), count = document.getElementById('lib-count');
+    if (!list) return;
+    if (reset) { STATE.library.list = libraryListWords(); STATE.library.shown = 0; list.innerHTML = ''; }
+    const words = STATE.library.list, from = STATE.library.shown, to = Math.min(words.length, from + LIBRARY_CHUNK);
+    list.querySelector('.lib-sentinel')?.remove();
+    list.insertAdjacentHTML('beforeend', words.slice(from, to).map(libraryRowHtml).join('') + (to < words.length ? '<span class="lib-sentinel" aria-hidden="true"></span>' : ''));
+    STATE.library.shown = to;
+    if (count) count.textContent = `${words.length.toLocaleString('tr-TR')} kelime`;
+    if (!words.length) list.innerHTML = `<div class="empty"><h3>Eşleşen kelime yok</h3><p>Yazımı kontrol et ya da filtreleri kaldır.</p><footer><button type="button" class="btn btn-soft" onclick="window.APP.clearDirectoryFilters()">Filtreleri temizle</button></footer></div>`;
+    if (_libraryObserver) { _libraryObserver.disconnect(); _libraryObserver = null; }
+    const sentinel = list.querySelector('.lib-sentinel');
+    if (sentinel && typeof IntersectionObserver !== 'undefined') {
+      _libraryObserver = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) fillLibraryList(); }, { rootMargin: '600px' });
+      _libraryObserver.observe(sentinel);
+    }
+  }
+
   function libraryBooksSliceHtml(words, from, to) {
     let html = '';
     for (let i = from; i < to; i++) html += libraryBookHtml(words[i]);
@@ -6631,7 +5545,7 @@
 
   function libraryShelfInnerHtml(words) {
     if (!words.length) {
-      return `<div class="lib-empty"><p>Bu filtrelerle rafta kitap yok</p><button type="button" class="lib-empty-btn" onclick="window.APP.clearDirectoryFilters()">Filtreleri temizle</button></div>`;
+      return `<div class="lib-empty"><p>Bu filtrelerle rafta kitap yok</p><button type="button" class="btn btn-soft btn-sm" onclick="window.APP.clearDirectoryFilters()">Filtreleri temizle</button></div>`;
     }
     const sentinel = STATE.library.rendered < words.length ? '<span class="lib-sentinel" aria-hidden="true"></span>' : '';
     return libraryBooksSliceHtml(words, 0, STATE.library.rendered) + sentinel;
@@ -6660,27 +5574,33 @@
     _libraryIndex = null; // filtreler/modül/kullanıcı verisi değişmiş olabilir
     const idx = getLibraryIndex();
     const lib = STATE.library;
+    if (!lib.view) lib.view = localStorage.getItem('learnish_library_view') === 'list' ? 'list' : 'books';
     if (!lib.letter || !idx.byLetter[lib.letter]) {
       lib.letter = idx.letters[0] || null;
       lib.rendered = 0;
     }
-    const words = libraryShelfWords();
+    const words = libraryShelfWords(), isList = lib.view === 'list';
     lib.rendered = Math.min(words.length, Math.max(LIBRARY_CHUNK, lib.rendered));
     const L = lib.letter;
+    const viewBtn = (v, icon, label) => `<button type="button" data-lib-view="${v}" aria-pressed="${lib.view === v}" onclick="window.APP.setLibraryView('${v}')">${renderIcon(icon, 18)}<span>${label}</span></button>`;
 
     container.innerHTML = `
+      <section class="lib-bar" aria-label="KELİME KÜTÜPHANESİ araçları">
+        ${isList
+          ? `<label class="search-field">${renderIcon('search', 18)}<input type="search" id="lib-list-search" placeholder="İngilizce ya da Türkçe yaz" value="${escapeHtml(lib.q || '')}" autocomplete="off" spellcheck="false" aria-label="Kelime ara"></label>`
+          : `<button type="button" class="search-field" id="lib-search-btn" data-lib-action="search">${renderIcon('search', 18)}<span>İngilizce ya da Türkçe ara</span></button>`}
+        <div class="segmented" role="group" aria-label="Görünüm">${viewBtn('books', 'book', 'Kitaplık')}${viewBtn('list', 'list', 'Liste')}</div>
+        <div class="pills" role="group" aria-label="Filtreler">${libraryPillsHtml()}</div>
+        <button type="button" class="btn btn-soft lib-filter-open" id="lib-filter-label" data-lib-action="filters" aria-label="Filtreler: ${escapeHtml(libraryFilterSummary())}"><span class="lib-label-text">${escapeHtml(libraryFilterSummary())}</span>${renderIcon('chevronDown', 16)}</button>
+      </section>
+      ${isList ? `
+      <section class="panel lib-table">
+        <header><h2>Bütün kelimeler</h2><span class="badge" id="lib-count"></span></header>
+        <div id="lib-list" class="lib-list"></div>
+      </section>` : `
       <div class="lib">
         <div class="lib-head">
-          <div>
-            <div class="lib-kicker">KELİME KÜTÜPHANESİ</div>
-            <h2 class="lib-title" id="lib-title">${L ? libraryShelfName(L) : 'Boş Raf'}</h2>
-          </div>
-          <button type="button" class="lib-icon-btn" id="lib-search-btn" aria-label="Kelime ara" data-lib-action="search">${ICONS.search}</button>
-        </div>
-        <div class="lib-meta">
-          <button type="button" class="lib-label" id="lib-filter-label" data-lib-action="filters" aria-label="Filtreler: ${escapeHtml(libraryFilterSummary())}">
-            <span class="lib-label-text">${escapeHtml(libraryFilterSummary())}</span><span aria-hidden="true">▾</span>
-          </button>
+          <h2 class="lib-title" id="lib-title">${L ? libraryShelfName(L) : 'Boş Raf'}</h2>
           <span class="lib-count" id="lib-count">${words.length.toLocaleString('tr-TR')} KİTAP</span>
         </div>
         <div class="lib-shelf-wrap">
@@ -6691,20 +5611,27 @@
         <div class="lib-wheel-wrap">
           <div class="lib-wheel" id="lib-wheel" role="tablist" aria-label="Harfler">${libraryWheelHtml()}</div>
         </div>
-      </div>
+      </div>`}
       ${libraryOverlaysHtml()}
     `;
 
     container.onclick = libraryClickHandler;
     container.onkeydown = libraryKeyHandler;
-    bindLibraryShelf();
     bindLibraryBookGestures();
     bindLibrarySearchInput();
+    if (isList) {
+      fillLibraryList(true);
+      const input = document.getElementById('lib-list-search');
+      if (input) input.addEventListener('input', () => { lib.q = input.value; fillLibraryList(true); announceStatus(`${lib.list.length} kelime`); });
+      return;
+    }
+    bindLibraryShelf();
     centerLibraryWheel(false);
   }
 
   // Raf, cetvel, başlık, sayaç ve çark durumunu yerinde günceller; hedefler yoksa tam çizim
   function refreshLibraryShelf() {
+    if (document.getElementById('lib-list')) return;
     const shelf = document.getElementById('lib-shelf');
     const ruler = document.getElementById('lib-ruler');
     const title = document.getElementById('lib-title');
@@ -6858,6 +5785,8 @@
       if (act && !act.disabled) libraryBookAction(act.getAttribute('data-act'));
       return;
     }
+    const row = t.closest('[data-open-word]');
+    if (row) { openLibraryBook(row.getAttribute('data-open-word')); return; }
     const book = t.closest('.lib-book');
     if (book) {
       if (window.APP && typeof window.APP.openLibraryBook === 'function') window.APP.openLibraryBook(parseInt(book.getAttribute('data-id'), 10));
@@ -6969,8 +5898,8 @@
 
   function librarySetsHtml(w) {
     const sets = [];
-    if (isMaarifWord(w)) sets.push('MAARİF');
-    if (isOxfordWord(w)) sets.push('OXFORD');
+    if (isMaarifWord(w)) sets.push('Maarif');
+    if (isOxfordWord(w)) sets.push('Oxford');
     if (isYDSWord(w)) sets.push('YDS');
     return sets.length ? `<div class="lib-sets">${sets.map(s => `<span>${s}</span>`).join('')}</div>` : '';
   }
@@ -6997,19 +5926,19 @@
         <div class="lib-book-backdrop" data-lib-close></div>
         <div class="lib-spread ${spineToneClass(w.cefr)}" id="lib-spread" role="dialog" aria-modal="true" aria-labelledby="lib-book-word" tabindex="-1">
           <div class="lib-page lib-page-l">
-            ${kicker ? `<div class="lib-page-kicker">${escapeHtml(kicker)}</div>` : ''}
             <h3 class="lib-book-word" id="lib-book-word">${escapeHtml(w.en)}</h3>
             ${w.alt ? `<div class="lib-alt">(${escapeHtml(w.alt)})</div>` : ''}
             ${ipa ? `<div class="lib-ipa">${escapeHtml(ipa)}</div>` : ''}
+            ${kicker ? `<div class="lib-page-meta">${escapeHtml(kicker)}</div>` : ''}
             <div class="lib-book-actions">
-              <button type="button" class="lib-round" data-act="speak" aria-label="Dinle: ${escapeHtml(w.en)}">${ICONS.speaker}</button>
-              <button type="button" class="lib-round lib-fav${starred ? ' is-on' : ''}" data-act="star" aria-pressed="${starred}" aria-label="${starred ? 'Favorilerden çıkar' : 'Favorilere ekle'}">${starred ? ICONS.starFilled : ICONS.starOutline}</button>
+              <button type="button" class="lib-round" data-act="speak" aria-label="Dinle: ${escapeHtml(w.en)}">${renderIcon('speaker', 18)}</button>
+              <button type="button" class="lib-round lib-fav${starred ? ' is-on' : ''}" data-act="star" aria-pressed="${starred}" aria-label="${starred ? 'Favorilerden çıkar' : 'Favorilere ekle'}">${starred ? renderIcon('starFilled', 18) : renderIcon('starOutline', 18)}</button>
             </div>
             ${librarySetsHtml(w)}
             <div class="lib-tools">
-              ${tool('learned', ICONS.check, learned ? 'Öğrendim' : 'Öğren', learned)}
-              ${tool('review', ICONS.repeat, review ? 'Tekrarda' : 'Tekrar', review)}
-              ${tool('coach', ICONS.mic, 'Telaffuz')}
+              ${tool('learned', renderIcon('check', 18), learned ? 'Öğrendim' : 'Öğren', learned)}
+              ${tool('review', renderIcon('repeat', 18), review ? 'Tekrarda' : 'Tekrar', review)}
+              ${tool('coach', renderIcon('mic', 18), 'Telaffuz')}
               ${tool('context', renderIcon('sparkles', 16), 'Bağlam')}
             </div>
           </div>
@@ -7019,12 +5948,12 @@
             ${descLine ? `<p class="lib-note">${escapeHtml(descLine)}</p>` : ''}
             ${syns.length ? `<div class="lib-sec">Eş anlam</div><div class="lib-syns">${syns.map(s => `<button type="button" class="lib-syn" data-term="${escapeHtml(s)}">${escapeHtml(s)}</button>`).join('')}</div>` : ''}
             ${w.definition ? `<div class="lib-sec">Tanım</div><p class="lib-def">${escapeHtml(w.definition)}</p>` : ''}
-            ${exampleText ? `<div class="lib-sec">Örnek</div><p class="lib-ex">“${escapeHtml(exampleText)}”</p>` : ''}
+            ${exampleText ? `<div class="lib-sec">Örnek</div><p class="lib-ex">${escapeHtml(exampleText)}</p>` : ''}
           </div>
           <div class="lib-book-nav">
-            <button type="button" class="lib-round" data-act="prev" aria-label="Önceki kitap"${pos <= 0 ? ' disabled' : ''}>‹</button>
+            <button type="button" class="lib-round" data-act="prev" aria-label="Önceki kitap"${pos <= 0 ? ' disabled' : ''}>${renderIcon('chevronLeft', 20)}</button>
             ${pos >= 0 ? `<span class="lib-book-pos">${(pos + 1).toLocaleString('tr-TR')} / ${shelf.length.toLocaleString('tr-TR')}</span>` : ''}
-            <button type="button" class="lib-round" data-act="next" aria-label="Sonraki kitap"${pos < 0 || pos >= shelf.length - 1 ? ' disabled' : ''}>›</button>
+            <button type="button" class="lib-round" data-act="next" aria-label="Sonraki kitap"${pos < 0 || pos >= shelf.length - 1 ? ' disabled' : ''}>${renderIcon('chevronRight', 20)}</button>
             <button type="button" class="lib-round lib-close" data-lib-close aria-label="Kitabı kapat">${renderIcon('cross', 18)}</button>
           </div>
         </div>
@@ -7035,8 +5964,7 @@
   // Kitap katmanını yerinde (yeniden) çiz; raf DOM'u yoksa tam çizim
   function refreshLibraryBook() {
     const container = document.getElementById('view-directory');
-    const shelf = document.getElementById('lib-shelf');
-    if (!container || !shelf) { renderDirectoryView(); return; }
+    if (!container || !libraryStage()) { renderDirectoryView(); return; }
     const old = document.getElementById('lib-book-layer');
     if (old) old.remove();
     if (STATE.library.bookId == null) return;
@@ -7187,7 +6115,7 @@
         <div class="lib-search-backdrop" data-lib-action="search-close"></div>
         <div class="lib-search-sheet" role="search">
           <div class="lib-search-bar">
-            <span class="lib-search-icon" aria-hidden="true">${ICONS.search}</span>
+            <span class="lib-search-icon" aria-hidden="true">${renderIcon('search', 18)}</span>
             <input type="search" id="lib-search-input" class="lib-search-input" placeholder="İngilizce, Türkçe veya eş anlam ara…"
                    value="${escapeHtml(STATE.directoryFilters.search || '')}" autocomplete="off" spellcheck="false"
                    aria-label="Kelime ara" aria-controls="lib-suggest" aria-autocomplete="list">
@@ -7238,8 +6166,7 @@
     STATE.library.searchOpen = true;
     STATE.directoryFilters.search = String(term || '');
     const container = document.getElementById('view-directory');
-    const shelf = document.getElementById('lib-shelf');
-    if (!container || !shelf) { renderDirectoryView(); return; }
+    if (!container || !libraryStage()) { renderDirectoryView(); return; }
     const old = document.getElementById('lib-search');
     if (old) old.remove();
     container.insertAdjacentHTML('beforeend', librarySearchHtml());
@@ -7255,7 +6182,7 @@
     clearTimeout(_librarySearchTimer);
     const layer = document.getElementById('lib-search');
     if (layer) layer.remove();
-    else if (!document.getElementById('lib-shelf')) renderDirectoryView();
+    else if (!libraryStage()) renderDirectoryView();
     if (!silent) { const btn = document.getElementById('lib-search-btn'); if (btn) btn.focus(); }
   }
 
@@ -7307,44 +6234,44 @@
     const n = (x) => x.toLocaleString('tr-TR');
     const isYds = STATE.activeModule === 'yds';
     const first = isYds ? `
-        <div class="lib-filter-group-title">YDS KELİME TÜRLERİ</div>
+        <h4>Kelime türü</h4>
         <div class="filter-chips-group" id="yds-pos-chips">
-          ${libraryChip('pos', 'all', `TÜM YDS (${n(WORDS_DATA.filter(isYDSWord).length)})`)}
-          ${libraryChip('pos', 'verb', 'AKADEMİK FİİLLER (VERBS)')}
-          ${libraryChip('pos', 'noun', 'AKADEMİK İSİMLER (NOUNS)')}
-          ${libraryChip('pos', 'adj_adv', 'SIFATLAR &amp; ZARFLAR')}
+          ${libraryChip('pos', 'all', `Tüm YDS (${n(WORDS_DATA.filter(isYDSWord).length)})`)}
+          ${libraryChip('pos', 'verb', 'Akademik fiiller')}
+          ${libraryChip('pos', 'noun', 'Akademik isimler')}
+          ${libraryChip('pos', 'adj_adv', 'Sıfatlar ve zarflar')}
         </div>` : `
-        <div class="lib-filter-group-title">KELİME KÜTÜPHANESİ</div>
+        <h4>Veri seti</h4>
         <div class="filter-chips-group" id="dataset-chips">
           ${libraryChip('dataset', 'all', `TÜM KÜTÜPHANELER (${n(WORDS_DATA.length)})`)}
-          ${libraryChip('dataset', 'maarif', `MAARİF MODELİ (${n(getActiveGradePool().length)})`)}
+          ${libraryChip('dataset', 'maarif', `Maarif Modeli (${n(getActiveGradePool().length)})`)}
           ${libraryChip('dataset', 'yds', `YDS &amp; YÖKDİL (${n(WORDS_DATA.filter(isYDSWord).length)})`)}
-          ${libraryChip('dataset', 'oxford', `KÜTÜPHANE (${n(WORDS_DATA.filter(isOxfordWord).length)})`)}
+          ${libraryChip('dataset', 'oxford', `Kütüphane (${n(WORDS_DATA.filter(isOxfordWord).length)})`)}
         </div>`;
     return `
       <div class="lib-filter-layer" id="lib-filters">
         <div class="lib-search-backdrop" data-lib-action="filters-close"></div>
         <div class="lib-filter-sheet" role="dialog" aria-modal="true" aria-labelledby="lib-filters-title">
           <div class="lib-filter-head">
-            <h3 id="lib-filters-title">Raf etiketi</h3>
+            <h3 id="lib-filters-title">Filtreler</h3>
             <button type="button" class="lib-round" data-lib-action="filters-close" aria-label="Filtreleri kapat">${renderIcon('cross', 18)}</button>
           </div>
           ${first}
-          <div class="lib-filter-group-title">CEFR DÜZEYLERİ</div>
+          <h4>${STATE.activeModule === 'maarif' ? 'Seviye' : 'CEFR'}</h4>
           <div class="filter-chips-group" id="cefr-chips">
-            ${libraryChip('cefr', 'all', 'TÜM DÜZEYLER')}
+            ${libraryChip('cefr', 'all', 'Tüm seviyeler')}
             ${['A1', 'A2', 'B1'].map(c => libraryChip('cefr', c, c)).join('')}
-            ${libraryChip('cefr', 'B2', 'B2 (ORTA-İLERİ)')}
-            ${libraryChip('cefr', 'C1', 'C1 (İLERİ AKADEMİK)')}
+            ${libraryChip('cefr', 'B2', 'B2 (orta-ileri)')}
+            ${libraryChip('cefr', 'C1', 'C1 (ileri akademik)')}
           </div>
-          <div class="lib-filter-group-title">DURUM</div>
+          <h4>Durum</h4>
           <div class="filter-chips-group" id="status-chips">
-            ${libraryChip('status', 'all', 'TÜMÜ')}
-            ${libraryChip('status', 'learned', `ÖĞRENİLENLER (${ud.learned.size})`)}
-            ${libraryChip('status', 'review', `TEKRAR EDİLECEKLER (${ud.review.size})`)}
-            ${libraryChip('status', 'starred', `FAVORİLER (${ud.starred.size})`)}
+            ${libraryChip('status', 'all', 'Tümü')}
+            ${libraryChip('status', 'learned', `Öğrenilenler (${ud.learned.size})`)}
+            ${libraryChip('status', 'review', `Tekrar edilecekler (${ud.review.size})`)}
+            ${libraryChip('status', 'starred', `Favoriler (${ud.starred.size})`)}
           </div>
-          <button type="button" class="lib-empty-btn lib-filter-clear" data-lib-action="filters-clear">Filtreleri temizle</button>
+          <button type="button" class="btn btn-soft lib-filter-clear" data-lib-action="filters-clear">Filtreleri temizle</button>
         </div>
       </div>
     `;
@@ -7354,7 +6281,7 @@
     if (!STATE.library.filtersOpen) libraryPushLayer('filters');
     STATE.library.filtersOpen = true;
     const container = document.getElementById('view-directory');
-    if (!container || !document.getElementById('lib-shelf')) { renderDirectoryView(); return; }
+    if (!container || !libraryStage()) { renderDirectoryView(); return; }
     const old = document.getElementById('lib-filters');
     if (old) old.remove();
     container.insertAdjacentHTML('beforeend', libraryFiltersHtml());
@@ -7367,7 +6294,7 @@
     STATE.library.filtersOpen = false;
     const layer = document.getElementById('lib-filters');
     if (layer) layer.remove();
-    else if (!document.getElementById('lib-shelf')) renderDirectoryView();
+    else if (!libraryStage()) renderDirectoryView();
     const label = document.getElementById('lib-filter-label');
     if (label) label.focus();
   }
@@ -7410,388 +6337,80 @@
   function renderStatsView() {
     const container = document.getElementById('view-stats');
     if (!container) return;
+    const mod = STATE.activeModule, maarif = mod === 'maarif', grade = getActiveGrade();
+    const learnedIn = ws => ws.filter(w => STATE.userData.learned.has(w.id)).length;
+    const pools = { maarif: getActiveGradePool(), yds: WORDS_DATA.filter(isYDSWord), oxford: WORDS_DATA.filter(isOxfordWord), all: WORDS_DATA };
+    const pool = pools[mod] || pools.maarif;
+    const quiz = STATE.userData.stats, srs = getSRSStats(), mistakes = getMistakeStats(), weak = getActiveMistakeWords();
 
-    const maarifWords = getActiveGradePool();
-    const maarifLearned = maarifWords.filter(w => STATE.userData.learned.has(w.id)).length;
-    const maarifPct = Math.round((maarifLearned / (maarifWords.length || 1)) * 100);
+    // Huni: her basamak bir öncekinin alt kümesi
+    const started = srs.learningCount + srs.reviewingCount + srs.masteredCount, firm = srs.reviewingCount + srs.masteredCount;
+    const step = (cls, n, label, note) => `
+      <li class="${cls}"><span><strong>${label}</strong><small>${note}</small></span><progress max="${pool.length || 1}" value="${n}" aria-label="${label}"></progress><b>${n.toLocaleString('tr-TR')}</b></li>`;
 
-    const ydsWords = WORDS_DATA.filter(isYDSWord);
-    const ydsLearned = ydsWords.filter(w => STATE.userData.learned.has(w.id)).length;
-    const ydsPct = Math.round((ydsLearned / (ydsWords.length || 1)) * 100);
-
-    const oxfordWords = WORDS_DATA.filter(isOxfordWord);
-    const oxfordLearned = oxfordWords.filter(w => STATE.userData.learned.has(w.id)).length;
-    const oxfordPct = Math.round((oxfordLearned / (oxfordWords.length || 1)) * 100);
-
-    const quizStats = STATE.userData.stats;
-    const quizAccuracy = quizStats.totalQuestions > 0 ? Math.round((quizStats.correctAnswers / quizStats.totalQuestions) * 100) : 0;
-
-    const srsStats = getSRSStats();
-    const mistakeStats = getMistakeStats();
-    const activeMistakesList = getActiveMistakeWords();
-
-    // 1. Maarif 8 Themes breakdown
-    let themesBreakdownHtml = '';
-    const statGrade = getActiveGrade();
-    const statUnits = (window.CURRICULUM_DATA && window.CURRICULUM_DATA[statGrade]) ? window.CURRICULUM_DATA[statGrade].units : [];
-    for (const unit of statUnits) {
-      const tWords = maarifWords.filter(w => (gradeWordMeta(w.id, statGrade) || {}).unitNum === unit.unitNum);
-      const tLearned = tWords.filter(w => STATE.userData.learned.has(w.id)).length;
-      const tPct = Math.round((tLearned / (tWords.length || 1)) * 100);
-      const tMeta = { code: unit.code, title: unit.title, titleTr: unit.titleTr };
-
-      themesBreakdownHtml += `
-        <div class="theme-stat-row">
-          <div class="theme-stat-label">
-            <div class="theme-stat-name">${tMeta.code}: ${tMeta.title}</div>
-            <div style="font-family: var(--dp-typography-mono); font-size: 0.78rem; color: var(--dp-color-ink-muted);">${tMeta.titleTr}</div>
-          </div>
-          <div class="theme-stat-bar-container">
-            <div style="height: 100%; width: ${tPct}%; background: var(--dp-color-accent);"></div>
-          </div>
-          <div style="font-family: var(--dp-typography-mono); font-size: 0.82rem; font-weight: 700; min-width: 96px; text-align: right;">
-            ${tLearned} / ${tWords.length} (%${tPct})
-          </div>
-        </div>
-      `;
-    }
-
-    // 2. YDS POS & Level Breakdown
-    const ydsVerbs = ydsWords.filter(w => getWordPOS(w) === 'verb');
-    const ydsNouns = ydsWords.filter(w => getWordPOS(w) === 'noun');
-    const ydsAdjs = ydsWords.filter(w => getWordPOS(w) === 'adj_adv');
-    const ydsB2 = ydsWords.filter(w => w.cefr === 'B2');
-    const ydsC1 = ydsWords.filter(w => w.cefr === 'C1');
-
-    const ydsItems = [
-      { name: 'C1 İleri Akademik Kelimeler', words: ydsC1 },
-      { name: 'B2 Orta-İleri Kelimeler', words: ydsB2 },
-      { name: 'Akademik Fiiller (Verbs)', words: ydsVerbs },
-      { name: 'Akademik İsimler (Nouns)', words: ydsNouns },
-      { name: 'Sıfatlar & Zarflar', words: ydsAdjs }
-    ];
-
-    let ydsBreakdownHtml = '';
-    ydsItems.forEach(item => {
-      const learned = item.words.filter(w => STATE.userData.learned.has(w.id)).length;
-      const pct = Math.round((learned / (item.words.length || 1)) * 100);
-      ydsBreakdownHtml += `
-        <div class="theme-stat-row">
-          <div class="theme-stat-label">
-            <div class="theme-stat-name">${item.name}</div>
-          </div>
-          <div class="theme-stat-bar-container">
-            <div style="height: 100%; width: ${pct}%; background: var(--dp-color-accent);"></div>
-          </div>
-          <div style="font-family: var(--dp-typography-mono); font-size: 0.82rem; font-weight: 700; min-width: 96px; text-align: right;">
-            ${learned} / ${item.words.length} (%${pct})
-          </div>
-        </div>
-      `;
-    });
-
-    // 3. Oxford CEFR breakdown
-    const cefrLevels = [
-      { level: 'A1', name: 'A1 Başlangıç (Beginner)' },
-      { level: 'A2', name: 'A2 Temel (Elementary)' },
-      { level: 'B1', name: 'B1 Eşik / Orta (Intermediate)' },
-      { level: 'B2', name: 'B2 Orta-İleri (Upper Intermediate)' },
-      { level: 'C1', name: 'C1 İleri (Advanced)' }
-    ];
-
-    let oxfordBreakdownHtml = '';
-    cefrLevels.forEach(item => {
-      const cWords = oxfordWords.filter(w => w.cefr === item.level);
-      const cLearned = cWords.filter(w => STATE.userData.learned.has(w.id)).length;
-      const cPct = Math.round((cLearned / (cWords.length || 1)) * 100);
-
-      oxfordBreakdownHtml += `
-        <div class="theme-stat-row">
-          <div class="theme-stat-label">
-            <div class="theme-stat-name" style="color: var(--dp-color-emphasis); font-weight: 700;">CEFR ${item.level}</div>
-            <div style="font-family: var(--dp-typography-mono); font-size: 0.78rem; color: var(--dp-color-ink-muted);">${item.name}</div>
-          </div>
-          <div class="theme-stat-bar-container">
-            <div style="height: 100%; width: ${cPct}%; background: var(--dp-color-accent);"></div>
-          </div>
-          <div style="font-family: var(--dp-typography-mono); font-size: 0.82rem; font-weight: 700; min-width: 96px; text-align: right;">
-            ${cLearned} / ${cWords.length} (%${cPct})
-          </div>
-        </div>
-      `;
-    });
-
-    // Aktif Müfredat Verileri (Home'dan taşınan hedef kontrolü)
-    const statSched = getMEBCalendarInfo().schedule;
-    let activeCurriculumTitle = `MEB Müfredatı (${statGrade}. Sınıf)`;
-    let activeFocusName = statSched ? `${statSched.unitCode}: ${statSched.unitTitleTr || statSched.unitTitle}` : 'Tüm Temalar';
-    let activeWords = maarifWords;
-    let activeLearned = maarifLearned;
-    let activePct = maarifPct;
-
-    if (STATE.activeModule === 'yds') {
-      activeCurriculumTitle = 'YDS & YÖKDİL Akademik Kelime Havuzu';
-      activeFocusName = 'B2 - C1 İleri Akademik Kelimeler';
-      activeWords = ydsWords;
-      activeLearned = ydsLearned;
-      activePct = ydsPct;
-    } else if (STATE.activeModule === 'oxford') {
-      activeCurriculumTitle = 'Kelime Kütüphanesi Standartları';
-      activeFocusName = 'A1 - C1 Düzey CEFR Kelimeleri';
-      activeWords = oxfordWords;
-      activeLearned = oxfordLearned;
-      activePct = oxfordPct;
-    } else if (STATE.activeModule === 'all') {
-      activeCurriculumTitle = 'Tüm Kelime Kütüphanesi';
-      activeFocusName = `${WORDS_DATA.length.toLocaleString('tr-TR')} Birleşik Kelime Arşivi`;
-      activeWords = WORDS_DATA;
-      activeLearned = STATE.userData.learned.size;
-      activePct = Math.round((activeLearned / (WORDS_DATA.length || 1)) * 100);
-    }
+    const units = (window.CURRICULUM_DATA && window.CURRICULUM_DATA[grade] && window.CURRICULUM_DATA[grade].units) || [];
+    const by = f => pool.filter(f);
+    const groups = maarif
+      ? units.map(u => [u.titleTr || u.title, pool.filter(w => (gradeWordMeta(w.id, grade) || {}).unitNum === u.unitNum)])
+      : mod === 'yds'
+        ? [['C1 ileri akademik', by(w => w.cefr === 'C1')], ['B2 orta-ileri', by(w => w.cefr === 'B2')], ['Akademik fiiller', by(w => getWordPOS(w) === 'verb')], ['Akademik isimler', by(w => getWordPOS(w) === 'noun')], ['Sıfatlar ve zarflar', by(w => getWordPOS(w) === 'adj_adv')]]
+        : [['A1', 'başlangıç'], ['A2', 'temel'], ['B1', 'orta'], ['B2', 'orta-ileri'], ['C1', 'ileri']].map(([c, t]) => [`${c} ${t}`, by(w => w.cefr === c)]);
+    const bar = (name, ws) => {
+      const n = learnedIn(ws);
+      return `<li><span>${escapeHtml(name)}</span><progress max="${ws.length || 1}" value="${n}" aria-label="${escapeHtml(name)}"></progress><b>${n.toLocaleString('tr-TR')}/${ws.length.toLocaleString('tr-TR')}</b></li>`;
+    };
+    const figure = (value, label) => `<div><dt>${label}</dt><dd>${value}</dd></div>`;
+    const worst = Math.max(1, ...weak.map(w => (STATE.userData.mistakes[w.id] || {}).wrongCount || 1));
+    const answered = quiz.totalQuestions || 0;
 
     container.innerHTML = `
-      <!-- AKTİF HEDEF MÜFREDAT & KAZANIM İSTASYONU (Home'dan Taşınan Modül) -->
-      <div class="stats-curriculum-station" style="border: var(--dp-border-rule) solid var(--dp-color-border); border-radius: var(--dp-radius-card); background: var(--dp-color-surface); padding: 24px; box-shadow: 0 4px 16px -2px rgba(23, 30, 25, 0.06); margin-bottom: 24px;">
-        <div style="display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 16px; margin-bottom: 16px;">
-          <div>
-            <div style="font-family: var(--dp-typography-mono); font-size: 0.78rem; font-weight: 800; color: var(--dp-color-accent-ink); text-transform: uppercase; margin-bottom: 4px; letter-spacing: 0.04em; display: flex; align-items: center; gap: 6px;">
-              ${renderIcon('target', 15)} <span>[ AKTİF MÜFREDAT VE KAZANIMLAR ]</span>
-            </div>
-            <h2 style="font-size: 1.5rem; font-weight: 800; margin: 0; letter-spacing: -0.02em;">
-              ${activeCurriculumTitle}
-            </h2>
-            <div style="font-family: var(--dp-typography-mono); font-size: 0.82rem; color: var(--dp-color-ink-muted); margin-top: 4px;">
-              Mevcut Odak: <strong style="color: var(--dp-color-ink);">${activeFocusName}</strong>
-            </div>
-          </div>
-          <div style="display: flex; gap: 10px; align-items: center; flex-wrap: wrap;">
-            <button class="ctrl-btn" onclick="window.APP.switchView('directory')" style="font-size: 0.78rem; padding: 6px 12px; background: var(--dp-color-ground); border: 1px solid var(--dp-color-border); border-radius: var(--dp-radius-nested); box-shadow: 0 4px 16px -2px rgba(23, 30, 25, 0.06); color: var(--dp-color-ink); display: inline-flex; align-items: center; gap: 6px;">
-              ${renderIcon('book', 14)} <span>KELİME DİZİNİ</span>
-            </button>
-            <button class="ctrl-btn" onclick="window.APP.switchView('quiz')" style="font-size: 0.78rem; padding: 6px 12px; background: var(--dp-color-field-support); color: var(--dp-color-ink); border: 1px solid var(--dp-color-border); border-radius: var(--dp-radius-nested); box-shadow: 0 4px 16px -2px rgba(23, 30, 25, 0.06); display: inline-flex; align-items: center; gap: 6px;">
-              ${renderIcon('zap', 14)} <span>KAZANIM TESTİ</span>
-            </button>
-          </div>
-        </div>
+      <section class="panel funnel">
+        <header>
+          <h2>Kelimeler nereye kadar geldi?</h2>
+          <p>${maarif ? `${grade}. sınıf havuzunda` : 'Bu rotada'} ${srs.newCount.toLocaleString('tr-TR')} yeni kelime seni bekliyor.</p>
+        </header>
+        <ol>
+          ${step('is-new', srs.newCount, 'Yeni', 'henüz başlamadın')}
+          ${step('is-started', started, 'Öğrenilen', 'en az bir kez çalıştın')}
+          ${step('is-firm', firm, 'Pekiştirilen', '4 gün ve daha uzun arayla hatırlıyorsun')}
+          ${step('is-kept', srs.masteredCount, 'Kalıcı', '2 haftadan uzun arayla hatırlıyorsun')}
+        </ol>
+      </section>
 
-        <div style="background: var(--dp-color-ground); border: 1px solid var(--dp-color-border); border-radius: var(--dp-radius-nested); padding: 16px; box-shadow: 0 4px 16px -2px rgba(23, 30, 25, 0.06);">
-          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; flex-wrap: wrap; gap: 8px;">
-            <span style="font-family: var(--dp-typography-mono); font-size: 0.76rem; font-weight: 800; text-transform: uppercase;">
-              MÜFREDAT TAMAMLANMA ORANI
-            </span>
-            <span style="font-family: var(--dp-typography-mono); font-size: 0.95rem; font-weight: 900; color: var(--dp-color-accent-ink);">
-              %${activePct} (${activeLearned} / ${activeWords.length} KELİME)
-            </span>
-          </div>
-          <div style="height: 16px; border: 1px solid var(--dp-color-border); border-radius: var(--dp-radius-pill); background: var(--dp-color-surface); overflow: hidden;">
-            <div style="height: 100%; width: ${activePct}%; background: var(--dp-color-field); border-radius: var(--dp-radius-pill); transition: width 0.3s cubic-bezier(0.2, 0, 0, 1);"></div>
-          </div>
-        </div>
-      </div>
+      <section class="stats-grid">
+        <article class="panel bars">
+          <header><h3>${maarif ? 'Temalara göre' : 'Seviye ve türe göre'}</h3><p>Öğrendim dediğin kelimeler</p></header>
+          <ul>${groups.map(([n, ws]) => bar(n, ws)).join('')}</ul>
+        </article>
+        <article class="panel weak">
+          <header><h3>Zayıf noktalar</h3><p>${weak.length ? 'En çok yanıldığın kelimeler' : 'Hata Defteri'}</p></header>
+          ${weak.length ? `
+          <ul>${weak.slice().sort((a, b) => ((STATE.userData.mistakes[b.id] || {}).wrongCount || 0) - ((STATE.userData.mistakes[a.id] || {}).wrongCount || 0)).slice(0, 6).map(w => {
+            const n = (STATE.userData.mistakes[w.id] || {}).wrongCount || 1;
+            return `<li><strong lang="en">${escapeHtml(w.en)}</strong><span>${escapeHtml(w.tr || '')}</span><progress max="${worst}" value="${n}" aria-label="${n} hata"></progress><b>${n} hata</b></li>`;
+          }).join('')}</ul>
+          <footer><button type="button" class="btn btn-primary btn-sm" onclick="window.APP.openReviewQueue('mistakes')">${renderIcon('repeat', 16)} ${weak.length} kelimeyi çalış</button></footer>` : `
+          <p class="weak-none">${renderIcon('check', 20)} Bekleyen hatan yok. Yanıldığın kelimeler burada toplanır.</p>`}
+        </article>
+      </section>
 
-      <div class="stats-summary-grid">
-        <div class="stat-metric-card glass-panel">
-          <div class="metric-val">${maarifLearned} <span style="font-size: 0.9rem; color: var(--dp-color-ink-muted);">/ ${maarifWords.length}</span></div>
-          <div class="metric-title">MEB ${statGrade}. SINIF (%${maarifPct})</div>
-        </div>
-        <div class="stat-metric-card glass-panel">
-          <div class="metric-val" style="color: var(--dp-color-accent-ink);">${ydsLearned} <span style="font-size: 0.9rem; color: var(--dp-color-ink-muted);">/ ${ydsWords.length}</span></div>
-          <div class="metric-title">YDS &amp; YÖKDİL AKADEMİK (%${ydsPct})</div>
-        </div>
-        <div class="stat-metric-card glass-panel">
-          <div class="metric-val">${oxfordLearned} <span style="font-size: 0.9rem; color: var(--dp-color-ink-muted);">/ ${oxfordWords.length}</span></div>
-          <div class="metric-title">KELİME KÜTÜPHANESİ (%${oxfordPct})</div>
-        </div>
-        <div class="stat-metric-card glass-panel">
-          <div class="metric-val" style="color: var(--dp-color-emphasis);">${quizAccuracy}%</div>
-          <div class="metric-title">TEST DOĞRULUĞU (MAKS SERİ: ${quizStats.bestStreak})</div>
-        </div>
-      </div>
+      <section class="stats-grid">
+        <article class="panel figures">
+          <h3>Testler ve konuşma</h3>
+          <dl>
+            ${figure(answered ? `${quiz.correctAnswers}/${answered}` : '0', 'Doğru cevap')}
+            ${figure(quiz.bestStreak || 0, 'En uzun doğru serisi')}
+            ${figure(mistakes.clearedMistakes, 'Kurtarılan hata')}
+            ${figure(quiz.speakingAttempts ? `${quiz.speakingSuccesses || 0}/${quiz.speakingAttempts}` : '0', 'Başarılı telaffuz')}
+          </dl>
+        </article>
+        <article class="panel bars">
+          <header><h3>Bütün rotalar</h3><p>Hangisinde ne kadar yol aldın?</p></header>
+          <ul>${bar(`MEB ${grade}. sınıf`, pools.maarif)}${bar('YDS ve YÖKDİL', pools.yds)}${bar('Kelime Kütüphanesi', pools.oxford)}</ul>
+        </article>
+      </section>
 
-      <div class="themes-breakdown-card glass-panel" style="margin-bottom: 20px;">
-        <h3 style="margin-bottom: 14px; text-transform: uppercase; letter-spacing: 0.03em;">
-          YDS &amp; YÖKDİL AKADEMİK SEVİYE VE TÜR DAĞILIMI
-        </h3>
-        ${ydsBreakdownHtml}
-      </div>
-
-      <div class="themes-breakdown-card glass-panel" style="margin-bottom: 20px;">
-        <h3 style="margin-bottom: 14px; text-transform: uppercase; letter-spacing: 0.03em;">
-          MEB ${statGrade}. SINIF MÜFREDATI (${statUnits.length} TEMA/ÜNİTE İLERLEMESİ)
-        </h3>
-        ${themesBreakdownHtml}
-      </div>
-
-      <div class="themes-breakdown-card glass-panel" style="margin-bottom: 20px;">
-        <h3 style="margin-bottom: 14px; text-transform: uppercase; letter-spacing: 0.03em;">
-          KELİME KÜTÜPHANESİ (CEFR SEVİYE DAĞILIMI)
-        </h3>
-        ${oxfordBreakdownHtml}
-      </div>
-
-      <!-- 4. SM-2 ARALIKLI TEKRAR & BİLİŞSEL HAFIZA MATRİSİ -->
-      <div class="themes-breakdown-card glass-panel" style="margin-bottom: 20px;">
-        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:14px;">
-          <h3 style="margin:0; text-transform: uppercase; letter-spacing: 0.03em; display:flex; align-items:center; gap:8px;">
-            ${renderIcon('brain', 16)} <span>SM-2 BİLİŞSEL HAFIZA &amp; KALICILIK MATRİSİ</span>
-          </h3>
-          <span class="pedagogy-station-badge">HAFIZA GÜCÜ: %${srsStats.retentionRate}</span>
-        </div>
-        <p style="font-size:0.85rem; color:var(--dp-color-ink-muted); margin-bottom:16px;">
-          Kelimelerin kısa vadeli bellekten uzun vadeli kalıcı belleğe geçiş aşamaları:
-        </p>
-        
-        <div class="srs-retention-tier-grid">
-          <div class="srs-tier-card tier-new">
-            <div class="srs-tier-top">
-              <span class="srs-tier-name" style="display:inline-flex; align-items:center; gap:6px;">${renderIcon('circleDot', 13)} Yeni / Henüz Başlanmadı</span>
-              <strong class="srs-tier-num">${srsStats.newCount}</strong>
-            </div>
-            <div class="srs-tier-bar-bg"><div class="srs-tier-bar-fill" style="width:${Math.round((srsStats.newCount / (srsStats.total || 1)) * 100)}%;"></div></div>
-            <span class="srs-tier-desc">0 tekrar (havuzda bekliyor)</span>
-          </div>
-
-          <div class="srs-tier-card tier-learning">
-            <div class="srs-tier-top">
-              <span class="srs-tier-name" style="display:inline-flex; align-items:center; gap:6px;">${renderIcon('zap', 13)} Öğreniliyor (1–3 Gün)</span>
-              <strong class="srs-tier-num">${srsStats.learningCount}</strong>
-            </div>
-            <div class="srs-tier-bar-bg"><div class="srs-tier-bar-fill" style="width:${Math.round((srsStats.learningCount / (srsStats.total || 1)) * 100)}%;"></div></div>
-            <span class="srs-tier-desc">Kısa vadeli hafıza aşamasında</span>
-          </div>
-
-          <div class="srs-tier-card tier-reviewing">
-            <div class="srs-tier-top">
-              <span class="srs-tier-name" style="display:inline-flex; align-items:center; gap:6px;">${renderIcon('sparkles', 13)} Pekiştiriliyor (4–14 Gün)</span>
-              <strong class="srs-tier-num">${srsStats.reviewingCount}</strong>
-            </div>
-            <div class="srs-tier-bar-bg"><div class="srs-tier-bar-fill" style="width:${Math.round((srsStats.reviewingCount / (srsStats.total || 1)) * 100)}%;"></div></div>
-            <span class="srs-tier-desc">Orta vadeli bellek aktarımı</span>
-          </div>
-
-          <div class="srs-tier-card tier-mastered">
-            <div class="srs-tier-top">
-              <span class="srs-tier-name" style="display:inline-flex; align-items:center; gap:6px;">${renderIcon('check', 13)} Öğrenildi (15+ Gün)</span>
-              <strong class="srs-tier-num">${srsStats.masteredCount}</strong>
-            </div>
-            <div class="srs-tier-bar-bg"><div class="srs-tier-bar-fill" style="width:${Math.round((srsStats.masteredCount / (srsStats.total || 1)) * 100)}%;"></div></div>
-            <span class="srs-tier-desc">Kalıcı olarak zihne yerleşti</span>
-          </div>
-        </div>
-      </div>
-
-      <!-- 5. AKILLI HATA DEFTERİ & KURTARMA TELEMETRİSİ -->
-      <div class="themes-breakdown-card glass-panel" style="margin-bottom: 20px;">
-        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:14px;">
-          <h3 style="margin:0; text-transform: uppercase; letter-spacing: 0.03em; display:flex; align-items:center; gap:8px;">
-            ${renderIcon('alert', 16)} <span>HATA DEFTERİ VE ZAYIF NOKTALAR</span>
-          </h3>
-          <span class="pedagogy-station-badge mistake">KURTARMA BAŞARISI: %${mistakeStats.recoveryRate}</span>
-        </div>
-
-        <div class="stats-summary-grid" style="margin-bottom:16px;">
-          <div class="stat-metric-card glass-panel" style="padding:14px;">
-            <div class="metric-val" style="font-size:1.4rem;">${mistakeStats.totalMistakeEvents}</div>
-            <div class="metric-title">TOPLAM HATA OLAYI</div>
-          </div>
-          <div class="stat-metric-card glass-panel" style="padding:14px;">
-            <div class="metric-val" style="font-size:1.4rem; color: var(--dp-color-accent-ink);">${mistakeStats.activeMistakes}</div>
-            <div class="metric-title">AKTİF BEKLEYEN ZAYIF NOKTA</div>
-          </div>
-          <div class="stat-metric-card glass-panel" style="padding:14px;">
-            <div class="metric-val" style="font-size:1.4rem; color:#008744;">${mistakeStats.clearedMistakes}</div>
-            <div class="metric-title">KURTARILAN / TEMİZLENEN</div>
-          </div>
-          <div class="stat-metric-card glass-panel" style="padding:14px;">
-            <div class="metric-val" style="font-size:1.4rem; color: var(--dp-color-accent-ink);">%${mistakeStats.recoveryRate}</div>
-            <div class="metric-title">HATA KURTARMA ORANI</div>
-          </div>
-        </div>
-
-        ${activeMistakesList.length === 0 ? `
-          <div style="padding: 24px 12px; color: var(--dp-color-ink-muted); font-size: 0.88rem; text-align: center;">
-            [ 0 HATA ] Hata Defteriniz tertemiz! Yanıldığınız kelimeler otomatik olarak burada hedeflenir.
-          </div>
-        ` : `
-          <div class="mistake-table-container">
-            <table class="dash-terminal-table" style="width:100%; font-size:0.85rem;">
-              <thead>
-                <tr>
-                  <th>KELİME</th>
-                  <th>ANLAMI</th>
-                  <th>HATA SAYISI</th>
-                  <th>SON HATA</th>
-                  <th>İŞLEM</th>
-                </tr>
-              </thead>
-              <tbody>
-                ${activeMistakesList.slice(0, 8).map(w => {
-                  const m = STATE.userData.mistakes[w.id];
-                  return `
-                    <tr>
-                      <td><strong>${w.en}</strong></td>
-                      <td>${w.tr || '-'}</td>
-                      <td><span class="pedagogy-badge mistake-badge">${m ? m.wrongCount : 1}x Hata</span></td>
-                      <td>${m ? m.lastWrongDate : '-'}</td>
-                      <td>
-                        <button type="button" class="ctrl-btn" style="padding:4px 8px; font-size:0.75rem;" onclick="window.APP.retestDebugWord('${w.en.replace(/'/g, "\\'")}')">
-                          Test Et ↺
-                        </button>
-                      </td>
-                    </tr>
-                  `;
-                }).join('')}
-              </tbody>
-            </table>
-          </div>
-        `}
-      </div>
-
-      <!-- 6. SPEAKING & TELAFFUZ KOÇU TELEMETRİSİ -->
-      <div class="themes-breakdown-card glass-panel" style="margin-bottom: 20px;">
-        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:14px;">
-          <h3 style="margin:0; text-transform: uppercase; letter-spacing: 0.03em; display:flex; align-items:center; gap:8px;">
-            ${renderIcon('mic', 16)} <span>SPEAKING &amp; TELAFFUZ KOÇU TELEMETRİSİ</span>
-          </h3>
-          <span class="pedagogy-station-badge" style="border-color:var(--dp-color-emphasis); color:var(--dp-color-emphasis);">
-            AKSAN: ${STATE.settings.accent || 'en-GB'}
-          </span>
-        </div>
-        <p style="font-size:0.85rem; color:var(--dp-color-ink-muted); margin-bottom:16px;">
-          Mikrofon destekli konuşma tanıma ve fonetik benzerlik testlerinin sonuçları:
-        </p>
-
-        <div class="stats-summary-grid">
-          <div class="stat-metric-card glass-panel" style="padding:14px;">
-            <div class="metric-val" style="font-size:1.4rem;">${quizStats.speakingAttempts || 0}</div>
-            <div class="metric-title">TOPLAM SPEAKING DENEMESİ</div>
-          </div>
-          <div class="stat-metric-card glass-panel" style="padding:14px;">
-            <div class="metric-val" style="font-size:1.4rem; color:#008744;">${quizStats.speakingSuccesses || 0}</div>
-            <div class="metric-title">BAŞARILI TELAFFUZ (≥%70)</div>
-          </div>
-          <div class="stat-metric-card glass-panel" style="padding:14px;">
-            <div class="metric-val" style="font-size:1.4rem; color:var(--dp-color-emphasis);">
-              %${quizStats.speakingAttempts > 0 ? Math.round(((quizStats.speakingSuccesses || 0) / quizStats.speakingAttempts) * 100) : 0}
-            </div>
-            <div class="metric-title">TELAFFUZ BAŞARI ORANI</div>
-          </div>
-          <div class="stat-metric-card glass-panel" style="padding:14px;">
-            <div class="metric-val" style="font-size:1.4rem; color: var(--dp-color-accent-ink);">
-              ${isSpeechRecognitionSupported() ? 'AKTİF ✓' : 'DESTEKLENMİYOR ✕'}
-            </div>
-            <div class="metric-title">TARAYICI SES MOTORU</div>
-          </div>
-        </div>
-      </div>
-
-      <div class="glass-panel" style="padding: 20px; text-align: center;">
-        <p style="color: var(--dp-color-ink-muted); font-size: 0.85rem; margin-bottom: 12px;">Tüm yerel ilerleme verilerini sıfırlamak ister misiniz?</p>
-        <button class="ctrl-btn" style="border-color: var(--dp-color-error); margin: 0 auto;" onclick="window.APP.resetAllProgress()">
-          İLERLEME VERİLERİNİ SIFIRLA
-        </button>
-      </div>
-    `;
+      <footer class="stats-foot"><p>İlerlemen yalnız bu cihazda durur.</p><button type="button" class="btn btn-ghost btn-sm btn-danger" onclick="window.APP.resetAllProgress()">İlerlemeyi sıfırla</button></footer>`;
   }
 
   // ==========================================================================
@@ -7800,245 +6419,34 @@
   // ==========================================================================
   let canopyTimer = null;
 
-  function updateContextCanopy(viewName, triggerExpand = false) {
+  function updateContextCanopy() {
     const mod = STATE.activeModule || 'maarif';
-    const view = viewName || STATE.currentView || 'home';
-
-    // Update Header Route Pill (Primary Route & Grade Indicator)
-    const hrIcon = document.getElementById('header-route-icon');
-    const hrLabel = document.getElementById('header-route-label');
-    const hrPill = document.getElementById('header-route-pill-btn');
-    if (hrIcon) {
-      const iconKey = mod === 'maarif' ? 'school' : (mod === 'yds' ? 'target' : 'book');
-      hrIcon.innerHTML = renderIcon(iconKey, 18, 'hrp-svg-icon');
-      hrIcon.setAttribute('data-icon', iconKey);
+    const icon = document.getElementById('header-route-icon');
+    const label = document.getElementById('header-route-label');
+    const pill = document.getElementById('header-route-pill-btn');
+    if (icon) {
+      const key = mod === 'maarif' ? 'school' : (mod === 'yds' ? 'target' : 'book');
+      icon.innerHTML = renderIcon(key, 18, 'hrp-svg-icon');
+      icon.setAttribute('data-icon', key);
     }
-    if (hrLabel) {
-      if (mod === 'maarif') {
-        const gNum = STATE.selectedGrade || 5;
-        hrLabel.textContent = `${gNum}. Sınıf MEB`;
-      } else if (mod === 'yds') {
-        hrLabel.textContent = 'YDS / YÖKDİL';
-      } else if (mod === 'oxford') {
-        hrLabel.textContent = 'Kütüphane';
-      } else {
-        hrLabel.textContent = 'Tüm Kütüphane';
-      }
+    if (label) {
+      label.textContent = { maarif: `${STATE.selectedGrade || 5}. Sınıf MEB`, yds: 'YDS / YÖKDİL', oxford: 'Kütüphane' }[mod] || 'Tüm Kütüphane';
     }
-    if (hrPill) hrPill.setAttribute('data-active-module', mod);
+    if (pill) pill.setAttribute('data-active-module', mod);
+  }
 
-    // Safely update legacy canopy if element exists
-    const canopy = document.getElementById('context-canopy');
-    if (!canopy) return;
-
-    const modBadges = {
-      maarif: 'MEB',
-      yds: 'YDS',
-      oxford: 'KÜT',
-      all: 'TÜM'
-    };
-
-    const modFullNames = {
-      maarif: 'K-12 MEB Müfredatı',
-      yds: 'YDS & YÖKDİL Akademik',
-      oxford: 'Kelime Kütüphanesi',
-      all: 'Tüm Kütüphane'
-    };
-
-    let modBadge = modBadges[mod] || 'MEB';
-    let modFullName = modFullNames[mod] || 'MEB Müfredatı';
-
-    if (mod === 'maarif') {
-      const gNum = STATE.selectedGrade || 5;
-      const gData = (typeof window !== 'undefined' && window.CURRICULUM_DATA && window.CURRICULUM_DATA[gNum]) || null;
-      if (gData) {
-        modBadge = gData.badge || `${gNum}. SINIF`;
-        const sched = (typeof window !== 'undefined' && window.CURRICULUM_CLASSIFIER) ? (STATE.activeCurriculumWeek ? window.CURRICULUM_CLASSIFIER.getWeekByNumber(gNum, STATE.activeCurriculumWeek) : window.CURRICULUM_CLASSIFIER.getSchedule(gNum)) : null;
-        const uTitle = sched ? sched.unitTitle : (gData.units[0]?.title || 'Müfredat');
-        modFullName = `${gData.name} • ${uTitle}`;
-      }
-    }
-
-    const viewTitles = {
-      home: 'Kontrol Merkezi',
-      daily: mod === 'yds' ? "Günün 20'si" : (mod === 'maarif' ? "Müfredat Takibi" : "Günün Çalışması"),
-      flashcard: 'Flashcard Kartları',
-      quiz: mod === 'yds' ? 'YDS Cloze & Test' : (mod === 'maarif' ? 'Kazanım Değerlendirme' : 'Quiz & Sınav'),
-      directory: 'Kelime Havuzu',
-      stats: 'İlerleme & Analiz'
-    };
-
-    const badgeEl = document.getElementById('canopy-module-badge');
-    const nameEl = document.getElementById('canopy-module-name');
-    const viewEl = document.getElementById('canopy-view-name');
-
-    if (badgeEl) badgeEl.textContent = modBadge;
-    if (nameEl) nameEl.textContent = modFullName;
-    if (viewEl) viewEl.textContent = viewTitles[view] || view;
-
-    // Set theme class on canopy
-    canopy.classList.remove('mod-maarif', 'mod-yds', 'mod-oxford', 'mod-all');
-    canopy.classList.add(`mod-${mod}`);
-
-    if (triggerExpand) {
-      if (canopyTimer) clearTimeout(canopyTimer);
-      canopy.classList.remove('canopy-docked');
-      canopy.classList.add('canopy-expanded');
-
-      canopyTimer = setTimeout(() => {
-        canopy.classList.remove('canopy-expanded');
-        canopy.classList.add('canopy-docked');
-      }, 3200);
-    }
+  function viewTitle(view) {
+    const mod = STATE.activeModule;
+    return {
+      home: 'Bugün', daily: mod === 'maarif' ? 'Günün Çalışması' : 'Günün Kelimeleri',
+      flashcard: 'Kartlar', quiz: 'Quiz ve Test', directory: 'Kelime Havuzu', stats: 'İstatistik',
+      notebooks: 'Renkli Defterler', grammar: 'Gramer', sorubankasi: 'Soru Bankası'
+    }[view] || 'Learnish';
   }
 
   // ==========================================================================
   // NAVIGATION & BREADCRUMB CONTROLLERS (Live Architectural Telemetry)
   // ==========================================================================
-  function updateBreadcrumb(viewName) {
-    const modText = document.getElementById('breadcrumb-module-text') || document.getElementById('breadcrumb-module-label');
-    const viewLabel = document.getElementById('breadcrumb-view-label');
-    const badgeContainer = document.getElementById('breadcrumb-dynamic-badge') || document.getElementById('breadcrumb-context-badge');
-    const backBtn = document.getElementById('breadcrumb-back-btn');
-    const sidebarTelemetry = document.getElementById('sidebar-telemetry-badge');
-
-    if (!modText && !viewLabel && !badgeContainer && !backBtn && !sidebarTelemetry) {
-      return;
-    }
-
-    const moduleNames = {
-      maarif: `MEB MÜFREDATI • ${getActiveGrade()}. SINIF`,
-      yds: 'YDS & YÖKDİL AKADEMİK',
-      oxford: 'KELİME KÜTÜPHANESİ',
-      all: 'TÜM KÜTÜPHANE'
-    };
-
-    const viewNames = {
-      home: "KONTROL MERKEZİ",
-      daily: STATE.activeModule === 'yds' ? "YDS WORKOUT" : "GÜNÜN 10'LUSU",
-      flashcard: "FLASHCARD KARTLARI",
-      quiz: STATE.activeModule === 'yds' ? "YDS SİMÜLATÖR" : "DEĞERLENDİRME TESTİ",
-      directory: "KELİME HAVUZU",
-      stats: "İLERLEME VE ANALİZ"
-    };
-
-    if (modText) {
-      modText.innerText = moduleNames[STATE.activeModule] || moduleNames.maarif;
-    }
-    if (viewLabel) {
-      viewLabel.innerText = viewNames[viewName] || viewName;
-    }
-
-    // Compute Daily Goal telemetry for both sidebar footer & daily view badge
-    const isYds = STATE.activeModule === 'yds';
-    const isOxford = STATE.activeModule === 'oxford';
-    const targetPool = isYds 
-      ? WORDS_DATA.filter(isYDSWord) 
-      : (isOxford ? WORDS_DATA.filter(isOxfordWord) : getActiveGradePool());
-    
-    const bSize = isYds ? 20 : (isOxford ? 25 : 10);
-    const start = (STATE.currentDay - 1) * bSize;
-    const dayWords = targetPool.slice(start, start + bSize);
-    const dayLearned = dayWords.filter(w => STATE.userData.learned.has(w.id)).length;
-    const totalDay = dayWords.length || bSize;
-    const dayPct = Math.round((dayLearned / (totalDay || 1)) * 100);
-    const themeNum = (dayWords[0] && dayWords[0].themeNum) ? dayWords[0].themeNum : Math.min(8, Math.max(1, Math.ceil(STATE.currentDay / 10)));
-    const dayTitle = isYds ? `GÜN ${STATE.currentDay}` : (isOxford ? `GÜN ${STATE.currentDay}` : `GÜN ${STATE.currentDay} • TEMA ${themeNum}`);
-    const isDone = dayLearned >= totalDay && totalDay > 0;
-
-    const dailyTelemetryHtml = `
-      <div class="badge-live-progress ${isDone ? 'celebrating' : ''}" title="Günlük Hedef İlerlemesi (%${dayPct})">
-        <div class="badge-live-header">
-          <span class="badge-day-label">${dayTitle}</span>
-          <span class="badge-live-counter"><strong>${dayLearned}</strong>/${totalDay} KELİME</span>
-          <span class="badge-live-stars">%${dayPct}</span>
-        </div>
-        <div class="badge-mini-track" role="progressbar" aria-valuenow="${dayPct}" aria-valuemin="0" aria-valuemax="100">
-          <div class="badge-mini-fill ${isDone ? 'completed' : ''}" style="width: ${dayPct}%;"></div>
-        </div>
-      </div>
-    `;
-
-    if (sidebarTelemetry) {
-      sidebarTelemetry.innerHTML = dailyTelemetryHtml;
-    }
-
-    if (badgeContainer) {
-      if (viewName === 'daily' || viewName === 'home') {
-        badgeContainer.innerHTML = dailyTelemetryHtml;
-        badgeContainer.style.display = 'inline-flex';
-
-      } else if (viewName === 'quiz') {
-        const qState = STATE.quizState;
-        if (qState && qState.active && qState.questions && qState.questions.length > 0) {
-          const currentIdx = Math.min(qState.currentIndex + 1, qState.questions.length);
-          const totalQ = qState.questions.length;
-          const qPct = Math.round(((qState.currentIndex) / totalQ) * 100);
-
-          badgeContainer.innerHTML = `
-            <div class="badge-live-progress quiz-mode" title="Canlı Test İlerlemesi">
-              <div class="badge-live-header">
-                <span class="badge-day-label">SORU ${currentIdx}/${totalQ}</span>
-                <span class="badge-live-counter">DOĞRU: ${qState.score}</span>
-                <span class="badge-streak-flame">SERİ: ${qState.streak}</span>
-              </div>
-              <div class="badge-mini-track" role="progressbar" aria-valuenow="${qPct}" aria-valuemin="0" aria-valuemax="100">
-                <div class="badge-mini-fill fill-quiz" style="width: ${qPct}%;"></div>
-              </div>
-            </div>
-          `;
-        } else {
-          badgeContainer.innerHTML = `
-            <div class="badge-live-progress" title="Test Modu">
-              <div class="badge-live-header">
-                <span class="badge-day-label">TEST MODÜLÜ</span>
-                <span class="badge-live-counter">HAZIR</span>
-              </div>
-              <div class="badge-mini-track">
-                <div class="badge-mini-fill fill-quiz" style="width: 100%;"></div>
-              </div>
-            </div>
-          `;
-        }
-        badgeContainer.style.display = 'inline-flex';
-
-      } else if (viewName === 'flashcard') {
-        const totalFc = STATE.filteredFlashcards ? STATE.filteredFlashcards.length : 0;
-        const currentFc = totalFc > 0 ? (STATE.activeFlashcardIndex + 1) : 0;
-        const fcPct = totalFc > 0 ? Math.round((currentFc / totalFc) * 100) : 0;
-
-        badgeContainer.innerHTML = `
-          <div class="badge-live-progress fc-mode" title="Flashcard İlerlemesi">
-            <div class="badge-live-header">
-              <span class="badge-day-label">KART ${currentFc}/${totalFc}</span>
-              <span class="badge-live-counter">%${fcPct}</span>
-            </div>
-            <div class="badge-mini-track" role="progressbar" aria-valuenow="${fcPct}" aria-valuemin="0" aria-valuemax="100">
-              <div class="badge-mini-fill fill-fc" style="width: ${fcPct}%;"></div>
-            </div>
-          </div>
-        `;
-        badgeContainer.style.display = 'inline-flex';
-
-      } else {
-        const label = STATE.activeModule === 'yds' ? 'YDS/YÖKDİL' : (STATE.activeModule === 'oxford' ? 'KÜTÜPHANE' : 'MAARİF MODELİ');
-        badgeContainer.innerHTML = `
-          <span class="badge-day">${label}</span>
-        `;
-        badgeContainer.style.display = 'inline-flex';
-      }
-    }
-
-    if (backBtn) {
-      if (viewName === 'home') {
-        backBtn.style.opacity = '0.55';
-        backBtn.title = 'Zaten Kontrol Merkezindesiniz';
-      } else {
-        backBtn.style.opacity = '1';
-        backBtn.title = 'Önceki Görünüme Dön';
-      }
-    }
-  }
 
   function goHome() {
     switchView('home');
@@ -8079,6 +6487,7 @@
       // Sözlükten çıkınca açık kitap/panel kalmasın; dönüşte yeniden açılmasın
       Object.assign(STATE.library, { bookId: null, searchOpen: false, filtersOpen: false, dirty: false });
     }
+    if (viewName !== 'flashcard') STATE.flashcardFocus = false;
     STATE.currentView = viewName;
     if (!STATE.viewHistory) STATE.viewHistory = ['home'];
     if (STATE.viewHistory[STATE.viewHistory.length - 1] !== viewName) {
@@ -8093,53 +6502,26 @@
       }
     }
 
-    document.querySelectorAll('.nav-btn').forEach(btn => {
-      btn.classList.toggle('active', btn.getAttribute('data-view') === viewName);
+    document.querySelectorAll('[data-maarif-nav="true"]').forEach(el => {
+      el.hidden = STATE.activeModule !== 'maarif';
     });
-    moveNavPill();
+
+    document.querySelectorAll('.nav-btn').forEach(btn => {
+      const isCurrent = btn.getAttribute('data-view') === viewName;
+      btn.classList.toggle('active', isCurrent);
+      if (isCurrent) btn.setAttribute('aria-current', 'page');
+      else btn.removeAttribute('aria-current');
+    });
 
     document.querySelectorAll('.view-section').forEach(sec => {
       sec.classList.toggle('active', sec.id === `view-${viewName}`);
     });
 
     const titleEl = document.getElementById('header-user-title');
+    if (titleEl) titleEl.textContent = viewTitle(viewName);
     const labelEl = document.getElementById('header-greeting-label');
-    const modTitles = {
-      maarif: 'MEB Müfredatı',
-      yds: 'YDS & YÖKDİL Akademik',
-      oxford: 'Kelime Kütüphanesi',
-      all: 'Tüm Kütüphane'
-    };
-    const viewLabels = {
-      home: 'GÜNLÜK HEDEF • LEARNISH',
-      daily: 'GÜNLÜK ÇALIŞMA • WORKOUT',
-      flashcard: 'FLASHCARD • KART İNCELEME',
-      quiz: 'KAZANIM SINAVI • TEST',
-      directory: 'KELİME HAVUZU • ARAMA',
-      stats: 'ÖĞRENİM TELEMETRİSİ • ANALİZ',
-      notebooks: 'RENKLİ DEFTERLER • KADEME',
-      grammar: 'GRAMER • YAPILAR',
-      sorubankasi: 'SORU BANKASI • TEMALAR'
-    };
-    const activeModName = modTitles[STATE.activeModule] || 'MEB Müfredatı';
-    if (labelEl) {
-      const baseLabel = viewLabels[viewName] || 'GÜNLÜK HEDEF • LEARNISH';
-      labelEl.textContent = `${baseLabel} • ${activeModName.toUpperCase()}`;
-    }
-    if (titleEl) {
-      if (viewName === 'home') titleEl.textContent = activeModName;
-      else if (viewName === 'daily') titleEl.textContent = STATE.activeModule === 'yds' ? "Günün 20'si (YDS)" : "Günün 10'lusu (MEB)";
-      else if (viewName === 'flashcard') titleEl.textContent = `Flashcard (${activeModName})`;
-      else if (viewName === 'quiz') titleEl.textContent = `Quiz & Test (${activeModName})`;
-      else if (viewName === 'directory') titleEl.textContent = `Kelime Havuzu (${activeModName})`;
-      else if (viewName === 'stats') titleEl.textContent = `İstatistik (${activeModName})`;
-      else if (viewName === 'notebooks') titleEl.textContent = `Renkli Defterler (${activeModName})`;
-      else if (viewName === 'grammar') titleEl.textContent = `Gramer (${activeModName})`;
-      else if (viewName === 'sorubankasi') titleEl.textContent = `Soru Bankası (${activeModName})`;
-    }
-
-    // Trigger Context Canopy ("İşte Buradasınız" Tülü & Haber Verici Çizgisi)
-    updateContextCanopy(viewName, true);
+    if (labelEl) labelEl.textContent = (viewName === 'daily' ? 'Günlük Çalışma' : viewTitle(viewName)).toLocaleUpperCase('tr-TR');
+    updateContextCanopy();
 
     if (viewName === 'home') renderHomeView();
     if (viewName === 'daily') renderDailyView();
@@ -8150,6 +6532,7 @@
     if (viewName === 'notebooks') renderNotebooksView();
     if (viewName === 'grammar') renderGrammarView();
     if (viewName === 'sorubankasi') renderSoruBankasiView();
+    syncCommandBar();
 
     if (typeof Buddy !== 'undefined' && Buddy.onView) Buddy.onView(viewName);
   }
@@ -8352,11 +6735,11 @@
 
     optionBtns.forEach((btn, idx) => {
       btn.disabled = true;
-      if (currentQ.options[idx].isCorrect) {
-        btn.classList.add('correct');
-      } else if (idx === optionIdx) {
-        btn.classList.add('wrong');
-      }
+      const right = currentQ.options[idx].isCorrect;
+      if (!right && idx !== optionIdx) return;
+      btn.classList.add(right ? 'is-right' : 'is-wrong');
+      const mark = btn.querySelector('.opt-mark');
+      if (mark) mark.innerHTML = renderIcon(right ? 'check' : 'cross', 18);
     });
 
     announceStatus(selectedOpt.isCorrect ? 'Doğru cevap' : 'Yanlış cevap. Doğru seçenek vurgulandı');
@@ -8382,7 +6765,7 @@
       }
 
       saveQuizState();
-      updateBreadcrumb('quiz');
+      syncCommandBar();
 
       setTimeout(() => {
         STATE.quizState.currentIndex++;
@@ -8390,7 +6773,7 @@
         STATE.quizState.waitingFeedback = false;
         saveQuizState();
         renderQuizView();
-        updateBreadcrumb('quiz');
+        syncCommandBar();
       }, 900);
     } else {
       STATE.quizState.streak = 0;
@@ -8404,72 +6787,35 @@
 
       saveUserData();
       saveQuizState();
-      updateBreadcrumb('quiz');
+      syncCommandBar();
 
       showQuizFeedbackCard(currentQ, selectedOpt);
     }
   }
 
-  function showQuizFeedbackCard(currentQ, selectedOpt) {
+  function showQuizFeedbackCard(currentQ) {
     STATE.quizState.waitingFeedback = true;
-    const targetWord = currentQ.targetWord;
-    const feedbackBox = document.getElementById('quiz-feedback-container');
-    if (!feedbackBox) {
-      setTimeout(nextQuizQuestion, 2000);
-      return;
-    }
-
-    feedbackBox.innerHTML = `
-      <div class="quiz-feedback-card glass-panel">
-        <div class="feedback-header">
-          <span class="feedback-badge-wrong">[ YANLIŞ CEVAP ]</span>
-          <span class="feedback-hint">HATA DEFTERİNE VE ARALIKLI TEKRARA EKLENDİ</span>
-        </div>
-        
-        <div class="feedback-pedagogy-alert">
-          <span class="ped-alert-icon">${renderIcon('brain', 16)}</span>
-          <div class="ped-alert-text">
-            <strong>Bilişsel Aralıklı Tekrar:</strong> Bu kelime <strong>Hata Defterinize</strong> eklendi ve unutulmaması için yarınki <strong>Aralıklı Tekrar</strong> programınıza dahil edildi.
-          </div>
-        </div>
-
-        <div class=”feedback-body”>
-          <div class=”feedback-word-row”>
-            <span class=”feedback-word-en”>${escapeHtml(targetWord.en)}</span>
-            <button class=”speak-btn” style=”width:40px; height:40px;” onclick=”window.APP.speakCurrentWord('${escapeHtml(targetWord.en)}')” title=”Telaffuzu Dinle” aria-label=”Telaffuzu Dinle”>${ICONS.speaker}</button>
-            <span class=”feedback-word-pos”>${escapeHtml(targetWord.desc || '')} ${targetWord.cefr ? '• ' + escapeHtml(targetWord.cefr) : ''}</span>
-          </div>
-          ${targetWord.phonetic ? `<div style=”font-family:var(--dp-typography-mono);font-size:0.9rem;color:var(--dp-color-ink-muted);margin-bottom:6px;”>/${escapeHtml(targetWord.phonetic)}/</div>` : ''}
-          <div class=”feedback-meaning-row”>
-            <span class=”feedback-meaning-label”>DOĞRU ANLAM:</span>
-            <strong class=”feedback-meaning-tr”>${escapeHtml(targetWord.tr)}</strong>
-          </div>
-          ${displayExample(targetWord.example) ? `
-            <div class=”feedback-example-row”>
-              <span class=”feedback-ex-label”>ÖRNEK KULLANIM:</span>
-              <p class=”feedback-example”>”${highlightWordInText(displayExample(targetWord.example), targetWord.en)}”</p>
-            </div>
-          ` : ''}
-          ${(STATE.quizState.mode === 'cloze' || STATE.quizState.mode === 'definition') ? (() => {
-            const syn = getWordSynonym(targetWord);
-            const prep = extractPreposition(targetWord);
-            if (!syn && !prep) return '';
-            return `<div class=”feedback-cloze-extras”>
-              ${syn ? `<div><span class=”feedback-ex-label”>EŞ ANLAM (YDS):</span> <span style=”color:var(--dp-color-ink)”>${escapeHtml(syn)}</span></div>` : ''}
-              ${prep ? `<div><span class=”feedback-ex-label”>YAPI (EDAT):</span> <span style=”font-weight:700;color:var(--dp-color-emphasis)”>${escapeHtml(targetWord.en)} ${escapeHtml(prep)}</span></div>` : ''}
-            </div>`;
-          })() : ''}
-        </div>
-        <div class="feedback-footer">
-          <button class="ctrl-btn quiz-next-btn" onclick="window.APP.nextQuizQuestion()">
-            ANLADIM, SIRADAKİ SORUYA GEÇ [ENTER] &rarr;
-          </button>
-        </div>
-      </div>
-    `;
-
-    setTimeout(() => speakWord(targetWord.en), 250);
-    feedbackBox.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    const w = currentQ.targetWord;
+    const box = document.getElementById('quiz-feedback-container');
+    if (!box) { setTimeout(nextQuizQuestion, 2000); return; }
+    const maarif = STATE.activeModule === 'maarif';
+    const ex = displayExample(w.example), syn = maarif ? '' : getWordSynonym(w), prep = maarif ? '' : extractPreposition(w);
+    box.innerHTML = `
+      <section class="explain" role="group" aria-label="Doğru cevabın açıklaması">
+        <header>
+          <h3><span lang="en">${escapeHtml(w.en)}</span> <span>${escapeHtml(w.tr)}</span></h3>
+          <button type="button" class="btn-icon" data-word="${escapeHtml(w.en)}" onclick="window.APP.speakCurrentWord(this.dataset.word)" aria-label="Telaffuzu dinle">${renderIcon('speaker', 20)}</button>
+        </header>
+        ${ex ? `<p class="entry-ex" lang="en">${highlightWordInText(ex, w.en)}</p>` : ''}
+        ${syn || prep ? `<dl class="entry-facts">${syn ? `<div><dt>Eş anlam</dt><dd lang="en">${escapeHtml(syn)}</dd></div>` : ''}${prep ? `<div><dt>Edat</dt><dd lang="en">${escapeHtml(prep.replace('+ ', '').toLowerCase())}</dd></div>` : ''}</dl>` : ''}
+        <footer>
+          <p>${STATE.quizState.source === 'notebook_levelup' ? 'Kelime defterinde kaldı, biraz daha çalışacaksın.' : "Hata Defteri'ne eklendi. Yarın yeniden soracağım."}</p>
+          <button type="button" class="btn btn-ink" onclick="window.APP.nextQuizQuestion()">Devam ${renderIcon('arrowRight', 18)}</button>
+        </footer>
+      </section>`;
+    setTimeout(() => speakWord(w.en), 250);
+    box.querySelector('.btn-ink')?.focus({ preventScroll: true });
+    box.scrollIntoView({ behavior: libraryReducedMotion() ? 'auto' : 'smooth', block: 'nearest' });
   }
 
   function nextQuizQuestion() {
@@ -8478,14 +6824,14 @@
     STATE.quizState.waitingFeedback = false;
     saveQuizState();
     renderQuizView();
-    updateBreadcrumb('quiz');
+    syncCommandBar();
   }
 
   function quitQuiz() {
     STATE.quizState.active = false;
     localStorage.removeItem('learnish_active_quiz');
     renderQuizView();
-    updateBreadcrumb('quiz');
+    syncCommandBar();
   }
 
   function replayQuizAudio() {
@@ -8533,23 +6879,23 @@
       if (micBtn) micBtn.classList.remove('active');
       if (waveform) waveform.classList.remove('active');
       resetLevelBars(waveform);
-      if (label) label.textContent = 'MİKROFONA DOKUN & OKU';
+      if (label) label.textContent = 'Dokun ve oku';
     };
     const isSameQuestion = () => STATE.quizState.active && STATE.quizState.currentIndex === questionIndex;
 
     QUIZ_SPEECH_RECOGNIZER = true;
     const { statusEl: initialStatus, label: initialLabel } = getEls();
     if (initialStatus) {
-      initialStatus.style.color = '';
+      initialStatus.classList.remove('is-error');
       initialStatus.textContent = 'Mikrofon hazırlanıyor...';
     }
-    if (initialLabel) initialLabel.textContent = 'HAZIRLANIYOR...';
+    if (initialLabel) initialLabel.textContent = 'Hazırlanıyor';
 
     const quizPhaseText = {
-      permission: ['İZİN BEKLENİYOR...', 'Tarayıcının mikrofon izin penceresini onaylayın'],
-      listening: ['DİNLENİYOR... ŞİMDİ KONUŞUN', 'Dinliyorum — hedef kelimeyi söyleyin.'],
-      speech: ['SES ALGILANDI...', 'Sesiniz algılandı, devam edin...'],
-      processing: ['ÇÖZÜMLENİYOR...', 'Telaffuzunuz değerlendiriliyor...']
+      permission: ['İzin bekleniyor', 'Tarayıcının mikrofon iznini onayla.'],
+      listening: ['Dinliyorum', 'Şimdi kelimeyi söyle.'],
+      speech: ['Seni duyuyorum', 'Devam et.'],
+      processing: ['Bakıyorum', 'Telaffuzun değerlendiriliyor.']
     };
 
     const started = startSpeechSession({
@@ -8563,7 +6909,7 @@
         }
         if (label) label.textContent = quizPhaseText[phase][0];
         if (statusEl) {
-          statusEl.style.color = '';
+          statusEl.classList.remove('is-error');
           statusEl.textContent = quizPhaseText[phase][1];
         }
       },
@@ -8574,7 +6920,7 @@
       onInterim: (text) => {
         if (!isSameQuestion() || !text) return;
         const { heardEl } = getEls();
-        if (heardEl) heardEl.innerHTML = `<span class="heard-bubble">Duyulan: “${escapeHtml(text)}”</span>`;
+        if (heardEl) heardEl.innerHTML = `<span class="heard-bubble">Duyulan: ${escapeHtml(text)}</span>`;
       },
       onError: (code, message) => {
         if (!isSameQuestion()) return;
@@ -8582,17 +6928,12 @@
         const { statusEl } = getEls();
         if (statusEl) {
           statusEl.textContent = message;
-          statusEl.style.color = 'var(--dp-color-red)';
+          statusEl.classList.add('is-error');
         }
         // Tanıma servisi çalışmıyorsa kullanıcı soruda takılı kalmasın
         const feedbackSlot = document.getElementById('quiz-speaking-feedback');
         if (feedbackSlot && code !== 'no-speech' && code !== 'aborted') {
-          feedbackSlot.innerHTML = `
-            <div class="quiz-speaking-retry-actions" style="justify-content:center;">
-              <button type="button" class="ctrl-btn" onclick="window.APP.retryQuizSpeaking()">${renderIcon('repeat', 13)} <span>Tekrar Dene</span></button>
-              <button type="button" class="ctrl-btn" onclick="window.APP.skipQuizSpeaking()" style="color:var(--dp-color-ink-muted);">Bu Soruyu Atla &rarr;</button>
-            </div>
-          `;
+          feedbackSlot.innerHTML = speakRetryHtml('Bu soruyu atla');
         }
       },
       onEnd: (alternatives, errored) => {
@@ -8605,7 +6946,7 @@
           const { statusEl } = getEls();
           if (statusEl) {
             statusEl.textContent = getSpeechErrorMessage('no-speech');
-            statusEl.style.color = 'var(--dp-color-red)';
+            statusEl.classList.add('is-error');
           }
           return;
         }
@@ -8640,17 +6981,7 @@
       if (rec && rec.cleared) showRecoveryToast(targetWord);
       saveUserData();
 
-      if (feedbackSlot) {
-        feedbackSlot.innerHTML = `
-          <div class="quiz-speaking-result-badge success">
-            <span class="result-score">%${evalResult.score}</span>
-            <div>
-              <strong>${evalResult.title}</strong>
-              <p>${evalResult.message}</p>
-            </div>
-          </div>
-        `;
-      }
+      if (feedbackSlot) feedbackSlot.innerHTML = speakResultHtml(evalResult, targetWord.en);
 
       setTimeout(() => {
         STATE.quizState.currentIndex++;
@@ -8658,7 +6989,7 @@
         STATE.quizState.waitingFeedback = false;
         saveQuizState();
         renderQuizView();
-        updateBreadcrumb('quiz');
+        syncCommandBar();
       }, 1200);
     } else {
       STATE.quizState.waitingFeedback = true;
@@ -8669,28 +7000,7 @@
       recordMistake(targetWord.id, 'quiz_speaking');
       saveUserData();
 
-      if (feedbackSlot) {
-        feedbackSlot.innerHTML = `
-          <div class="quiz-speaking-result-badge wrong">
-            <span class="result-score">%${evalResult.score}</span>
-            <div style="flex:1;">
-              <strong>${evalResult.title}</strong>
-              <p>Duyulan: “${escapeHtml(evalResult.spoken)}” • Hedef: “${escapeHtml(targetWord.en)}”</p>
-              <div class="quiz-speaking-retry-actions">
-                <button type="button" class="ctrl-btn" onclick="window.APP.retryQuizSpeaking()">
-                  ${renderIcon('repeat', 13)} <span>Tekrar Dene</span>
-                </button>
-                <button type="button" class="ctrl-btn" onclick="window.APP.speakWord('${escapeHtml(targetWord.en)}')">
-                  ${renderIcon('speaker', 13)} <span>Örnek Dinle</span>
-                </button>
-                <button type="button" class="ctrl-btn" onclick="window.APP.skipQuizSpeaking()" style="color:var(--dp-color-ink-muted);">
-                  Sonraki Soru &rarr;
-                </button>
-              </div>
-            </div>
-          </div>
-        `;
-      }
+      if (feedbackSlot) feedbackSlot.innerHTML = speakResultHtml(evalResult, targetWord.en);
     }
   }
 
@@ -8711,7 +7021,23 @@
     STATE.quizState.waitingFeedback = false;
     saveQuizState();
     renderQuizView();
-    updateBreadcrumb('quiz');
+    syncCommandBar();
+  }
+
+  function speakResultHtml(result, target) {
+    const pass = result.score >= 70, maarif = STATE.activeModule === 'maarif';
+    return `
+      <section class="explain${pass ? ' is-right' : ''}">
+        <h3>${escapeHtml(result.title)}${maarif ? '' : ` <span>${result.score}/100</span>`}</h3>
+        <p>${pass ? escapeHtml(result.message) : `Duyulan: ${escapeHtml(result.spoken)}. Hedef: ${escapeHtml(target)}.`}</p>
+        ${pass ? '' : `<footer>${speakRetryHtml('Sonraki soru')}</footer>`}
+      </section>`;
+  }
+
+  function speakRetryHtml(skipLabel) {
+    return `
+      <button type="button" class="btn btn-ink btn-sm" onclick="window.APP.retryQuizSpeaking()">${renderIcon('repeat', 16)} Tekrar dene</button>
+      <button type="button" class="btn btn-ghost btn-sm" onclick="window.APP.skipQuizSpeaking()">${skipLabel}</button>`;
   }
 
   // ==========================================================================
@@ -8727,7 +7053,7 @@
     }
     STATE.flashcardFlipped = false;
     renderFlashcardView(true);
-    updateBreadcrumb('flashcard');
+    syncCommandBar();
   }
 
   function prevFlashcard() {
@@ -8739,7 +7065,7 @@
     }
     STATE.flashcardFlipped = false;
     renderFlashcardView(true);
-    updateBreadcrumb('flashcard');
+    syncCommandBar();
   }
 
   function markFlashcardSRS(wordId, quality) {
@@ -8809,6 +7135,7 @@
     } else {
       STATE.flashcardIsShuffled = false;
     }
+    STATE.flashcardFocus = true;
     switchView('flashcard');
     if (andShuffle) {
       setTimeout(() => {
@@ -8833,6 +7160,7 @@
     } else {
       STATE.flashcardIsShuffled = false;
     }
+    STATE.flashcardFocus = true;
     switchView('flashcard');
     if (andShuffle) {
       setTimeout(() => {
@@ -8852,6 +7180,7 @@
     STATE.activeFlashcardIndex = 0;
     STATE.flashcardFlipped = false;
     STATE.flashcardIsShuffled = false;
+    STATE.flashcardFocus = true;
     switchView('flashcard');
   }
 
@@ -8864,6 +7193,7 @@
     STATE.activeFlashcardIndex = 0;
     STATE.flashcardFlipped = false;
     STATE.flashcardIsShuffled = false;
+    STATE.flashcardFocus = true;
     switchView('flashcard');
   }
 
@@ -8968,6 +7298,7 @@
       closeModals();
       return;
     }
+    if (e.key === 'Tab') { trapDialogFocus(e); return; }
 
     if (e.target.tagName === 'INPUT' || e.target.tagName === 'SELECT' || e.target.tagName === 'TEXTAREA') {
       return;
@@ -8985,7 +7316,13 @@
       return;
     }
 
-    if (isAnyModalOpen()) {
+    if (isAnyModalOpen() || e.ctrlKey || e.metaKey || e.altKey) {
+      return;
+    }
+
+    if (e.key === '/' && !focusSession()) {
+      e.preventDefault();
+      Buddy.open();
       return;
     }
 
@@ -8997,7 +7334,7 @@
       } else if (keyUpper === 'Q') {
         e.preventDefault();
         switchView('quiz');
-      } else if (e.code === 'Enter') {
+      } else if (e.code === 'Enter' && !onButton) {
         e.preventDefault();
         switchView('daily');
       }
@@ -9009,9 +7346,7 @@
       if (e.code === 'Space') {
         if (onButton || e.repeat || (document.activeElement && ['BUTTON', 'INPUT', 'SELECT', 'TEXTAREA'].includes(document.activeElement.tagName))) return;
         e.preventDefault();
-        STATE.flashcardFlipped = !STATE.flashcardFlipped;
-        playSound('flip');
-        document.getElementById('flashcard-inner')?.classList.toggle('flipped', STATE.flashcardFlipped);
+        flipFlashcard();
       } else if (e.code === 'ArrowRight' || e.key === 'd' || e.key === 'D') {
         e.preventDefault();
         nextFlashcard();
@@ -9083,7 +7418,7 @@
     document.documentElement.setAttribute('data-theme', STATE.settings.theme);
     const metaThemeColor = document.querySelector('meta[name="theme-color"]');
     if (metaThemeColor) {
-      metaThemeColor.setAttribute('content', STATE.settings.theme === 'dark' ? '#171e19' : '#eeebe3');
+      metaThemeColor.setAttribute('content', STATE.settings.theme === 'dark' ? '#141a16' : '#eeebe3');
     }
 
     // Hash routing — default landing page is #home (Kontrol Merkezi)
@@ -9112,20 +7447,20 @@
     function syncAllSettingsButtons() {
       const accentText = STATE.settings.accent === 'en-GB' ? 'UK' : 'US';
       const speedText = `${STATE.settings.speed.toFixed(1)}x`;
-      const soundText = STATE.settings.soundEffects ? 'SES: AÇIK' : 'SES: KAPALI';
-      const themeText = STATE.settings.theme === 'dark' ? 'TEMA: KOYU' : 'TEMA: AÇIK';
+      const soundText = STATE.settings.soundEffects ? 'Açık' : 'Kapalı';
+      const themeText = STATE.settings.theme === 'dark' ? 'Koyu' : 'Açık';
 
       const dAccent = document.getElementById('accent-toggle-btn');
-      if (dAccent) dAccent.innerText = accentText;
+      if (dAccent) { dAccent.innerText = accentText; dAccent.setAttribute('aria-label', `${{ Accent: 'Telaffuz aksanı', Speed: 'Okuma hızı', Sound: 'Ses efektleri', Theme: 'Tema' }.Accent}: ${accentText}`); }
 
       const dSpeed = document.getElementById('speed-toggle-btn');
-      if (dSpeed) dSpeed.innerText = speedText;
+      if (dSpeed) { dSpeed.innerText = speedText; dSpeed.setAttribute('aria-label', `${{ Accent: 'Telaffuz aksanı', Speed: 'Okuma hızı', Sound: 'Ses efektleri', Theme: 'Tema' }.Speed}: ${speedText}`); }
 
       const dSound = document.getElementById('sound-toggle-btn');
-      if (dSound) dSound.innerText = soundText;
+      if (dSound) { dSound.innerText = soundText; dSound.setAttribute('aria-label', `${{ Accent: 'Telaffuz aksanı', Speed: 'Okuma hızı', Sound: 'Ses efektleri', Theme: 'Tema' }.Sound}: ${soundText}`); }
 
       const dTheme = document.getElementById('theme-toggle-btn');
-      if (dTheme) dTheme.innerText = themeText;
+      if (dTheme) { dTheme.innerText = themeText; dTheme.setAttribute('aria-label', `${{ Accent: 'Telaffuz aksanı', Speed: 'Okuma hızı', Sound: 'Ses efektleri', Theme: 'Tema' }.Theme}: ${themeText}`); }
     }
 
     function toggleAccentSetting() {
@@ -9152,7 +7487,7 @@
       localStorage.setItem('mk_theme', STATE.settings.theme);
       const metaThemeColor = document.querySelector('meta[name="theme-color"]');
       if (metaThemeColor) {
-        metaThemeColor.setAttribute('content', STATE.settings.theme === 'dark' ? '#171e19' : '#eeebe3');
+        metaThemeColor.setAttribute('content', STATE.settings.theme === 'dark' ? '#141a16' : '#eeebe3');
       }
       syncAllSettingsButtons();
     }
@@ -9163,7 +7498,6 @@
     document.getElementById('theme-toggle-btn')?.addEventListener('click', toggleThemeSetting);
 
     syncAllSettingsButtons();
-    updateMobileTriggerLabels();
 
     switchView(initialView, !window.location.hash);
 
@@ -9190,7 +7524,7 @@
             if (nw.state === 'installed' && navigator.serviceWorker.controller) {
               _swWaitingWorker = nw;
               const banner = document.getElementById('sw-update-banner');
-              if (banner) banner.style.display = 'flex';
+              if (banner) banner.hidden = false;
             }
           };
         };
@@ -9276,9 +7610,10 @@
     if (_sb.screen === 'q') container.innerHTML = sbQuestionHtml(engine);
     else if (_sb.screen === 'sum' && _sb.sum) container.innerHTML = sbSummaryHtml();
     else { _sb.screen = 'start'; container.innerHTML = sbStartHtml(engine); }
+    syncFocusMode();
     const f = _sb.focus; _sb.focus = null;
     const target = f && container.querySelector(f);
-    if (target) target.focus({ preventScroll: false });
+    if (target) target.focus({ preventScroll: f === '#sb-note' }); // soru görünürde kalsın: not “bir daha oku” diyor
     const clock = container.querySelector('#sb-clock');
     if (clock) {
       const tick = () => { if (!clock.isConnected) return clearInterval(_sb.timer); clock.textContent = sbSec(Date.now() - _sb.qStart); };
@@ -9294,101 +7629,97 @@
     const topics = engine.topics();
     if (_sb.topic != null && !topics.some(t => t.id === _sb.topic)) _sb.topic = null;
     const hasGrammar = !!(window.SORUBANKASI_DATA_GRAMMAR && window.SORUBANKASI_DATA_GRAMMAR.questions.length);
-    const chip = (n) => `<button type="button" class="gv-grade-btn${_sb.count === n ? ' active' : ''}" aria-pressed="${_sb.count === n}" onclick="window.APP.sbSetCount(${n})">${n} soru</button>`;
-    const card = (id, title, cnt, sn) => cardHtml(_sb.topic == null && _sb.theme === id, `window.APP.sbSetTheme(${id === null ? 'null' : id})`, title, cnt, sn);
-    const cardHtml = (sel, onclick, title, cnt, sn) => `
-      <button type="button" class="gv-point-card sb-theme${sel ? ' is-selected' : ''}" aria-pressed="${sel}" onclick="${onclick}">
-        <span class="gv-point-text"><span class="gv-point-title">${escapeHtml(title)}</span><span class="gv-status gv-status-new">${cnt} soru · ${sn} tanesini gördün</span></span>
-        <span class="sb-theme-mark" aria-hidden="true">${sel ? renderIcon('check', 18) : ''}</span>
-      </button>`;
+    const chip = n => `<button type="button" aria-pressed="${_sb.count === n}" onclick="window.APP.sbSetCount(${n})">${n} soru</button>`;
+    const pick = (sel, onclick, title, cnt, sn) => `
+      <button type="button" class="pick sb-theme${sel ? ' is-selected' : ''}" aria-pressed="${sel}" onclick="${onclick}"><strong>${escapeHtml(title)}</strong><small>${cnt} soru, ${sn} görüldü</small>${sel ? renderIcon('check', 18) : ''}</button>`;
+    const theme = (id, title, cnt, sn) => pick(_sb.topic == null && _sb.theme === id, `window.APP.sbSetTheme(${id === null ? 'null' : id})`, title, cnt, sn);
     return `
-      <div class="gv-list sb-start">
-        <div class="gv-hero">
-          <div class="gv-hero-icon">${renderIcon('bookOpen', 32)}</div>
-          <h2 class="gv-hero-title">Soru Bankası</h2>
-          <p class="gv-hero-count"><strong>${seen}</strong> / ${total} soru görüldü</p>
-          ${resumable ? `<button type="button" class="gv-continue-btn" onclick="window.APP.sbResume()">Devam et (${resumable.total} soruluk oturum)</button>` : ''}
-        </div>
-        <div>
-          <h3 class="gv-unit-title" id="sb-theme-h">Tema seç</h3>
-          <div class="gv-point-grid" role="group" aria-labelledby="sb-theme-h">
-            ${card(null, 'Karışık', total, seen)}
-            ${themes.map(t => card(t.id, sbThemeName(t.id), t.count, t.seen)).join('')}
-          </div>
-        </div>
-        ${hasGrammar ? `<div>
-          <h3 class="gv-unit-title" id="sb-topic-h">Dilbilgisi konuları</h3>
-          ${topics.length ? `<div class="gv-point-grid" role="group" aria-labelledby="sb-topic-h">
-            ${topics.map((t, i) => cardHtml(_sb.topic === t.id, `window.APP.sbSetTopic(${i})`, t.id, t.count, t.seen)).join('')}
-          </div>` : ''}
-        </div>` : ''}
-        <div>
-          <h3 class="gv-unit-title" id="sb-count-h">Kaç soru?</h3>
-          <div class="gv-grade-switcher" role="group" aria-labelledby="sb-count-h">${[5, 10, 20].map(chip).join('')}</div>
-        </div>
-        <div><button type="button" class="gv-practice-btn" onclick="window.APP.sbStart()">Başla</button></div>
-        ${hist.length ? `<div><h3 class="gv-unit-title">Geçmiş</h3><ul class="sb-history">${hist.map(h => `<li><span>${new Date(h.at).toLocaleDateString('tr-TR')}</span><span>${escapeHtml(sbLabel(h.summary))}</span><strong>${h.summary.correctFirstTry}/${h.summary.total}</strong></li>`).join('')}</ul></div>` : ''}
-      </div>`;
+      <section class="panel sb-start">
+        <header class="split">
+          <div><h2>Hangi konudan çözelim?</h2><p>Kitap ve sınav tarzı sorular. Yanlış şıkta durmaz, doğruyu bulana kadar denersin.</p></div>
+          <div class="split-side"><p class="figure"><b>${seen}</b> / ${total} soru görüldü</p><progress max="${total || 1}" value="${seen}" aria-label="Görülen sorular"></progress></div>
+        </header>
+        ${resumable ? `<div class="band is-inset"><div><h3>Yarım kalan oturumun var</h3><p>${resumable.total} soruluk oturum seni bekliyor.</p></div><footer><button type="button" class="btn btn-ink btn-sm" onclick="window.APP.sbResume()">Devam et</button></footer></div>` : ''}
+        <section>
+          <h3 id="sb-theme-h">Tema seç</h3>
+          <div class="picks" role="group" aria-labelledby="sb-theme-h">${theme(null, 'Karışık', total, seen)}${themes.map(t => theme(t.id, sbThemeName(t.id), t.count, t.seen)).join('')}</div>
+        </section>
+        ${hasGrammar ? `<section>
+          <h3 id="sb-topic-h">Dilbilgisi konuları</h3>
+          ${topics.length ? `<div class="picks" role="group" aria-labelledby="sb-topic-h">${topics.map((t, i) => pick(_sb.topic === t.id, `window.APP.sbSetTopic(${i})`, t.id, t.count, t.seen)).join('')}</div>` : ''}
+        </section>` : ''}
+        <footer class="sb-go">
+          <div><h3 id="sb-count-h">Kaç soru?</h3><div class="segmented" role="group" aria-labelledby="sb-count-h">${[5, 10, 20].map(chip).join('')}</div></div>
+          <button type="button" class="btn btn-primary btn-lg" onclick="window.APP.sbStart()">${renderIcon('play', 18)} Başla</button>
+        </footer>
+      </section>
+      ${hist.length ? `<section class="panel"><h3>Son oturumlar</h3><ul class="sb-history">${hist.map(h => `<li><span>${new Date(h.at).toLocaleDateString('tr-TR')}</span><span>${escapeHtml(sbLabel(h.summary))}</span><strong>${h.summary.correctFirstTry}/${h.summary.total}</strong></li>`).join('')}</ul></section>` : ''}`;
+  }
+
+  /** Tek satır gelen kökü okunur parçalara ayırır: konuşmacı satırları, maddeler ve en sonda soru cümlesi. */
+  function sbStemHtml(stem) {
+    const cut = stem.match(/^(.*[^:,]) ((?:According to|Which|What|Whose|Who|Where|When|Why|How)\b[^.?!]*\?)$/)
+      || stem.match(/^(.*•.*[^:,]) ([A-Z][a-z][^.?!•]*----\s*\.?)$/);
+    const text = t => escapeHtml(t.replace(/ (?=[A-Z][a-z]+ ?: )/g, '\n'));
+    const h2 = t => `<h2 class="q-text">${text(t)}</h2>`;
+    if (!cut && !stem.includes('•')) return h2(stem);
+    const [head, ...items] = (cut ? cut[1] : stem).split(/\s*•\s*/);
+    return `<div class="q-passage">${head ? `<p>${text(head)}</p>` : ''}${items.length ? `<ul>${items.map(t => `<li>${text(t)}</li>`).join('')}</ul>` : ''}</div>${cut ? h2(cut[2]) : ''}`;
   }
 
   function sbQuestionHtml(engine) {
     const v = engine.current();
-    const last = v.position === v.total;
-    const hasImg = v.options.some(o => o.image);
-    const stem = v.stemImage
-      ? `<img class="sb-stem-img" src="${escapeHtml(v.stemImage)}" alt="${escapeHtml(v.stem)}">`
-      : `<p class="gv-practice-prompt">${escapeHtml(v.stem)}</p>`;
+    const solved = _sb.solved != null, last = v.position === v.total;
     const opts = v.options.map((o, i) => {
-      const L = 'ABCD'[i];
-      const isWrong = _sb.wrong.includes(o.pick), isRight = _sb.solved === o.pick;
-      const cls = isRight ? ' gv-option-correct' : isWrong ? ' gv-option-incorrect' : (_sb.solved != null ? ' gv-option-dim' : '');
-      const body = o.image ? `<img class="sb-opt-img" src="${escapeHtml(o.image)}" alt="Seçenek ${L}">` : `<span>${escapeHtml(o.text || '')}</span>`;
-      return `<button type="button" class="gv-option sb-option${cls}" data-pick="${i}" ${isWrong || _sb.solved != null ? 'disabled' : ''} aria-label="${L} şıkkı${isWrong ? ', yanlış' : ''}" onclick="window.APP.sbAnswer(${i})">
-        <span class="sb-letter" aria-hidden="true">${L}</span>${body}<span class="gv-option-mark" aria-hidden="true">${isRight ? renderIcon('check', 16) : isWrong ? '×' : ''}</span></button>`;
+      const L = 'ABCD'[i], isWrong = _sb.wrong.includes(o.pick), isRight = _sb.solved === o.pick;
+      const cls = isRight ? ' is-right' : isWrong ? ' is-wrong' : solved ? ' is-dim' : '';
+      const body = o.image ? `<img class="sb-opt-img" src="${escapeHtml(o.image)}" alt="Seçenek ${L}">` : `<span class="opt-text">${escapeHtml(o.text || '')}</span>`;
+      return `<button type="button" class="opt sb-option${cls}" data-pick="${i}" ${isWrong || solved ? 'disabled' : ''} ${o.image || isWrong || isRight ? `aria-label="${L} şıkkı${o.text ? `: ${escapeHtml(o.text)}` : ''}${isWrong ? ', yanlış' : isRight ? ', doğru' : ''}"` : ''} onclick="window.APP.sbAnswer(${i})"><span class="opt-key">${L}</span>${body}<span class="opt-mark" aria-hidden="true">${isRight ? renderIcon('check', 18) : isWrong ? renderIcon('cross', 18) : ''}</span></button>`;
     }).join('');
-    const status = _sb.solved != null
-      ? `<div class="gv-feedback-explanation gv-feedback-correct" role="status"><p class="gv-feedback-title">Doğru!</p></div>`
-      : (_sb.wrong.length ? `<div class="gv-feedback-explanation" role="status"><p class="gv-feedback-title">Tekrar dene</p></div>` : '');
+    const lastWrong = v.options.findIndex(o => o.pick === _sb.wrong[_sb.wrong.length - 1]);
+    const missed = lastWrong < 0 ? 'Bu değil' : v.options[lastWrong].text ? `“${escapeHtml(v.options[lastWrong].text)}” değil` : `${'ABCD'[lastWrong]} şıkkı değil`;
+    const note = solved
+      ? `<section class="explain is-right" role="status"><h3>Doğru!</h3><p>${_sb.wrong.length ? `${_sb.wrong.length + 1}. denemede buldun.` : 'İlk denemede buldun.'}</p><footer><button type="button" class="btn btn-ink" id="sb-next" onclick="window.APP.sbNext()">${last ? 'Bitir' : 'Sonraki'} ${renderIcon('arrowRight', 18)}</button></footer></section>`
+      : _sb.wrong.length ? `<section class="explain" id="sb-note" role="status" tabindex="-1"><h3>${missed}</h3><p>Soruyu bir kez daha oku, sonra kalan şıklardan birini seç.</p></section>` : '';
     return `
-      <div class="gv-practice sb-question">
-        <div class="gv-practice-top">
-          <p class="gv-practice-progress"><span class="gv-practice-name" id="sb-pos" tabindex="-1">Soru ${v.position}/${v.total}</span><span id="sb-clock" aria-label="Geçen süre"></span></p>
-          <div class="gv-steps" aria-hidden="true">${Array.from({ length: v.total }, (_, i) => `<span class="gv-step${i < v.position - 1 ? ' is-done' : i === v.position - 1 ? ' is-current' : ''}"></span>`).join('')}</div>
-        </div>
-        ${stem}
-        <div class="gv-option-list sb-options${hasImg ? ' sb-options-grid' : ''}">${opts}</div>
-        ${status}
-        <div class="sb-actions">
-          ${_sb.solved != null ? `<button type="button" class="gv-practice-btn" id="sb-next" onclick="window.APP.sbNext()">${last ? 'Bitir' : 'Sonraki'}</button>` : ''}
-          <button type="button" class="gv-back-btn sb-finish" onclick="window.APP.sbFinish()">Oturumu bitir</button>
-        </div>
-      </div>`;
+      <section class="stage sb-question">
+        <header class="stage-bar">
+          <strong class="stage-title" id="sb-pos" tabindex="-1">Soru ${v.position}/${v.total}</strong>
+          <progress max="${v.total}" value="${v.position - 1}" aria-label="Oturum ilerlemesi"></progress>
+          <span class="badge" id="sb-clock" aria-label="Geçen süre"></span>
+          <button type="button" class="btn btn-ghost btn-sm" onclick="window.APP.sbFinish()">Bitir</button>
+        </header>
+        <article class="panel q-card">
+          <div class="q-prompt">${v.stemImage ? `<img class="sb-stem-img" src="${escapeHtml(v.stemImage)}" alt="${escapeHtml(v.stem)}">` : sbStemHtml(v.stem)}</div>
+          <div class="opts${v.options.some(o => o.image) ? ' is-images' : ''}">${opts}</div>
+          ${note}
+        </article>
+        <p class="key-hints" aria-hidden="true"><span><kbd>A</kbd><kbd>B</kbd><kbd>C</kbd><kbd>D</kbd> şık seç</span></p>
+      </section>`;
   }
 
   function sbSummaryHtml() {
     const s = _sb.sum, set = sbSettings();
-    const rows = s.items.map((it, i) => `<li class="sb-row ${it.correct ? 'ok' : 'no'}"><span>${i + 1}. soru · ${escapeHtml(s.topic || sbThemeName(it.theme))}</span><span>${it.correct ? '✓ ' + it.attempts + '. denemede doğru' : '✗ çözülemedi'} · ${sbSec(it.ms)}</span></li>`).join('');
-    const field = (id, label, type, val, ac) => `<label class="sb-field" for="${id}"><span>${label}</span><input id="${id}" type="${type}" value="${escapeHtml(val)}" autocomplete="${ac}" onchange="window.APP.sbSetting('${id.slice(3)}', this.value)"></label>`;
+    const field = (id, label, type, val, ac) => `<div class="field"><label for="${id}">${label}</label><input class="input" id="${id}" type="${type}" value="${escapeHtml(val)}" autocomplete="${ac}" onchange="window.APP.sbSetting('${id.slice(3)}', this.value)"></div>`;
     return `
-      <div class="gv-practice sb-summary">
-        <h2 class="gv-hero-title" id="sb-sum-h" tabindex="-1">Oturum bitti</h2>
+      <section class="stage sb-summary">
+        <article class="panel result">
+          ${s.total ? `<p class="result-score"><b>${s.correctFirstTry}</b><span>/ ${s.total} ilk denemede doğru</span></p>
+          <div class="steps" role="img" aria-label="${s.correctFirstTry} doğru, ${s.total - s.correctFirstTry} yanlış">${s.items.map(it => `<i class="${it.correct && it.attempts === 1 ? 'is-on' : 'is-off'}"></i>`).join('')}</div>` : ''}
+          <h2 id="sb-sum-h" tabindex="-1">Oturum bitti</h2>
+          <p>${s.total ? `Soru başına ortalama ${sbSec(s.avgMs)}. Sonuç bu cihaza kaydedildi.` : 'Henüz soru çözülmedi.'}</p>
+          <footer class="desk-actions"><button type="button" class="btn btn-primary" onclick="window.APP.sbNew()">Yeni oturum</button></footer>
+        </article>
         ${s.total ? `
-        <p class="gv-hero-count"><strong>${s.correctFirstTry}/${s.total}</strong> ilk denemede doğru · ortalama ${sbSec(s.avgMs)}</p>
-        <ul class="sb-rows">${rows}</ul>
-        <p class="sb-saved" role="status">Kaydedildi ✓</p>
-        <div class="sb-mail">
-          <h3 class="gv-unit-title">Raporu gönder</h3>
-          ${field('sb-name', 'Öğrenci adı', 'text', set.name, 'name')}
-          ${field('sb-student', 'Öğrenci e-postası', 'email', set.student, 'email')}
-          ${field('sb-teacher', 'Öğretmen e-postası', 'email', set.teacher, 'off')}
+        <details class="panel fold"><summary><h3>Soru soru sonuç</h3>${renderIcon('chevronDown', 20)}</summary>
+          <ul class="sb-rows">${s.items.map((it, i) => `<li class="${it.correct ? 'ok' : 'no'}">${renderIcon(it.correct ? 'check' : 'cross', 16)}<span>${i + 1}. soru, ${escapeHtml(s.topic || sbThemeName(it.theme))}</span><span>${it.correct ? `${it.attempts}. denemede doğru` : 'çözülemedi'}, ${sbSec(it.ms)}</span></li>`).join('')}</ul>
+        </details>
+        <details class="panel fold"><summary><h3>Raporu gönder</h3>${renderIcon('chevronDown', 20)}</summary>
+          <div class="fields">${field('sb-name', 'Öğrenci adı', 'text', set.name, 'name')}${field('sb-student', 'Öğrenci e-postası', 'email', set.student, 'email')}${field('sb-teacher', 'Öğretmen e-postası', 'email', set.teacher, 'off')}</div>
           <p class="sb-warn" id="sb-warn" role="alert">${escapeHtml(_sb.warn)}</p>
-          <div class="sb-actions">
-            <button type="button" class="gv-practice-btn" onclick="window.APP.sbSendMail()">Mail ile gönder</button>
-            <button type="button" class="gv-grade-btn" onclick="window.APP.sbCsv()">CSV indir</button>
-          </div>
-        </div>` : '<p>Henüz soru çözülmedi.</p>'}
-        <div class="sb-actions"><button type="button" class="gv-continue-btn" onclick="window.APP.sbNew()">Yeni oturum</button></div>
-      </div>`;
+          <footer class="desk-actions"><button type="button" class="btn btn-ink" onclick="window.APP.sbSendMail()">E-posta hazırla</button><button type="button" class="btn btn-soft" onclick="window.APP.sbCsv()">${renderIcon('download', 18)} CSV indir</button></footer>
+        </details>` : ''}
+      </section>`;
   }
 
   function sbSetCount(n) { _sb.count = n; renderSoruBankasiView(); }
@@ -9417,7 +7748,7 @@
     const engine = sbEngine();
     const r = engine.answer(i);
     if (r.correct) { _sb.solved = i; _sb.focus = '#sb-next'; }
-    else { _sb.wrong.push(i); _sb.focus = '.sb-option:not(:disabled)'; }
+    else { _sb.wrong.push(i); _sb.focus = '#sb-note'; }
     renderSoruBankasiView();
   }
   function sbNext() {
@@ -9517,6 +7848,7 @@
   function renderGrammarView() {
     const container = document.getElementById('view-grammar');
     if (!container) return;
+    syncFocusMode();
 
     const engine = grammarEngine();
     const grades = engine.availableGrades();
@@ -9583,37 +7915,33 @@
   }
 
   function renderGrammarListHtml(engine, units, grades, grade) {
-    // Bu plan sonunda tek sınıf olduğu için gizli kalır, ama gelecekteki sınıflar için hazır.
     const gradeSwitcherHtml = grades.length > 1
-      ? `<div class="gv-grade-switcher">${grades.map(g => `<button type="button" class="gv-grade-btn ${g === grade ? 'active' : ''}" onclick="window.APP.switchGrammarGrade(${g})">${g}. Sınıf</button>`).join('')}</div>`
+      ? `<div class="gv-grade-switcher" role="group" aria-label="Sınıf">${grades.map(g => `<button type="button" class="gv-grade-btn${g === grade ? ' active' : ''}" aria-pressed="${g === grade}" onclick="window.APP.switchGrammarGrade(${g})">${g}. Sınıf</button>`).join('')}</div>`
       : '';
-
     const total = units.reduce((n, u) => n + u.points.length, 0);
     const mastered = units.reduce((n, u) => n + u.points.filter(p => engine.getProgress(p.id).mastered).length, 0);
     const target = grammarContinueTarget(engine, units);
     const continueHtml = target
-      ? `<button type="button" class="gv-continue-btn" onclick="window.APP.openGrammarPoint(${target.id})">Devam et: ${escapeHtml(target.titleTr)} ${renderIcon('zap', 18)}</button>`
-      : `<p class="gv-hero-done">${renderIcon('sparkles', 18)} Tümü pekişti</p>`;
-
+      ? `<button type="button" class="gv-continue-btn btn btn-primary" onclick="window.APP.openGrammarPoint(${target.id})">${renderIcon('play', 16)} Devam et: ${escapeHtml(target.titleTr)}</button>`
+      : `<p class="gv-hero-done">${renderIcon('check', 18)} Tümü pekişti</p>`;
     const unitsHtml = units.map(u => `
       <section class="gv-unit">
-        <h3 class="gv-unit-title">Ünite ${u.unitNum} · ${escapeHtml(u.unitTitleTr)}</h3>
+        <h3 class="gv-unit-title">Ünite ${u.unitNum}: ${escapeHtml(u.unitTitleTr)}</h3>
         <div class="gv-point-grid">
           ${u.points.map(p => {
             const st = grammarPointStatus(engine.getProgress(p.id));
-            const mark = st.kind === 'mastered' ? `${renderIcon('check', 12)} ` : '';
-            return `<button type="button" class="gv-point-card" data-point-id="${p.id}" aria-label="${escapeHtml(p.titleTr)} — ${st.label}" onclick="window.APP.openGrammarPoint(${p.id})">${renderGrammarRing(st, 40)}<span class="gv-point-text"><span class="gv-point-title">${escapeHtml(p.titleTr)}</span><span class="gv-status gv-status-${st.kind}">${mark}${st.label}</span></span></button>`;
+            return `<button type="button" class="gv-point-card" data-point-id="${p.id}" aria-label="${escapeHtml(p.titleTr)}, ${st.label}" onclick="window.APP.openGrammarPoint(${p.id})">${renderGrammarRing(st, 40)}<span class="gv-point-text"><span class="gv-point-title">${escapeHtml(p.titleTr)}</span><span class="gv-status gv-status-${st.kind}">${st.label}</span></span></button>`;
           }).join('')}
         </div>
       </section>`).join('');
-
     return `
       <div class="gv-list">
-        <div class="gv-hero">
-          <div class="gv-hero-icon">${renderIcon('bookOpen', 28)}</div>
-          <h2 class="gv-hero-title">Gramer · ${grade}. Sınıf</h2>
-          <p class="gv-hero-count"><strong>${mastered}/${total} pekişti</strong></p>
-          <div class="gv-hero-bar" role="progressbar" aria-label="Pekişen yapılar" aria-valuemin="0" aria-valuemax="${total}" aria-valuenow="${mastered}"><span style="width:${total ? Math.round(mastered / total * 100) : 0}%"></span></div>
+        <div class="gv-hero panel">
+          <div>
+            <h2 class="gv-hero-title">${grade}. sınıf gramer haritası</h2>
+            <p class="gv-hero-count"><strong>${mastered}/${total} pekişti</strong> Bir yapıyı üst üste üç kez doğru yapınca halkası dolar.</p>
+            <progress max="${total || 1}" value="${mastered}" aria-label="Pekişen yapılar"></progress>
+          </div>
           ${continueHtml}
         </div>
         ${gradeSwitcherHtml}
@@ -9660,29 +7988,20 @@
 
   function renderGrammarLessonHtml(point) {
     const gv = STATE.grammarView;
-    if (gv.practiceItems && gv.practiceItems.length) {
-      return renderGrammarPracticeHtml(point);
-    }
-
+    if (gv.practiceItems && gv.practiceItems.length) return renderGrammarPracticeHtml(point);
     const st = grammarPointStatus(grammarEngine().getProgress(point.id));
     const examples = point.examples || [];
-    const examplesHtml = examples.map(ex =>
-      `<li class="gv-example"><span class="gv-example-en">${ex.en}</span><span class="gv-example-tr">${ex.tr}</span></li>`
-    ).join('');
-    const examplesBlock = examples.length
-      ? `
+    const examplesBlock = examples.length ? `
         <h3 class="gv-section-title">Örnekler</h3>
-        <ul class="gv-example-list">${examplesHtml}</ul>`
-      : '';
-
+        <ul class="gv-example-list">${examples.map(ex => `<li class="gv-example"><span class="gv-example-en" lang="en">${ex.en}</span><span class="gv-example-tr">${ex.tr}</span></li>`).join('')}</ul>` : '';
     return `
       <div class="gv-lesson">
-        <button type="button" class="gv-back-btn" onclick="window.APP.closeGrammarPractice()">&larr; Listeye Dön</button>
+        <button type="button" class="gv-back-btn btn btn-ghost btn-sm" onclick="window.APP.closeGrammarPractice()">${renderIcon('arrowLeft', 18)} Konulara dön</button>
         <div class="gv-lesson-head">
           ${renderGrammarRing(st, 48)}
           <div class="gv-point-text">
             <h2 class="gv-lesson-title">${escapeHtml(point.titleTr)}</h2>
-            <span class="gv-status gv-status-${st.kind}">${st.kind === 'mastered' ? `${renderIcon('check', 12)} ` : ''}${st.label}</span>
+            <span class="gv-status gv-status-${st.kind}">${st.label}</span>
           </div>
         </div>
         <p class="gv-lesson-explanation">${point.explanationTr}</p>
@@ -9690,29 +8009,25 @@
         ${grammarUsageHtml(point.usageTr)}
         ${examplesBlock}
         ${grammarPitfallHtml(point.pitfallTr)}
-        <button type="button" class="gv-practice-btn" onclick="window.APP.startGrammarPractice()">${renderIcon('zap', 18)} Alıştır</button>
+        <div class="gv-lesson-go"><button type="button" class="gv-practice-btn" onclick="window.APP.startGrammarPractice()">${renderIcon('play', 16)} Alıştır</button></div>
       </div>`;
   }
 
   function renderGrammarPracticeHtml(point) {
     const gv = STATE.grammarView;
     if (gv.practiceIdx >= gv.practiceItems.length) {
-      // result.mastered tek yönlü bir bayraktır — zaten pekişmiş bir yapıda tamamen yanlış
-      // cevaplanan bir oturum da "true" kalır. Kutlama mesajı bu yüzden sadece bu oturumda
-      // justMastered olduğunda gösterilir; "zaten pekişmişti" ve "henüz pekişmedi" için ayrı,
-      // kutlama tonunda olmayan metinler kullanılır.
+      // mastered tek yönlü bayrak: kutlama yalnız bu oturumda justMastered ise gösterilir.
       const summaryText = _grammarSessionOutcome === 'justMastered'
         ? 'Tebrikler, bu yapı pekişti! Artık bu konuda ustalaştın.'
         : _grammarSessionOutcome === 'alreadyMastered'
-          ? 'Bu yapıda zaten ustalaşmıştın — tekrar etmek güzel bir alıştırmaydı.'
-          : 'Harika iş çıkardın, devam et.';
-      const scoreText = `${_grammarSessionCorrect}/${gv.practiceItems.length} doğru`;
+          ? 'Bu yapıda zaten ustalaşmıştın, güzel bir tekrar oldu.'
+          : 'Halkayı doldurmak için üst üste üç doğru gerek. Bir tur daha dene.';
       const celebrate = _grammarSessionOutcome === 'justMastered' ? ' is-celebrate' : '';
       return `
         <div class="gv-practice gv-practice-summary${celebrate}">
           ${renderGrammarRing(grammarPointStatus(grammarEngine().getProgress(point.id)), 96)}
           <h2 tabindex="-1">Alıştırma tamamlandı!</h2>
-          <p class="gv-practice-score">${scoreText}</p>
+          <p class="gv-practice-score">${_grammarSessionCorrect}/${gv.practiceItems.length} doğru</p>
           <p>${summaryText}</p>
           <div class="gv-practice-actions">
             <button type="button" class="gv-practice-btn" onclick="window.APP.startGrammarPractice()">${renderIcon('repeat', 16)} Tekrar Alıştır</button>
@@ -9750,19 +8065,20 @@
           cls += ' gv-option-dim';
         }
       }
-      return `<button type="button" class="${cls}"${aria} ${fb ? 'disabled' : ''} onclick="window.APP.answerGrammarPractice(${idx})"><span class="gv-option-text">${escapeHtml(opt.text)}</span><span class="gv-option-mark" aria-hidden="true">${mark}</span></button>`;
+      return `<button type="button" class="${cls}"${aria} ${fb ? 'disabled' : ''} onclick="window.APP.answerGrammarPractice(${idx})"><span class="opt-key" aria-hidden="true">${'ABCD'[idx]}</span><span class="gv-option-text">${escapeHtml(opt.text)}</span><span class="gv-option-mark" aria-hidden="true">${mark}</span></button>`;
     }).join('');
 
     const feedbackHtml = fb
       ? `<div class="gv-feedback-explanation ${fb.correct ? 'gv-feedback-correct' : 'gv-feedback-incorrect'}">
           <p class="gv-feedback-title">${renderIcon(fb.correct ? 'check' : 'cross', 16)} ${fb.correct ? 'Doğru!' : `Yanlış — doğrusu: ${correctOpt ? escapeHtml(correctOpt.text) : ''}`}</p>
           <p>${item.explanationTr}</p>
+          ${fb.correct ? '' : `<button type="button" class="btn btn-ink gv-next-btn" onclick="window.APP.nextGrammarPractice()">Devam ${renderIcon('arrowRight', 18)}</button>`}
         </div>`
       : '';
 
     return `
       <div class="gv-practice">
-        <button type="button" class="gv-back-btn" onclick="window.APP.closeGrammarPractice()">&larr; Listeye Dön</button>
+        <button type="button" class="gv-back-btn btn btn-ghost btn-sm" onclick="window.APP.closeGrammarPractice()">${renderIcon('arrowLeft', 18)} Konulara dön</button>
         <div class="gv-practice-top">
           <p class="gv-practice-progress"><span class="gv-practice-name">${escapeHtml(point.titleTr)}</span><span><span class="sr-only">, </span>${gv.practiceIdx + 1}/${n}</span></p>
           <div class="gv-steps" role="img" aria-label="Soru ${gv.practiceIdx + 1}/${n}">${stepsHtml}</div>
@@ -9813,6 +8129,7 @@
   // özet başlığı, aradaki (şıklar devre dışıyken) geri bildirim karesinde ise "Listeye Dön".
   function focusGrammarPracticeEl() {
     const target = document.querySelector('#view-grammar .gv-practice-summary h2')
+      || document.querySelector('#view-grammar .gv-next-btn')
       || document.querySelector('#view-grammar .gv-option:not([disabled])')
       || document.querySelector('#view-grammar .gv-back-btn');
     if (target) target.focus({ preventScroll: true });
@@ -9836,17 +8153,18 @@
     focusGrammarPracticeEl();
     announceStatus(`${correct ? 'Doğru cevap' : 'Yanlış cevap'}. ${item.explanationTr}`);
 
-    // Oturum jetonu: kullanıcı bu 1300ms içinde başka bir noktaya/oturuma geçerse (bkz. token
-    // artışları openGrammarPoint/startGrammarPractice'te), bu zamanlayıcı artık ilgisiz hale
-    // gelen eski oturumu mutasyona uğratmadan sessizce çıkar.
+    if (!correct) return; // yanlışta açıklama okunur, geçiş "Devam" düğmesiyle
+    // Jeton: bu 1300ms içinde başka bir oturuma geçilirse eski zamanlayıcı yeni oturuma dokunmaz.
     const token = _grammarSessionToken;
-    setTimeout(() => {
-      if (token !== _grammarSessionToken) return;
-      gv.practiceIdx += 1;
-      _grammarFeedback = null;
-      renderGrammarView();
-      focusGrammarPracticeEl();
-    }, 1300);
+    setTimeout(() => { if (token === _grammarSessionToken) nextGrammarPractice(); }, 1300);
+  }
+
+  function nextGrammarPractice() {
+    if (!_grammarFeedback) return;
+    STATE.grammarView.practiceIdx += 1;
+    _grammarFeedback = null;
+    renderGrammarView();
+    focusGrammarPracticeEl();
   }
 
   function closeGrammarPractice() {
@@ -9879,11 +8197,13 @@
       stats: 'İlerlemenin özetini burada görürsün: tema, seviye ve ustalık dağılımı.'
     };
     const TOUR = [
-      { sel: '#floating-center-fab', t: 'Bu düğme bugünkü çalışmanı başlatır — en hızlı başlangıç burası.' },
-      { sel: '#tab-daily', t: '“Günlük Çalışma” — her gün 10 yeni kelimeyle ilerlersin.' },
-      { sel: '#tab-quiz', t: '“Quiz” ile öğrendiklerini test et; yanlışları birlikte gözden geçiririz.' },
-      { sel: '.lb-buddy', t: 'Takıldığında bana dokun — her ekranda köşede yanındayım. İyi çalışmalar!' }
+      { sel: '.hd-start, #floating-center-fab', t: 'Bu düğme bugünkü çalışmanı başlatır. En hızlı başlangıç burası.' },
+      { sel: '.rail-btn[data-view="daily"], #tab-daily', t: '“Günün Çalışması”: her gün yeni kelimelerle ilerlersin.' },
+      { sel: '#tab-quiz, #header-modules-btn', t: 'Quiz ile öğrendiklerini test et; yanlışları birlikte gözden geçiririz.' },
+      { sel: '.lb-buddy', t: 'Takıldığında bana dokun; kelime ve komut da ararım. İyi çalışmalar!' }
     ];
+    // Kenar çubuğu mobilde, alt çubuk masaüstünde gizlidir: hangisi görünüyorsa o gösterilir.
+    const visible = (sel) => [...document.querySelectorAll(sel)].find(n => n.getBoundingClientRect().width > 0);
 
     function el(tag, cls, text) { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
 
@@ -9997,7 +8317,7 @@
 
       // 5) Hâlâ boşsa olumlu + keşif
       if (!out.length) {
-        out.push({ id: 'sg-clear', text: 'Her şey güncel 🎉', actionLabel: 'Yeni kelimelere bak', run: function () { switchView('directory'); } });
+        out.push({ id: 'sg-clear', text: 'Her şey güncel', actionLabel: 'Yeni kelimelere bak', run: function () { switchView('directory'); } });
       }
 
       return out.slice(0, 4);
@@ -10023,17 +8343,17 @@
       root = el('div'); root.id = 'lb-root';
       spot = el('div', 'lb-spot'); spot.setAttribute('aria-hidden', 'true'); hole = el('div', 'lb-spot-hole'); spot.appendChild(hole);
       bubble = el('div', 'lb-bubble'); bubble.setAttribute('role', 'status'); bubble.setAttribute('aria-live', 'polite');
-      const x = el('button', 'lb-x', '×'); x.type = 'button'; x.setAttribute('aria-label', 'Kapat'); x.onclick = hide;
+      const x = el('button', 'lb-x'); x.innerHTML = renderIcon('cross', 16); x.type = 'button'; x.setAttribute('aria-label', 'Kapat'); x.onclick = hide;
       bText = el('p', 'lb-text'); bActs = el('div', 'lb-acts');
       bubble.appendChild(x); bubble.appendChild(el('div', 'lb-name', 'Mentor')); bubble.appendChild(bText); bubble.appendChild(bActs);
       buddyBtn = el('button', 'lb-buddy'); buddyBtn.type = 'button'; buddyBtn.setAttribute('aria-label', 'Mentor — yardım');
       ping = el('span', 'lb-ping', '1'); ping.setAttribute('aria-hidden', 'true');
-      face = el('img'); face.alt = 'Mentor'; face.decoding = 'async'; face.src = FR.rest;
+      face = el('img'); face.alt = 'Mentor'; face.decoding = 'sync'; face.src = FR.rest;
       badge = el('span', 'lb-badge'); badge.appendChild(face);
       buddyBtn.appendChild(ping); buddyBtn.appendChild(badge);
       buddyBtn.addEventListener('click', () => ((conciergePanel && conciergePanel.classList.contains('is-on')) ? hide() : open()));
       root.appendChild(spot); root.appendChild(bubble); root.appendChild(buddyBtn);
-      document.body.appendChild(root);
+      (document.getElementById('mentor-slot') || document.body).appendChild(root);
       Object.values(FR).forEach(s => { const i = new Image(); i.src = s; });
       scheduleBlink();
     }
@@ -10107,11 +8427,10 @@
     function onQuizEnd(summary) {
       safe(function (b) {
         const u = snap(), r = b.quizEnd(u, summary), ms = b.milestones(u);
-        const acts = r.action
-          ? [{ label: r.action.label, pri: true, on: () => { hide(); runAction(r.action.actionId, r.action); } }, { label: 'Kapat', on: hide }]
-          : [{ label: 'Devam', pri: true, on: hide }];
+        // Ana düğme sonuç kartında; Mentor aynı işi yalnız ikincil düğmeyle sunar, kapatmak için × yeter.
+        const acts = r.action ? [{ label: r.action.label, on: () => { hide(); runAction(r.action.actionId, r.action); } }] : [];
         if (summary.total && summary.correct / summary.total >= 0.7) happy();
-        say(ms.concat(r.text).join(' '), acts);
+        say(ms.concat(r.text).join(' '), acts, { nudge: !r.action && !ms.length });
       });
       refreshPing();
     }
@@ -10143,11 +8462,11 @@
       conciergePanel.setAttribute('id', 'lb-concierge');
       conciergePanel.setAttribute('role', 'dialog');
       conciergePanel.setAttribute('aria-label', 'Mentor — yardım ve komutlar');
-      const x = el('button', 'lb-x', '×'); x.type = 'button'; x.setAttribute('aria-label', 'Kapat'); x.onclick = hide;
+      const x = el('button', 'lb-x'); x.innerHTML = renderIcon('cross', 16); x.type = 'button'; x.setAttribute('aria-label', 'Kapat'); x.onclick = hide;
       const name = el('div', 'lb-name', 'Mentor');
       cgRemind = el('p', 'lb-cg-remind'); cgPlan = el('div', 'lb-plan'); cgView = el('div', 'lb-cg-view');
       cgInput = document.createElement('input'); cgInput.className = 'lb-cg-input'; cgInput.type = 'text';
-      cgInput.setAttribute('placeholder', 'Ne yapmak istersin?');
+      cgInput.setAttribute('placeholder', 'Kelime veya komut yaz');
       cgInput.setAttribute('aria-label', 'Mentor komut arama');
       cgInput.setAttribute('role', 'combobox');
       cgInput.setAttribute('aria-expanded', 'true');
@@ -10274,8 +8593,11 @@
         x.disabled = true;
         const right = q.options[i].correct, mine = x === b;
         if (right || mine) { // renge ek olarak glif + erişilebilir ad
-          const t = (right ? '✓ ' : '✗ ') + q.options[i].text;
-          x.textContent = t; x.setAttribute('aria-label', (right ? 'Doğru: ' : 'Yanlış: ') + q.options[i].text);
+          const glyph = document.createElement('span'), body = document.createElement('span');
+          glyph.className = 'sr-only'; glyph.textContent = right ? '✓' : '✗';
+          body.className = 'lb-mq-text'; body.innerHTML = `${renderIcon(right ? 'check' : 'cross', 16)} <span>${escapeHtml(q.options[i].text)}</span>`;
+          x.textContent = ''; x.appendChild(glyph); x.appendChild(body);
+          x.setAttribute('aria-label', (right ? 'Doğru: ' : 'Yanlış: ') + q.options[i].text);
           x.classList.add(right ? 'is-right' : 'is-wrong');
         }
       });
@@ -10446,7 +8768,7 @@
 
     function startTour() { ti = 0; build(); spot.classList.add('is-on'); tourStep(); }
     function tourStep() {
-      const s = TOUR[ti], t = s && document.querySelector(s.sel);
+      const s = TOUR[ti], t = s && visible(s.sel);
       if (!s) { endTour(); hide(); return; }
       if (!t) { ti++; return tourStep(); }
       const r = t.getBoundingClientRect(), p = 8;
@@ -10678,6 +9000,16 @@
     getMEBCalendarInfo,
     pickDistractors,
     PDF_STUDIO_STATE,
+    openModulesModal,
+    openReviewQueue,
+    toggleNotebook,
+    pickQuizMode,
+    setLibraryView,
+    nextGrammarPractice,
+    setFlashcardFocus,
+    exitFocusSession,
+    closeModulesModal,
+    renderModulesModalContent,
     openFeedbackModal,
     closeFeedbackModal,
     updateFeedbackTelemetryPreview,
@@ -10704,11 +9036,21 @@
       if (el) el.addEventListener(event, fn);
     }
     bind('sw-update-btn',               'click',  function() { window.APP.applySwUpdate(); });
-    bind('sw-update-dismiss',           'click',  function() { var b = document.getElementById('sw-update-banner'); if (b) b.style.display = 'none'; });
+    bind('sw-update-dismiss',           'click',  function() { var b = document.getElementById('sw-update-banner'); if (b) b.hidden = true; });
     bind('header-route-pill-btn',       'click',  function() { window.APP.openGradeModal(); });
+    bind('header-modules-btn',          'click',  function() { window.APP.openModulesModal(); });
+    bind('modules-close-btn',           'click',  function() { window.APP.closeModulesModal(); });
     bind('pdf-header-btn',              'click',  function() { window.APP.openPdfStudio(); });
     bind('header-feedback-btn',         'click',  function() { window.APP.openFeedbackModal(); });
     bind('header-profile-trigger',      'click',  function() { window.APP.openSettingsModal(); });
+    bind('rail-toggle-btn',             'click',  toggleRail);
+    bind('rail-coach-btn',              'click',  function() { window.APP.openSpeechCoach('pronunciation'); });
+    bind('rail-srs-btn',                'click',  function() { openReviewQueue('srs'); });
+    bind('rail-mistakes-btn',           'click',  function() { openReviewQueue('mistakes'); });
+    bind('cmd-search-btn',              'click',  function() { Buddy.open(); });
+    bind('focus-exit-btn',              'click',  exitFocusSession);
+    try { document.documentElement.classList.toggle('rail-compact', localStorage.getItem('learnish_rail_compact') === '1'); } catch (e) {}
+    syncRailToggle();
     bind('floating-center-fab',         'click',  function() { window.APP.handleFabAction(); });
     bind('settings-close-btn',          'click',  function() { window.APP.closeSettingsModal(); });
     bind('settings-shortcut-directory', 'click',  function() { window.APP.switchViewAndClose('directory'); });

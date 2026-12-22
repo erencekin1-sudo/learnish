@@ -37,7 +37,7 @@
       oxford: 'Son 7 günde henüz cevaplanmış soru yok. Bir testle başlayabilirsin.'
     },
     report: {
-      maarif: 'Bu hafta {days} gün çalıştın: {stars}',
+      maarif: 'Bu hafta {days} gün çalıştın, {stars} yıldız topladın.',
       yds: 'Son 7 günde {days} gün çalıştın, {answered} soru çözdün; doğruluk %{pct}.',
       oxford: 'Son 7 günde {days} gün çalıştın, {answered} soru çözdün; doğruluk %{pct}.'
     },
@@ -453,7 +453,7 @@
       var text;
       if (!st.answered) text = t('reportEmpty', mod);
       else {
-        text = t('report', mod, { days: days, answered: st.answered, pct: Math.round(acc * 100), stars: '★★★☆☆☆'.slice(3 - stars, 6 - stars) });
+        text = t('report', mod, { days: days, answered: st.answered, pct: Math.round(acc * 100), stars: stars });
         if (st.recovered) text += ' ' + t('recoveredLine', mod, { n: st.recovered });
         if (ws) text += ' ' + t('weakLine', mod, ws);
       }

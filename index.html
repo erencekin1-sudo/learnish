@@ -35,344 +35,265 @@
   <link href="https://fonts.googleapis.com/css2?family=Nunito:ital,wght@0,400;0,600;0,700;0,800;0,900;1,400;1,700;1,900&display=swap" rel="stylesheet">
 
   <!-- Stylesheets -->
-  <link rel="stylesheet" href="app.css?v=6386cba8">
+  <link rel="stylesheet" href="app.css?v=30b5bc36">
 </head>
 <body>
   <div id="sr-live" class="sr-only" role="status" aria-live="polite" aria-atomic="true"></div>
 
   <!-- SW Update Notification Banner -->
-  <div id="sw-update-banner" class="sw-update-banner" style="display:none;" role="alert" aria-live="assertive">
-    <span class="sw-update-text">Yeni Learnish sürümü hazır!</span>
-    <button type="button" id="sw-update-btn" class="sw-update-btn">Şimdi Güncelle</button>
-    <button type="button" id="sw-update-dismiss" class="sw-update-dismiss" aria-label="Kapat">✕</button>
+  <div id="sw-update-banner" class="toast sw-update-banner" hidden role="alert" aria-live="assertive">
+    <span>Yeni Learnish sürümü hazır</span>
+    <button type="button" id="sw-update-btn" class="btn btn-sm btn-primary">Şimdi güncelle</button>
+    <button type="button" id="sw-update-dismiss" class="btn-icon" aria-label="Kapat"><svg class="ui-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" data-icon="cross"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
   </div>
 
-  <!-- SINGLE-COLUMN APP SHELL -->
+  <a class="skip-link" href="#views-wrapper">İçeriğe geç</a>
+
   <div class="app-shell">
 
-    <!-- 1. TOP-ALIGNED HEADER (56px Top Padding) -->
-    <header class="app-top-header" role="banner">
-      <div class="header-greeting-wrap">
-        <span class="header-greeting-label" id="header-greeting-label" hidden>GÜNLÜK HEDEF • LEARNISH</span>
-        <h1 class="header-greeting-title" id="header-user-title">MEB Müfredatı</h1>
-      </div>
-      <div class="header-right-actions">
-        <button type="button" class="header-action-btn header-route-pill-btn" id="header-route-pill-btn" title="Öğrenim Rotasını &amp; Sınıfı Değiştir" aria-label="Öğrenim Rotası Seçici">
-          <span class="hrp-icon" id="header-route-icon" data-icon="school">
-            <svg class="ui-icon hrp-svg-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" data-icon="school"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
-          </span>
+    <!-- ÇALIŞMA İSTASYONU KENAR ÇUBUĞU (>= 768px; 768-1023 arası hep kompakt) -->
+    <aside class="app-rail" id="app-rail">
+      <header class="rail-brand">
+        <img src="icon-192.png" alt="" width="36" height="36" decoding="async">
+        <strong>Learnish</strong>
+        <button type="button" class="rail-toggle" id="rail-toggle-btn" aria-label="Kenar çubuğunu daralt" aria-pressed="false" title="Kenar çubuğunu daralt"><svg class="ui-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" data-icon="panel"><rect x="3" y="4" width="18" height="16" rx="3"/><line x1="9" y1="4" x2="9" y2="20"/></svg></button>
+      </header>
+      <nav class="desktop-nav-bar" aria-label="Masaüstü Gezinme Menüsü">
+        <h2 class="rail-title">Bugün ve Pratik</h2>
+        <button type="button" class="rail-btn desktop-nav-btn nav-btn active" data-view="home" aria-current="page">
+          <svg class="ui-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" data-icon="home"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+          <span>Merkez</span>
+        </button>
+        <button type="button" class="rail-btn desktop-nav-btn nav-btn" data-view="daily">
+          <svg class="ui-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" data-icon="calendar"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+          <span>Günün Çalışması</span>
+        </button>
+        <button type="button" class="rail-btn desktop-nav-btn nav-btn" data-view="flashcard">
+          <svg class="ui-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" data-icon="cards"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="M7 15h10"/><path d="M7 9h6"/></svg>
+          <span>Kartlar</span>
+        </button>
+        <button type="button" class="rail-btn desktop-nav-btn nav-btn" data-view="quiz" id="tab-quiz">
+          <svg class="ui-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" data-icon="quiz"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+          <span>Quiz</span>
+        </button>
+        <button type="button" class="rail-btn desktop-nav-btn nav-btn" data-view="sorubankasi" id="tab-sorubankasi" data-maarif-nav="true">
+          <svg class="ui-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" data-icon="target"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg>
+          <span>Soru Bankası</span>
+        </button>
+        <h2 class="rail-title">Dil ve Kaynaklar</h2>
+        <button type="button" class="rail-btn desktop-nav-btn nav-btn" data-view="directory" id="tab-directory">
+          <svg class="ui-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" data-icon="book"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1-2.5-2.5Z"/><path d="M6 6h10"/><path d="M6 10h10"/></svg>
+          <span>Kelime Havuzu</span>
+        </button>
+        <button type="button" class="rail-btn desktop-nav-btn nav-btn" data-view="grammar" id="tab-grammar">
+          <svg class="ui-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" data-icon="bookOpen"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+          <span>Gramer</span>
+        </button>
+        <button type="button" class="rail-btn" id="rail-coach-btn">
+          <svg class="ui-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" data-icon="mic"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="23"/><line x1="8" y1="23" x2="16" y2="23"/></svg>
+          <span>Telaffuz Koçu</span>
+        </button>
+        <button type="button" class="rail-btn" id="pdf-header-btn">
+          <svg class="ui-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" data-icon="printer"><path d="M6 9V2h12v7"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+          <span>PDF Stüdyosu</span>
+        </button>
+        <h2 class="rail-title">Tekrar ve Analiz</h2>
+        <button type="button" class="rail-btn" id="rail-srs-btn">
+          <svg class="ui-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" data-icon="repeat"><path d="m17 2 4 4-4 4"/><path d="M3 11v-1a4 4 0 0 1 4-4h14"/><path d="m7 22-4-4 4-4"/><path d="M21 13v1a4 4 0 0 1-4 4H3"/></svg>
+          <span>Bekleyen Tekrar</span>
+          <b class="rail-count" id="rail-srs-count" hidden></b>
+        </button>
+        <button type="button" class="rail-btn" id="rail-mistakes-btn">
+          <svg class="ui-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" data-icon="alert"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+          <span>Hata Defteri</span>
+          <b class="rail-count" id="rail-mistakes-count" hidden></b>
+        </button>
+        <button type="button" class="rail-btn desktop-nav-btn nav-btn" data-view="notebooks" id="tab-notebooks">
+          <svg class="ui-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" data-icon="notebook"><path d="M4 4.5A2.5 2.5 0 0 1 6.5 2H20v15H6.5A2.5 2.5 0 0 0 4 19.5z"/><path d="M8 7h8"/><path d="M8 11h5"/></svg>
+          <span>Renkli Defterler</span>
+        </button>
+        <button type="button" class="rail-btn desktop-nav-btn nav-btn" data-view="stats" id="tab-stats">
+          <svg class="ui-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" data-icon="chart"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+          <span>İstatistik</span>
+        </button>
+      </nav>
+      <footer class="rail-foot">
+        <button aria-label="Bize Ulaşın &amp; Hata Bildir" type="button" class="rail-btn" id="header-feedback-btn">
+          <svg class="ui-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" data-icon="mail"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+          <span>Bize Ulaşın</span>
+        </button>
+      </footer>
+    </aside>
+
+    <div class="app-stage">
+      <!-- KOMUT ÇUBUĞU: görünüm adı, günlük hedef, aktif rota, arama, Mentor, profil -->
+      <header class="app-top-header" role="banner">
+        <button type="button" class="btn-icon focus-exit" id="focus-exit-btn" aria-label="Oturumdan çık"><svg class="ui-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" data-icon="cross"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
+        <div class="header-greeting-wrap">
+          <span class="header-greeting-label" id="header-greeting-label" hidden>GÜNLÜK HEDEF • LEARNISH</span>
+          <h1 class="header-greeting-title" id="header-user-title">MEB Müfredatı</h1>
+        </div>
+        <div class="cmd-goal" id="cmd-goal" hidden></div>
+        <button type="button" class="cmd-route" id="header-route-pill-btn" title="Öğrenim Rotasını &amp; Sınıfı Değiştir" aria-label="Öğrenim Rotası Seçici" aria-haspopup="dialog">
+          <span class="hrp-icon" id="header-route-icon" data-icon="school"><svg class="ui-icon hrp-svg-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" data-icon="school"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg></span>
           <span class="hrp-label" id="header-route-label">5. Sınıf MEB</span>
-          <span class="hrp-arrow" aria-hidden="true">
-            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
-          </span>
+          <svg class="ui-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" data-icon="chevronDown"><polyline points="6 9 12 15 18 9"/></svg>
         </button>
-        <button type="button" id="pdf-header-btn" class="header-action-btn pdf-header-btn" title="PDF &amp; Çalışma Kağıdı Stüdyosu" aria-label="PDF Çalışma Föyü">
-          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9V2h12v7"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
-          <span class="pdf-btn-label">PDF Föyü</span>
+        <button type="button" class="cmd-search" id="cmd-search-btn" aria-label="Kelime veya komut ara">
+          <svg class="ui-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" data-icon="search"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          <span>Kelime veya komut ara</span>
+          <kbd aria-hidden="true">/</kbd>
         </button>
-        <button type="button" class="header-action-btn feedback-header-btn" id="header-feedback-btn" title="Bize Ulaşın &amp; Hata Bildir" aria-label="Bize Ulaşın &amp; Hata Bildir">
-          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
-          <span class="feedback-btn-label">Bize Ulaşın</span>
-        </button>
-        <button type="button" class="header-profile-btn" id="header-profile-trigger" aria-label="Ayarlar ve Profil">
-          <div class="header-avatar-circle">
-            <img src="icon-192.png" alt="Learnish Profil" class="header-avatar-img" width="48" height="48" fetchpriority="high" decoding="async">
-            <span class="header-notification-badge" aria-label="Aktif bildirim"></span>
-          </div>
-        </button>
-      </div>
-    </header>
+        <div class="mentor-slot" id="mentor-slot"></div>
+        <button type="button" class="btn-icon" id="header-profile-trigger" aria-label="Ayarlar ve Profil" title="Ayarlar ve Profil" aria-haspopup="dialog"><svg class="ui-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" data-icon="gear"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-2.9 1.2V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-2.9-1.2l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1A1.7 1.7 0 0 0 3.1 14H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.2-2.9l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.9.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 2.9 1.2l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.9V9a1.7 1.7 0 0 0 1.5 1h.1a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button>
+      </header>
 
-    <!-- 1.5 DESKTOP TOP NAVIGATION (Visible on Desktop >= 768px, Hidden on Mobile) -->
-    <nav class="desktop-nav-bar" aria-label="Masaüstü Gezinme Menüsü">
-      <span class="dnav-pill" aria-hidden="true"></span>
-      <button type="button" class="desktop-nav-btn nav-btn active" data-view="home">
-        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
-        <span>Kontrol Merkezi</span>
-      </button>
-      <button type="button" class="desktop-nav-btn nav-btn" data-view="daily">
-        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="4" width="18" height="18" rx="3" ry="3"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
-        <span>Günün Çalışması</span>
-      </button>
-      <button type="button" class="desktop-nav-btn nav-btn" data-view="flashcard">
-        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="M7 15h10"/><path d="M7 9h6"/></svg>
-        <span>Flashcard</span>
-      </button>
-      <button type="button" class="desktop-nav-btn nav-btn" data-view="quiz">
-        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
-        <span>Quiz &amp; Test</span>
-      </button>
-      <button type="button" class="desktop-nav-btn nav-btn" data-view="directory">
-        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1-2.5-2.5Z"/><path d="M6 6h10"/><path d="M6 10h10"/></svg>
-        <span>Kelime Havuzu</span>
-      </button>
-      <button type="button" class="desktop-nav-btn nav-btn" data-view="stats">
-        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
-        <span>İstatistik &amp; Analiz</span>
-      </button>
-      <button type="button" class="desktop-nav-btn nav-btn" data-view="notebooks">
-        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M4 4.5A2.5 2.5 0 0 1 6.5 2H20v15H6.5A2.5 2.5 0 0 0 4 19.5z"/><path d="M8 7h8"/><path d="M8 11h5"/></svg>
-        <span>Renkli Defterler</span>
-      </button>
-    </nav>
-
-    <!-- 3. VIEWS CONTAINER (Single-Column Content) -->
-    <main class="views-wrapper" id="views-wrapper" role="main">
-      
-      <!-- View 0: Kontrol Merkezi / Dashboard (#home) -->
-      <section id="view-home" class="view-section active" aria-labelledby="tab-home">
-        <!-- Rendered by app.js (Hero Feature Card + Bento Metrics + Secondary Feed Items) -->
-      </section>
-
-      <!-- View 1: Günlük Çalışma (#daily) -->
-      <section id="view-daily" class="view-section" aria-labelledby="tab-daily">
-        <!-- Rendered by app.js (Daily Hero Progress + Secondary Feed Word Cards) -->
-      </section>
-
-      <!-- View 2: Flashcard (#flashcard) -->
-      <section id="view-flashcard" class="view-section" aria-labelledby="tab-flashcard">
-        <!-- Rendered by app.js -->
-      </section>
-
-      <!-- View 3: Quiz & Test (#quiz) -->
-      <section id="view-quiz" class="view-section" aria-labelledby="tab-quiz">
-        <!-- Rendered by app.js -->
-      </section>
-
-      <!-- View 4: Kelime Havuzu (#directory) -->
-      <section id="view-directory" class="view-section" aria-labelledby="tab-directory">
-        <!-- Rendered by app.js -->
-      </section>
-
-      <!-- View 5: İstatistik (#stats) -->
-      <section id="view-stats" class="view-section" aria-labelledby="tab-stats">
-        <!-- Rendered by app.js -->
-      </section>
-
-      <!-- View 6: Renkli Defterler (#notebooks) -->
-      <section id="view-notebooks" class="view-section" aria-labelledby="tab-notebooks">
-        <!-- Rendered by app.js (renderNotebooksView) -->
-      </section>
-
-      <section id="view-grammar" class="view-section" aria-label="Gramer"><!-- Rendered by app.js --></section>
-      <section id="view-sorubankasi" class="view-section" aria-label="Soru Bankası"><!-- Rendered by app.js --></section>
-
-    </main>
-
+      <main class="views-wrapper" id="views-wrapper" role="main" tabindex="-1">
+        <section id="view-home" class="view-section active" aria-labelledby="header-user-title"></section>
+        <section id="view-daily" class="view-section" aria-labelledby="header-user-title"></section>
+        <section id="view-flashcard" class="view-section" aria-labelledby="header-user-title"></section>
+        <section id="view-quiz" class="view-section" aria-labelledby="header-user-title"></section>
+        <section id="view-directory" class="view-section" aria-labelledby="header-user-title"></section>
+        <section id="view-stats" class="view-section" aria-labelledby="header-user-title"></section>
+        <section id="view-notebooks" class="view-section" aria-labelledby="header-user-title"></section>
+        <section id="view-grammar" class="view-section" aria-labelledby="header-user-title"></section>
+        <section id="view-sorubankasi" class="view-section" aria-labelledby="header-user-title"></section>
+      </main>
+    </div>
   </div>
 
-  <!-- 4. FIXED FLOATING NAVIGATION BAR (Fixed pill, 64px, Center Cutout FAB) -->
+  <!-- MOBİL ALT GEZİNME (< 768px) -->
   <nav class="floating-nav-bar" aria-label="Alt Gezinme Çubuğu">
-    <!-- Item 1: Home -->
-    <button type="button" class="floating-nav-btn nav-btn active" data-view="home" id="tab-home" aria-label="Kontrol Merkezi" title="Kontrol Merkezi">
-      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
-      <span class="nav-dot"></span>
-    </button>
-
-    <!-- Item 2: Daily Workout -->
-    <button type="button" class="floating-nav-btn nav-btn" data-view="daily" id="tab-daily" aria-label="Günün Çalışması" title="Günün Çalışması">
-      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="3" ry="3"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
-      <span class="nav-dot"></span>
-    </button>
-
-    <!-- Center Action: 56px Red Circle Button Floating 32px Above with 4px Cutout Border -->
-    <div class="floating-fab-container">
-      <button type="button" class="floating-center-action-btn" id="floating-center-fab" aria-label="Çalışmayı Başlat" title="Çalışmayı Başlat">
-        <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"/></svg>
-      </button>
-    </div>
-
-    <!-- Item 3: Flashcard -->
-    <button type="button" class="floating-nav-btn nav-btn" data-view="flashcard" id="tab-flashcard" aria-label="Flashcard" title="Flashcard">
-      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="M7 15h10"/><path d="M7 9h6"/></svg>
-      <span class="nav-dot"></span>
-    </button>
-
-    <!-- Item 4: Quiz -->
-    <button type="button" class="floating-nav-btn nav-btn" data-view="quiz" id="tab-quiz" aria-label="Quiz &amp; Test" title="Quiz &amp; Test">
-      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
-      <span class="nav-dot"></span>
-    </button>
+    <button type="button" class="tab-btn nav-btn active" data-view="home" id="tab-home" aria-current="page"><svg class="ui-icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" data-icon="home"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg><span>Merkez</span></button>
+    <button type="button" class="tab-btn nav-btn" data-view="daily" id="tab-daily"><svg class="ui-icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" data-icon="calendar"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg><span>Günlük</span></button>
+    <button type="button" class="tab-go" id="floating-center-fab" aria-label="Çalışmayı Başlat"><svg class="ui-icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" data-icon="play"><polygon points="7 4 20 12 7 20 7 4" fill="currentColor"/></svg></button>
+    <button type="button" class="tab-btn nav-btn" data-view="flashcard" id="tab-flashcard"><svg class="ui-icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" data-icon="cards"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="M7 15h10"/><path d="M7 9h6"/></svg><span>Kartlar</span></button>
+    <button type="button" class="tab-btn" id="header-modules-btn" aria-haspopup="dialog" aria-controls="modules-dialog" aria-expanded="false"><svg class="ui-icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" data-icon="grid"><rect x="3" y="3" width="7" height="7" rx="1.8"/><rect x="14" y="3" width="7" height="7" rx="1.8"/><rect x="3" y="14" width="7" height="7" rx="1.8"/><rect x="14" y="14" width="7" height="7" rx="1.8"/></svg><span>Modüller</span><i class="modules-due-dot" id="header-modules-due-dot" hidden aria-hidden="true"></i></button>
   </nav>
 
-  <!-- 5. SETTINGS & PROFILE DIALOG (Sophisticated Playful Modal) -->
-  <div class="settings-modal-backdrop" id="settings-modal-backdrop" aria-hidden="true"></div>
-  <div class="settings-dialog-card" id="settings-dialog" role="dialog" aria-modal="true" aria-labelledby="settings-dialog-title">
-    <div class="settings-dialog-header">
-      <div class="settings-user-info">
-        <div class="settings-avatar-circle">
-          <img src="icon-192.png" alt="Learnish Profil" class="settings-avatar-img" width="44" height="44" loading="lazy" decoding="async">
-        </div>
-        <div>
-          <h2 id="settings-dialog-title" class="settings-name">Profil &amp; Ayarlar</h2>
-          <p class="settings-subtitle">Learnish Öğrenim Parametreleri</p>
-        </div>
+  <div class="sheet-backdrop" id="modules-modal-backdrop" aria-hidden="true"></div>
+  <div class="sheet modules-dialog-card" id="modules-dialog" role="dialog" aria-modal="true" aria-labelledby="modules-dialog-title" tabindex="-1">
+    <header class="sheet-head">
+      <div>
+        <h2 id="modules-dialog-title" class="modules-dialog-title">Tüm Modüller</h2>
+        <p id="modules-dialog-subtitle">Pratik istasyonları ve araçlar</p>
       </div>
-      <button type="button" id="settings-close-btn" class="settings-close-circle-btn" aria-label="Pencereyi Kapat"><svg class="ui-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
-    </div>
+      <button type="button" id="modules-close-btn" class="btn-icon" aria-label="Pencereyi Kapat"><svg class="ui-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" data-icon="cross"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
+    </header>
+    <div class="sheet-body modules-dialog-body" id="modules-dialog-body"></div>
+  </div>
 
-    <div class="settings-dialog-body">
-      <!-- Quick Shortcuts -->
-      <div class="settings-nav-shortcuts">
-        <button type="button" id="settings-shortcut-directory" class="settings-shortcut-btn">
-          <span class="s-icon">
-            <svg class="ui-icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1-2.5-2.5Z"/><path d="M6 6h10"/><path d="M6 10h10"/></svg>
-          </span>
-          <div class="s-text">
-            <strong>Kelime Havuzu &amp; Arama</strong>
-            <span>11.000 kelimelik tam kütüphane</span>
-          </div>
-          <span class="s-arrow">→</span>
+  <div class="sheet-backdrop" id="settings-modal-backdrop" aria-hidden="true"></div>
+  <div class="sheet settings-dialog-card" id="settings-dialog" role="dialog" aria-modal="true" aria-labelledby="settings-dialog-title" tabindex="-1">
+    <header class="sheet-head">
+      <div>
+        <h2 id="settings-dialog-title" class="settings-dialog-title">Profil ve Ayarlar</h2>
+      </div>
+      <button type="button" id="settings-close-btn" class="btn-icon" aria-label="Pencereyi Kapat"><svg class="ui-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" data-icon="cross"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
+    </header>
+    <div class="sheet-body settings-dialog-body" id="settings-dialog-body">
+      <section class="set-group">
+        <h3>Görünüm ve ses</h3>
+        <div class="list">
+        <div class="set-row">
+          <div class="list-copy"><strong>Tema</strong><small>Gündüz kağıdı veya gece stüdyosu</small></div>
+          <button type="button" class="btn btn-soft btn-sm" id="theme-toggle-btn" aria-label="Tema">Açık</button>
+        </div>
+        <div class="set-row">
+          <div class="list-copy"><strong>Telaffuz aksanı</strong><small>İngiliz (UK) veya Amerikan (US)</small></div>
+          <button type="button" class="btn btn-soft btn-sm" id="accent-toggle-btn" aria-label="Telaffuz aksanı">UK</button>
+        </div>
+        <div class="set-row">
+          <div class="list-copy"><strong>Okuma hızı</strong><small>Seslendirme hızı çarpanı</small></div>
+          <button type="button" class="btn btn-soft btn-sm" id="speed-toggle-btn" aria-label="Okuma hızı">1.0x</button>
+        </div>
+        <div class="set-row">
+          <div class="list-copy"><strong>Ses efektleri</strong><small>Kart çevirme ve sınav sesleri</small></div>
+          <button type="button" class="btn btn-soft btn-sm" id="sound-toggle-btn" aria-label="Ses efektleri">Açık</button>
+        </div>
+        </div>
+      </section>
+      <section class="set-group">
+        <h3>Kısayollar</h3>
+        <div class="list">
+        <button type="button" id="settings-shortcut-directory" class="list-row">
+          <span class="tile-icon"><svg class="ui-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" data-icon="book"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1-2.5-2.5Z"/><path d="M6 6h10"/><path d="M6 10h10"/></svg></span>
+          <span class="list-copy"><strong>Kelime Havuzu ve arama</strong><small>11.067 kelimelik tam kütüphane</small></span>
+          <svg class="ui-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" data-icon="chevronRight"><polyline points="9 18 15 12 9 6"/></svg>
         </button>
-        <button type="button" id="settings-shortcut-stats" class="settings-shortcut-btn">
-          <span class="s-icon">
-            <svg class="ui-icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
-          </span>
-          <div class="s-text">
-            <strong>İstatistik &amp; Analiz</strong>
-            <span>Öğrenim telemetrisi ve kazanım analizi</span>
-          </div>
-          <span class="s-arrow">→</span>
+        <button type="button" id="settings-shortcut-stats" class="list-row">
+          <span class="tile-icon"><svg class="ui-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" data-icon="chart"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg></span>
+          <span class="list-copy"><strong>İstatistik ve analiz</strong><small>Öğrenme hunin ve zayıf noktaların</small></span>
+          <svg class="ui-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" data-icon="chevronRight"><polyline points="9 18 15 12 9 6"/></svg>
         </button>
-        <button type="button" id="settings-shortcut-feedback" class="settings-shortcut-btn">
-          <span class="s-icon">
-            <svg class="ui-icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
-          </span>
-          <div class="s-text">
-            <strong>Bize Ulaşın &amp; Hata Bildir</strong>
-            <span>Öğretmen ve kullanıcı geri bildirimi iletin</span>
-          </div>
-          <span class="s-arrow">→</span>
+        <button type="button" id="settings-shortcut-feedback" class="list-row">
+          <span class="tile-icon"><svg class="ui-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" data-icon="message"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></span>
+          <span class="list-copy"><strong>Bize ulaşın ve hata bildir</strong><small>Öğretmen ve kullanıcı geri bildirimi</small></span>
+          <svg class="ui-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" data-icon="chevronRight"><polyline points="9 18 15 12 9 6"/></svg>
         </button>
-      </div>
-
-      <!-- Data Management -->
-      <div class="settings-toggles-section">
-        <div class="settings-section-title">VERİ YÖNETİMİ</div>
-        <div class="settings-data-actions">
-          <button type="button" id="data-export-btn" class="setting-data-btn setting-data-btn--export">
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-            <span>İlerlemeyi Dışa Aktar</span>
-          </button>
-          <button type="button" id="data-import-btn" class="setting-data-btn setting-data-btn--import">
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10" transform="rotate(180 12 12)"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
-            <span>Yedekten Geri Yükle</span>
-          </button>
-          <button type="button" id="data-reset-btn" class="setting-data-btn setting-data-btn--reset">
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 .49-3.51"/></svg>
-            <span>Tüm İlerlemeyi Sıfırla</span>
-          </button>
         </div>
-        <input type="file" id="import-file-input" accept=".json" style="display:none">
-      </div>
-
-      <!-- System Toggles -->
-      <div class="settings-toggles-section">
-        <div class="settings-section-title">SİSTEM TERCİHLERİ</div>
-        <div class="settings-grid">
-          
-          <div class="setting-item-row">
-            <div class="setting-item-label">
-              <strong>Telaffuz Aksanı</strong>
-              <span>İngiliz (UK) veya Amerikan (US)</span>
-            </div>
-            <button type="button" class="setting-pill-btn" id="accent-toggle-btn">UK</button>
-          </div>
-
-          <div class="setting-item-row">
-            <div class="setting-item-label">
-              <strong>Okuma Hızı</strong>
-              <span>Telaffuz ses hızı çarpanı</span>
-            </div>
-            <button type="button" class="setting-pill-btn" id="speed-toggle-btn">1.0x</button>
-          </div>
-
-          <div class="setting-item-row">
-            <div class="setting-item-label">
-              <strong>Ses Efektleri</strong>
-              <span>Etkileşim ve sınav bildirimleri</span>
-            </div>
-            <button type="button" class="setting-pill-btn" id="sound-toggle-btn">SES: AÇIK</button>
-          </div>
-
-          <div class="setting-item-row">
-            <div class="setting-item-label">
-              <strong>Karanlık Mod</strong>
-              <span>Charcoal (#171e19) gece teması</span>
-            </div>
-            <button type="button" class="setting-pill-btn" id="theme-toggle-btn">TEMA: AÇIK</button>
-          </div>
-
+      </section>
+      <section class="set-group">
+        <h3>Verilerin</h3>
+        <p class="set-note">İlerlemen yalnızca bu cihazda durur. Başka cihaza geçmeden önce yedeğini dışa aktar.</p>
+        <div class="set-data">
+          <button type="button" id="data-export-btn" class="btn btn-soft"><svg class="ui-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" data-icon="download"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg><span>Dışa aktar</span></button>
+          <button type="button" id="data-import-btn" class="btn btn-soft"><svg class="ui-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" data-icon="upload"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg><span>Yedekten yükle</span></button>
+          <button type="button" id="data-reset-btn" class="btn btn-danger"><svg class="ui-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" data-icon="refresh"><path d="M21.5 2v6h-6M2.5 22v-6h6M2 11.5a10 10 0 0 1 18.8-4.3M22 12.5a10 10 0 0 1-18.8 4.2"/></svg><span>Tüm ilerlemeyi sıfırla</span></button>
         </div>
-      </div>
+        <input type="file" id="import-file-input" accept=".json" aria-label="Yedek dosyası" hidden>
+      </section>
     </div>
   </div>
 
-  <!-- 6. SPEAKING & PRONUNCIATION COACH DIALOG (Interactive Voice & Phonetic Engine) -->
-  <div class="speech-coach-backdrop" id="speech-coach-backdrop" aria-hidden="true"></div>
-  <div class="speech-coach-dialog" id="speech-coach-dialog" role="dialog" aria-modal="true" aria-labelledby="speech-coach-title">
-    <!-- Populated dynamically by window.APP.openSpeechCoach -->
-  </div>
+  <div class="sheet-backdrop" id="speech-coach-backdrop" aria-hidden="true"></div>
+  <div class="sheet speech-coach-dialog" id="speech-coach-dialog" role="dialog" aria-modal="true" aria-labelledby="speech-coach-title" tabindex="-1"></div>
 
-  <!-- 7. K-12 GRADE & STAGE SELECTOR MODAL (1. Sınıftan 12. Sınıfa Kadar + Akademik Rotalar) -->
-  <div class="grade-modal-backdrop" id="grade-modal-backdrop" aria-hidden="true"></div>
-  <div class="grade-dialog-card" id="grade-dialog" role="dialog" aria-modal="true" aria-labelledby="grade-dialog-title">
-    <div class="grade-dialog-header">
-      <div class="grade-dialog-title-wrap">
-        <span class="grade-dialog-eyebrow">ÖĞRENİM ROTASI &amp; MÜFREDAT</span>
+  <div class="sheet-backdrop" id="grade-modal-backdrop" aria-hidden="true"></div>
+  <div class="sheet grade-dialog-card" id="grade-dialog" role="dialog" aria-modal="true" aria-labelledby="grade-dialog-title" tabindex="-1">
+    <header class="sheet-head">
+      <div>
         <h2 id="grade-dialog-title" class="grade-dialog-title">Öğrenim Rotası &amp; Sınıf Seçici</h2>
       </div>
-      <button type="button" id="grade-close-btn" class="settings-close-circle-btn" aria-label="Pencereyi Kapat"><svg class="ui-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
-    </div>
-    <div class="grade-dialog-body" id="grade-dialog-body">
-      <!-- Populated dynamically by window.APP.renderGradeModalContent -->
-    </div>
+      <button type="button" id="grade-close-btn" class="btn-icon" aria-label="Pencereyi Kapat"><svg class="ui-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" data-icon="cross"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
+    </header>
+    <div class="sheet-body grade-dialog-body" id="grade-dialog-body"></div>
   </div>
 
-  <!-- 8. CURRICULUM CONTEXT CLASSIFIER MODAL ("BAĞLAMA MOTORU") -->
-  <div class="classifier-modal-backdrop" id="classifier-modal-backdrop" aria-hidden="true"></div>
-  <div class="classifier-dialog-card" id="classifier-dialog" role="dialog" aria-modal="true" aria-labelledby="classifier-dialog-title">
-    <div class="classifier-dialog-header">
-      <div class="classifier-dialog-title-wrap">
-        <span class="classifier-dialog-eyebrow">SEMANTİK BAĞLAMA MOTORU</span>
+  <div class="sheet-backdrop" id="classifier-modal-backdrop" aria-hidden="true"></div>
+  <div class="sheet classifier-dialog-card" id="classifier-dialog" role="dialog" aria-modal="true" aria-labelledby="classifier-dialog-title" tabindex="-1">
+    <header class="sheet-head">
+      <div>
         <h2 id="classifier-dialog-title" class="classifier-dialog-title">Müfredat Bağlama Analizi</h2>
+        <p>Bir kelimenin hangi üniteye ve kazanıma bağlandığını gör</p>
       </div>
-      <button type="button" id="classifier-close-btn" class="settings-close-circle-btn" aria-label="Pencereyi Kapat"><svg class="ui-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
-    </div>
-    <div class="classifier-dialog-body" id="classifier-dialog-body">
-      <!-- Populated dynamically by window.APP.openClassifierForWord -->
-    </div>
+      <button type="button" id="classifier-close-btn" class="btn-icon" aria-label="Pencereyi Kapat"><svg class="ui-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" data-icon="cross"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
+    </header>
+    <div class="sheet-body classifier-dialog-body" id="classifier-dialog-body"></div>
   </div>
 
-  <!-- 9. PDF & WORKSHEET STUDIO MODAL ("PDF & ÇALIŞMA KAĞIDI STÜDYOSU") -->
-  <div class="pdf-modal-backdrop" id="pdf-modal-backdrop" aria-hidden="true"></div>
-  <div class="pdf-dialog-card" id="pdf-dialog" role="dialog" aria-modal="true" aria-labelledby="pdf-dialog-title">
-    <div class="pdf-dialog-header">
-      <div class="pdf-dialog-title-wrap">
-        <span class="pdf-dialog-eyebrow">YAZDIRILABİLİR MATERYAL MERKEZİ</span>
+  <div class="sheet-backdrop" id="pdf-modal-backdrop" aria-hidden="true"></div>
+  <div class="sheet pdf-dialog-card" id="pdf-dialog" role="dialog" aria-modal="true" aria-labelledby="pdf-dialog-title" tabindex="-1">
+    <header class="sheet-head">
+      <div>
         <h2 id="pdf-dialog-title" class="pdf-dialog-title">PDF &amp; Çalışma Kağıdı Stüdyosu</h2>
+        <p>Föyü ayarla, A4 önizlemeye bak, yazdır</p>
       </div>
-      <button type="button" id="pdf-close-btn" class="settings-close-circle-btn" aria-label="Pencereyi Kapat"><svg class="ui-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
-    </div>
-    <div class="pdf-dialog-body" id="pdf-dialog-body">
-      <!-- Populated dynamically by window.APP.renderPdfStudio -->
-    </div>
+      <button type="button" id="pdf-close-btn" class="btn-icon" aria-label="Pencereyi Kapat"><svg class="ui-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" data-icon="cross"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
+    </header>
+    <div class="sheet-body pdf-dialog-body" id="pdf-dialog-body"></div>
   </div>
 
-  <!-- 10. FEEDBACK & BUG REPORT MODAL ("BİZE ULAŞIN & HATA BİLDİR") -->
-  <div class="feedback-modal-backdrop" id="feedback-modal-backdrop" aria-hidden="true"></div>
-  <div class="feedback-dialog-card" id="feedback-dialog" role="dialog" aria-modal="true" aria-labelledby="feedback-dialog-title">
-    <div class="feedback-dialog-header">
-      <div class="feedback-dialog-title-wrap">
-        <span class="feedback-dialog-eyebrow">ÖĞRETMEN &amp; KULLANICI DESTEK HATTI</span>
+  <div class="sheet-backdrop" id="feedback-modal-backdrop" aria-hidden="true"></div>
+  <div class="sheet feedback-dialog-card" id="feedback-dialog" role="dialog" aria-modal="true" aria-labelledby="feedback-dialog-title" tabindex="-1">
+    <header class="sheet-head">
+      <div>
         <h2 id="feedback-dialog-title" class="feedback-dialog-title">Bize Ulaşın &amp; Hata Bildir</h2>
-        <p class="feedback-dialog-subtitle">Deneyimlerinizi, hata bildirimlerinizi ve önerilerinizi bizimle paylaşın.</p>
+        <p>Hata, öneri ve deneyimlerinizi bizimle paylaşın</p>
       </div>
-      <button type="button" id="feedback-close-btn" class="settings-close-circle-btn" aria-label="Pencereyi Kapat"><svg class="ui-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
-    </div>
-
-    <div class="feedback-dialog-body" id="feedback-dialog-body">
-      <!-- Topic Selector -->
+      <button type="button" id="feedback-close-btn" class="btn-icon" aria-label="Pencereyi Kapat"><svg class="ui-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" data-icon="cross"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
+    </header>
+    <div class="sheet-body feedback-dialog-body" id="feedback-dialog-body">
       <div class="feedback-form-group">
         <label for="feedback-topic" class="feedback-label">
           <span>Konu Başlığı</span>
@@ -389,7 +310,6 @@
         </div>
       </div>
 
-      <!-- Sender Info (Optional) -->
       <div class="feedback-form-group">
         <label for="feedback-sender" class="feedback-label">
           <span>Adınız veya E-postanız</span>
@@ -398,7 +318,6 @@
         <input type="text" id="feedback-sender" class="feedback-input" placeholder="Örn: Ayşe Öğretmen veya ornek@okul.k12.tr" autocomplete="name">
       </div>
 
-      <!-- Message Area -->
       <div class="feedback-form-group">
         <label for="feedback-message" class="feedback-label">
           <span>Mesajınız &amp; Yaşadığınız Deneyim</span>
@@ -407,7 +326,6 @@
         <textarea id="feedback-message" class="feedback-textarea" rows="4" placeholder="Lütfen karşılaştığınız hatayı, hangi modül/sınıfta olduğunu veya eklenmesini istediğiniz öneriyi detaylandırın..."></textarea>
       </div>
 
-      <!-- Telemetry Diagnostics Preview Box -->
       <div class="feedback-telemetry-box">
         <div class="feedback-telemetry-header">
           <label class="feedback-checkbox-label">
@@ -417,35 +335,16 @@
           <span class="feedback-telemetry-badge">Hızlı Çözüm İçin Önerilir</span>
         </div>
         <div class="feedback-telemetry-preview" id="feedback-telemetry-preview">
-          <!-- Populated by window.APP.updateFeedbackTelemetryPreview -->
-        </div>
+          </div>
       </div>
 
-      <!-- Action Buttons -->
       <div class="feedback-actions-row">
-        <button type="button" id="feedback-mail-btn" class="feedback-btn feedback-btn-primary" title="Varsayılan e-posta istemciniz ile gönderin">
-          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
-          <span>E-posta ile Gönder</span>
-        </button>
-        <button type="button" id="feedback-whatsapp-btn" class="feedback-btn feedback-btn-whatsapp" title="WhatsApp üzerinden hızlıca paylaşın">
-          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
-          <span>WhatsApp ile İlet</span>
-        </button>
-        <button type="button" id="feedback-copy-btn" class="feedback-btn feedback-btn-copy" title="Raporu panoya kopyalayıp dilediğiniz yere yapıştırın">
-          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
-          <span>Raporu Kopyala</span>
-        </button>
+        <button type="button" id="feedback-mail-btn" class="btn btn-primary" title="Varsayılan e-posta istemciniz ile gönderin"><svg class="ui-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" data-icon="mail"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg><span>E-posta ile gönder</span></button>
+        <button type="button" id="feedback-whatsapp-btn" class="btn btn-soft" title="WhatsApp üzerinden paylaşın"><svg class="ui-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" data-icon="message"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg><span>WhatsApp ile ilet</span></button>
+        <button type="button" id="feedback-copy-btn" class="btn btn-soft" title="Raporu panoya kopyalayın"><svg class="ui-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" data-icon="copy"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg><span>Raporu kopyala</span></button>
       </div>
-
-      <!-- Status Toast / Note -->
-      <div id="feedback-status-banner" class="feedback-status-banner" style="display: none;" role="status" aria-live="polite"></div>
-
-      <div class="feedback-footer-note">
-        <span class="feedback-footer-icon">
-          <svg class="ui-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6"/><path d="M10 22h4"/><path d="M15.09 14c.18-.98.65-1.74 1.41-2.5A4.65 4.65 0 0 0 18 8 6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.76.76 1.23 1.52 1.41 2.5"/></svg>
-        </span>
-        <p>Geri bildirimleriniz doğrudan geliştirici öğretmen ekibine ulaşır ve bir sonraki güncellemede değerlendirilir. Desteğiniz için teşekkür ederiz!</p>
-      </div>
+      <div id="feedback-status-banner" class="feedback-status-banner" hidden role="status" aria-live="polite"></div>
+      <p class="set-note">Geri bildirimleriniz doğrudan geliştirici öğretmen ekibine ulaşır ve bir sonraki güncellemede değerlendirilir.</p>
     </div>
   </div>
 
@@ -457,11 +356,11 @@
   <script src="curriculum-data.js?v=200f20ae"></script>
   <script src="words-data.js?v=cf2acf3e"></script>
   <script src="grammar-data.js?v=987d4054"></script>
-  <script src="mentor.js?v=9bb394ad"></script>
+  <script src="mentor.js?v=87386c64"></script>
   <script src="grammar.js?v=468a46cb"></script>
   <script src="sorubankasi-data.js?v=a502ef06"></script>
   <script src="sorubankasi-data-grammar.js?v=bc933c59"></script>
   <script src="sorubankasi.js?v=e7607160"></script>
-  <script src="app.js?v=99424dd5"></script>
+  <script src="app.js?v=5b0187ca"></script>
 </body>
 </html>

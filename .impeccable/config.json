@@ -13,15 +13,6 @@
         "reason": "purple is CEFR C1 level color (--dp-ink-purple), data-coded, per library redesign"
       },
       {
-        "rule": "dark-glow",
-        "value": "*",
-        "files": [
-          "index.html"
-        ],
-        "createdAt": "2026-11-28T19:45:13.497Z",
-        "reason": "DESIGN.md 2.5: FAB red shadow is specified; offset 10px, not a halo"
-      },
-      {
         "rule": "kicker-above-heading",
         "value": "*",
         "files": [
