@@ -45,3 +45,8 @@ learnish_mobile_preview.png
 
 # Soru Bankası: yayınevi soru görselleri yayına alınmayacak (telif kararı bekliyor); yedek: ../sb_resimler_yedek
 assets/sb/
+
+# Yayınevi sorularının ham metni (telif): yalnızca yerelde kalır, scripts/sb_extract üretir
+belgeler/hiz5_sorular.js
+belgeler/gc5_dilbilgisi_sorulari.js
+belgeler/viva5_onay_bekleyen.json

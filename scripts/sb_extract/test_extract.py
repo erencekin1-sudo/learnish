@@ -3,6 +3,7 @@ sys.path.insert(0, os.path.dirname(__file__))
 from extract import extract_source, write_data_js, is_fixed_order, ROOT, KNOWN_BAD
 
 PDFS = glob.glob(os.path.join(ROOT, 'belgeler', 'ilide.info-5-snf*.pdf'))
+HIZ5 = os.path.join(ROOT, 'belgeler', 'hiz5_sorular.js')
 
 
 class FixedOrderTest(unittest.TestCase):
@@ -96,9 +97,10 @@ class ExtractFullTest(unittest.TestCase):
         self.assertEqual(len({r['id'] for r in recs}), 800)
 
 
+@unittest.skipUnless(os.path.exists(HIZ5), 'hiz5_sorular.js yalnızca yerelde')
 class KnownBadTest(unittest.TestCase):
     def test_shipped_data_flags_known_bad(self):
-        txt = open(os.path.join(ROOT, 'belgeler', 'hiz5_sorular.js'), encoding='utf-8').read()
+        txt = open(HIZ5, encoding='utf-8').read()
         qs = json.loads(txt[txt.index('{'):txt.rindex('}') + 1])['questions']
         self.assertLessEqual(KNOWN_BAD, {q['id'] for q in qs if q['needsReview']})
 
