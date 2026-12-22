@@ -16,7 +16,7 @@
 
 ## 📚 Bölümler
 
-Kontrol Merkezi, Günün Çalışması, Flashcard, Quiz & Test, Kelime Havuzu, Defterler, İstatistik, **Gramer** (5. ve 6. sınıf; 61 konu, 305 alıştırma), **Soru Bankası** (5. sınıf, 8 temada 2.560, 6 dilbilgisi konusunda 170 özgün soru; A4 sınav kâğıdı ve cevap anahtarı PDF olarak kaydedilebilir) ve **Mentor** (çevrimdışı Türkçe koç). İlerleme `localStorage`'da tutulur; dışa/içe aktarılabilir. Telaffuz için tarayıcının Web Speech API'si kullanılır.
+Kontrol Merkezi, Günün Çalışması, Flashcard, Quiz & Test, Kelime Havuzu, Defterler, İstatistik, **Gramer** (5. ve 6. sınıf; 61 konu, 305 alıştırma), **Soru Bankası** (5. sınıf, 8 temada 2.560, 6 dilbilgisi konusunda 170 özgün soru; A4 sınav kâğıdı ve cevap anahtarı PDF olarak kaydedilebilir), **Spelling Bee** (dinle, klavyeyle ya da sesle harf harf hecele; harf–ses eşlemesi ve tekrar listesi) ve **Mentor** (çevrimdışı Türkçe koç). İlerleme `localStorage`'da tutulur; dışa/içe aktarılabilir. Telaffuz dinleme (TTS) için tarayıcının Web Speech API'si, telaffuz tanıma için çevrimdışı Vosk motoru (`learnish-mic.js`, `vendor/vosk-learnish.js`; model kurulumu için `models/README.md`) kullanılır.
 
 ---
 
@@ -31,6 +31,7 @@ learnish/
 ├── grammar-data.js / grammar.js    -> Gramer konuları, alıştırmalar ve DOM'suz gramer motoru
 ├── sorubankasi-data.js / sorubankasi-data-grammar.js -> Özgün soru havuzu ve dilbilgisi soruları (scripts/soru_uretici/build.js üretir, elle düzenlenmez)
 ├── sorubankasi.js                 -> DOM'suz soru bankası motoru
+├── spellingbee.js                  -> Spelling Bee motoru + arayüzü (mikrofon: app.js ortak konuşma motoru)
 ├── mentor.js                       -> Çevrimdışı Mentor motoru
 ├── build.py                        -> Veri derleyici ve tek dosya paketleyici
 ├── Learnish_Tek_Dosya_Web_App.html -> İnternetsiz çalışan tek dosya sürümü (build.py üretir)
@@ -65,6 +66,7 @@ node scripts/soru_uretici/build.js   # soru havuzunu yeniden üretir; sonra buil
 
 node tests/sorubankasi_unit_test.js
 node tests/sorubankasi_ui_smoke.js
+node tests/spellingbee_unit_test.js
 node tests/grammar_unit_test.js
 node tests/mentor_unit_test.js
 node tests/e2e_test_runner.js

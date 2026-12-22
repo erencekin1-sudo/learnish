@@ -821,6 +821,7 @@
 
   const COACH_PHASE_TEXT = {
     preparing: 'Mikrofon hazırlanıyor...',
+    model: 'Konuşma modeli hazırlanıyor (yalnız ilk kullanımda, biraz sürebilir)...',
     permission: 'Tarayıcının mikrofon izin penceresini onaylayın',
     listening: 'Dinliyorum — şimdi kelimeyi söyleyin',
     speech: 'Sesiniz algılandı, devam edin...',
@@ -828,7 +829,9 @@
   };
 
   function isSpeechRecognitionSupported() {
-    return !!(window.SpeechRecognition || window.webkitSpeechRecognition);
+    // Çevrimdışı Vosk motoru: tarayıcının hazır konuşma tanıma özelliği kullanılmaz
+    return !!(navigator.mediaDevices && navigator.mediaDevices.getUserMedia &&
+      (window.AudioContext || window.webkitAudioContext) && window.WebAssembly && window.Worker && window.indexedDB);
   }
 
   function cleanSpeechText(text) {
@@ -843,16 +846,17 @@
 
   // ==========================================================================
   // ORTAK KONUŞMA TANIMA MOTORU (Speaking Koçu + Quiz Speaking)
-  // - Aynı anda tek bir tanıyıcı; eski oturumun geç gelen olayları yok sayılır
-  // - Başlamadan önce TTS ve AudioContext serbest bırakılır (mobilde mikrofonu kilitliyordu)
-  // - Her hata kodu için açık Türkçe çözüm mesajı
+  // Çevrimdışı Vosk motoru (learnish-mic.js + vendor/vosk-learnish.js), tarayıcıda çalışır.
+  // - Model uygulama boyunca bir kez yüklenir; her tıklama yeni bir dinleme oturumu açar
+  // - Her oturum sonunda mikrofon ve tanıyıcı kapatılır; eski oturumun geç olayları yok sayılır
+  // - Başlamadan önce TTS serbest bırakılır; hata ne olursa olsun arayüz "hazır"a döner
   // ==========================================================================
   const SPEECH_ENGINE = {
-    rec: null,
+    mic: null,
+    loading: null,
     session: 0,
-    timers: [],
-    meter: null,
-    requestStop: null
+    active: null,
+    finishEmpty: null
   };
 
   function isMobileDevice() {
@@ -860,12 +864,76 @@
     return /Android|iPhone|iPad|iPod|Mobile/i.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
   }
 
+  function loadScriptOnce(src) {
+    return new Promise((resolve, reject) => {
+      const el = document.createElement('script');
+      el.src = src;
+      el.onload = () => resolve();
+      el.onerror = () => reject(new Error('Yüklenemedi: ' + src));
+      document.head.appendChild(el);
+    });
+  }
+
+  /** Motor dosyalarını ilk mikrofon kullanımında yükler (5,8 MB Vosk açılışı yavaşlatmasın). */
+  function ensureMicEngine() {
+    if (SPEECH_ENGINE.mic) return Promise.resolve(SPEECH_ENGINE.mic);
+    if (SPEECH_ENGINE.loading) return SPEECH_ENGINE.loading;
+    SPEECH_ENGINE.loading = (async () => {
+      if (!window.Vosk) await loadScriptOnce('vendor/vosk-learnish.js');
+      if (!window.LearnishMic) await loadScriptOnce('learnish-mic.js');
+      const mic = new window.LearnishMic({ speechRms: 0.015, silenceMs: 1100, maxListenMs: 7000 });
+      SPEECH_ENGINE.mic = mic;
+      return mic;
+    })().catch((err) => {
+      SPEECH_ENGINE.loading = null;
+      const e = new Error('Mikrofon motoru yüklenemedi.');
+      e.code = 'ENGINE_MISSING';
+      e.cause = err;
+      throw e;
+    });
+    return SPEECH_ENGINE.loading;
+  }
+
+  /**
+   * Konuşma modelini uygulama açılınca arka planda hazırlar: aile ilk mikrofon dokunuşunda
+   * beklemesin. Model bir kez indikten sonra IndexedDB'den gelir (internet gerekmez).
+   * Veri tasarrufu açıksa ya da tek dosya sürümündeyse (file://) atlanır; o zaman ilk
+   * mikrofon kullanımında yüklenir.
+   */
+  function preloadSpeechModel() {
+    try {
+      const conn = navigator.connection || {};
+      if (conn.saveData || window.location.protocol === 'file:' || !isSpeechRecognitionSupported()) return;
+      ensureMicEngine().then(mic => mic.ensureModel()).catch(() => { /* ilk dokunuşta yeniden denenir */ });
+    } catch (e) { /* yok say */ }
+  }
+
+  /** Model kurulu değilse kullanıcının seçtiği vosk-model-*.tar.gz dosyasını kurar. */
+  function pickAndInstallSpeechModel() {
+    return new Promise((resolve, reject) => {
+      const input = document.createElement('input');
+      input.type = 'file';
+      input.accept = '.gz,.tgz,.tar.gz';
+      input.onchange = async () => {
+        try {
+          const mic = await ensureMicEngine();
+          await mic.installFromFile(input.files && input.files[0]);
+          resolve(true);
+        } catch (e) { reject(e); }
+      };
+      input.click();
+    });
+  }
+
   function getSpeechErrorMessage(code) {
     const host = (window.location && window.location.origin) || '';
     const messages = {
       'unsupported': 'Bu tarayıcı konuşma tanımayı desteklemiyor (ör. Firefox). Lütfen Google Chrome, Microsoft Edge veya Safari kullanın. Aşağıdan kendi sesinizi kaydedip doğru telaffuzla karşılaştırabilirsiniz.',
       'insecure': `Mikrofon bu adreste engellendi (${host}). Tarayıcılar mikrofonu yalnızca https:// veya localhost üzerinden açar. Telefonda http://192.168… yerine uygulamanın https (GitHub Pages) adresini kullanın.`,
-      'brave': 'Brave tarayıcısı konuşma tanıma servisini engeller. Lütfen Google Chrome, Edge veya Safari kullanın.',
+      'brave': 'Bu tarayıcıda mikrofon motoru çalışmıyor. Lütfen Google Chrome, Edge veya Safari kullanın.',
+      'model-missing': 'Çevrimdışı konuşma modeli kurulu değil. “Modeli kur” ile vosk-model-small-en-us-0.15.tar.gz dosyasını bir kez seçin; sonrasında internet gerekmez. Bu arada aşağıdan sesinizi kaydedip karşılaştırabilirsiniz.',
+      'model-failed': 'Konuşma modeli şu an yüklenemedi (bağlantı yavaş ya da kesik olabilir). İnternete bağlıyken mikrofona tekrar dokunun; model bir kez inince internet gerekmez. Bu arada aşağıdan sesinizi kaydedip karşılaştırabilirsiniz.',
+      'engine-missing': 'Mikrofon motoru dosyaları yüklenemedi (vendor/vosk-learnish.js, learnish-mic.js). Uygulamayı bir sunucu üzerinden (https veya localhost) açın.',
       'not-allowed': 'Mikrofon izni reddedildi. Adres çubuğundaki kilit simgesinden Mikrofon > İzin Ver seçip sayfayı yenileyin. Mac’te ayrıca Sistem Ayarları > Gizlilik ve Güvenlik > Mikrofon’dan tarayıcıya izin verin.',
       'service-not-allowed': 'Mikrofon çalışıyor ama konuşma tanıma servisi kapalı. Safari’de: Sistem Ayarları > Klavye > Dikte açık olmalı. Chrome’da sayfayı yenileyip tekrar deneyin.',
       'audio-capture': 'Mikrofona erişilemedi. Mikrofonun bağlı/açık olduğundan ve sistem ayarlarında tarayıcıya izin verildiğinden emin olun.',
@@ -885,97 +953,13 @@
 
   /** Kayıt & karşılaştırma yedeğinin önerilmesi gereken (tanıma servisi kaynaklı) hatalar */
   function isRecognitionServiceError(code) {
-    return ['unsupported', 'brave', 'service-not-allowed', 'network', 'service-no-result', 'start-timeout', 'start-failed', 'language-not-supported'].includes(code);
+    return ['unsupported', 'brave', 'model-missing', 'model-failed', 'engine-missing', 'service-not-allowed', 'network', 'service-no-result', 'start-timeout', 'start-failed', 'language-not-supported'].includes(code);
   }
 
   function getSpeechEnvironmentProblem() {
     if (!isSpeechRecognitionSupported()) return 'unsupported';
     if (window.isSecureContext === false) return 'insecure';
-    if (navigator.brave) return 'brave';
     return null;
-  }
-
-  // Tanıma servisi izin/mikrofon hatası verdiğinde gerçek nedeni getUserMedia ile netleştirir
-  async function diagnoseMicError(code) {
-    if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) return code;
-    try {
-      const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
-      stream.getTracks().forEach(t => t.stop());
-      // Mikrofon çalışıyor ama tanıma servisi reddediyor
-      return code === 'not-allowed' ? 'service-not-allowed' : code;
-    } catch (err) {
-      const name = (err && err.name) || '';
-      if (name === 'NotAllowedError' || name === 'SecurityError') return 'not-allowed';
-      if (name === 'NotFoundError' || name === 'OverconstrainedError') return 'no-mic';
-      if (name === 'NotReadableError' || name === 'AbortError') return 'mic-busy';
-      return code;
-    }
-  }
-
-  function addSpeechTimer(fn, ms) {
-    const id = setTimeout(fn, ms);
-    SPEECH_ENGINE.timers.push(id);
-    return id;
-  }
-
-  function clearSpeechTimers() {
-    SPEECH_ENGINE.timers.forEach(id => clearTimeout(id));
-    SPEECH_ENGINE.timers = [];
-  }
-
-  // --------------------------------------------------------------------------
-  // Gerçek mikrofon seviye göstergesi (masaüstü): kullanıcı sesinin gerçekten
-  // alındığını görür; ayrıca "ses var ama servis yanıt vermiyor" teşhisini sağlar.
-  // Mobilde ikinci bir mikrofon akışı tanımayı bozabildiği için kapalıdır.
-  // --------------------------------------------------------------------------
-  function startMicLevelMeter(session, onLevel) {
-    if (isMobileDevice() || !navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) return;
-    const AC = window.AudioContext || window.webkitAudioContext;
-    if (!AC) return;
-    navigator.mediaDevices.getUserMedia({ audio: true }).then(stream => {
-      if (session !== SPEECH_ENGINE.session) {
-        stream.getTracks().forEach(t => t.stop());
-        return;
-      }
-      let ctx;
-      try {
-        ctx = new AC();
-      } catch (e) {
-        stream.getTracks().forEach(t => t.stop());
-        return;
-      }
-      const src = ctx.createMediaStreamSource(stream);
-      const analyser = ctx.createAnalyser();
-      analyser.fftSize = 512;
-      src.connect(analyser);
-      const buf = new Uint8Array(analyser.fftSize);
-      const meter = { stream, ctx, raf: 0, peak: 0 };
-      const tick = () => {
-        analyser.getByteTimeDomainData(buf);
-        let sum = 0;
-        for (let i = 0; i < buf.length; i++) {
-          const v = (buf[i] - 128) / 128;
-          sum += v * v;
-        }
-        const level = Math.min(1, Math.sqrt(sum / buf.length) * 7);
-        if (level > meter.peak) meter.peak = level;
-        if (onLevel) onLevel(level);
-        meter.raf = requestAnimationFrame(tick);
-      };
-      if (ctx.state === 'suspended') ctx.resume().catch(() => {});
-      SPEECH_ENGINE.meter = meter;
-      tick();
-    }).catch(() => {});
-  }
-
-  function stopMicLevelMeter() {
-    const m = SPEECH_ENGINE.meter;
-    SPEECH_ENGINE.meter = null;
-    if (!m) return null;
-    cancelAnimationFrame(m.raf);
-    m.stream.getTracks().forEach(t => t.stop());
-    try { m.ctx.close(); } catch (e) {}
-    return m.peak;
   }
 
   /** Dalga formu çubuklarını gerçek ses seviyesine göre boyar */
@@ -999,35 +983,43 @@
 
   /** Dinlemeyi nazikçe bitirir; o ana kadar duyulanlar değerlendirilir. */
   function stopSpeechSession() {
-    if (SPEECH_ENGINE.requestStop) SPEECH_ENGINE.requestStop();
+    const mic = SPEECH_ENGINE.mic;
+    if (SPEECH_ENGINE.active === null) return;
+    if (mic && mic.state === 'listening') { mic.stop(); return; }
+    // Henüz dinlemeye geçmediyse (hazırlanıyor/izin bekleniyor): beklemeden boş bitir
+    if (SPEECH_ENGINE.finishEmpty) SPEECH_ENGINE.finishEmpty();
   }
 
-  /** Oturumu tamamen iptal eder; bekleyen olaylar yok sayılır. */
+  /** Oturumu tamamen iptal eder; bekleyen olaylar yok sayılır, geri çağrı yapılmaz. */
   function cancelSpeechSession() {
     SPEECH_ENGINE.session++;
-    clearSpeechTimers();
-    stopMicLevelMeter();
-    SPEECH_ENGINE.requestStop = null;
-    const rec = SPEECH_ENGINE.rec;
-    SPEECH_ENGINE.rec = null;
-    if (rec) {
-      rec.onstart = rec.onaudiostart = rec.onsoundstart = rec.onspeechstart = null;
-      rec.onresult = rec.onerror = rec.onend = rec.onspeechend = rec.onnomatch = null;
-      try { rec.abort(); } catch (e) {}
-    }
+    SPEECH_ENGINE.active = null;
+    SPEECH_ENGINE.finishEmpty = null;
+    if (SPEECH_ENGINE.mic) SPEECH_ENGINE.mic.cancel();
+  }
+
+  function micErrorToCode(e) {
+    const c = e && e.code;
+    if (c === 'MODEL_MISSING') return 'model-missing';
+    if (c === 'MODEL_LOAD_FAILED') return 'model-failed';
+    if (c === 'ENGINE_MISSING') return 'engine-missing';
+    if (c === 'NotAllowedError') return 'not-allowed';
+    if (c === 'SecurityError') return 'insecure';
+    if (c === 'NotFoundError' || c === 'OverconstrainedError') return 'no-mic';
+    if (c === 'NotReadableError') return 'mic-busy';
+    return 'start-failed';
   }
 
   /**
    * opts: {
-   *   lang,
    *   onPhase(phase)   // 'preparing' | 'permission' | 'listening' | 'speech' | 'processing'
-   *   onLevel(level)   // 0..1 gerçek mikrofon seviyesi (yalnızca masaüstü)
+   *   onLevel(level)   // 0..1 mikrofon seviyesi
    *   onInterim(text),
    *   onError(code, message),
    *   onEnd(alternatives[], errored)
+   *   grammar          // isteğe bağlı: yalnız bu kelimeler tanınır (ör. Spelling Bee harf adları)
    * }
-   * Her durumda onEnd tam olarak bir kez çağrılır (bekçi zamanlayıcılar sayesinde
-   * tarayıcı 'end' olayını hiç göndermese bile arayüz "dinliyorum"da takılı kalmaz).
+   * Her durumda onEnd tam olarak bir kez çağrılır (iptal hariç).
    */
   function startSpeechSession(opts) {
     const problem = getSpeechEnvironmentProblem();
@@ -1037,194 +1029,101 @@
       return false;
     }
 
-    const hadPrevious = !!SPEECH_ENGINE.rec;
     cancelSpeechSession();
     const mySession = SPEECH_ENGINE.session;
     const isStale = () => mySession !== SPEECH_ENGINE.session;
     const phase = (p) => { if (!isStale() && opts.onPhase) opts.onPhase(p); };
+    SPEECH_ENGINE.active = mySession;
 
-    phase('preparing');
-
-    // Ses çıkışlarını serbest bırak: konuşan TTS veya açık AudioContext mobilde mikrofonu kilitliyor
-    let delay = hadPrevious ? 250 : 0;
     if (window.speechSynthesis && (window.speechSynthesis.speaking || window.speechSynthesis.pending)) {
       window.speechSynthesis.cancel();
-      delay = Math.max(delay, 300);
     }
-    if (audioCtx && audioCtx.state === 'running') {
-      try { audioCtx.suspend(); } catch (e) {}
-    }
+    phase('preparing');
 
-    const begin = () => {
+    let heardSpeech = false;
+    let peak = 0;
+    // İzin ipucu ancak motor ve model hazır olunca kurulur (aşağıda); ilk yüklemede "izin ver" demesin
+    let permissionTimer = null;
+    const clearPermission = () => { clearTimeout(permissionTimer); permissionTimer = null; };
+
+    SPEECH_ENGINE.finishEmpty = () => {
       if (isStale()) return;
-      const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
-      let rec;
-      try {
-        rec = new SpeechRec();
-      } catch (e) {
-        if (opts.onError) opts.onError('start-failed', getSpeechErrorMessage('start-failed'));
-        if (opts.onEnd) opts.onEnd([], true);
-        return;
-      }
-      rec.continuous = false;
-      rec.interimResults = true;
-      rec.maxAlternatives = 5;
-      rec.lang = opts.lang || 'en-GB';
-      SPEECH_ENGINE.rec = rec;
-
-      let started = false;
-      let heardSpeech = false;
-      let stopRequested = false;
-      let finished = false;
-      let errored = false;
-      let finalAlternatives = [];
-      let interimText = '';
-
-      const finish = (reason) => {
-        if (finished || isStale()) return;
-        finished = true;
-        clearSpeechTimers();
-        SPEECH_ENGINE.requestStop = null;
-        const peak = stopMicLevelMeter();
-        if (SPEECH_ENGINE.rec === rec) SPEECH_ENGINE.rec = null;
-        if (reason !== 'end') {
-          // Tarayıcı 'end' göndermedi: tanıyıcıyı zorla kapat
-          rec.onstart = rec.onaudiostart = rec.onsoundstart = rec.onspeechstart = null;
-          rec.onresult = rec.onerror = rec.onend = rec.onspeechend = rec.onnomatch = null;
-          try { rec.abort(); } catch (e) {}
-        }
-
-        const alternatives = finalAlternatives.length ? finalAlternatives : (interimText ? [interimText] : []);
-        if (!alternatives.length && !errored) {
-          // Hiç sonuç yok: nedenini olabildiğince net söyle
-          let code = 'no-speech';
-          if (peak !== null && peak !== undefined) {
-            code = peak >= 0.08 ? 'service-no-result' : 'no-audio';
-          } else if (heardSpeech) {
-            code = 'service-no-result';
-          }
-          errored = true;
-          if (opts.onError) opts.onError(code, getSpeechErrorMessage(code));
-        }
-        if (opts.onEnd) opts.onEnd(alternatives, errored && !alternatives.length);
-      };
-
-      const requestStop = () => {
-        if (finished || isStale()) return;
-        if (!started) {
-          // Henüz başlamadıysa beklemeye gerek yok
-          finish('user');
-          return;
-        }
-        if (stopRequested) return;
-        stopRequested = true;
-        phase('processing');
-        try { rec.stop(); } catch (e) {}
-        // Bazı tarayıcılar stop() sonrası 'end' olayını hiç göndermiyor
-        addSpeechTimer(() => finish('watchdog'), 2500);
-      };
-      SPEECH_ENGINE.requestStop = requestStop;
-
-      rec.onstart = () => {
-        if (isStale()) return;
-        started = true;
-        phase('listening');
-        startMicLevelMeter(mySession, (lvl) => {
-          if (!isStale() && opts.onLevel) opts.onLevel(lvl);
-        });
-        // Azami dinleme süresi: tek kelime için 7 sn fazlasıyla yeter
-        addSpeechTimer(requestStop, 7000);
-      };
-
-      const markSpeech = () => {
-        if (isStale() || heardSpeech) return;
-        heardSpeech = true;
-        if (!stopRequested) phase('speech');
-      };
-      rec.onsoundstart = markSpeech;
-      rec.onspeechstart = markSpeech;
-
-      rec.onresult = (evt) => {
-        if (isStale()) return;
-        heardSpeech = true;
-        let interim = '';
-        const finals = [];
-        for (let i = 0; i < evt.results.length; i++) {
-          const result = evt.results[i];
-          if (result.isFinal) {
-            for (let j = 0; j < result.length; j++) {
-              const t = (result[j].transcript || '').trim();
-              if (t && !finals.includes(t)) finals.push(t);
-            }
-          } else {
-            interim += result[0].transcript;
-          }
-        }
-        if (finals.length) finalAlternatives = finals;
-        interimText = interim.trim();
-        if (opts.onInterim) opts.onInterim(finals[0] || interimText);
-        if (finals.length) {
-          // Kesin sonuç geldi: 'end' gecikirse beklemeden sonuçlandır
-          addSpeechTimer(() => finish('final'), 900);
-        }
-      };
-
-      // Konuşma bitince hemen sonuçlandır (bazı mobil cihazlar aksi halde zaman aşımına düşüyor)
-      rec.onspeechend = () => {
-        if (isStale()) return;
-        requestStop();
-      };
-
-      rec.onerror = (evt) => {
-        if (isStale()) return;
-        const code = (evt && evt.error) || 'unknown';
-        // Sonuç zaten geldiyse "no-speech/aborted" gibi geç hataları önemseme
-        if ((code === 'no-speech' || code === 'aborted') && (finalAlternatives.length || interimText)) return;
-        // no-speech: kendi teşhisimiz (seviye ölçer) daha açıklayıcı mesaj üretir
-        if (code === 'no-speech') return;
-        errored = true;
-        console.warn('Speech recognition error:', code, evt && evt.message);
-        if (code === 'not-allowed' || code === 'audio-capture') {
-          diagnoseMicError(code).then(realCode => {
-            if (opts.onError) opts.onError(realCode, getSpeechErrorMessage(realCode));
-          });
-        } else if (opts.onError) {
-          opts.onError(code, getSpeechErrorMessage(code));
-        }
-        // Hata sonrası 'end' gelmezse takılı kalma
-        addSpeechTimer(() => finish('watchdog'), 1500);
-      };
-
-      rec.onend = () => {
-        if (isStale()) return;
-        finish('end');
-      };
-
-      // İzin penceresi açıkken kullanıcıyı yönlendir
-      addSpeechTimer(() => {
-        if (!isStale() && !started && !finished) phase('permission');
-      }, 1500);
-
-      // Servis hiç başlamazsa kullanıcıyı bekletme
-      addSpeechTimer(() => {
-        if (isStale() || started || finished) return;
-        errored = true;
-        if (opts.onError) opts.onError('start-timeout', getSpeechErrorMessage('start-timeout'));
-        finish('watchdog');
-      }, 15000);
-
-      try {
-        rec.start();
-      } catch (e) {
-        console.error('Speech recognition start failed:', e);
-        errored = true;
-        if (opts.onError) opts.onError('start-failed', getSpeechErrorMessage('start-failed'));
-        finish('watchdog');
-      }
+      cancelSpeechSession();          // mikrofonu bırak, geç gelen olayları yok say
+      clearPermission();
+      if (opts.onEnd) opts.onEnd([], false);
     };
 
-    if (delay) setTimeout(begin, delay);
-    else begin();
+    const fail = (code) => {
+      if (isStale()) return;
+      SPEECH_ENGINE.active = null;
+      SPEECH_ENGINE.finishEmpty = null;
+      clearPermission();
+      if (opts.onError) opts.onError(code, getSpeechErrorMessage(code));
+      if (opts.onEnd) opts.onEnd([], true);
+    };
+
+    (async () => {
+      let mic;
+      const firstUse = !SPEECH_ENGINE.mic || !SPEECH_ENGINE.mic._model;
+      if (firstUse) phase('model');
+      try {
+        mic = await ensureMicEngine();
+      } catch (e) { fail(micErrorToCode(e)); return; }
+      if (isStale()) return;
+
+      // Model henüz bellekte değilse (ilk kullanım) önce onu hazırla
+      if (!mic._model) {
+        try { await mic.ensureModel(); } catch (e) { fail(micErrorToCode(e)); return; }
+        if (isStale()) return;
+        phase('preparing');
+      }
+      permissionTimer = setTimeout(() => phase('permission'), 1500);
+
+      const onState = (e) => {
+        if (isStale()) return;
+        if (e.state === 'listening') { clearPermission(); phase('listening'); }
+        else if (e.state === 'finishing') { phase('processing'); }
+      };
+      const onPartial = (e) => {
+        if (isStale() || !e.text) return;
+        if (!heardSpeech) { heardSpeech = true; phase('speech'); }
+        if (opts.onInterim) opts.onInterim(e.text);
+      };
+      const onLevel = (e) => {
+        if (isStale()) return;
+        const lvl = Math.min(1, e.rms * 7);
+        if (lvl > peak) peak = lvl;
+        if (opts.onLevel) opts.onLevel(lvl);
+      };
+      mic.on('state', onState).on('partial', onPartial).on('level', onLevel);
+      const detach = () => { mic.off('state', onState); mic.off('partial', onPartial); mic.off('level', onLevel); };
+
+      try {
+        // Önceki oturum iptal edildiyse tamamen kapanana kadar bekle (yarış önlenir)
+        if (mic.state !== 'idle') {
+          await new Promise((resolve) => {
+            const t = setTimeout(done, 2500);
+            function done() { clearTimeout(t); mic.off('state', h); resolve(); }
+            function h(e) { if (e.state === 'idle') done(); }
+            mic.on('state', h);
+          });
+        }
+        if (isStale()) { detach(); return; }
+        const r = await mic.listen(Array.isArray(opts.grammar) && opts.grammar.length ? { grammar: opts.grammar } : {});
+        detach();
+        if (isStale()) return;
+        SPEECH_ENGINE.active = null;
+        SPEECH_ENGINE.finishEmpty = null;
+        clearPermission();
+        const text = (r.text || '').trim();
+        if (!text && r.reason === 'no-speech' && peak < 0.05) { fail('no-audio'); return; }
+        if (opts.onEnd) opts.onEnd(text ? [text] : [], false);
+      } catch (e) {
+        detach();
+        if (e && e.code === 'ABORTED') return;       // iptal: sessiz
+        fail(micErrorToCode(e));
+      }
+    })();
     return true;
   }
 
@@ -1501,6 +1400,7 @@
           <button type="button" class="q-mic is-round${c.isListening ? ' active' : ''}" id="coach-record-btn" onclick="window.APP.toggleCoachListening()" aria-label="${c.isListening ? 'Dinlemeyi durdur' : 'Mikrofonu aç'}">${renderIcon('mic', 30)}</button>
           <div class="wave coach-waveform${c.isListening ? ' active' : ''}" aria-hidden="true">${'<span class="wave-bar"></span>'.repeat(7)}</div>
           <p id="coach-status-text" class="${!c.isListening && c.errorMessage ? 'is-error' : ''}" ${!c.isListening && c.errorMessage ? 'role="alert"' : 'aria-live="polite"'}>${c.isListening ? (COACH_PHASE_TEXT[c.phase] || COACH_PHASE_TEXT.preparing) : (c.errorMessage ? escapeHtml(c.errorMessage) : 'Mikrofona dokun ve kelimeyi oku.')}</p>
+          ${!c.isListening && c.errorCode === 'model-missing' ? `<button type="button" class="btn btn-soft btn-sm" onclick="window.APP.installSpeechModel()">Modeli kur</button>` : ''}
           <p id="coach-live-transcript" class="coach-heard" lang="en">${escapeHtml(c.interimTranscript || '')}</p>
         </section>` : `
         <section class="explain"><h3>Bu tarayıcı konuşmayı tanımıyor</h3><p>Kelimeyi dinleyip kendi sesini kaydedebilirsin. Puanlama için Chrome, Edge ya da Safari kullan.</p></section>`}
@@ -1624,6 +1524,18 @@
     });
   }
 
+  /** Çevrimdışı konuşma modelini (tar.gz) kullanıcıya seçtirip kurar; sonra Koç'u günceller. */
+  function installSpeechModel() {
+    pickAndInstallSpeechModel().then(() => {
+      COACH_STATE.errorMessage = 'Model kuruldu. Mikrofona dokunup kelimeyi okuyabilirsiniz.';
+      COACH_STATE.errorCode = '';
+      if (COACH_STATE.active) renderSpeechCoachDialog();
+    }).catch((e) => {
+      COACH_STATE.errorMessage = 'Model kurulamadı: ' + ((e && e.message) || e);
+      if (COACH_STATE.active) renderSpeechCoachDialog();
+    });
+  }
+
   function stopCoachListening() {
     // Dinlemeyi bitir; o ana kadar duyulan değerlendirilir (onEnd arayüzü günceller)
     stopSpeechSession();
@@ -1685,7 +1597,9 @@
           notebookDay: STATE.userData.notebookDay,
           mentorLog: readJSONKey('mk_mentor_log'),
           mentorFlags: readJSONKey('mk_mentor_flags'),
-          grammarProgress: readJSONKey('mk_grammar_progress')
+          grammarProgress: readJSONKey('mk_grammar_progress'),
+          spellingBeeReview: readJSONKey('spb_review'),
+          spellingBeeStats: readJSONKey('spb_stats')
         },
         currentDay: STATE.currentDay,
         activeModule: STATE.activeModule,
@@ -1733,7 +1647,7 @@
         STATE.userData.notebookDailyCount = typeof ud.notebookDailyCount === 'number' ? ud.notebookDailyCount : null;
         STATE.userData.notebookDay = ud.notebookDay && typeof ud.notebookDay === 'object' ? ud.notebookDay : null;
         // Mentor günlüğü/bayrakları: yedekte yoksa silinir ki Mentor içe aktarılan ilerlemeden yeniden kurulsun
-        [['mk_mentor_log', ud.mentorLog], ['mk_mentor_flags', ud.mentorFlags], ['mk_grammar_progress', ud.grammarProgress]].forEach(([k, v]) => {
+        [['mk_mentor_log', ud.mentorLog], ['mk_mentor_flags', ud.mentorFlags], ['mk_grammar_progress', ud.grammarProgress], ['spb_review', ud.spellingBeeReview], ['spb_stats', ud.spellingBeeStats]].forEach(([k, v]) => {
           try { if (v && typeof v === 'object') localStorage.setItem(k, JSON.stringify(v)); else localStorage.removeItem(k); } catch (_) {}
         });
 
@@ -1763,7 +1677,7 @@
   function resetProgress() {
     if (!confirm('Tüm öğrenme ilerlemeniz, hata defteriniz ve istatistikleriniz silinecek.\nBu işlem GERİ ALINAMAZ. Devam etmek istiyor musunuz?')) return;
     if (!confirm('Emin misiniz? Bu işlemi geri alamazsınız.')) return;
-    const keysToRemove = ['mk_learned', 'mk_review', 'mk_starred', 'mk_stats', 'mk_activity_log', 'mk_srs', 'mk_mistakes', 'mk_notebooks', 'mk_notebook_daily', 'mk_notebook_day', 'mk_current_day', 'mk_current_day_date', 'mk_schema_version', 'mk_mentor_log', 'mk_mentor_flags', 'mk_grammar_progress'];
+    const keysToRemove = ['mk_learned', 'mk_review', 'mk_starred', 'mk_stats', 'mk_activity_log', 'mk_srs', 'mk_mistakes', 'mk_notebooks', 'mk_notebook_daily', 'mk_notebook_day', 'mk_current_day', 'mk_current_day_date', 'mk_schema_version', 'mk_mentor_log', 'mk_mentor_flags', 'mk_grammar_progress', 'spb_review', 'spb_stats'];
     keysToRemove.forEach(k => { try { localStorage.removeItem(k); } catch (_) {} });
     _showToast('Tüm ilerleme sıfırlandı. Sayfa yenileniyor...', 'success');
     setTimeout(() => location.reload(), 1000);
@@ -3259,6 +3173,7 @@
     if (v === 'quiz') return !!STATE.quizState.active;
     if (v === 'sorubankasi') return _sb.screen === 'q' && STATE.activeModule === 'maarif';
     if (v === 'grammar') return STATE.grammarView.practiceItems.length > 0;
+    if (v === 'spellingbee') return !!window.SPELLINGBEE_UI && window.SPELLINGBEE_UI._state.screen === 'word';
     if (v === 'flashcard') return !!STATE.flashcardFocus;
     return false;
   }
@@ -3271,6 +3186,7 @@
     const v = STATE.currentView;
     if (v === 'quiz') quitQuiz();
     else if (v === 'sorubankasi') sbFinish();
+    else if (v === 'spellingbee') window.SPELLINGBEE_UI.finish();
     else if (v === 'grammar') closeGrammarPractice();
     else if (v === 'flashcard') setFlashcardFocus(false);
     syncFocusMode();
@@ -3331,6 +3247,7 @@
       { view: 'quiz', icon: 'quiz', title: 'Quiz ve Test', sub: 'Çoktan seçmeli, dinleme, boşluk doldurma', run: go('quiz') }
     ];
     if (mod === 'maarif') practice.push({ view: 'sorubankasi', icon: 'target', title: 'Soru Bankası', sub: sbSub, run: go('sorubankasi') });
+    practice.push({ view: 'spellingbee', icon: 'headphones', title: 'Spelling Bee', sub: 'Dinle, harf harf hecele', run: go('spellingbee') });
     return [
       { title: 'Bugün ve Pratik', items: practice },
       { title: 'Dil ve Kaynaklar', items: [
@@ -6440,7 +6357,7 @@
     return {
       home: 'Bugün', daily: mod === 'maarif' ? 'Günün Çalışması' : 'Günün Kelimeleri',
       flashcard: 'Kartlar', quiz: 'Quiz ve Test', directory: 'Kelime Havuzu', stats: 'İstatistik',
-      notebooks: 'Renkli Defterler', grammar: 'Gramer', sorubankasi: 'Soru Bankası'
+      notebooks: 'Renkli Defterler', grammar: 'Gramer', sorubankasi: 'Soru Bankası', spellingbee: 'Spelling Bee'
     }[view] || 'Learnish';
   }
 
@@ -6483,6 +6400,7 @@
 
   function executeSwitchView(viewName, pushHash = true) {
     if (viewName !== 'sorubankasi') { clearInterval(_sb.timer); _sb.timer = null; }
+    if (viewName !== 'spellingbee' && window.SPELLINGBEE_UI) window.SPELLINGBEE_UI.onLeave();
     if (viewName !== 'directory') {
       // Sözlükten çıkınca açık kitap/panel kalmasın; dönüşte yeniden açılmasın
       Object.assign(STATE.library, { bookId: null, searchOpen: false, filtersOpen: false, dirty: false });
@@ -6532,6 +6450,7 @@
     if (viewName === 'notebooks') renderNotebooksView();
     if (viewName === 'grammar') renderGrammarView();
     if (viewName === 'sorubankasi') renderSoruBankasiView();
+    if (viewName === 'spellingbee' && window.SPELLINGBEE_UI) window.SPELLINGBEE_UI.render();
     syncCommandBar();
 
     if (typeof Buddy !== 'undefined' && Buddy.onView) Buddy.onView(viewName);
@@ -6892,6 +6811,7 @@
     if (initialLabel) initialLabel.textContent = 'Hazırlanıyor';
 
     const quizPhaseText = {
+      model: ['Hazırlanıyor', 'Konuşma modeli yükleniyor. Yalnız ilk kullanımda biraz sürer.'],
       permission: ['İzin bekleniyor', 'Tarayıcının mikrofon iznini onayla.'],
       listening: ['Dinliyorum', 'Şimdi kelimeyi söyle.'],
       speech: ['Seni duyuyorum', 'Devam et.'],
@@ -6933,7 +6853,7 @@
         // Tanıma servisi çalışmıyorsa kullanıcı soruda takılı kalmasın
         const feedbackSlot = document.getElementById('quiz-speaking-feedback');
         if (feedbackSlot && code !== 'no-speech' && code !== 'aborted') {
-          feedbackSlot.innerHTML = speakRetryHtml('Bu soruyu atla');
+          feedbackSlot.innerHTML = (code === 'model-missing' ? `<button type="button" class="btn btn-soft btn-sm" onclick="window.APP.installSpeechModel()">Modeli kur</button>` : '') + speakRetryHtml('Bu soruyu atla');
         }
       },
       onEnd: (alternatives, errored) => {
@@ -7277,7 +7197,7 @@
       STATE.userData.notebookDailyCount = null;
       STATE.userData.notebookDay = null;
       STATE.currentDay = 1;
-      ['mk_mentor_log', 'mk_mentor_flags', 'mk_grammar_progress'].forEach(k => { try { localStorage.removeItem(k); } catch (_) {} });
+      ['mk_mentor_log', 'mk_mentor_flags', 'mk_grammar_progress', 'spb_review', 'spb_stats'].forEach(k => { try { localStorage.removeItem(k); } catch (_) {} });
       saveUserData();
       updateUI();
     }
@@ -7415,6 +7335,11 @@
   // INITIALIZATION & SETTINGS BINDINGS
   // ==========================================================================
   function initApp() {
+    // Ana ekran çizildikten sonra, boşta: konuşma modelini önceden hazırla
+    setTimeout(() => {
+      if ('requestIdleCallback' in window) window.requestIdleCallback(preloadSpeechModel, { timeout: 5000 });
+      else preloadSpeechModel();
+    }, 2500);
     document.documentElement.setAttribute('data-theme', STATE.settings.theme);
     const metaThemeColor = document.querySelector('meta[name="theme-color"]');
     if (metaThemeColor) {
@@ -7422,7 +7347,7 @@
     }
 
     // Hash routing — default landing page is #home (Kontrol Merkezi)
-    const validViews = ['home', 'daily', 'flashcard', 'quiz', 'directory', 'stats', 'notebooks', 'grammar', 'sorubankasi'];
+    const validViews = ['home', 'daily', 'flashcard', 'quiz', 'directory', 'stats', 'notebooks', 'grammar', 'sorubankasi', 'spellingbee'];
     const viewAliases = { 'word-list': 'directory', 'words': 'directory' };
     const resolveView = (h) => {
       const clean = (h || '').replace('#', '').trim();
@@ -8954,6 +8879,7 @@
     replayQuizAudio,
     triggerQuizSpeaking,
     retryQuizSpeaking,
+    installSpeechModel,
     skipQuizSpeaking,
     openSpeechCoach,
     closeSpeechCoach,
@@ -9055,6 +8981,17 @@
     sendFeedbackViaWhatsApp,
     copyFeedbackToClipboard,
     getState: () => STATE,
+    playSound,
+    syncFocusMode,
+    // Spelling Bee köprüsü: ortak konuşma tanıma motoru (motorun kendisi değişmez; çağrı anında çözülür)
+    speech: {
+      start: (opts) => startSpeechSession(opts),
+      stop: () => stopSpeechSession(),
+      cancel: () => cancelSpeechSession(),
+      environmentProblem: () => getSpeechEnvironmentProblem(),
+      renderLevelBars: (el, lvl) => renderLevelBars(el, lvl),
+      resetLevelBars: (el) => resetLevelBars(el)
+    },
     buddy: Buddy,
     applyMentorQuizResult,
     startMentorQuiz,

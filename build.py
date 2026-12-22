@@ -1254,6 +1254,8 @@ def bundle_single_file(words_js=None, output_path=SINGLE_HTML_PATH, write_to_dis
         sb_data_js = f.read()
     with open(os.path.join(BASE_DIR, 'sorubankasi.js'), 'r', encoding='utf-8') as f:
         sb_js = f.read()
+    with open(os.path.join(BASE_DIR, 'spellingbee.js'), 'r', encoding='utf-8') as f:
+        spb_js = f.read()
     # Tek dosya sürümü görsel taşımaz: arayüz bu bayrakla resimli soruları eler.
     sb_data_js = 'window.SORUBANKASI_NO_IMAGES = true;\n' + sb_data_js
     with open(os.path.join(BASE_DIR, 'sorubankasi-data-grammar.js'), 'r', encoding='utf-8') as f:
@@ -1288,12 +1290,13 @@ def bundle_single_file(words_js=None, output_path=SINGLE_HTML_PATH, write_to_dis
         r'<script\s+src=["\']sorubankasi-data\.js.*?["\']>\s*</script>\s*'
         r'<script\s+src=["\']sorubankasi-data-grammar\.js.*?["\']>\s*</script>\s*'
         r'<script\s+src=["\']sorubankasi\.js.*?["\']>\s*</script>\s*'
+        r'<script\s+src=["\']spellingbee\.js.*?["\']>\s*</script>\s*'
         r'<script\s+src=["\']app\.js.*?["\']>\s*</script>'
     )
     if not script_pattern.search(bundle_html):
         raise RuntimeError("Paketleme Hatası: index.html içinde modüler <script> etiketleri (curriculum, words, grammar-data, mentor, grammar, sorubankasi, app) bulunamadı!")
     bundle_html, script_count = script_pattern.subn(
-        lambda _: f'<script>\n{curriculum_js}\n</script>\n<script>\n{words_js}\n</script>\n<script>\n{grammar_data_js}\n</script>\n<script>\n{mentor_js}\n</script>\n<script>\n{grammar_js}\n</script>\n<script>\n{sb_data_js}\n</script>\n<script>\n{sb_js}\n</script>\n<script>\n{app_js}\n</script>',
+        lambda _: f'<script>\n{curriculum_js}\n</script>\n<script>\n{words_js}\n</script>\n<script>\n{grammar_data_js}\n</script>\n<script>\n{mentor_js}\n</script>\n<script>\n{grammar_js}\n</script>\n<script>\n{sb_data_js}\n</script>\n<script>\n{sb_js}\n</script>\n<script>\n{spb_js}\n</script>\n<script>\n{app_js}\n</script>',
         bundle_html,
         count=1
     )
@@ -1340,7 +1343,7 @@ def stamp_asset_versions():
     """index.html'deki ?v= etiketlerini ve service-worker önbellek adını dosya içeriğinden türetir.
     Sabit etiketler yüzünden Vercel'in 7 günlük önbelleği eski app.css/app.js/words-data.js sunabiliyordu."""
     import hashlib
-    assets = ['app.css', 'app.js', 'mentor.js', 'words-data.js', 'curriculum-data.js', 'grammar-data.js', 'grammar.js', 'sorubankasi-data.js', 'sorubankasi-data-grammar.js', 'sorubankasi.js']
+    assets = ['app.css', 'app.js', 'mentor.js', 'words-data.js', 'curriculum-data.js', 'grammar-data.js', 'grammar.js', 'sorubankasi-data.js', 'sorubankasi-data-grammar.js', 'sorubankasi.js', 'learnish-mic.js', 'spellingbee.js']
     digests = {}
     for name in assets:
         path = os.path.join(BASE_DIR, name)
