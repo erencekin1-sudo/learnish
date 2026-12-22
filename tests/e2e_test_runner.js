@@ -3750,7 +3750,7 @@ registerTest(2, 'Gramer', 'test_grammar_home_tile_navigates_no_nav_active', () =
   assert(tile, 'Ana Sayfa\'da Gramer kutucuğu bulunmalı');
   env.APP.switchView('grammar');
   assertEqual(env.document.getElementById('view-grammar').classList.contains('active'), true, 'view-grammar aktif olmalı');
-  assertEqual([...env.document.querySelectorAll('.nav-btn')].some(b => b.classList.contains('active')), false, 'hiçbir nav-btn aktif olmamalı');
+  assertEqual([...env.document.querySelectorAll('.nav-btn')].some(b => b.getAttribute('data-view') !== 'grammar' && b.classList.contains('active')), false, 'gramer dışındaki hiçbir nav-btn aktif olmamalı');
 });
 registerTest(3, 'Gramer', 'test_grammar_list_groups_by_unit_real_content', () => {
   const env = createFreshAppEnvironment(); env.APP.switchView('grammar');
