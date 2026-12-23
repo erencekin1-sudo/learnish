@@ -273,14 +273,29 @@ test('yayındaki havuz özgün üreticinin denetimden geçmiş çıktısıdır; 
   const n = [0, 1, 2, 3].map(a => shipped.questions.filter(q => q.answer === a).length);
   assert.ok(Math.max(...n) - Math.min(...n) <= 8, String(n));
 });
-test('dilbilgisi ve ünite soruları özgün üreticinin çıktısıdır; 6 konu, 10 ünite ve tekrar, dengeli cevaplar', () => {
+test('dilbilgisi ve ünite soruları özgün üreticinin çıktısıdır; 32 başlık, 10 ünite ve tekrar, dengeli cevaplar', () => {
   assert.deepEqual(grammar, JSON.parse(JSON.stringify(require('../scripts/soru_uretici/build.js').buildTopics())));
   assert.ok(grammar.questions.every(q => q.source === 'maarif5' && q.theme === null && q.options.length === 4 && q.explain));
   const topics = createEngine({ questions: grammar.questions, store: mkStore() }).topics(), units = topics.filter(t => t.group === 'unit');
-  assert.equal(topics.length - units.length, 6);
+  const heads = topics.filter(t => t.group !== 'unit');
+  assert.equal(heads.length, 32); assert.ok(heads.every(t => t.group && t.count >= 32));
+  assert.ok(heads.find(t => t.id === 'A / An / The').count >= 60);
   assert.equal(units.length, 11); assert.ok(units.every(t => t.count === 30));
   const n = [0, 1, 2, 3].map(a => grammar.questions.filter(q => q.answer === a).length);
   assert.ok(Math.max(...n) - Math.min(...n) <= 2, String(n));
+});
+test('hiçbir testte aynı soru iki kez gelmez; istenen sayı havuzu aşarsa hepsi bir kez gelir', () => {
+  const all = [...shipped.questions, ...grammar.questions], face = id => { const q = all.find(x => x.id === id); return JSON.stringify([q.visual, q.stem]); };
+  assert.equal(new Set(shipped.questions.map(q => JSON.stringify([q.visual, q.stem]))).size, shipped.questions.length);
+  assert.equal(new Set(grammar.questions.map(q => JSON.stringify([q.visual, q.stem]))).size, grammar.questions.length);
+  const store = mkStore(), e = createEngine({ questions: all, store, rng: lcg(7) });
+  for (const o of [{ topic: 'A / An / The', count: 37 }, { topic: 'A / An / The', count: 37 }, { topic: 'Some / Any', count: 100 }, { theme: 4, count: 100 }, { count: 100 }]) {
+    const total = e.start(o).total, ids = JSON.parse(store.get('sb_current')).items.map(i => i.qid);
+    assert.equal(total, Math.min(o.count, e.count(o)));
+    assert.equal(new Set(ids.map(face)).size, total);
+    for (let c = e.current(); c; c = e.next()) while (!e.answer(c.options.findIndex(x => x.text === all.find(q => q.id === c.id).options[all.find(q => q.id === c.id).answer].text)).correct);
+    e.finish();
+  }
 });
 test('her soru görseli çizilir ve metin HTML olarak kaçırılır', () => {
   [...shipped.questions, ...grammar.questions].forEach(q => assert.doesNotMatch(SB.visualHtml(q.visual, () => '<svg></svg>'), /undefined|----|NaN/, q.id));

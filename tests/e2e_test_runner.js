@@ -4000,13 +4000,27 @@ registerTest(3, 'Gramer', 'test_grammar_celebration_survives_later_answers_in_se
   const env = createFreshAppEnvironment();
   const items = grammarStartPractice(env, grammarPoints5(env)[0].id);
   for (let i = 0; i < items.length; i++) {
-    const flush = captureTimers(env, 1300);
     const item = env.APP.getState().grammarView.practiceItems[env.APP.getState().grammarView.practiceIdx];
     env.APP.answerGrammarPractice(item.options.findIndex(o => o.correct));
-    flush();
+    env.APP.nextGrammarPractice();
   }
   assert(items.length > 3, 'oturum pekişmeden sonra da soru içermeli');
   assert(/class="gv-practice gv-practice-summary is-celebrate"/.test(grammarHtml(env)), 'pekiştiği oturumun özeti kutlama göstermeli');
+});
+registerTest(3, 'Gramer', 'test_grammar_right_answer_waits_for_continue_button', () => {
+  const env = createFreshAppEnvironment();
+  const item = grammarStartPractice(env, grammarPoints5(env)[0].id)[0];
+  const timers = [], orig = env.sandbox.setTimeout;
+  env.sandbox.setTimeout = fn => { timers.push(fn); return 0; };
+  env.APP.answerGrammarPractice(item.options.findIndex(o => o.correct));
+  env.sandbox.setTimeout = orig;
+  timers.forEach(fn => fn());
+  assertEqual(env.APP.getState().grammarView.practiceIdx, 0, 'doğru cevaptan sonra soru kendiliğinden değişmemeli');
+  assert(/gv-next-btn/.test(grammarHtml(env)), 'doğru cevapta da "Devam" düğmesi olmalı');
+  env.APP.nextGrammarPractice();
+  assertEqual(env.APP.getState().grammarView.practiceIdx, 1, '"Devam" bir soru ilerletmeli');
+  env.APP.nextGrammarPractice();
+  assertEqual(env.APP.getState().grammarView.practiceIdx, 1, 'cevaplanmamış soru "Devam" ile atlanmamalı');
 });
 registerTest(2, 'Gramer', 'test_grammar_status_and_mark_colors_meet_contrast', () => {
   const css = fs.readFileSync(path.join(PROJECT_ROOT, 'app.css'), 'utf8');

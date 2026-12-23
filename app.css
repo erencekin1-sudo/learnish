@@ -767,11 +767,17 @@ body.is-focus .stage-bar:not(:has(.select)) { position: sticky; top: calc(var(--
 
 /* Soru Bankası */
 .sb-start section { display: grid; gap: 12px; }
-.sb-go { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px; padding-top: 20px; border-top: 1px solid var(--dp-color-border); }
+.sb-go { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; padding-top: 20px; border-top: 1px solid var(--dp-color-border); }
 .sb-go > div:not(.sb-actions) { display: grid; gap: 10px; }
 .sb-actions { display: flex; flex-wrap: wrap; gap: 8px; }
-#sb-fit { flex: 1 1 200px; color: var(--dp-color-ink-muted); font-weight: 600; }
-#sb-fit:empty { display: none; }
+.sb-tabs { justify-self: start; }
+.sb-count { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; }
+.sb-count label { color: var(--dp-color-ink-muted); font-weight: 600; }
+.sb-count .input { width: 84px; text-align: center; font-variant-numeric: tabular-nums; }
+.sb-count .input.is-invalid { border-color: var(--dp-color-accent-ink); }
+/* Yazı yokken de yeri durur: uyarı çıkınca düğmeler kaymaz, basılan düğme kaçmaz. */
+#sb-fit { min-height: 1.5em; line-height: 1.5; color: var(--dp-color-ink-muted); font-weight: 600; }
+#sb-fit.is-error { color: var(--dp-color-accent-ink); }
 .sb-history { margin-top: 10px; }
 .sb-history li, .sb-rows li { display: flex; align-items: center; gap: 12px; padding: 12px 0; }
 .sb-history li + li, .sb-rows li + li { border-top: 1px solid var(--dp-color-border); }

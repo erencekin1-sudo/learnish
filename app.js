@@ -7496,7 +7496,7 @@
   const sbLabel = (s) => s.topic || sbThemeName(s.theme);
   const sbSec = (ms) => (Math.round(ms / 100) / 10).toLocaleString('tr-TR') + ' sn';
   // Oturum içi arayüz durumu (kalıcı değil): ilerleme motorda, ayarlar sb_settings'te.
-  const _sb = { screen: 'start', theme: null, topic: null, type: '', level: 0, count: 10, wrong: [], qStart: 0, sum: null, solved: null, focus: null, warn: '', timer: null, keysBound: false };
+  const _sb = { screen: 'start', theme: null, topic: null, type: '', level: 0, count: 10, custom: '', badCount: false, wrong: [], qStart: 0, sum: null, solved: null, focus: null, warn: '', timer: null, keysBound: false };
 
   function sbSettings() {
     const s = lsJSON('sb_settings', {});
@@ -7553,15 +7553,18 @@
     const resumable = engine.resume();
     const topics = engine.topics();
     if (_sb.topic != null && !topics.some(t => t.id === _sb.topic)) _sb.topic = null;
+    const cur = topics.find(t => t.id === _sb.topic), tab = !cur ? 'theme' : cur.group === 'unit' ? 'unit' : 'grammar';
     const matching = engine.count(_sb), types = (window.SORUBANKASI_DATA && window.SORUBANKASI_DATA.types) || {};
     const filter = (key, label, options) => `<div class="field"><label for="sb-${key}">${label}</label><select class="select" id="sb-${key}" onchange="window.APP.sbSetFilter('${key}', this.value)">${options.map(([v, t]) => `<option value="${v}"${String(_sb[key]) === String(v) ? ' selected' : ''}>${escapeHtml(t)}</option>`).join('')}</select></div>`;
-    const chip = n => `<button type="button" aria-pressed="${_sb.count === n}" onclick="window.APP.sbSetCount(${n})">${n} soru</button>`;
+    const chip = n => `<button type="button" data-count="${n}" aria-pressed="${!_sb.custom && _sb.count === n}" onclick="window.APP.sbSetCount(${n})">${n} soru</button>`;
+    const tabBtn = ([id, label]) => `<button type="button" id="sb-tab-${id}" aria-pressed="${tab === id}" onclick="window.APP.sbSetTab('${id}')">${label}</button>`;
     const pick = (sel, onclick, title, cnt, sn) => `
       <button type="button" class="pick sb-theme${sel ? ' is-selected' : ''}" aria-pressed="${sel}" onclick="${onclick}"><strong>${escapeHtml(title)}</strong><small>${cnt} soru, ${sn} görüldü</small>${sel ? renderIcon('check', 18) : ''}</button>`;
     const topicPicks = (hid, title, keep) => topics.some(keep) ? `<section>
           <h3 id="${hid}">${title}</h3>
           <div class="picks" role="group" aria-labelledby="${hid}">${topics.map((t, i) => keep(t) ? pick(_sb.topic === t.id, `window.APP.sbSetTopic(${i})`, t.id, t.count, t.seen) : '').join('')}</div>
         </section>` : '';
+    const headings = [...new Set(topics.map(t => t.group))].filter(g => g !== 'unit');
     const theme = (id, title, cnt, sn) => pick(_sb.topic == null && _sb.theme === id, `window.APP.sbSetTheme(${id === null ? 'null' : id})`, title, cnt, sn);
     return `
       <section class="panel sb-start">
@@ -7570,24 +7573,27 @@
           <div class="split-side"><p class="figure"><b>${seen}</b> / ${total} soru görüldü</p><progress max="${total || 1}" value="${seen}" aria-label="Görülen sorular"></progress></div>
         </header>
         ${resumable ? `<div class="band is-inset"><div><h3>Yarım kalan oturumun var</h3><p>${resumable.total} soruluk oturum seni bekliyor.</p></div><footer><button type="button" class="btn btn-ink btn-sm" onclick="window.APP.sbResume()">Devam et</button></footer></div>` : ''}
-        <section>
+        <div class="segmented sb-tabs" role="group" aria-label="Soru kaynağı">${[['theme', 'Temalar'], ['unit', 'Üniteler'], ['grammar', 'Dilbilgisi']].map(tabBtn).join('')}</div>
+        ${tab === 'theme' ? `<section>
           <h3 id="sb-theme-h">Tema seç</h3>
           <div class="picks" role="group" aria-labelledby="sb-theme-h">${theme(null, 'Karışık', total, seen)}${themes.map(t => theme(t.id, sbThemeName(t.id), t.count, t.seen)).join('')}</div>
-        </section>
-        ${topicPicks('sb-unit-h', 'Üniteler', t => t.group === 'unit')}
-        ${topicPicks('sb-topic-h', 'Dilbilgisi konuları', t => !t.group)}
+        </section>` : tab === 'unit' ? topicPicks('sb-unit-h', 'Ünite seç', t => t.group === 'unit')
+          : headings.map((g, i) => topicPicks('sb-topic-h' + i, g, t => t.group === g)).join('')}
         ${_sb.topic == null ? `<section class="fields" aria-label="Soru seçenekleri">
           ${filter('type', 'Soru türü', [['', 'Karışık'], ...Object.entries(types)])}
           ${filter('level', 'Zorluk', [[0, 'Karışık'], [1, 'Kolay'], [2, 'Orta'], [3, 'Zor']])}
         </section>` : ''}
-        <footer class="sb-go">
-          <div><h3 id="sb-count-h">Kaç soru?</h3><div class="segmented" role="group" aria-labelledby="sb-count-h">${[5, 10, 20].map(chip).join('')}</div></div>
-          <p id="sb-fit" role="status">${!matching ? 'Bu seçime uyan soru yok. Soru türünü veya zorluğu değiştir.' : matching < _sb.count ? `Bu seçime uyan ${matching} soru var. Hepsi gelecek.` : ''}</p>
+        <form class="sb-go" novalidate onsubmit="event.preventDefault(); window.APP.sbStart()">
+          <div><h3 id="sb-count-h">Kaç soru?</h3><div class="sb-count">
+            <div class="segmented" role="group" aria-labelledby="sb-count-h">${[5, 10, 20].map(chip).join('')}</div>
+            <label for="sb-custom">ya da sayı yaz</label>
+            <input class="input${_sb.badCount ? ' is-invalid' : ''}" id="sb-custom" type="text" inputmode="numeric" maxlength="6" autocomplete="off" enterkeyhint="go" value="${escapeHtml(_sb.custom)}" aria-describedby="sb-fit" aria-invalid="${_sb.badCount}" oninput="window.APP.sbTypeCount(this.value)" onchange="window.APP.sbCheckCount()">
+          </div><p id="sb-fit" role="status"${_sb.badCount ? ' class="is-error"' : ''}>${sbFitText(matching)}</p></div>
           <div class="sb-actions">
             <button type="button" class="btn btn-soft btn-lg" onclick="window.APP.sbPrint()" ${matching ? '' : 'disabled'}>${renderIcon('printer', 18)} PDF ya da yazdır</button>
-            <button type="button" class="btn btn-primary btn-lg" onclick="window.APP.sbStart()" ${matching ? '' : 'disabled'}>${renderIcon('play', 18)} Başla</button>
+            <button type="submit" class="btn btn-primary btn-lg" ${matching ? '' : 'disabled'}>${renderIcon('play', 18)} Başla</button>
           </div>
-        </footer>
+        </form>
       </section>
       ${hist.length ? `<section class="panel"><h3>Son oturumlar</h3><ul class="sb-history">${hist.map(h => `<li><span>${new Date(h.at).toLocaleDateString('tr-TR')}</span><span>${escapeHtml(sbLabel(h.summary))}</span><strong>${h.summary.correctFirstTry}/${h.summary.total}</strong></li>`).join('')}</ul></section>` : ''}`;
   }
@@ -7616,7 +7622,7 @@
     </div>`;
   }
   function sbPrint() {
-    const box = document.getElementById('learnish-printable-sheet'), qs = sbEngine().sheet(_sb);
+    const box = document.getElementById('learnish-printable-sheet'), count = sbNeedCount(), qs = count ? sbEngine().sheet({ ..._sb, count }) : [];
     if (!box || !qs.length) return;
     box.innerHTML = sbPaperHtml(qs);
     const name = document.title;
@@ -7680,7 +7686,43 @@
       </section>`;
   }
 
-  function sbSetCount(n) { _sb.count = n; renderSoruBankasiView(); }
+  function sbSetCount(n) { _sb.count = n; _sb.custom = ''; _sb.badCount = false; renderSoruBankasiView(); }
+  // shortcut: tek testte en çok 100 soru; daha uzun kâğıt gerekirse yazdırma süresi ölçülüp artırılabilir.
+  const SB_MAX_COUNT = 100;
+  /** Geçerli soru sayısı; elle yazılan değer geçersizse null. Kutu boşsa seçili düğme geçerlidir. */
+  function sbCount() {
+    if (!_sb.custom) return _sb.count;
+    const n = /^\d+$/.test(_sb.custom) ? Number(_sb.custom) : 0;
+    return n >= 1 && n <= SB_MAX_COUNT ? n : null;
+  }
+  function sbFitText(matching) {
+    if (_sb.badCount) return `1 ile ${SB_MAX_COUNT} arasında bir sayı yaz.`;
+    if (!matching) return 'Bu seçime uyan soru yok. Soru türünü veya zorluğu değiştir.';
+    return matching < sbCount() ? `Bu seçimde ${matching} farklı soru var. Hepsi gelecek.` : '';
+  }
+  // Yazarken ekran yeniden kurulmaz: odak kaybolmaz, “Başla”ya ilk dokunuş boşa gitmez.
+  function sbSyncCount() {
+    const input = document.getElementById('sb-custom'), note = document.getElementById('sb-fit');
+    if (!input || !note) return;
+    input.classList.toggle('is-invalid', _sb.badCount);
+    input.setAttribute('aria-invalid', String(_sb.badCount));
+    note.classList.toggle('is-error', _sb.badCount);
+    note.textContent = sbFitText(sbEngine().count(_sb));
+    document.querySelectorAll('#view-sorubankasi [data-count]').forEach(b => b.setAttribute('aria-pressed', String(!_sb.custom && Number(b.dataset.count) === _sb.count)));
+  }
+  // Hata yazarken değil, kutudan çıkınca ya da başlatınca gösterilir; düzelince hemen silinir.
+  function sbTypeCount(value) { _sb.custom = value.trim(); if (sbCount()) _sb.badCount = false; sbSyncCount(); }
+  function sbCheckCount() { _sb.badCount = !sbCount(); sbSyncCount(); }
+  function sbNeedCount() {
+    sbCheckCount();
+    if (_sb.badCount) { const input = document.getElementById('sb-custom'); if (input) input.focus(); }
+    return sbCount();
+  }
+  function sbSetTab(tab) {
+    const first = sbEngine().topics().find(t => tab !== 'theme' && (t.group === 'unit') === (tab === 'unit'));
+    _sb.topic = first ? first.id : null; _sb.theme = null; _sb.focus = '#sb-tab-' + tab;
+    renderSoruBankasiView();
+  }
   function sbSetFilter(key, value) { _sb[key] = key === 'level' ? Number(value) : value; _sb.focus = '#sb-' + key; renderSoruBankasiView(); }
   function sbSetTheme(t) { _sb.theme = t; _sb.topic = null; renderSoruBankasiView(); }
   function sbSetTopic(i) { const t = sbEngine().topics()[i]; if (t) { _sb.topic = t.id; _sb.theme = null; } renderSoruBankasiView(); }
@@ -7693,8 +7735,8 @@
   }
   function sbStart() {
     const engine = sbEngine();
-    const r = engine.start(_sb);
-    if (!r.total) return;
+    const count = sbNeedCount();
+    if (!count || !engine.start({ ..._sb, count }).total) return;
     sbBegin();
   }
   function sbResume() {
@@ -7772,17 +7814,12 @@
     return _grammarEngine;
   }
 
-  // Pratik ekranındaki son cevabın görsel geri bildirimi, bu oturumun pekişme sonucu/skoru ve
-  // bekleyen gecikmeli geçişi geçersizleştiren oturum jetonu — kalıcı değil, STATE.grammarView'ın
+  // Pratik ekranındaki son cevabın görsel geri bildirimi ve bu oturumun pekişme sonucu/skoru — kalıcı değil, STATE.grammarView'ın
   // resmi arayüzünü (brief'teki {grade, pointId, practiceItems, practiceIdx}) kirletmemek için
   // ayrı modül değişkenlerinde tutulur.
   let _grammarFeedback = null; // { optionIdx, correct } | null
   let _grammarSessionOutcome = null; // 'justMastered' | 'alreadyMastered' | 'notMastered' | null
   let _grammarSessionCorrect = 0; // bu pratik oturumundaki doğru cevap sayısı
-  // Her startGrammarPractice()/openGrammarPoint() çağrısında artar. answerGrammarPractice'in
-  // 1300ms'lik gecikmeli setTimeout'u bu jetonu yakalar; kullanıcı o süre içinde başka bir
-  // oturuma geçerse jeton uyuşmaz ve zamanlayıcı yeni/ilgisiz oturumu mutasyona uğratmadan çıkar.
-  let _grammarSessionToken = 0;
 
   const GRAMMAR_EMPTY_HTML = `
     <div class="gv-empty">
@@ -8031,7 +8068,7 @@
       ? `<div class="gv-feedback-explanation ${fb.correct ? 'gv-feedback-correct' : 'gv-feedback-incorrect'}">
           <p class="gv-feedback-title">${renderIcon(fb.correct ? 'check' : 'cross', 16)} ${fb.correct ? 'Doğru!' : `Yanlış — doğrusu: ${correctOpt ? escapeHtml(correctOpt.text) : ''}`}</p>
           <p>${item.explanationTr}</p>
-          ${fb.correct ? '' : `<button type="button" class="btn btn-ink gv-next-btn" onclick="window.APP.nextGrammarPractice()">Devam ${renderIcon('arrowRight', 18)}</button>`}
+          <button type="button" class="btn btn-ink gv-next-btn" onclick="window.APP.nextGrammarPractice()">Devam ${renderIcon('arrowRight', 18)}</button>
         </div>`
       : '';
 
@@ -8068,7 +8105,6 @@
     STATE.grammarView.practiceItems = [];
     STATE.grammarView.practiceIdx = 0;
     _grammarFeedback = null;
-    _grammarSessionToken += 1;
     renderGrammarView();
   }
 
@@ -8078,14 +8114,13 @@
     _grammarFeedback = null;
     _grammarSessionOutcome = null;
     _grammarSessionCorrect = 0;
-    _grammarSessionToken += 1;
     renderGrammarView();
   }
 
   // Pratik ekranı her cevapta/oturum sonunda innerHTML'i yeniden kurar; odağın <body>'ye
   // düşmemesi için (bkz. refreshLibraryBook/lib-spread'daki aynı odak geri yükleme kalıbı) her
   // yeniden çizimden sonra mantıklı bir hedefe taşınır: yeni soru için ilk şık, oturum sonunda
-  // özet başlığı, aradaki (şıklar devre dışıyken) geri bildirim karesinde ise "Listeye Dön".
+  // özet başlığı, cevaptan sonra ise "Devam" düğmesi.
   function focusGrammarPracticeEl() {
     const target = document.querySelector('#view-grammar .gv-practice-summary h2')
       || document.querySelector('#view-grammar .gv-next-btn')
@@ -8100,8 +8135,6 @@
     if (!item || _grammarFeedback) return;
 
     const correct = !!(item.options[optionIdx] && item.options[optionIdx].correct);
-    // engine.recordAnswer eş zamanlı çağrılır — ilerleme yazımı, görsel ekran geçişindeki
-    // gecikmeye bağlı kalmadan her çağrıda hemen gerçekleşir.
     const result = grammarEngine().recordAnswer(gv.pointId, correct);
     if (correct) _grammarSessionCorrect += 1;
     _grammarFeedback = { optionIdx, correct };
@@ -8111,11 +8144,6 @@
     renderGrammarView();
     focusGrammarPracticeEl();
     announceStatus(`${correct ? 'Doğru cevap' : 'Yanlış cevap'}. ${item.explanationTr}`);
-
-    if (!correct) return; // yanlışta açıklama okunur, geçiş "Devam" düğmesiyle
-    // Jeton: bu 1300ms içinde başka bir oturuma geçilirse eski zamanlayıcı yeni oturuma dokunmaz.
-    const token = _grammarSessionToken;
-    setTimeout(() => { if (token === _grammarSessionToken) nextGrammarPractice(); }, 1300);
   }
 
   function nextGrammarPractice() {
@@ -8978,7 +9006,7 @@
     showFeedbackStatus,
     buildFeedbackReport,
     sendFeedbackViaMail,
-    sbSetCount, sbSetFilter, sbPrint, sbSetTheme, sbSetTopic, sbStart, sbResume, sbAnswer, sbNext, sbFinish, sbNew, sbSetting, sbSendMail, sbMailUrl, sbCsv,
+    sbSetCount, sbTypeCount, sbCheckCount, sbSetTab, sbSetFilter, sbPrint, sbSetTheme, sbSetTopic, sbStart, sbResume, sbAnswer, sbNext, sbFinish, sbNew, sbSetting, sbSendMail, sbMailUrl, sbCsv,
     sendFeedbackViaWhatsApp,
     copyFeedbackToClipboard,
     getState: () => STATE,

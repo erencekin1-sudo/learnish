@@ -29,8 +29,12 @@ t('dilbilgisi verisi: index, SW ve tek dosya', () => {
 });
 t('dilbilgisi bölümü var, onaysız soru anahtarı yok', () => {
   assert.match(app, /SORUBANKASI_DATA_GRAMMAR/);
-  assert.match(app, /Dilbilgisi konuları/);
+  assert.match(app, /\['grammar', 'Dilbilgisi'\]/);
   assert.doesNotMatch(app, /Onaysız soruları da göster|showUnreviewed|sbSetUnreviewed/);
+});
+t('elle yazılan soru sayısı: test ve kâğıt geçersiz sayıyla başlamaz', () => {
+  assert.equal((app.match(/count = sbNeedCount\(\)/g) || []).length, 2);
+  assert.match(app, /id="sb-custom" type="text" inputmode="numeric"/);
 });
 t('görsel önbelleği sabit adlı ve activate temizliğinden muaf', () => {
   assert.match(sw, /const SB_IMG_CACHE = 'learnish-sb-img-v1'/);

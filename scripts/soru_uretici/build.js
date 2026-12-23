@@ -11,7 +11,7 @@ const { buildUnits, buildThemeExtras } = require('./units.js');
 const PER_THEME = 320, SEED = 2026;
 
 function build() {
-  const out = [], ids = new Set();
+  const out = [], ids = new Set(), faces = new Set();
   for (let theme = 1; theme <= 8; theme++) {
     const g = G.createGenerator(SEED + theme);
     const qs = g.generateBatch({ themes: [theme], count: PER_THEME });
@@ -19,6 +19,10 @@ function build() {
     for (const q of qs) {
       const errors = auditQuestion(q);
       if (errors.length) throw new Error(`${q.blueprintId}: ${errors.join('; ')}`);
+      // Yalnız şıkları değişen soru öğrenciye aynı soru gibi görünür; ikincisi atlanır.
+      const face = JSON.stringify([q.visual, q.stem]);
+      if (faces.has(face)) continue;
+      faces.add(face);
       // Kimlik içerikten türer: havuz yeniden üretilince “görüldü” kaydı başka soruya kaymaz.
       const id = `m5-t${theme}-${G.hashStr(g.fingerprintQuestion(q)).toString(36)}`;
       if (ids.has(id)) throw new Error('kimlik çakıştı: ' + id);
@@ -32,7 +36,7 @@ function build() {
   for (const q of extra.questions) if (ids.has(q.id)) throw new Error('kimlik çakıştı: ' + q.id);
   return { types: { ...G.TYPE_LABELS, ...extra.types }, questions: out.concat(extra.questions) };
 }
-// Konu başlıklı sorular tek dosyada: dilbilgisi konuları, ardından üniteler (group: 'unit').
+// Konu başlıklı sorular tek dosyada: dilbilgisi başlıkları (group: başlık öbeği), ardından üniteler (group: 'unit').
 const buildTopics = () => ({ questions: buildGrammar().questions.concat(buildUnits().questions) });
 module.exports = { build, buildTopics };
 
