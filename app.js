@@ -7555,10 +7555,13 @@
     if (_sb.topic != null && !topics.some(t => t.id === _sb.topic)) _sb.topic = null;
     const matching = engine.count(_sb), types = (window.SORUBANKASI_DATA && window.SORUBANKASI_DATA.types) || {};
     const filter = (key, label, options) => `<div class="field"><label for="sb-${key}">${label}</label><select class="select" id="sb-${key}" onchange="window.APP.sbSetFilter('${key}', this.value)">${options.map(([v, t]) => `<option value="${v}"${String(_sb[key]) === String(v) ? ' selected' : ''}>${escapeHtml(t)}</option>`).join('')}</select></div>`;
-    const hasGrammar = !!(window.SORUBANKASI_DATA_GRAMMAR && window.SORUBANKASI_DATA_GRAMMAR.questions.length);
     const chip = n => `<button type="button" aria-pressed="${_sb.count === n}" onclick="window.APP.sbSetCount(${n})">${n} soru</button>`;
     const pick = (sel, onclick, title, cnt, sn) => `
       <button type="button" class="pick sb-theme${sel ? ' is-selected' : ''}" aria-pressed="${sel}" onclick="${onclick}"><strong>${escapeHtml(title)}</strong><small>${cnt} soru, ${sn} görüldü</small>${sel ? renderIcon('check', 18) : ''}</button>`;
+    const topicPicks = (hid, title, keep) => topics.some(keep) ? `<section>
+          <h3 id="${hid}">${title}</h3>
+          <div class="picks" role="group" aria-labelledby="${hid}">${topics.map((t, i) => keep(t) ? pick(_sb.topic === t.id, `window.APP.sbSetTopic(${i})`, t.id, t.count, t.seen) : '').join('')}</div>
+        </section>` : '';
     const theme = (id, title, cnt, sn) => pick(_sb.topic == null && _sb.theme === id, `window.APP.sbSetTheme(${id === null ? 'null' : id})`, title, cnt, sn);
     return `
       <section class="panel sb-start">
@@ -7571,10 +7574,8 @@
           <h3 id="sb-theme-h">Tema seç</h3>
           <div class="picks" role="group" aria-labelledby="sb-theme-h">${theme(null, 'Karışık', total, seen)}${themes.map(t => theme(t.id, sbThemeName(t.id), t.count, t.seen)).join('')}</div>
         </section>
-        ${hasGrammar ? `<section>
-          <h3 id="sb-topic-h">Dilbilgisi konuları</h3>
-          ${topics.length ? `<div class="picks" role="group" aria-labelledby="sb-topic-h">${topics.map((t, i) => pick(_sb.topic === t.id, `window.APP.sbSetTopic(${i})`, t.id, t.count, t.seen)).join('')}</div>` : ''}
-        </section>` : ''}
+        ${topicPicks('sb-unit-h', 'Üniteler', t => t.group === 'unit')}
+        ${topicPicks('sb-topic-h', 'Dilbilgisi konuları', t => !t.group)}
         ${_sb.topic == null ? `<section class="fields" aria-label="Soru seçenekleri">
           ${filter('type', 'Soru türü', [['', 'Karışık'], ...Object.entries(types)])}
           ${filter('level', 'Zorluk', [[0, 'Karışık'], [1, 'Kolay'], [2, 'Orta'], [3, 'Zor']])}

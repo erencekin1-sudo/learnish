@@ -20,6 +20,15 @@
         ],
         "createdAt": "2026-11-28T19:45:13.514Z",
         "reason": "header-greeting-label has hidden attribute; static scan cannot see it"
+      },
+      {
+        "rule": "border-accent-on-rounded",
+        "value": "*",
+        "files": [
+          "index.html"
+        ],
+        "createdAt": "2026-12-22T20:30:17.373Z",
+        "reason": "agent: index.html L149 is a <kbd> shortcut hint; the thicker bottom edge is the standard keycap look"
       }
     ]
   }

@@ -265,14 +265,20 @@ const load = (file, name) => { const window = {}; new Function('window', fs.read
 const shipped = load('sorubankasi-data.js', 'SORUBANKASI_DATA'), grammar = load('sorubankasi-data-grammar.js', 'SORUBANKASI_DATA_GRAMMAR');
 test('yayındaki havuz özgün üreticinin denetimden geçmiş çıktısıdır; yayınevi sorusu yok', () => {
   assert.deepEqual(shipped, JSON.parse(JSON.stringify(require('../scripts/soru_uretici/build.js').build())));
-  assert.ok(shipped.questions.every(q => q.source === 'maarif5'));
+  assert.ok(shipped.questions.every(q => q.source === 'maarif5' && shipped.types[q.type] && q.level && q.options.length === 4));
+  assert.equal(new Set(shipped.questions.map(q => q.id)).size, shipped.questions.length);
+  const e = createEngine({ questions: shipped.questions, store: mkStore() });
+  // Her temada her soru türü bulunur; süzgeçte boş seçenek kalmaz.
+  for (let theme = 1; theme <= 8; theme++) Object.keys(shipped.types).forEach(type => assert.ok(e.count({ theme, type }) > 0, theme + type));
   const n = [0, 1, 2, 3].map(a => shipped.questions.filter(q => q.answer === a).length);
   assert.ok(Math.max(...n) - Math.min(...n) <= 8, String(n));
 });
-test('dilbilgisi soruları özgün üreticinin çıktısıdır; 6 konu, dengeli cevaplar', () => {
-  assert.deepEqual(grammar, JSON.parse(JSON.stringify(require('../scripts/soru_uretici/grammar.js').buildGrammar())));
+test('dilbilgisi ve ünite soruları özgün üreticinin çıktısıdır; 6 konu, 10 ünite ve tekrar, dengeli cevaplar', () => {
+  assert.deepEqual(grammar, JSON.parse(JSON.stringify(require('../scripts/soru_uretici/build.js').buildTopics())));
   assert.ok(grammar.questions.every(q => q.source === 'maarif5' && q.theme === null && q.options.length === 4 && q.explain));
-  assert.equal(createEngine({ questions: grammar.questions, store: mkStore() }).topics().length, 6);
+  const topics = createEngine({ questions: grammar.questions, store: mkStore() }).topics(), units = topics.filter(t => t.group === 'unit');
+  assert.equal(topics.length - units.length, 6);
+  assert.equal(units.length, 11); assert.ok(units.every(t => t.count === 30));
   const n = [0, 1, 2, 3].map(a => grammar.questions.filter(q => q.answer === a).length);
   assert.ok(Math.max(...n) - Math.min(...n) <= 2, String(n));
 });

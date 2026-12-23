@@ -1,5 +1,5 @@
 /* Soru Bankası verisini üretir: node scripts/soru_uretici/build.js
- * Sorular js/ altındaki özgün şablonlardan gelir. Aynı tohum aynı havuzu verir.
+ * Sorular js/ altındaki özgün şablonlardan ve units.js, grammar.js içindeki özgün cümlelerden gelir. Aynı tohum aynı havuzu verir.
  * Denetimden geçmeyen tek soru bile varsa dosya yazılmaz. */
 'use strict';
 const fs = require('fs');
@@ -7,6 +7,7 @@ const path = require('path');
 const G = require('./js/generator-engine.js');
 const { auditQuestion } = require('./tests/audit.js');
 const { buildGrammar } = require('./grammar.js');
+const { buildUnits, buildThemeExtras } = require('./units.js');
 const PER_THEME = 320, SEED = 2026;
 
 function build() {
@@ -27,9 +28,13 @@ function build() {
         options: q.options.map(text => ({ text })), answer: q.answer, explain: q.explanationTr, fixedOrder: true });
     }
   }
-  return { types: G.TYPE_LABELS, questions: out };
+  const extra = buildThemeExtras();
+  for (const q of extra.questions) if (ids.has(q.id)) throw new Error('kimlik çakıştı: ' + q.id);
+  return { types: { ...G.TYPE_LABELS, ...extra.types }, questions: out.concat(extra.questions) };
 }
-module.exports = { build };
+// Konu başlıklı sorular tek dosyada: dilbilgisi konuları, ardından üniteler (group: 'unit').
+const buildTopics = () => ({ questions: buildGrammar().questions.concat(buildUnits().questions) });
+module.exports = { build, buildTopics };
 
 if (require.main === module) {
   const write = (file, name, data) => {
@@ -38,5 +43,5 @@ if (require.main === module) {
     console.log(`${file}: ${data.questions.length} soru yazıldı.`);
   };
   write('sorubankasi-data.js', 'SORUBANKASI_DATA', build());
-  write('sorubankasi-data-grammar.js', 'SORUBANKASI_DATA_GRAMMAR', buildGrammar());
+  write('sorubankasi-data-grammar.js', 'SORUBANKASI_DATA_GRAMMAR', buildTopics());
 }

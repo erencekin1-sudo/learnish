@@ -45,6 +45,7 @@
       visible().forEach(function (q) {
         if (q[key] == null || (key === 'topic' && q.theme != null)) return;
         var t = out[q[key]] || (order.push(q[key]), out[q[key]] = { id: q[key], count: 0, seen: 0 });
+        if (q.group) t.group = q.group;
         t.count++; if (seen[q.id]) t.seen++;
       });
       return order.map(function (k) { return out[k]; });
