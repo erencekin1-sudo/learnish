@@ -16,7 +16,7 @@
 
 ## 📚 Bölümler
 
-Kontrol Merkezi, Günün Çalışması, Flashcard, Quiz & Test, Kelime Havuzu, Defterler, İstatistik, **Gramer** (5. ve 6. sınıf; 61 konu, 305 alıştırma), **Soru Bankası** (5. sınıf, 8 temada 3.034, 10 ünitede 300, 2–4. sınıf tekrarında 30, 32 dilbilgisi başlığında 1.060 özgün soru; soru sayısı 1–100 arasında elle yazılabilir; A4 sınav kâğıdı ve cevap anahtarı PDF olarak kaydedilebilir), **Spelling Bee** (dinle, klavyeyle ya da sesle harf harf hecele; harf–ses eşlemesi ve tekrar listesi) ve **Mentor** (çevrimdışı Türkçe koç). İlerleme `localStorage`'da tutulur; dışa/içe aktarılabilir. Telaffuz dinleme (TTS) için tarayıcının Web Speech API'si, telaffuz tanıma için çevrimdışı Vosk motoru (`learnish-mic.js`, `vendor/vosk-learnish.js`; model kurulumu için `models/README.md`) kullanılır.
+Kontrol Merkezi, Günün Çalışması, Flashcard, Quiz & Test, Kelime Havuzu, Defterler, İstatistik, **Gramer** (5. ve 6. sınıf; 61 konu, 310 alıştırma), **Soru Bankası** (5. sınıf, 8 temada 3.034, 10 ünitede 300, 2–4. sınıf tekrarında 30, 32 dilbilgisi başlığında 1.088 özgün soru; soru sayısı 1–100 arasında elle yazılabilir; A4 sınav kâğıdı ve cevap anahtarı PDF olarak kaydedilebilir), **Spelling Bee** (dinle, klavyeyle ya da sesle harf harf hecele; harf–ses eşlemesi ve tekrar listesi) ve **Mentor** (çevrimdışı Türkçe koç). İlerleme `localStorage`'da tutulur; dışa/içe aktarılabilir. Telaffuz dinleme (TTS) için tarayıcının Web Speech API'si, telaffuz tanıma için çevrimdışı Vosk motoru (`learnish-mic.js`, `vendor/vosk-learnish.js`; model kurulumu için `models/README.md`) kullanılır.
 
 ---
 

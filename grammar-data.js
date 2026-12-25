@@ -858,8 +858,8 @@ const GRAMMAR_POINTS = [
     unitNum: 6,
     unitTitleTr: 'Dünyada Yaşam & Kültür, Restoran',
     titleEn: 'Countable and Uncountable Nouns',
-    titleTr: 'Sayılabilen ve Sayılamayan İsimler',
-    explanationTr: 'Sayılabilen isimler teker teker sayılabilir ve çoğul olur; sayılamayanlar sayılmaz ve çoğul olmaz.',
+    titleTr: 'Sayılabilen ve Sayılamayan İsimler: Some, Any, A Lot Of',
+    explanationTr: 'Sayılabilen isimler teker teker sayılabilir ve çoğul olur; sayılamayanlar sayılmaz ve çoğul olmaz. "Some" (biraz, birkaç), "any" (hiç) ve "a lot of" (çok, bir sürü) ikisiyle de kullanılır.',
     formTable: {
       head: ['Özellik', 'Sayılabilen', 'Sayılamayan'],
       rows: [
@@ -867,23 +867,25 @@ const GRAMMAR_POINTS = [
         ['Çoğulu', 'var: biscuits', 'yok'],
         ['a / an', 'a biscuit', 'kullanılmaz'],
         ['Miktar', 'some / any biscuits', 'some / any sugar'],
+        ['Çok', 'There are a lot of biscuits.', 'There is a lot of sugar.'],
         ['Soru', 'How many biscuits?', 'How much sugar?']
       ]
     },
     usageTr: [
       { use: 'Sayılabileni saymak', example: 'There are two lemons.' },
       { use: 'Sayılamayanı ölçmek', example: 'We need some flour.' },
-      { use: 'Miktar sormak', example: 'How much salt do we need?' }
+      { use: 'Miktar sormak', example: 'How much salt do we need?' },
+      { use: 'Çok olduğunu söylemek', example: 'We have got a lot of eggs.' }
     ],
     examples: [
       { en: 'There are two lemons on the plate.', tr: 'Tabakta iki limon var.' },
       { en: 'We need some sugar for the tart.', tr: 'Tart için biraz şeker lazım.' },
-      { en: 'How many biscuits are there?', tr: 'Kaç tane bisküvi var?' },
+      { en: 'There are a lot of olives in the salad.', tr: 'Salatada bir sürü zeytin var.' },
       { en: 'How much flour do we need?', tr: 'Ne kadar un lazım?' },
       { en: 'I haven\'t got any salt.', tr: 'Hiç tuzum yok.' },
-      { en: 'There is some butter in the fridge.', tr: 'Buzdolabında biraz tereyağı var.' }
+      { en: 'There is a lot of cheese on the pizza.', tr: 'Pizzada çok peynir var.' }
     ],
-    pitfallTr: '"two breads" ya da "a sugar" denmez. Sayılamayan isimler çoğul olmaz ve "a / an" almaz; miktarları "some, any, much" ile söylenir.'
+    pitfallTr: '"two breads" ya da "a sugar" denmez. Sayılamayan isimler çoğul olmaz ve "a / an" almaz; miktarları "some, any, a lot of" ile söylenir. Fiili isim belirler: "There is a lot of sugar" ama "There are a lot of eggs". "a lot sugar" da denmez, "of" unutulmaz.'
   },
 
   // ---------- ÜNİTE 7: Doğada Yaşam & Vahşi Hayvanlar ----------
@@ -2245,6 +2247,11 @@ const GRAMMAR_ITEMS = [
   { id: 52603, grammarPointId: 526, prompt: '_____ sugar do we need for the recipe?', options: [ { text: 'How much', correct: true }, { text: 'How many', correct: false }, { text: 'How', correct: false }, { text: 'What', correct: false } ], explanationTr: 'Sayılamayan isimlerin miktarını sorarken "How much" kullanılır.' },
   { id: 52604, grammarPointId: 526, prompt: '_____ tomatoes are in the salad?', options: [ { text: 'How many', correct: true }, { text: 'How much', correct: false }, { text: 'How', correct: false }, { text: 'What', correct: false } ], explanationTr: 'Sayılabilen çoğul isimlerin miktarını sorarken "How many" kullanılır.' },
   { id: 52605, grammarPointId: 526, prompt: 'Hangi kelime sayılamayan (uncountable) bir isimdir?', options: [ { text: 'bread', correct: true }, { text: 'biscuit', correct: false }, { text: 'plate', correct: false }, { text: 'tomato', correct: false } ], explanationTr: '"Bread" tek tek sayılamayan bir isimdir; "biscuit, plate, tomato" sayılabilir.' },
+  { id: 52606, grammarPointId: 526, prompt: 'The market is full. There are _____ tomatoes.', options: [ { text: 'a lot of', correct: true }, { text: 'much', correct: false }, { text: 'any', correct: false }, { text: 'a', correct: false } ], explanationTr: '"Tomatoes" çoğul bir isimdir. Çok olduğunu olumlu cümlede "a lot of" ile söyleriz; "much" çoğul isimle kullanılmaz.' },
+  { id: 52607, grammarPointId: 526, prompt: 'This cake is very sweet. There is _____ sugar in it.', options: [ { text: 'a lot of', correct: true }, { text: 'many', correct: false }, { text: 'a', correct: false }, { text: 'two', correct: false } ], explanationTr: '"A lot of" sayılamayan isimlerle de kullanılır; "many, a, two" "sugar" ile kullanılmaz.' },
+  { id: 52608, grammarPointId: 526, prompt: 'There _____ a lot of milk in the bottle.', options: [ { text: 'is', correct: true }, { text: 'are', correct: false }, { text: 'have', correct: false }, { text: 'am', correct: false } ], explanationTr: 'Fiili isim belirler: "milk" sayılamaz, bu yüzden "There is a lot of milk" deriz.' },
+  { id: 52609, grammarPointId: 526, prompt: '"Buzdolabında bir sürü yumurta var." cümlesinin İngilizcesi hangisidir?', options: [ { text: 'There are a lot of eggs in the fridge.', correct: true }, { text: 'There is a lot of eggs in the fridge.', correct: false }, { text: 'There are a lot eggs in the fridge.', correct: false }, { text: 'There are any eggs in the fridge.', correct: false } ], explanationTr: '"Eggs" çoğul olduğu için "There are" gelir; "a lot of" kalıbında "of" unutulmaz.' },
+  { id: 52610, grammarPointId: 526, prompt: "We can't make lemonade. We haven't got _____ lemons.", options: [ { text: 'any', correct: true }, { text: 'some', correct: false }, { text: 'much', correct: false }, { text: 'a', correct: false } ], explanationTr: 'Olumsuz cümlede "hiç" anlamında "any" kullanılır.' },
 
   // ---------- 527: Modal "Can" (ability) ----------
   { id: 52701, grammarPointId: 527, prompt: 'A cheetah _____ run very fast. (yetenek)', options: [ { text: 'can', correct: true }, { text: 'must', correct: false }, { text: 'does', correct: false }, { text: 'is', correct: false } ], explanationTr: 'Bir hayvanın yeteneğini anlatırken "can" kullanılır.' },

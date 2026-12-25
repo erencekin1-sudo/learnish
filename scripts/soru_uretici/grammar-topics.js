@@ -84,7 +84,7 @@ const articles = () => fill({
   the: 'Hangisinden söz edildiği belli. Bilinen ya da ikinci kez söylenen şeyden önce “the” gelir.'
 });
 
-const someAny = () => fill({
+const someAny = () => [...fill({
   some: `There are ---- apples in the basket.
     I’ve got ---- new stickers. Do you want to see them?
     There is ---- water in the bottle.
@@ -117,7 +117,37 @@ const someAny = () => fill({
     There isn’t ---- ink in this pen. It doesn’t write.
     Is there ---- juice in the bottle, or is it empty?|Bir şeyin olup olmadığını sorarken “any” kullanılır.
     They don’t sell ---- newspapers here.`
-}, others(['some', 'any'], ['a', 'an']), { some: 'Cümle olumlu. “Biraz, birkaç” anlamında “some” kullanılır.', any: 'Cümle olumsuz. Olumsuz cümlede “hiç” anlamında “any” kullanılır.' });
+}, others(['some', 'any'], ['a', 'an']), { some: 'Cümle olumlu. “Biraz, birkaç” anlamında “some” kullanılır.', any: 'Cümle olumsuz. Olumsuz cümlede “hiç” anlamında “any” kullanılır.' }),
+  // “some” ve sayılabilen isimle “many” de doğru olabileceği için bu satırlarda yanlış şık olarak kullanılmaz.
+  ...rows('Çok sayıda olduğu anlatılıyor. Olumlu cümlede çoğul isimle “*” (çok, bir sürü) kullanılır; “much” çoğul isimle kullanılmaz.', `There are ---- people at the concert. We can’t find a seat.|a lot of|any|much|a
+    My sister reads every day. She has got ---- books.|a lot of|any|much|a
+    It’s autumn. There are ---- leaves on the ground.|a lot of|any|much|a
+    We have got ---- tests this week, so I must study hard.|a lot of|any|much|a
+    This city is very big. There are ---- tall buildings here.|a lot of|any|much|a
+    My uncle has got a big farm. He has got ---- animals.|a lot of|any|much|an
+    ---- tourists visit our town in summer. The hotels are full.|A lot of|Any|Much|A
+    Mete is very friendly. He has got ---- friends.|a lot of|any|much|a
+    Our garden is full of flowers, so there are ---- bees.|a lot of|any|much|a
+    How many photos have you got?//I’ve got ---- photos, about two hundred!|a lot of|any|much|a`),
+  ...rows('Çok miktarda olduğu anlatılıyor. “*” sayılamayan isimle de kullanılır; “many” ve “a / an” sayılamayan isimle kullanılmaz.', `There is ---- snow outside. Let’s make a snowman!|a lot of|many|a|an
+    My father drinks ---- tea, ten glasses a day!|a lot of|many|a|an
+    I can’t eat this soup. There is ---- salt in it.|a lot of|many|a|an
+    Don’t hurry! We have got ---- time.|a lot of|many|a|an
+    Pandas eat ---- bamboo every day.|a lot of|many|a|an
+    There is ---- traffic on this road, so the bus is slow.|a lot of|many|a|an
+    A new house costs ---- money.|a lot of|many|a|an
+    How much milk have we got?//We’ve got ---- milk, five bottles!|a lot of|many|a|an`),
+  ...rows('Kalıbın doğru yazılışı “*”: başında “a”, sonunda “of” vardır.', `There are ---- stars in the sky tonight.|a lot of|a lot|lot of|a lots of
+    We need ---- balloons for the party.|a lot of|a lot|lot of|a lots of
+    There is ---- cheese on this pizza.|a lot of|a lot|lot of|a lots of
+    My grandmother has got ---- plants on her balcony.|a lot of|a lot|lot of|a lots of`),
+  ...rows('“a lot of” ile fiili sonraki isim belirler: sayılamayan isimle “There is”, çoğul isimle “There are”. Burada “*” gelir.', `There ---- a lot of sugar in this juice.|is|are|am|have
+    There ---- a lot of books on the shelf.|are|is|am|has
+    There ---- a lot of rain here in spring.|is|are|am|have
+    There ---- a lot of chairs in the hall.|are|is|am|has`),
+  ...rows('Arkasından isim gelmeyen kısa cevapta “of” kullanılmaz: “*”.', `How much water do you drink?//----! Eight glasses a day.|A lot|A lot of|Many|Any
+    How many books do you read?//----! Three books a week.|A lot|A lot of|Much|Any`)
+];
 
 const muchMany = () => fill({
   many: `How ---- students are there in your class?

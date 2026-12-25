@@ -101,9 +101,9 @@ function passives() {
     explain: `İşi kimin yaptığı değil, neye yapıldığı önemli. Özne ${w === 'is' ? 'tekil' : 'çoğul'} olduğu için “${w} + fiilin üçüncü hâli” kullanılır.` })));
 }
 
-// Ekrandaki sıra bu sıradır. Dördüncü alan eski başlığın adıdır: kimlik ondan türer, “görüldü” kaydı kaybolmaz.
+// Ekrandaki sıra bu sıradır. Dördüncü alan başlığın ilk adıdır: kimlik ondan türer, “görüldü” kaydı kaybolmaz.
 const HEADINGS = [
-  ['İsimler ve miktarlar', 'A / An / The', T.articles], ['İsimler ve miktarlar', 'Some / Any', T.someAny], ['İsimler ve miktarlar', 'Much / Many', T.muchMany],
+  ['İsimler ve miktarlar', 'A / An / The', T.articles], ['İsimler ve miktarlar', 'Some / Any / A lot of', T.someAny, 'Some / Any'], ['İsimler ve miktarlar', 'Much / Many', T.muchMany],
   ['İsimler ve miktarlar', 'There is / There are', T.thereIs], ['İsimler ve miktarlar', 'This / That / These / Those', T.thisThat],
   ['İsimler ve miktarlar', 'Which one / Which ones', whichOne], ['İsimler ve miktarlar', 'Someone, anyone, everyone, no one', people],
   ['Zamirler ve sahiplik', 'I, you, he, she, it, we, they', T.subject], ['Zamirler ve sahiplik', 'Me, you, him, her, it, us, them', T.object], ['Zamirler ve sahiplik', 'My, your, his, her, its, our, their', T.possessive],

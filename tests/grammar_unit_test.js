@@ -135,7 +135,7 @@ test('her Ünite 4-8 noktasının geçerli bir alıştırma bankası var', () =>
   const ids = new Set(GRAMMAR_POINTS.filter(p => p.module === 'maarif' && p.grade === 5 && [4,5,6,7,8].includes(p.unitNum)).map(p => p.id));
   ids.forEach(id => {
     const items = GRAMMAR_ITEMS.filter(it => it.grammarPointId === id);
-    assert.ok(items.length >= 3 && items.length <= 5, id);
+    assert.ok(items.length >= 3 && items.length <= (id === 526 ? 10 : 5), id); // 526: some, any ve a lot of birlikte
     items.forEach(it => {
       assert.ok(it.prompt.trim());
       assert.ok(it.explanationTr.trim());
@@ -174,6 +174,11 @@ test('521 dersi, yer/kurum adlarının da iyelik takısı aldığını gösteriy
   const p = GRAMMAR_POINTS.find(x => x.id === 521);
   const text = JSON.stringify([p.formTable, p.usageTr, p.examples, p.pitfallTr]);
   assert.match(text, /town's|şehrin|kurum/i, '521 dersi yer/kurum adlarındaki \'s kullanımını kapsamalı');
+});
+test('526 dersi ve alıştırmaları "a lot of" kalıbını öğretir', () => {
+  const p = GRAMMAR_POINTS.find(x => x.id === 526), items = GRAMMAR_ITEMS.filter(it => it.grammarPointId === 526);
+  assert.ok(p.examples.filter(e => /a lot of/.test(e.en)).length >= 2);
+  assert.ok(items.filter(it => /a lot of/.test(it.prompt + it.options.find(o => o.correct).text)).length >= 4);
 });
 test('5. sınıf toplam 31 yapı, tüm id\'ler tekil', () => {
   const pts5 = GRAMMAR_POINTS.filter(p => p.grade === 5);

@@ -289,9 +289,9 @@ test('hiçbir testte aynı soru iki kez gelmez; istenen sayı havuzu aşarsa hep
   assert.equal(new Set(shipped.questions.map(q => JSON.stringify([q.visual, q.stem]))).size, shipped.questions.length);
   assert.equal(new Set(grammar.questions.map(q => JSON.stringify([q.visual, q.stem]))).size, grammar.questions.length);
   const store = mkStore(), e = createEngine({ questions: all, store, rng: lcg(7) });
-  for (const o of [{ topic: 'A / An / The', count: 37 }, { topic: 'A / An / The', count: 37 }, { topic: 'Some / Any', count: 100 }, { theme: 4, count: 100 }, { count: 100 }]) {
+  for (const o of [{ topic: 'A / An / The', count: 37 }, { topic: 'A / An / The', count: 37 }, { topic: 'Some / Any / A lot of', count: 100 }, { theme: 4, count: 100 }, { count: 100 }]) {
     const total = e.start(o).total, ids = JSON.parse(store.get('sb_current')).items.map(i => i.qid);
-    assert.equal(total, Math.min(o.count, e.count(o)));
+    assert.ok(total > 0); assert.equal(total, Math.min(o.count, e.count(o)));
     assert.equal(new Set(ids.map(face)).size, total);
     for (let c = e.current(); c; c = e.next()) while (!e.answer(c.options.findIndex(x => x.text === all.find(q => q.id === c.id).options[all.find(q => q.id === c.id).answer].text)).correct);
     e.finish();
