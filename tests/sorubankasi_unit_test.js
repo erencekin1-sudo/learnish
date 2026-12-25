@@ -280,6 +280,8 @@ test('dilbilgisi ve ünite soruları özgün üreticinin çıktısıdır; 32 ba�
   const heads = topics.filter(t => t.group !== 'unit');
   assert.equal(heads.length, 32); assert.ok(heads.every(t => t.group && t.count >= 32));
   assert.ok(heads.find(t => t.id === 'A / An / The').count >= 60);
+  // Miktar başlığında şıklar yalnız some, any, a lot of, a, an olur.
+  grammar.questions.filter(q => q.topic === 'Some / Any / A lot of').forEach(q => assert.ok(q.options.every(o => /^(some|any|a lot of|a|an)$/i.test(o.text)), q.id));
   assert.equal(units.length, 11); assert.ok(units.every(t => t.count === 30));
   const n = [0, 1, 2, 3].map(a => grammar.questions.filter(q => q.answer === a).length);
   assert.ok(Math.max(...n) - Math.min(...n) <= 2, String(n));

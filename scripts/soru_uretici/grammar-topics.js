@@ -118,35 +118,35 @@ const someAny = () => [...fill({
     Is there ---- juice in the bottle, or is it empty?|Bir şeyin olup olmadığını sorarken “any” kullanılır.
     They don’t sell ---- newspapers here.`
 }, others(['some', 'any'], ['a', 'an']), { some: 'Cümle olumlu. “Biraz, birkaç” anlamında “some” kullanılır.', any: 'Cümle olumsuz. Olumsuz cümlede “hiç” anlamında “any” kullanılır.' }),
-  // “some” ve sayılabilen isimle “many” de doğru olabileceği için bu satırlarda yanlış şık olarak kullanılmaz.
-  ...rows('Çok sayıda olduğu anlatılıyor. Olumlu cümlede çoğul isimle “*” (çok, bir sürü) kullanılır; “much” çoğul isimle kullanılmaz.', `There are ---- people at the concert. We can’t find a seat.|a lot of|any|much|a
-    My sister reads every day. She has got ---- books.|a lot of|any|much|a
-    It’s autumn. There are ---- leaves on the ground.|a lot of|any|much|a
-    We have got ---- tests this week, so I must study hard.|a lot of|any|much|a
-    This city is very big. There are ---- tall buildings here.|a lot of|any|much|a
-    My uncle has got a big farm. He has got ---- animals.|a lot of|any|much|an
-    ---- tourists visit our town in summer. The hotels are full.|A lot of|Any|Much|A
-    Mete is very friendly. He has got ---- friends.|a lot of|any|much|a
-    Our garden is full of flowers, so there are ---- bees.|a lot of|any|much|a
-    How many photos have you got?//I’ve got ---- photos, about two hundred!|a lot of|any|much|a`),
-  ...rows('Çok miktarda olduğu anlatılıyor. “*” sayılamayan isimle de kullanılır; “many” ve “a / an” sayılamayan isimle kullanılmaz.', `There is ---- snow outside. Let’s make a snowman!|a lot of|many|a|an
-    My father drinks ---- tea, ten glasses a day!|a lot of|many|a|an
-    I can’t eat this soup. There is ---- salt in it.|a lot of|many|a|an
-    Don’t hurry! We have got ---- time.|a lot of|many|a|an
-    Pandas eat ---- bamboo every day.|a lot of|many|a|an
-    There is ---- traffic on this road, so the bus is slow.|a lot of|many|a|an
-    A new house costs ---- money.|a lot of|many|a|an
-    How much milk have we got?//We’ve got ---- milk, five bottles!|a lot of|many|a|an`),
-  ...rows('Kalıbın doğru yazılışı “*”: başında “a”, sonunda “of” vardır.', `There are ---- stars in the sky tonight.|a lot of|a lot|lot of|a lots of
-    We need ---- balloons for the party.|a lot of|a lot|lot of|a lots of
-    There is ---- cheese on this pizza.|a lot of|a lot|lot of|a lots of
-    My grandmother has got ---- plants on her balcony.|a lot of|a lot|lot of|a lots of`),
-  ...rows('“a lot of” ile fiili sonraki isim belirler: sayılamayan isimle “There is”, çoğul isimle “There are”. Burada “*” gelir.', `There ---- a lot of sugar in this juice.|is|are|am|have
-    There ---- a lot of books on the shelf.|are|is|am|has
-    There ---- a lot of rain here in spring.|is|are|am|have
-    There ---- a lot of chairs in the hall.|are|is|am|has`),
-  ...rows('Arkasından isim gelmeyen kısa cevapta “of” kullanılmaz: “*”.', `How much water do you drink?//----! Eight glasses a day.|A lot|A lot of|Many|Any
-    How many books do you read?//----! Three books a week.|A lot|A lot of|Much|Any`)
+  // Şıklar hep some / any / a lot of / a(n). Olumlu cümlede “some” da dilce mümkün olduğu için her cümlede miktarı belli eden bir ipucu bulunmalı.
+  ...rows('Cümledeki ipucu miktarın çok olduğunu gösteriyor. “some” biraz, “*” ise çok, bir sürü demektir. Bu isim sayılamaz, “a / an” almaz.', `There is ---- salt in this soup, five big spoons!|a lot of|some|any|a
+    My father drinks ---- tea, ten glasses a day!|a lot of|some|any|a
+    There is ---- snow outside, almost one metre!|a lot of|some|any|a
+    Don’t hurry! We have got ---- time. The film starts in three hours.|a lot of|some|any|a
+    How much milk have we got?//We’ve got ---- milk, ten bottles!|a lot of|some|any|a
+    Pandas eat ---- bamboo, about fifteen kilos a day!|a lot of|some|any|a
+    This house costs ---- money, ten million liras!|a lot of|some|any|a
+    There is ---- traffic this morning. All the roads are full!|a lot of|some|any|a
+    There is ---- sugar in this tea, six spoons!|a lot of|some|any|a
+    Mum is cooking for a hundred guests. She needs ---- rice.|a lot of|some|any|a`),
+  ...rows('Cümledeki ipucu sayının çok olduğunu gösteriyor. “some” birkaç, “*” ise çok, bir sürü demektir. İsim çoğul olduğu için “a / an” gelmez.', `There are ---- people at the concert, about ten thousand!|a lot of|some|any|a
+    My uncle has got ---- animals on his farm, more than three hundred!|a lot of|some|any|an
+    My sister has got ---- books. Her room is full of them, from the floor to the ceiling!|a lot of|some|any|a
+    Ada has got ---- friends. She is friends with everybody at school!|a lot of|some|any|a
+    How many photos have you got?//I’ve got ---- photos, about two hundred!|a lot of|some|any|a
+    There are ---- stars in the sky tonight. We can’t count them!|a lot of|some|any|a`),
+  ...rows('Cümledeki ipucu miktarın az olduğunu gösteriyor. Olumlu cümlede “biraz, birkaç” için “*” kullanılır; “a lot of” çok demektir.', `There is ---- milk in the glass, but only a little.|some|a lot of|any|a
+    I’ve got ---- coins in my pocket, only three or four.|some|a lot of|any|a
+    There are ---- eggs in the fridge, just two or three.|some|a lot of|any|an
+    There is ---- juice in the bottle, only one small glass.|some|a lot of|any|a`),
+  ...rows('Cümle olumsuz ve hiç olmadığı anlatılıyor. Olumsuz cümlede “hiç” anlamında “*” kullanılır.', `The fridge is empty. There isn’t ---- food in it.|any|some|a lot of|a
+    I haven’t got ---- money, not even one lira.|any|some|a lot of|a
+    The box is empty. There aren’t ---- pencils in it.|any|some|a lot of|a
+    Nil is an only child. She hasn’t got ---- brothers or sisters.|any|some|a lot of|a`),
+  ...rows('İsim tekil ve sayılabilir; tek bir şeyden söz ediliyor. Önüne “*” gelir. “some” ve “a lot of” tekil sayılabilen isimle kullanılmaz.', `I’ve got only one pet. It is ---- rabbit.|a|some|any|a lot of
+    There is ---- big clock on the wall.|a|some|any|a lot of
+    There is ---- orange on the table, only one.|an|some|any|a lot of
+    My aunt is eating ---- egg for breakfast.|an|some|any|a lot of`)
 ];
 
 const muchMany = () => fill({

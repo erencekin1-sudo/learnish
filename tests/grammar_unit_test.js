@@ -178,7 +178,9 @@ test('521 dersi, yer/kurum adlarının da iyelik takısı aldığını gösteriy
 test('526 dersi ve alıştırmaları "a lot of" kalıbını öğretir', () => {
   const p = GRAMMAR_POINTS.find(x => x.id === 526), items = GRAMMAR_ITEMS.filter(it => it.grammarPointId === 526);
   assert.ok(p.examples.filter(e => /a lot of/.test(e.en)).length >= 2);
-  assert.ok(items.filter(it => /a lot of/.test(it.prompt + it.options.find(o => o.correct).text)).length >= 4);
+  const pack = items.filter(it => it.options.some(o => o.text === 'a lot of'));
+  assert.ok(pack.length >= 5);
+  pack.forEach(it => assert.match(it.options.map(o => o.text).sort().join(), /^an?,a lot of,any,some$/, it.id)); // şıklar: some, any, a lot of, a/an
 });
 test('5. sınıf toplam 31 yapı, tüm id\'ler tekil', () => {
   const pts5 = GRAMMAR_POINTS.filter(p => p.grade === 5);
