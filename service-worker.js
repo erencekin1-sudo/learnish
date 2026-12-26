@@ -5,7 +5,7 @@
 
 // Soru görselleri sürümden bağımsız sabit önbellekte: CACHE_NAME artınca ~18 MB yeniden inmesin.
 const SB_IMG_CACHE = 'learnish-sb-img-v1';
-const CACHE_NAME = 'learnish-d795a8bb';
+const CACHE_NAME = 'learnish-c45acdde';
 const ASSETS_TO_CACHE = [
   './',
   './index.html',
@@ -19,6 +19,7 @@ const ASSETS_TO_CACHE = [
   './sorubankasi-data.js',
   './sorubankasi-data-grammar.js',
   './sorubankasi-data-2.js',
+  './sorubankasi-data-3.js',
   './sorubankasi.js',
   './learnish-mic.js',
   './vendor/vosk-learnish.js',

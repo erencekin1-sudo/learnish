@@ -320,42 +320,45 @@ test('rapor özgün soruyu oturumdaki sırasıyla adlandırır', () => {
   assert.ok(r.body.includes('Soru 1 | 1 sn') && r.csv.split('\n')[1].startsWith('Soru 1,'));
 });
 
-// 2. sınıf: Türkçe, resimli, 3 şıklı
-const grade2 = load('sorubankasi-data-2.js', 'SORUBANKASI_DATA_2');
-test('2. sınıf: üreticinin çıktısı; 6 temada 50 soru, 3 farklı şık, dinleme yok, dengeli cevaplar', () => {
-  assert.deepEqual(grade2, JSON.parse(JSON.stringify(require('../scripts/soru_uretici/build.js').buildGrade2())));
-  const qs = grade2.questions, e = createEngine({ questions: qs, store: mkStore() });
+// 2. ve 3. sınıf: Türkçe, resimli, 3 şıklı
+const primary = { 2: load('sorubankasi-data-2.js', 'SORUBANKASI_DATA_2'), 3: load('sorubankasi-data-3.js', 'SORUBANKASI_DATA_3') }, grade2 = primary[2];
+for (const grade of [2, 3]) {
+const bank = primary[grade];
+test(grade + '. sınıf: üreticinin çıktısı; 6 temada 50 soru, 3 farklı şık, dinleme yok, dengeli cevaplar', () => {
+  assert.deepEqual(bank, JSON.parse(JSON.stringify(require('../scripts/soru_uretici/build.js')['buildGrade' + grade]())));
+  const qs = bank.questions, e = createEngine({ questions: qs, store: mkStore() });
   assert.deepEqual(e.themes().map(t => [t.id, t.count]), [1, 2, 3, 4, 5, 6].map(id => [id, 50]));
-  assert.ok(qs.every(q => q.source === 'maarif2' && q.lang === 'tr' && q.level === 1 && q.explain && q.options.length === 3 && new Set(q.options.map(o => o.text)).size === 3));
-  assert.ok(Object.values(grade2.types).every(t => !/dinle/i.test(t)));
-  for (let theme = 1; theme <= 6; theme++) Object.keys(grade2.types).forEach(type => assert.ok(e.count({ theme, type }) > 0, theme + type));
+  assert.ok(qs.every(q => q.source === 'maarif' + grade && q.lang === 'tr' && q.level === 1 && q.explain && q.options.length === 3 && new Set(q.options.map(o => o.text)).size === 3));
+  assert.ok(Object.values(bank.types).every(t => !/dinle/i.test(t)));
+  for (let theme = 1; theme <= 6; theme++) Object.keys(bank.types).forEach(type => assert.ok(e.count({ theme, type }) > 0, theme + type));
   assert.equal(new Set(qs.map(q => JSON.stringify([q.visual, q.stem, q.options.map(o => o.text).sort()]))).size, qs.length);
-  const all = [...qs, ...shipped.questions, ...grammar.questions].map(q => q.id);
+  const all = [...primary[2].questions, ...primary[3].questions, ...shipped.questions, ...grammar.questions].map(q => q.id);
   assert.equal(new Set(all).size, all.length);
   const n = [0, 1, 2].map(a => qs.filter(q => q.answer === a).length);
   assert.ok(Math.max(...n) - Math.min(...n) <= 2, String(n));
 });
-test('2. sınıf: her temada soruların en az %70’i resimli; her resim çizilir, Türkçe adı vardır ve kaçırılır', () => {
+test(grade + '. sınıf: her temada soruların en az %70’i resimli; her resim çizilir, Türkçe adı vardır ve kaçırılır', () => {
   const pic = q => !!q.visual || q.options.some(o => o.art);
-  for (let t = 1; t <= 6; t++) { const qs = grade2.questions.filter(q => q.theme === t); assert.ok(qs.filter(pic).length >= 35, t + ': ' + qs.filter(pic).length); }
-  grade2.questions.forEach(q => {
+  for (let t = 1; t <= 6; t++) { const qs = bank.questions.filter(q => q.theme === t); assert.ok(qs.filter(pic).length >= 35, t + ': ' + qs.filter(pic).length); }
+  bank.questions.forEach(q => {
     if (q.visual) assert.doesNotMatch(SB.visualHtml(q.visual, () => ''), /undefined|NaN/, q.id);
     q.options.filter(o => o.art).forEach(o => assert.ok(SB.artHtml(o.art) && o.text));
     assert.ok(q.options.every(o => !!o.art === !!q.options[0].art), 'şıkların ya hepsi resimli ya hiçbiri: ' + q.id);
   });
-  const drawn = new Set(JSON.stringify(grade2).match(/@[a-z]+/g)), defined = fs.readFileSync(path.join(__dirname, '..', 'sorubankasi.js'), 'utf8').match(/var ART = \{[\s\S]*?\n  \};/)[0].match(/(?<=^    |, )[a-z]+(?=: )/gm);
+  const drawn = new Set(JSON.stringify(primary).match(/@[a-z]+/g)), defined = fs.readFileSync(path.join(__dirname, '..', 'sorubankasi.js'), 'utf8').match(/var ART = \{[\s\S]*?\n  \};/)[0].match(/(?<=^    |, )[a-z]+(?=: )/gm);
   assert.deepEqual([...drawn].map(a => a.slice(1)).sort(), defined.sort()); // kullanılmayan çizim kalmaz
   assert.throws(() => SB.artHtml('@yok'));
   assert.doesNotMatch(SB.artHtml('<img src=x>'), /<img/);
 });
-test('2. sınıf: tema kelimeleri plandan gelir', () => {
+test(grade + '. sınıf: tema kelimeleri plandan gelir', () => {
   const window = {}; new Function('window', fs.readFileSync(path.join(__dirname, '..', 'curriculum-data.js'), 'utf8'))(window);
-  window.CURRICULUM_DATA[2].units.forEach(u => {
-    const text = JSON.stringify(grade2.questions.filter(q => q.theme === u.unitNum)).toLowerCase().replace(/’/g, "'");
+  window.CURRICULUM_DATA[grade].units.filter(u => u.vocabSource === 'plan').forEach(u => {
+    const text = JSON.stringify(bank.questions.filter(q => q.theme === u.unitNum)).toLowerCase().replace(/’/g, "'");
     const used = u.targetVocab.filter(w => text.includes(w.replace(/ies$/, '').replace(/oes$/, 'o').replace(/s$/, '')));
     assert.ok(used.length >= u.targetVocab.length * 0.7, `${u.unitNum}: ${u.targetVocab.filter(w => !used.includes(w))}`);
   });
 });
+}
 test('current() dil ve resimli şık verir; vurgulu kelime İngilizce işaretlenir', () => {
   const e = createEngine({ questions: grade2.questions.filter(q => q.type === 'find'), store: mkStore(), rng: lcg(4) });
   e.start({ theme: 5, count: 3 });

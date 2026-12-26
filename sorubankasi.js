@@ -207,7 +207,7 @@
   function txt(s) { return esc(s).replace(/-{4}/g, '<span class="sbv-blank"><span class="sr-only">blank</span></span>'); }
   function stemHtml(s) { return txt(s).replace(/\b(NOT|CANNOT|NO|BAD|ODD)\b/g, '<strong>$1</strong>').replace(/\*\*(.+?)\*\*/g, '<b class="sb-en" lang="en">$1</b>'); }
 
-  // ---- 2. sınıf resimleri: emoji, "#renk" kutusu ya da "@ad" çizimi. Emojisi olmayan eşyalar burada çizilir. ----
+  // ---- İlkokul resimleri: emoji, "#renk" kutusu ya da "@ad" çizimi. Emojisi olmayan eşyalar burada çizilir. ----
   var RED = '#ca0013', SKIN = '#ffd9b3', WOOD = '#c98a4b';
   function box(x, y, w, h, fill, r) { return '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" rx="' + (r || 0) + '" fill="' + fill + '"/>'; }
   function line(d, extra) { return '<path fill="none" d="' + d + '"' + (extra || '') + '/>'; }
@@ -224,6 +224,12 @@
     return dot(x, top + 11 * s, 11 * s, SKIN) + '<path fill="' + fill + '" d="M' + (x - 12 * s) + ' ' + (top + 24 * s) + 'h' + 24 * s + 'v' + 28 * s + 'h' + -24 * s + 'z"/>' + line('M' + (x - 6 * s) + ' ' + (top + 52 * s) + 'V92M' + (x + 6 * s) + ' ' + (top + 52 * s) + 'V92');
   }
   function arrow(x, y) { return '<path stroke="none" fill="' + RED + '" d="M' + (x - 4) + ' ' + (y - 18) + 'h8v9h6l-10 11-10-11h6z"/>'; }
+  function artText(x, y, size, text) { return '<text x="' + x + '" y="' + y + '" stroke="none" fill="#1b2747" text-anchor="middle" font-family="Nunito, sans-serif" font-weight="900" font-size="' + size + '">' + text + '</text>'; }
+  // Yakından göz; kirpik ve kaş sorularında sorulan yer kırmızıdır.
+  function eye(brow, lash) {
+    return line('M12 26q38-22 76 2', ' stroke-width="9" stroke="' + brow + '"') + '<path fill="#fff" d="M10 62q40-40 80 0-40 36-80 0z"/>' + dot(50, 60, 15, '#7a4a24') + dot(50, 60, 6, '#1b2747') +
+      line('M18 52l-8-10M32 44l-5-12M50 41V28M68 44l5-12M82 52l8-10', ' stroke-width="5" stroke="' + lash + '"');
+  }
   var pair = person(30, 22, '#1f6fd6') + person(72, 54, '#2e9e4f');
   var catFace = '<path fill="#f0a04b" d="M22 14l18 12h20l18-12 4 40a32 32 0 0 1-64 0z"/>' + dot(38, 46, 3.5, '#1b2747') + dot(62, 46, 3.5, '#1b2747') + '<path fill="#ff8fc4" d="M45 57h10l-5 6z"/>';
   var ART = {
@@ -256,6 +262,24 @@
     tall: pair + arrow(30, 20), short: pair + arrow(72, 52),
     tail: '<ellipse cx="42" cy="66" rx="25" ry="17" fill="#f0a04b"/><path fill="#f0a04b" d="M8 32l7 6h10l7-6 2 20a13 13 0 0 1-28 0z"/>' + dot(16, 48, 2, '#1b2747') + dot(25, 48, 2, '#1b2747') + line('M28 82v10M54 82v10') + line('M66 66q18 0 14-22-3-12 6-14', ' stroke="#f0a04b" stroke-width="8"') + ring(79, 45, 19),
     whiskers: catFace + line('M36 60L10 54M36 65L10 67M64 60l26-6M64 65l26 2', ' stroke="' + RED + '" stroke-width="4"'),
+    tablet: box(18, 8, 64, 84, '#1b2747', 7) + box(24, 15, 52, 64, '#bfe3ff', 2) + dot(50, 86, 3, '#fff') + box(30, 22, 14, 14, '#d62839', 3) + box(50, 22, 14, 14, '#ffd21f', 3) + box(30, 42, 14, 14, '#2e9e4f', 3) + box(50, 42, 14, 14, '#ff8a1f', 3),
+    english: '<path fill="#bfe3ff" d="M14 14h72q8 0 8 8v38q0 8-8 8H46L26 88V68H14q-8 0-8-8V22q0-8 8-8z"/>' + artText(50, 49, 26, 'Hello!'),
+    chin: face('#7a4a24', false) + '<path stroke="none" fill="' + RED + '" d="M46 97h8v-9h6L50 77 40 88h6z"/>',
+    eyebrow: eye(RED, '#1b2747'), eyelash: eye('#7a4a24', RED),
+    curly: [[22, 40], [20, 56], [24, 71], [78, 40], [80, 56], [76, 71], [30, 27], [44, 19], [58, 19], [70, 27]].map(function (c) { return dot(c[0], c[1], 11, '#7a4a24'); }).join('') + dot(50, 52, 24, SKIN) +
+      [[34, 34], [46, 31], [58, 32], [67, 37]].map(function (c) { return dot(c[0], c[1], 7, '#7a4a24'); }).join('') + dot(42, 54, 2.5, '#1b2747') + dot(58, 54, 2.5, '#1b2747') + line('M42 64q8 7 16 0'),
+    jumper: '<path fill="#d62839" d="M34 16q16 12 32 0l20 14 6 46H76L73 48v40H27V48l-3 28H8l6-46z"/>' + line('M28 58l8-7 7 7 7-7 7 7 7-7 8 7', ' stroke="#fff"') + line('M27 80h46'),
+    skirt: '<path fill="#7a3fc0" d="M34 24h32l22 58q-38 12-76 0z"/>' + box(32, 14, 36, 10, '#ffd21f', 2) + line('M42 30l-9 50M58 30l9 50M50 30v52'),
+    necklace: line('M18 12q2 50 32 56 30-6 32-56', ' stroke="#e0a800" stroke-width="5"') + '<path fill="#d62839" d="M50 94L34 77q-3-12 8-12 6 0 8 6 2-6 8-6 11 0 8 12z"/>',
+    earring: '<path fill="' + SKIN + '" d="M32 58q-14-20 0-38 16-16 34-4 14 14 2 32-6 6-8 14-6 12-18 8-8-4-10-12z"/>' + line('M42 46q-6-16 8-20 12 0 10 12') + line('M46 70v8') + dot(46, 84, 8, '#ffd21f'),
+    chess: '<path fill="#fff3e0" d="M26 88h48v-9H26zM32 79q4-14 14-24-10 4-18 6l-8-9q12-18 28-28l2-10 9 10q17 14 13 55z"/>' + dot(47, 37, 2.5, '#1b2747'),
+    toothbrush: '<path fill="#fff" d="M22 40q0-18 16-16 12 5 24 0 16-2 16 16 0 14-8 28-3 22-9 22-6 0-6-16-5-8-10 0 0 16-6 16-6 0-9-22-8-14-8-28z"/>' + '<path fill="#1f6fd6" d="M4 14h60v8H4z"/><path fill="#bfe3ff" d="M40 22h22v10H40z"/>' + dot(76, 18, 5, '#bfe3ff') + dot(88, 28, 4, '#bfe3ff'),
+    iron: '<path fill="#1f6fd6" d="M8 70q2-32 40-34h38v34z"/>' + line('M36 36q0-20 20-20h30v20', ' stroke-width="7"') + box(6, 70, 82, 9, '#d9d9e3', 3) + line('M18 88q4-4 8 0t8 0M54 88q4-4 8 0t8 0', ' stroke="#8a94ab"'),
+    dishes: '<path fill="#bfe3ff" d="M8 56h84l-8 34H16z"/>' + dot(40, 40, 23, '#fff') + dot(40, 40, 13, '#e4ebf9') + '<path fill="#bfe3ff" d="M8 58h84l-8 32H16z"/>' + dot(24, 58, 8, '#fff') + dot(38, 60, 9, '#fff') + dot(54, 58, 9, '#fff') + dot(70, 60, 8, '#fff') + dot(76, 24, 5, '#bfe3ff') + dot(86, 38, 4, '#bfe3ff') + line('M76 58V44q0-6 6-6'),
+    donkey: '<path fill="#9aa3b5" d="M34 34Q18 24 20 4q14 6 20 24zM66 34Q82 24 80 4 66 10 60 28z"/><path fill="#9aa3b5" d="M30 36q20-16 40 0l-4 32H34z"/><ellipse cx="50" cy="76" rx="20" ry="16" fill="#f4f4f7"/><path fill="#48526e" d="M42 30q8-18 16 0l-8 10z"/>' + dot(39, 48, 3.5, '#1b2747') + dot(61, 48, 3.5, '#1b2747') + dot(43, 74, 2.5, '#1b2747') + dot(57, 74, 2.5, '#1b2747') + line('M42 84q8 5 16 0'),
+    barn: '<path fill="#d62839" d="M14 90V46l12-20 24-14 24 14 12 20v44z"/>' + box(34, 54, 32, 36, '#fff') + line('M34 54l32 36M66 54L34 90') + box(43, 28, 14, 12, '#fff', 2) + line('M8 90h84'),
+    olive: '<ellipse cx="38" cy="58" rx="17" ry="22" fill="#6b8e23"/><ellipse cx="68" cy="66" rx="15" ry="20" fill="#4b3b5c"/>' + dot(38, 74, 4, '#d62839') + line('M38 36q4-16 22-22M68 46q0-20-8-32') + '<path fill="#2e9e4f" d="M60 14q14-10 28 2-14 10-28-2z"/>',
+    waiter: person(38, 14, '#fff') + '<path fill="' + RED + '" d="M31 38l7 4-7 4zM45 38l-7 4 7 4z"/>' + line('M50 44l18-4v-6') + '<path fill="#d9d9e3" d="M52 34h38v-5H52z"/><path fill="#ffd21f" d="M60 29a11 11 0 0 1 22 0z"/>',
     beak: '<path fill="#1f6fd6" d="M14 90V46a28 28 0 0 1 56 0c0 18-14 22-14 44z"/>' + dot(50, 40, 5, '#fff') + dot(51, 40, 2.5, '#1b2747') + '<path fill="#ffd21f" d="M68 38l22 9-22 8z"/>' + ring(78, 47, 17)
   };
   function artHtml(art) {

@@ -844,7 +844,7 @@ body.is-focus .stage-bar:not(:has(.select)) { position: sticky; top: calc(var(--
 .sbv-map text { font-size: 22px; }
 .sbv-map .street { font-size: 19px; paint-order: stroke; stroke: var(--dp-color-surface-3); stroke-width: 10px; }
 .sbv-map .star { fill: var(--dp-color-accent-ink); }
-/* 2. sınıf resimleri: çizimler koyu çizgili olduğu için zemin gece temasında da beyaz kalır. */
+/* İlkokul resimleri: çizimler koyu çizgili olduğu için zemin gece temasında da beyaz kalır. */
 .art-tile { display: inline-grid; place-items: center; padding: 12px; border: 1px solid var(--dp-color-border); border-radius: var(--dp-radius-nested); background: #fff; }
 .art { display: block; width: var(--art, 96px); height: var(--art, 96px); }
 .art-emoji { width: auto; min-width: var(--art, 96px); color: #1b2747; font: calc(var(--art, 96px) * 0.78)/calc(var(--art, 96px)) "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif; text-align: center; white-space: nowrap; }

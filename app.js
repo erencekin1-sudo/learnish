@@ -3233,7 +3233,7 @@
     const nb = Object.keys((STATE.userData && STATE.userData.notebooks) || {}).length;
     const learned = getUnlockedModuleWords().filter(w => STATE.userData.learned.has(w.id)).length;
     const go = v => `window.APP.${inSheet ? 'switchViewAndClose' : 'switchView'}('${v}')`;
-    let grammarSub = 'Konu anlatımı ve alıştırma', sbSub = grade === 2 ? 'Resimli tema soruları' : 'Tema ve dilbilgisi soruları';
+    let grammarSub = 'Konu anlatımı ve alıştırma', sbSub = sbBank().small ? 'Resimli tema soruları' : 'Tema ve dilbilgisi soruları';
     try {
       const pts = GRAMMAR_POINTS.filter(p => p.grade === grade), g = grammarEngine();
       if (mod === 'maarif' && pts.length) grammarSub = `${pts.filter(p => g.getProgress(p.id).mastered).length}/${pts.length} yapı pekişti`;
@@ -7477,12 +7477,13 @@
   // SORU BANKASI (sorubankasi.js motoru + sorubankasi-data.js; kalıcı anahtarlar sb_*)
   // ==========================================================================
   const SB_THEME_NAMES = { 1: 'Okul Hayatı', 2: 'Sınıf Hayatı', 3: 'Kişisel Hayat', 4: 'Aile Hayatı', 5: 'Mahalle ve Şehir Hayatı', 6: 'Dünyada Hayat', 7: 'Doğada Hayat', 8: 'Evren ve Gelecek' };
-  // Her banka kendi sorularını, tema adlarını ve ilerleme kaydını tutar. 2. sınıfın bankası ayrıdır; öteki sınıflar ortak bankayı görür.
+  // Her banka kendi sorularını, tema adlarını ve ilerleme kaydını tutar. 2. ve 3. sınıfın bankası ayrıdır; öteki sınıflar ortak bankayı görür.
   const SB_BANKS = {
     main: { id: 'main', grade: 5, suffix: '', names: SB_THEME_NAMES, sets: ['SORUBANKASI_DATA', 'SORUBANKASI_DATA_GRAMMAR'], intro: 'Sınav tarzı sorular. Yanlış şıkta durmaz, doğruyu bulana kadar denersin.' },
-    g2: { id: 'g2', grade: 2, suffix: '_2', names: { 1: 'Okul Yaşamı', 2: 'Sınıf Yaşamı', 3: 'Kişisel Yaşam', 4: 'Aile Yaşamı', 5: 'Evimiz', 6: 'Yiyecekler' }, sets: ['SORUBANKASI_DATA_2'], intro: 'Resimli, kısa sorular. Yanlış şıkta durmaz, doğruyu bulana kadar denersin.' }
+    g2: { id: 'g2', grade: 2, suffix: '_2', small: true, names: { 1: 'Okul Yaşamı', 2: 'Sınıf Yaşamı', 3: 'Kişisel Yaşam', 4: 'Aile Yaşamı', 5: 'Evimiz', 6: 'Yiyecekler' }, sets: ['SORUBANKASI_DATA_2'], intro: 'Resimli, kısa sorular. Yanlış şıkta durmaz, doğruyu bulana kadar denersin.' },
+    g3: { id: 'g3', grade: 3, suffix: '_3', small: true, names: { 1: 'Okul Yaşamı', 2: 'Sınıf Yaşamı', 3: 'Kişisel Yaşam', 4: 'Aile Yaşamı', 5: 'Çiftlik Yaşamı', 6: 'Yemek ve Restoran' }, sets: ['SORUBANKASI_DATA_3'], intro: 'Resimli, kısa sorular. Yanlış şıkta durmaz, doğruyu bulana kadar denersin.' }
   };
-  const sbBank = () => getActiveGrade() === 2 ? SB_BANKS.g2 : SB_BANKS.main;
+  const sbBank = () => SB_BANKS['g' + getActiveGrade()] || SB_BANKS.main;
   const _sbEngines = {};
   // Tek dosya sürümü görsel dosyası taşımaz (build.py bayrağı): dosyadan resim isteyen sorular elenir.
   function sbEngine() {
@@ -7509,9 +7510,9 @@
     const bank = sbBank();
     if (_sb.bank === bank.id) return;
     Object.assign(_sb, { bank: bank.id, screen: 'start', theme: null, topic: null, type: '', level: 0, wrong: [], solved: null, sum: null, focus: null, warn: '' });
-    if (bank.id === 'g2') _sb.theme = sbWeekTheme(); // sınıfta işlenen tema seçili gelir
+    if (bank.small) _sb.theme = sbWeekTheme(); // sınıfta işlenen tema seçili gelir
   }
-  const sbWeekTheme = () => sbBank().id === 'g2' ? getMEBCalendarInfo().themeNum : null;
+  const sbWeekTheme = () => sbBank().small ? getMEBCalendarInfo().themeNum : null;
 
   function sbSettings() {
     const s = lsJSON('sb_settings', {});
@@ -7565,7 +7566,7 @@
   function sbStartHtml(engine) {
     const themes = engine.themes();
     const total = themes.reduce((a, t) => a + t.count, 0), seen = themes.reduce((a, t) => a + t.seen, 0);
-    const bank = sbBank(), small = bank.id === 'g2', week = sbWeekTheme();
+    const bank = sbBank(), small = bank.small, week = sbWeekTheme();
     const hist = lsJSON('sb_sessions' + bank.suffix, []).slice(-10).reverse();
     const resumable = engine.resume();
     const topics = engine.topics();

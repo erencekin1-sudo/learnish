@@ -47,11 +47,13 @@ t('soru anahtarları modal açıkken yok sayılır', () => {
 t('sorubankasi dışına geçince sayaç durur', () => {
   assert.match(app, /viewName !== 'sorubankasi'\) \{ clearInterval\(_sb\.timer\); _sb\.timer = null; \}/);
 });
-t('2. sınıf bankası: index, SW, tek dosya; ayrı kayıt anahtarı', () => {
+t('2. ve 3. sınıf bankası: index, SW, tek dosya; ayrı kayıt anahtarı', () => {
   const i = n => html.indexOf('<script src="' + n);
-  assert.ok(i('sorubankasi-data-2.js') > 0 && i('sorubankasi.js') > i('sorubankasi-data-2.js'));
-  assert.match(sw, /'\.\/sorubankasi-data-2\.js'/);
-  assert.match(build, /'sorubankasi-data-2\.js'/);
-  assert.match(app, /getActiveGrade\(\) === 2 \? SB_BANKS\.g2 : SB_BANKS\.main/);
+  for (const g of [2, 3]) {
+    const f = `sorubankasi-data-${g}.js`;
+    assert.ok(i(f) > 0 && i('sorubankasi.js') > i(f)); assert.ok(sw.includes(`'./${f}'`) && build.includes(`'${f}'`));
+    assert.match(app, new RegExp(`g${g}: \\{ id: 'g${g}', grade: ${g}, suffix: '_${g}', small: true`));
+  }
+  assert.match(app, /SB_BANKS\['g' \+ getActiveGrade\(\)\] \|\| SB_BANKS\.main/);
   assert.match(app, /lsGet\(k \+ bank\.suffix, null\)/);
 });
