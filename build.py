@@ -1260,6 +1260,8 @@ def bundle_single_file(words_js=None, output_path=SINGLE_HTML_PATH, write_to_dis
     sb_data_js = 'window.SORUBANKASI_NO_IMAGES = true;\n' + sb_data_js
     with open(os.path.join(BASE_DIR, 'sorubankasi-data-grammar.js'), 'r', encoding='utf-8') as f:
         sb_data_js += '\n' + f.read()  # dilbilgisi soruları yalnız metin: tek dosyada da yer alır
+    with open(os.path.join(BASE_DIR, 'sorubankasi-data-2.js'), 'r', encoding='utf-8') as f:
+        sb_data_js += '\n' + f.read()  # 2. sınıf: resimler emoji ve satır içi çizim, dosya gerekmez
 
     curriculum_js = ''
     if os.path.exists(curriculum_path):
@@ -1289,6 +1291,7 @@ def bundle_single_file(words_js=None, output_path=SINGLE_HTML_PATH, write_to_dis
         r'<script\s+src=["\']grammar\.js.*?["\']>\s*</script>\s*'
         r'<script\s+src=["\']sorubankasi-data\.js.*?["\']>\s*</script>\s*'
         r'<script\s+src=["\']sorubankasi-data-grammar\.js.*?["\']>\s*</script>\s*'
+        r'<script\s+src=["\']sorubankasi-data-2\.js.*?["\']>\s*</script>\s*'
         r'<script\s+src=["\']sorubankasi\.js.*?["\']>\s*</script>\s*'
         r'<script\s+src=["\']spellingbee\.js.*?["\']>\s*</script>\s*'
         r'<script\s+src=["\']app\.js.*?["\']>\s*</script>'
@@ -1343,7 +1346,7 @@ def stamp_asset_versions():
     """index.html'deki ?v= etiketlerini ve service-worker önbellek adını dosya içeriğinden türetir.
     Sabit etiketler yüzünden Vercel'in 7 günlük önbelleği eski app.css/app.js/words-data.js sunabiliyordu."""
     import hashlib
-    assets = ['app.css', 'app.js', 'mentor.js', 'words-data.js', 'curriculum-data.js', 'grammar-data.js', 'grammar.js', 'sorubankasi-data.js', 'sorubankasi-data-grammar.js', 'sorubankasi.js', 'learnish-mic.js', 'spellingbee.js']
+    assets = ['app.css', 'app.js', 'mentor.js', 'words-data.js', 'curriculum-data.js', 'grammar-data.js', 'grammar.js', 'sorubankasi-data.js', 'sorubankasi-data-grammar.js', 'sorubankasi-data-2.js', 'sorubankasi.js', 'learnish-mic.js', 'spellingbee.js']
     digests = {}
     for name in assets:
         path = os.path.join(BASE_DIR, name)

@@ -844,6 +844,26 @@ body.is-focus .stage-bar:not(:has(.select)) { position: sticky; top: calc(var(--
 .sbv-map text { font-size: 22px; }
 .sbv-map .street { font-size: 19px; paint-order: stroke; stroke: var(--dp-color-surface-3); stroke-width: 10px; }
 .sbv-map .star { fill: var(--dp-color-accent-ink); }
+/* 2. sınıf resimleri: çizimler koyu çizgili olduğu için zemin gece temasında da beyaz kalır. */
+.art-tile { display: inline-grid; place-items: center; padding: 12px; border: 1px solid var(--dp-color-border); border-radius: var(--dp-radius-nested); background: #fff; }
+.art { display: block; width: var(--art, 96px); height: var(--art, 96px); }
+.art-emoji { width: auto; min-width: var(--art, 96px); color: #1b2747; font: calc(var(--art, 96px) * 0.78)/calc(var(--art, 96px)) "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif; text-align: center; white-space: nowrap; }
+.art-color { border-radius: 14px; box-shadow: inset 0 0 0 2px #1b2747; }
+svg.art { stroke: #1b2747; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+.sbv-pics { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
+.sbv-pics figure { display: grid; justify-items: center; gap: 6px; font-size: 18px; font-weight: 800; }
+.sbv-pics .art { --art: clamp(96px, 26vw, 132px); }
+.sbv-pics figure:nth-last-child(n+2) .art, .sbv-pics figure:nth-last-child(n+2) ~ figure .art { --art: clamp(56px, 16vw, 92px); }
+.sb-en { color: var(--dp-ink-blue); font-weight: 900; }
+.opts.is-art { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.opts.is-art .opt { position: relative; flex-direction: column; justify-content: flex-start; gap: 8px; padding: 10px 2px; text-align: center; }
+.opts.is-art .art-tile { padding: 0; border: 0; }
+.opts.is-art .art { --art: clamp(58px, 17vw, 96px); }
+.opts.is-art .art-emoji { font-size: clamp(26px, 9vw, 60px); }
+.opts.is-art .opt-text { flex: none; max-width: 100%; font-size: clamp(12px, 3.7vw, 16px); }
+.opts.is-art .opt-key { align-self: flex-start; width: 28px; height: 28px; margin-left: 8px; border-radius: 8px; }
+.opts.is-art .opt-mark { position: absolute; top: 10px; right: 8px; }
+@media (max-width: 339px) { .opts.is-art .opt-text { font-size: 11px; } }
 @media (max-width: 639px) {
   .sbv :is(th, td) { padding: 7px 5px; font-size: 14px; }
   .sb-actions, .sb-actions .btn { flex: 1 1 100%; }
@@ -2199,6 +2219,17 @@ body:not(.is-focus) .app-top-header:has(.lb-bubble.is-nudge.is-on) .cmd-search {
   .sb-paper .q-passage { margin: 0 0 1.5mm; font-size: 12px; line-height: 1.35; }
   .sb-choices { display: grid; gap: 1mm; }
   .sb-choices.is-short { grid-template-columns: 1fr 1fr; }
+  .sb-choices.is-art { grid-template-columns: repeat(3, 1fr); }
+  .sb-choices.is-art li { display: grid; grid-template-columns: 5mm 1fr; align-items: center; justify-items: center; }
+  .sb-choices.is-art .opt-text { grid-column: 2; }
+  .sb-paper .sb-en { color: inherit; text-decoration: underline; }
+  .sb-paper .art { --art: 13mm; }
+  .sb-paper .art-emoji { font-size: 8mm; }
+  .sb-paper .sbv-pics .art { --art: 18mm; }
+  .sb-paper .sbv-pics .art-emoji { font-size: 13mm; }
+  .sb-paper .art-tile { padding: 1mm; border: 0; }
+  .sb-paper .sbv-pics { justify-content: flex-start; gap: 2mm; }
+  .sb-paper .sbv-pics figure { gap: 0.5mm; font-size: 12px; }
   .sb-paper .sbv { gap: 1.5mm; margin: 0; font-size: 12px; }
   .sb-paper :is(.sbv-title, .sbv caption) { font-size: 12px; }
   .sb-paper :is(.sbv-say, .sbv-box) { gap: 1mm; padding: 1.6mm 2.4mm; border: 1px solid #94a3b8; border-radius: 6px; }

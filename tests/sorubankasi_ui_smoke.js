@@ -47,3 +47,11 @@ t('soru anahtarları modal açıkken yok sayılır', () => {
 t('sorubankasi dışına geçince sayaç durur', () => {
   assert.match(app, /viewName !== 'sorubankasi'\) \{ clearInterval\(_sb\.timer\); _sb\.timer = null; \}/);
 });
+t('2. sınıf bankası: index, SW, tek dosya; ayrı kayıt anahtarı', () => {
+  const i = n => html.indexOf('<script src="' + n);
+  assert.ok(i('sorubankasi-data-2.js') > 0 && i('sorubankasi.js') > i('sorubankasi-data-2.js'));
+  assert.match(sw, /'\.\/sorubankasi-data-2\.js'/);
+  assert.match(build, /'sorubankasi-data-2\.js'/);
+  assert.match(app, /getActiveGrade\(\) === 2 \? SB_BANKS\.g2 : SB_BANKS\.main/);
+  assert.match(app, /lsGet\(k \+ bank\.suffix, null\)/);
+});

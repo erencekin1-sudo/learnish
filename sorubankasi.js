@@ -251,6 +251,8 @@
     hair: face('#7a4a24', true) + arrow(50, 20),
     longhair: face('#7a4a24', true), shorthair: face('#7a4a24', false),
     blond: face('#ffd21f', true) + arrow(50, 20), dark: face('#2b1a12', true) + arrow(50, 20),
+    family: person(20, 20, '#1f6fd6') + person(80, 26, '#d62839') + person(50, 50, '#2e9e4f'),
+    calendar: box(12, 16, 76, 74, '#fff', 6) + box(12, 16, 76, 20, '#d62839', 6) + line('M30 8v16M70 8v16M12 54h76M12 72h76M31 36v54M50 36v54M69 36v54'),
     tall: pair + arrow(30, 20), short: pair + arrow(72, 52),
     tail: '<ellipse cx="42" cy="66" rx="25" ry="17" fill="#f0a04b"/><path fill="#f0a04b" d="M8 32l7 6h10l7-6 2 20a13 13 0 0 1-28 0z"/>' + dot(16, 48, 2, '#1b2747') + dot(25, 48, 2, '#1b2747') + line('M28 82v10M54 82v10') + line('M66 66q18 0 14-22-3-12 6-14', ' stroke="#f0a04b" stroke-width="8"') + ring(79, 45, 19),
     whiskers: catFace + line('M36 60L10 54M36 65L10 67M64 60l26-6M64 65l26 2', ' stroke="' + RED + '" stroke-width="4"'),

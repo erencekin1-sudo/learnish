@@ -343,6 +343,8 @@ test('2. sınıf: her temada soruların en az %70’i resimli; her resim çizili
     q.options.filter(o => o.art).forEach(o => assert.ok(SB.artHtml(o.art) && o.text));
     assert.ok(q.options.every(o => !!o.art === !!q.options[0].art), 'şıkların ya hepsi resimli ya hiçbiri: ' + q.id);
   });
+  const drawn = new Set(JSON.stringify(grade2).match(/@[a-z]+/g)), defined = fs.readFileSync(path.join(__dirname, '..', 'sorubankasi.js'), 'utf8').match(/var ART = \{[\s\S]*?\n  \};/)[0].match(/(?<=^    |, )[a-z]+(?=: )/gm);
+  assert.deepEqual([...drawn].map(a => a.slice(1)).sort(), defined.sort()); // kullanılmayan çizim kalmaz
   assert.throws(() => SB.artHtml('@yok'));
   assert.doesNotMatch(SB.artHtml('<img src=x>'), /<img/);
 });

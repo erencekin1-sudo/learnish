@@ -3171,7 +3171,7 @@
   function focusSession() {
     const v = STATE.currentView;
     if (v === 'quiz') return !!STATE.quizState.active;
-    if (v === 'sorubankasi') return _sb.screen === 'q' && STATE.activeModule === 'maarif';
+    if (v === 'sorubankasi') return _sb.screen === 'q' && _sb.bank === sbBank().id && STATE.activeModule === 'maarif';
     if (v === 'grammar') return STATE.grammarView.practiceItems.length > 0;
     if (v === 'spellingbee') return !!window.SPELLINGBEE_UI && window.SPELLINGBEE_UI._state.screen === 'word';
     if (v === 'flashcard') return !!STATE.flashcardFocus;
@@ -3233,7 +3233,7 @@
     const nb = Object.keys((STATE.userData && STATE.userData.notebooks) || {}).length;
     const learned = getUnlockedModuleWords().filter(w => STATE.userData.learned.has(w.id)).length;
     const go = v => `window.APP.${inSheet ? 'switchViewAndClose' : 'switchView'}('${v}')`;
-    let grammarSub = 'Konu anlatımı ve alıştırma', sbSub = 'Tema ve dilbilgisi soruları';
+    let grammarSub = 'Konu anlatımı ve alıştırma', sbSub = grade === 2 ? 'Resimli tema soruları' : 'Tema ve dilbilgisi soruları';
     try {
       const pts = GRAMMAR_POINTS.filter(p => p.grade === grade), g = grammarEngine();
       if (mod === 'maarif' && pts.length) grammarSub = `${pts.filter(p => g.getProgress(p.id).mastered).length}/${pts.length} yapı pekişti`;
@@ -7477,26 +7477,41 @@
   // SORU BANKASI (sorubankasi.js motoru + sorubankasi-data.js; kalıcı anahtarlar sb_*)
   // ==========================================================================
   const SB_THEME_NAMES = { 1: 'Okul Hayatı', 2: 'Sınıf Hayatı', 3: 'Kişisel Hayat', 4: 'Aile Hayatı', 5: 'Mahalle ve Şehir Hayatı', 6: 'Dünyada Hayat', 7: 'Doğada Hayat', 8: 'Evren ve Gelecek' };
-  let _sbEngine = null;
-  // Tek dosya sürümü görsel taşımaz (build.py bayrağı): resimli sorular elenir.
+  // Her banka kendi sorularını, tema adlarını ve ilerleme kaydını tutar. 2. sınıfın bankası ayrıdır; öteki sınıflar ortak bankayı görür.
+  const SB_BANKS = {
+    main: { id: 'main', grade: 5, suffix: '', names: SB_THEME_NAMES, sets: ['SORUBANKASI_DATA', 'SORUBANKASI_DATA_GRAMMAR'], intro: 'Sınav tarzı sorular. Yanlış şıkta durmaz, doğruyu bulana kadar denersin.' },
+    g2: { id: 'g2', grade: 2, suffix: '_2', names: { 1: 'Okul Yaşamı', 2: 'Sınıf Yaşamı', 3: 'Kişisel Yaşam', 4: 'Aile Yaşamı', 5: 'Evimiz', 6: 'Yiyecekler' }, sets: ['SORUBANKASI_DATA_2'], intro: 'Resimli, kısa sorular. Yanlış şıkta durmaz, doğruyu bulana kadar denersin.' }
+  };
+  const sbBank = () => getActiveGrade() === 2 ? SB_BANKS.g2 : SB_BANKS.main;
+  const _sbEngines = {};
+  // Tek dosya sürümü görsel dosyası taşımaz (build.py bayrağı): dosyadan resim isteyen sorular elenir.
   function sbEngine() {
-    if (!_sbEngine) {
-      const data = ((window.SORUBANKASI_DATA && window.SORUBANKASI_DATA.questions) || [])
-        .concat((window.SORUBANKASI_DATA_GRAMMAR && window.SORUBANKASI_DATA_GRAMMAR.questions) || []);
+    const bank = sbBank();
+    if (!_sbEngines[bank.id]) {
+      const data = bank.sets.flatMap(k => (window[k] && window[k].questions) || []);
       const usable = window.SORUBANKASI_NO_IMAGES
         ? data.filter(q => !q.stemImage && q.options.every(o => !o.image)) : data;
-      _sbEngine = SORUBANKASI.createEngine({
+      _sbEngines[bank.id] = SORUBANKASI.createEngine({
         questions: usable,
-        store: { get: k => lsGet(k, null), set: (k, v) => lsSet(k, v) }
+        store: { get: k => lsGet(k + bank.suffix, null), set: (k, v) => lsSet(k + bank.suffix, v) }
       });
     }
-    return _sbEngine;
+    return _sbEngines[bank.id];
   }
-  const sbThemeName = (t) => t == null ? 'Karışık' : (SB_THEME_NAMES[t] || (t + '. Tema'));
+  const sbThemeName = (t) => t == null ? 'Karışık' : (sbBank().names[t] || (t + '. Tema'));
   const sbLabel = (s) => s.topic || sbThemeName(s.theme);
   const sbSec = (ms) => (Math.round(ms / 100) / 10).toLocaleString('tr-TR') + ' sn';
   // Oturum içi arayüz durumu (kalıcı değil): ilerleme motorda, ayarlar sb_settings'te.
-  const _sb = { screen: 'start', theme: null, topic: null, type: '', level: 0, count: 10, custom: '', badCount: false, wrong: [], qStart: 0, sum: null, solved: null, focus: null, warn: '', timer: null, keysBound: false };
+  const _sb = { bank: 'main', screen: 'start', theme: null, topic: null, type: '', level: 0, count: 10, custom: '', badCount: false, wrong: [], qStart: 0, sum: null, solved: null, focus: null, warn: '', timer: null, keysBound: false };
+
+  // Sınıf değişince ekran o sınıfın bankasıyla baştan açılır; yarım oturum kendi bankasında bekler.
+  function sbSyncBank() {
+    const bank = sbBank();
+    if (_sb.bank === bank.id) return;
+    Object.assign(_sb, { bank: bank.id, screen: 'start', theme: null, topic: null, type: '', level: 0, wrong: [], solved: null, sum: null, focus: null, warn: '' });
+    if (bank.id === 'g2') _sb.theme = sbWeekTheme(); // sınıfta işlenen tema seçili gelir
+  }
+  const sbWeekTheme = () => sbBank().id === 'g2' ? getMEBCalendarInfo().themeNum : null;
 
   function sbSettings() {
     const s = lsJSON('sb_settings', {});
@@ -7511,7 +7526,7 @@
     if (_sb.keysBound) return;
     _sb.keysBound = true;
     document.addEventListener('keydown', (e) => {
-      if (STATE.currentView !== 'sorubankasi' || _sb.screen !== 'q' || isAnyModalOpen() || e.ctrlKey || e.metaKey || e.altKey) return;
+      if (STATE.currentView !== 'sorubankasi' || _sb.bank !== sbBank().id || _sb.screen !== 'q' || isAnyModalOpen() || e.ctrlKey || e.metaKey || e.altKey) return;
       if (/^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName)) return;
       const k = e.key.toLowerCase();
       const idx = 'abcd'.indexOf(k) >= 0 ? 'abcd'.indexOf(k) : ('1234'.indexOf(k) >= 0 ? '1234'.indexOf(k) : -1);
@@ -7530,6 +7545,7 @@
       return;
     }
     sbBindKeys();
+    sbSyncBank();
     const engine = sbEngine();
     if (_sb.screen === 'q' && !engine.current()) _sb.screen = 'start';
     if (_sb.screen === 'q') container.innerHTML = sbQuestionHtml(engine);
@@ -7549,31 +7565,32 @@
   function sbStartHtml(engine) {
     const themes = engine.themes();
     const total = themes.reduce((a, t) => a + t.count, 0), seen = themes.reduce((a, t) => a + t.seen, 0);
-    const hist = lsJSON('sb_sessions', []).slice(-10).reverse();
+    const bank = sbBank(), small = bank.id === 'g2', week = sbWeekTheme();
+    const hist = lsJSON('sb_sessions' + bank.suffix, []).slice(-10).reverse();
     const resumable = engine.resume();
     const topics = engine.topics();
     if (_sb.topic != null && !topics.some(t => t.id === _sb.topic)) _sb.topic = null;
     const cur = topics.find(t => t.id === _sb.topic), tab = !cur ? 'theme' : cur.group === 'unit' ? 'unit' : 'grammar';
-    const matching = engine.count(_sb), types = (window.SORUBANKASI_DATA && window.SORUBANKASI_DATA.types) || {};
+    const matching = engine.count(_sb), types = (window[bank.sets[0]] && window[bank.sets[0]].types) || {};
     const filter = (key, label, options) => `<div class="field"><label for="sb-${key}">${label}</label><select class="select" id="sb-${key}" onchange="window.APP.sbSetFilter('${key}', this.value)">${options.map(([v, t]) => `<option value="${v}"${String(_sb[key]) === String(v) ? ' selected' : ''}>${escapeHtml(t)}</option>`).join('')}</select></div>`;
     const chip = n => `<button type="button" data-count="${n}" aria-pressed="${!_sb.custom && _sb.count === n}" onclick="window.APP.sbSetCount(${n})">${n} soru</button>`;
     const tabBtn = ([id, label]) => `<button type="button" id="sb-tab-${id}" aria-pressed="${tab === id}" onclick="window.APP.sbSetTab('${id}')">${label}</button>`;
-    const pick = (sel, onclick, title, cnt, sn) => `
-      <button type="button" class="pick sb-theme${sel ? ' is-selected' : ''}" aria-pressed="${sel}" onclick="${onclick}"><strong>${escapeHtml(title)}</strong><small>${cnt} soru, ${sn} görüldü</small>${sel ? renderIcon('check', 18) : ''}</button>`;
+    const pick = (sel, onclick, title, cnt, sn, now) => `
+      <button type="button" class="pick sb-theme${sel ? ' is-selected' : ''}" aria-pressed="${sel}" onclick="${onclick}"><strong>${escapeHtml(title)}</strong><small>${now ? 'Bu hafta, ' : ''}${cnt} soru, ${sn} görüldü</small>${sel ? renderIcon('check', 18) : ''}</button>`;
     const topicPicks = (hid, title, keep) => topics.some(keep) ? `<section>
           <h3 id="${hid}">${title}</h3>
           <div class="picks" role="group" aria-labelledby="${hid}">${topics.map((t, i) => keep(t) ? pick(_sb.topic === t.id, `window.APP.sbSetTopic(${i})`, t.id, t.count, t.seen) : '').join('')}</div>
         </section>` : '';
     const headings = [...new Set(topics.map(t => t.group))].filter(g => g !== 'unit');
-    const theme = (id, title, cnt, sn) => pick(_sb.topic == null && _sb.theme === id, `window.APP.sbSetTheme(${id === null ? 'null' : id})`, title, cnt, sn);
+    const theme = (id, title, cnt, sn) => pick(_sb.topic == null && _sb.theme === id, `window.APP.sbSetTheme(${id === null ? 'null' : id})`, title, cnt, sn, id !== null && id === week);
     return `
       <section class="panel sb-start">
         <header class="split">
-          <div><h2>Hangi konudan çözelim?</h2><p>Sınav tarzı sorular. Yanlış şıkta durmaz, doğruyu bulana kadar denersin.</p></div>
+          <div><h2>Hangi konudan çözelim?</h2><p>${bank.intro}</p></div>
           <div class="split-side"><p class="figure"><b>${seen}</b> / ${total} soru görüldü</p><progress max="${total || 1}" value="${seen}" aria-label="Görülen sorular"></progress></div>
         </header>
         ${resumable ? `<div class="band is-inset"><div><h3>Yarım kalan oturumun var</h3><p>${resumable.total} soruluk oturum seni bekliyor.</p></div><footer><button type="button" class="btn btn-ink btn-sm" onclick="window.APP.sbResume()">Devam et</button></footer></div>` : ''}
-        <div class="segmented sb-tabs" role="group" aria-label="Soru kaynağı">${[['theme', 'Temalar'], ['unit', 'Üniteler'], ['grammar', 'Dilbilgisi']].map(tabBtn).join('')}</div>
+        ${topics.length ? `<div class="segmented sb-tabs" role="group" aria-label="Soru kaynağı">${[['theme', 'Temalar'], ['unit', 'Üniteler'], ['grammar', 'Dilbilgisi']].map(tabBtn).join('')}</div>` : ''}
         ${tab === 'theme' ? `<section>
           <h3 id="sb-theme-h">Tema seç</h3>
           <div class="picks" role="group" aria-labelledby="sb-theme-h">${theme(null, 'Karışık', total, seen)}${themes.map(t => theme(t.id, sbThemeName(t.id), t.count, t.seen)).join('')}</div>
@@ -7581,7 +7598,7 @@
           : headings.map((g, i) => topicPicks('sb-topic-h' + i, g, t => t.group === g)).join('')}
         ${_sb.topic == null ? `<section class="fields" aria-label="Soru seçenekleri">
           ${filter('type', 'Soru türü', [['', 'Karışık'], ...Object.entries(types)])}
-          ${filter('level', 'Zorluk', [[0, 'Karışık'], [1, 'Kolay'], [2, 'Orta'], [3, 'Zor']])}
+          ${small ? '' : filter('level', 'Zorluk', [[0, 'Karışık'], [1, 'Kolay'], [2, 'Orta'], [3, 'Zor']])}
         </section>` : ''}
         <form class="sb-go" novalidate onsubmit="event.preventDefault(); window.APP.sbStart()">
           <div><h3 id="sb-count-h">Kaç soru?</h3><div class="sb-count">
@@ -7610,14 +7627,17 @@
   }
 
   const sbVisual = v => `<div class="sbv" lang="en">${SORUBANKASI.visualHtml(v, renderIcon)}</div>`;
-  const sbPromptHtml = q => q.visual ? `${sbVisual(q.visual)}<h2 class="q-text" lang="en">${SORUBANKASI.stemHtml(q.stem)}</h2>` : sbStemHtml(q.stem);
+  /** Şık içeriği: resimli şıkta resim, yanında İngilizcesi ya da yalnız ekran okuyucuya Türkçesi. */
+  const sbOptionHtml = o => !o.art ? `<span class="opt-text">${SORUBANKASI.txt(o.text || '')}</span>`
+    : `<span class="art-tile">${SORUBANKASI.artHtml(o.art)}</span><span class="${o.named ? 'opt-text' : 'sr-only'}"${o.named ? ' lang="en"' : ''}>${escapeHtml(o.text)}</span>`;
+  const sbPromptHtml = q => q.lang === 'tr' ? `${q.visual ? `<div class="sbv">${SORUBANKASI.visualHtml(q.visual, renderIcon)}</div>` : ''}<h2 class="q-text">${SORUBANKASI.stemHtml(q.stem)}</h2>` : q.visual ? `${sbVisual(q.visual)}<h2 class="q-text" lang="en">${SORUBANKASI.stemHtml(q.stem)}</h2>` : sbStemHtml(q.stem);
 
   /** A4 sınav kâğıdı ve ayrı sayfada cevap anahtarı. PDF, tarayıcının yazdırma penceresinden kaydedilir. */
   function sbPaperHtml(qs) {
-    const head = (title, extra = '') => `<header class="ws-header"><span class="ws-logo-text">LEARNISH</span><div class="ws-title-wrap"><h1 class="ws-main-title">${title}</h1><p class="ws-sub-title">5. Sınıf İngilizce, ${escapeHtml(sbLabel(_sb))}, ${qs.length} soru</p></div></header>${extra}`;
+    const head = (title, extra = '') => `<header class="ws-header"><span class="ws-logo-text">LEARNISH</span><div class="ws-title-wrap"><h1 class="ws-main-title">${title}</h1><p class="ws-sub-title">${sbBank().grade}. Sınıf İngilizce, ${escapeHtml(sbLabel(_sb))}, ${qs.length} soru</p></div></header>${extra}`;
     return `<div class="sb-paper">
       ${head('Soru Bankası Testi', '<p class="sb-who"><span>Ad Soyad:</span><span>Sınıf:</span><span>No:</span><span>Puan:</span></p>')}
-      <ol class="sb-sheet">${qs.map((q, i) => `<li><b class="sb-no">${i + 1}.</b>${sbPromptHtml(q)}<ol class="sb-choices${q.options.every(o => o.text.length <= 16) ? ' is-short' : ''}" lang="en">${q.options.map((o, k) => `<li><b>${'ABCD'[k]})</b> ${SORUBANKASI.txt(o.text)}</li>`).join('')}</ol></li>`).join('')}</ol>
+      <ol class="sb-sheet">${qs.map((q, i) => `<li><b class="sb-no">${i + 1}.</b>${sbPromptHtml(q)}<ol class="sb-choices${q.options[0].art ? ' is-art' : q.options.every(o => o.text.length <= 16) ? ' is-short' : ''}"${q.lang === 'tr' ? '' : ' lang="en"'}>${q.options.map((o, k) => `<li><b>${'ABCD'[k]})</b> ${o.art ? sbOptionHtml(o) : SORUBANKASI.txt(o.text)}</li>`).join('')}</ol></li>`).join('')}</ol>
       <section class="sb-key">${head('Cevap Anahtarı')}<ol>${qs.map((q, i) => `<li><span>${i + 1}</span><b>${'ABCD'[q.answer]}</b></li>`).join('')}</ol></section>
     </div>`;
   }
@@ -7637,7 +7657,7 @@
     const opts = v.options.map((o, i) => {
       const L = 'ABCD'[i], isWrong = _sb.wrong.includes(o.pick), isRight = _sb.solved === o.pick;
       const cls = isRight ? ' is-right' : isWrong ? ' is-wrong' : solved ? ' is-dim' : '';
-      const body = o.image ? `<img class="sb-opt-img" src="${escapeHtml(o.image)}" alt="Seçenek ${L}">` : `<span class="opt-text">${SORUBANKASI.txt(o.text || '')}</span>`;
+      const body = o.image ? `<img class="sb-opt-img" src="${escapeHtml(o.image)}" alt="Seçenek ${L}">` : sbOptionHtml(o);
       return `<button type="button" class="opt sb-option${cls}" data-pick="${i}" ${isWrong || solved ? 'disabled' : ''} ${o.image || isWrong || isRight ? `aria-label="${L} şıkkı${o.text ? `: ${escapeHtml(o.text)}` : ''}${isWrong ? ', yanlış' : isRight ? ', doğru' : ''}"` : ''} onclick="window.APP.sbAnswer(${i})"><span class="opt-key">${L}</span>${body}<span class="opt-mark" aria-hidden="true">${isRight ? renderIcon('check', 18) : isWrong ? renderIcon('cross', 18) : ''}</span></button>`;
     }).join('');
     const lastWrong = v.options.findIndex(o => o.pick === _sb.wrong[_sb.wrong.length - 1]);
@@ -7655,10 +7675,10 @@
         </header>
         <article class="panel q-card">
           <div class="q-prompt">${v.stemImage ? `<img class="sb-stem-img" src="${escapeHtml(v.stemImage)}" alt="${escapeHtml(v.stem)}">` : sbPromptHtml(v)}</div>
-          <div class="opts${v.options.some(o => o.image) ? ' is-images' : ''}">${opts}</div>
+          <div class="opts${v.options.some(o => o.image) ? ' is-images' : v.options[0].art ? ' is-art' : ''}">${opts}</div>
           ${note}
         </article>
-        <p class="key-hints" aria-hidden="true"><span><kbd>A</kbd><kbd>B</kbd><kbd>C</kbd><kbd>D</kbd> şık seç</span></p>
+        <p class="key-hints" aria-hidden="true"><span>${v.options.map((_, i) => `<kbd>${'ABCD'[i]}</kbd>`).join('')} şık seç</span></p>
       </section>`;
   }
 
@@ -7768,7 +7788,7 @@
 
   function sbReport() {
     const set = sbSettings();
-    const s = Object.assign({}, _sb.sum, { theme: _sb.sum.theme == null ? null : sbThemeName(_sb.sum.theme) });
+    const s = Object.assign({}, _sb.sum, { theme: _sb.sum.theme == null ? null : sbThemeName(_sb.sum.theme), items: _sb.sum.items.map(it => it.theme == null ? it : { ...it, theme: sbThemeName(it.theme) }) });
     return { set, r: SORUBANKASI.buildReport(s, { studentName: set.name }) };
   }
   // Geçerliyse mailto adresini döndürür; değilse uyarıyı yazar ve null döner. (Test için de kullanılır.)

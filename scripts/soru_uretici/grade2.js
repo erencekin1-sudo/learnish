@@ -21,7 +21,7 @@ teacher|öğretmen|👩‍🏫|kişi
 pupil|öğrenci||kişi
 headmaster|okul müdürü||kişi
 kid|çocuk||kişi
-friend|arkadaş|👭|kişi
+friend|arkadaş|👭|topluluk
 boy|erkek çocuk|👦|kişi
 girl|kız çocuk|👧|kişi
 school|okul|🏫|yer
@@ -100,7 +100,7 @@ hot|sıcak|☀️🥵|hava
 cold|soğuk|🥶|hava
 rainy|yağmurlu|🌧️|hava
 snowy|karlı|☃️|hava
-family|aile|👨‍👩‍👧|aile
+family|aile|@family|topluluk
 mother|anne|👩|aile
 father|baba|👨|aile
 mum|anne||aile
@@ -210,7 +210,7 @@ d|👦~erkek çocuk=Can|Can kendini tanıtıyor. Ne der?|My name is Can.|Good ni
 d|📖~açık kitap|Sessizce kitap okumak istiyorsun. Okulda nereye gidersin?|library|sports hall|canteen|Kitaplar kütüphanededir. Kütüphane “library” demektir.
 d|🏀~basketbol topu|Basketbol oynayacaksın. Okulda nereye gidersin?|sports hall|library|classroom|Basketbol spor salonunda oynanır. Spor salonu “sports hall” demektir.
 d|🥪~sandviç|Sandviç almak istiyorsun. Okulda nereye gidersin?|canteen|library|classroom|Sandviç kantinde satılır. Kantin “canteen” demektir.
-d|📅~takvim|Hafta sonu bitti, okul başlıyor. Hangi gündeyiz?|Monday|Saturday|Sunday|Okul pazartesi günü başlar. Pazartesi “Monday” demektir.
+d|@calendar~takvim|Hafta sonu bitti, okul başlıyor. Hangi gündeyiz?|Monday|Saturday|Sunday|Okul pazartesi günü başlar. Pazartesi “Monday” demektir.
 d|🎈~balon|23 Nisan’da hangi bayramı kutlarız?|Children’s Day|Teachers’ Day|Mother’s Day|23 Nisan çocukların bayramıdır: “Children’s Day”.
 d|:teacher|24 Kasım’da hangi günü kutlarız?|Teachers’ Day|Children’s Day|Father’s Day|24 Kasım Öğretmenler Günü’dür: “Teachers’ Day”.
 f|Hangisi bir yer değildir?|+teacher|+library|+garden|“Teacher” öğretmen demektir. Öğretmen bir kişidir.
@@ -255,7 +255,7 @@ a|eraser|scissors|pencil
 a|wall|door|window
 e|bookcase|blackboard|window
 e|brown|black|blue
-e|white|yellow|green
+b|whiteboard|clock|window
 d|:teacher|Öğretmenin “Sit down, please!” dedi. Ne yaparsın?|Otururum.|Kapıyı açarım.|Kitabımı kapatırım.|“Sit down, please!” “Otur, lütfen!” demektir.
 d|:teacher|Öğretmenin “Stand up, please!” dedi. Ne yaparsın?|Ayağa kalkarım.|Otururum.|Resim çizerim.|“Stand up, please!” “Ayağa kalk, lütfen!” demektir.
 d|:teacher|Öğretmenin “Open your book!” dedi. Ne yaparsın?|Kitabımı açarım.|Kitabımı kapatırım.|Kapıyı açarım.|“Open your book!” “Kitabını aç!” demektir.
@@ -275,7 +275,7 @@ c|📘~mavi kitap|It is a blue book.|It is a red book.|It is a green book.|“Bl
 c|📗~yeşil kitap|It is a green book.|It is a blue book.|It is a red book.|“Green” yeşil demektir. Resimde yeşil bir kitap var.
 c|:clock|It is a clock.|It is a door.|It is a chair.|“It is a clock.” “O bir saat.” demektir.
 c|:window|It is a window.|It is a desk.|It is a book.|“It is a window.” “O bir pencere.” demektir.
-c|:computer|It is a computer.|It is a rubber.|It is a door.|“It is a computer.” “O bir bilgisayar.” demektir.`,
+c|:table|It is a table.|It is a door.|It is a book.|“It is a table.” “O bir masa.” demektir.`,
 
   // Kişisel Yaşam: vücut, giysiler, günler, yaş ve doğum günü, hava durumu
   3: `
@@ -314,8 +314,8 @@ d||Arkadaşın “It’s snowing.” dedi. Ellerine ne takarsın?|+gloves|+shoes
 d||Annen “It’s hot.” dedi. Ne giyersin?|+t-shirt|+coat|+scarf|“It’s hot.” “Hava sıcak.” demektir. Sıcakta tişört giyeriz.
 d|:birthday|Bugün arkadaşının doğum günü. Ona ne dersin?|Happy birthday!|Good night!|Goodbye!|“Happy birthday!” “Doğum günün kutlu olsun!” demektir.
 d|:birthday=7 yaş|Ela 7 yaşında. “How old are you?” sorusuna ne der?|I’m seven.|I’m fine.|I’m Ali.|“How old are you?” “Kaç yaşındasın?” demektir. “Seven” yedi demektir.
-d|📅~takvim|Pazartesiden sonra hangi gün gelir?|Tuesday|Friday|Sunday|Pazartesiden sonra salı gelir. Salı “Tuesday” demektir.
-d|📅~takvim|Pazardan önce hangi gün gelir?|Saturday|Monday|Wednesday|Pazardan önce cumartesi gelir. Cumartesi “Saturday” demektir.
+d|@calendar~takvim|Pazartesiden sonra hangi gün gelir?|Tuesday|Friday|Sunday|Pazartesiden sonra salı gelir. Salı “Tuesday” demektir.
+d|@calendar~takvim|Pazardan önce hangi gün gelir?|Saturday|Monday|Wednesday|Pazardan önce cumartesi gelir. Cumartesi “Saturday” demektir.
 d||Öğretmenin “Point to your ear, please!” dedi. Nereni gösterirsin?|:ear|:nose|:hand|“Point to your ear!” “Kulağını göster!” demektir.
 f|Hangisi bir giysi değildir?|+nose|+hat|+dress|“Nose” burun demektir. Ötekileri giyeriz.
 f|Hangisi vücudumuzun bir parçası değildir?|+shoes|+hand|+eye|“Shoes” ayakkabı demektir. Ayakkabıyı giyeriz.
@@ -412,8 +412,8 @@ b|paw|beak|tail
 b|tail|beak|paw
 a|pet|bed|garden
 a|living room|kitchen|bedroom
-a|whiskers|beak|tail
-e|dining room|bathroom|balcony
+r|whiskers|beak|tail
+b|dining room|bathroom|balcony
 e|doorbell|coffee table|sofa
 e|coffee table|bed|balcony
 d||Uykun geldi. Hangi odaya gidersin?|+bedroom|+kitchen|+garden|Yatak odasında uyuruz. Yatak odası “bedroom” demektir.
@@ -512,7 +512,7 @@ const option = s => s[0] === ':' ? { text: drawn(s.slice(1)).tr, art: drawn(s.sl
   : s[0] === '+' ? { text: drawn(s.slice(1)).en, art: drawn(s.slice(1)).art, named: true } : { text: s };
 
 const ASK = {
-  kişi: 'Bu kişinin İngilizcesi hangisi?', aile: 'Bu aile üyesinin İngilizcesi hangisi?', yer: 'Bu yerin İngilizcesi hangisi?', eşya: 'Bu eşyanın İngilizcesi hangisi?',
+  topluluk: 'Bu resmin İngilizcesi hangisi?', kişi: 'Bu kişinin İngilizcesi hangisi?', aile: 'Bu aile üyesinin İngilizcesi hangisi?', yer: 'Bu yerin İngilizcesi hangisi?', eşya: 'Bu eşyanın İngilizcesi hangisi?',
   renk: 'Bu rengin İngilizcesi hangisi?', vücut: 'Vücudun bu parçasının İngilizcesi hangisi?', giysi: 'Bu giysinin İngilizcesi hangisi?', hayvan: 'Bu hayvanın İngilizcesi hangisi?',
   görünüş: 'Okla gösterilen kişi nasıl?', parça: 'Resimde gösterilen parçanın İngilizcesi hangisi?', yiyecek: 'Bu yiyeceğin İngilizcesi hangisi?', içecek: 'Bu içeceğin İngilizcesi hangisi?'
 };
