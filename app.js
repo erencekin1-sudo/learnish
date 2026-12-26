@@ -7477,11 +7477,12 @@
   // SORU BANKASI (sorubankasi.js motoru + sorubankasi-data.js; kalıcı anahtarlar sb_*)
   // ==========================================================================
   const SB_THEME_NAMES = { 1: 'Okul Hayatı', 2: 'Sınıf Hayatı', 3: 'Kişisel Hayat', 4: 'Aile Hayatı', 5: 'Mahalle ve Şehir Hayatı', 6: 'Dünyada Hayat', 7: 'Doğada Hayat', 8: 'Evren ve Gelecek' };
-  // Her banka kendi sorularını, tema adlarını ve ilerleme kaydını tutar. 2. ve 3. sınıfın bankası ayrıdır; öteki sınıflar ortak bankayı görür.
+  // Her banka kendi sorularını, tema adlarını ve ilerleme kaydını tutar. 2, 3 ve 4. sınıfın bankası ayrıdır; öteki sınıflar ortak bankayı görür.
   const SB_BANKS = {
     main: { id: 'main', grade: 5, suffix: '', names: SB_THEME_NAMES, sets: ['SORUBANKASI_DATA', 'SORUBANKASI_DATA_GRAMMAR'], intro: 'Sınav tarzı sorular. Yanlış şıkta durmaz, doğruyu bulana kadar denersin.' },
     g2: { id: 'g2', grade: 2, suffix: '_2', small: true, names: { 1: 'Okul Yaşamı', 2: 'Sınıf Yaşamı', 3: 'Kişisel Yaşam', 4: 'Aile Yaşamı', 5: 'Evimiz', 6: 'Yiyecekler' }, sets: ['SORUBANKASI_DATA_2'], intro: 'Resimli, kısa sorular. Yanlış şıkta durmaz, doğruyu bulana kadar denersin.' },
-    g3: { id: 'g3', grade: 3, suffix: '_3', small: true, names: { 1: 'Okul Yaşamı', 2: 'Sınıf Yaşamı', 3: 'Kişisel Yaşam', 4: 'Aile Yaşamı', 5: 'Çiftlik Yaşamı', 6: 'Yemek ve Restoran' }, sets: ['SORUBANKASI_DATA_3'], intro: 'Resimli, kısa sorular. Yanlış şıkta durmaz, doğruyu bulana kadar denersin.' }
+    g3: { id: 'g3', grade: 3, suffix: '_3', small: true, names: { 1: 'Okul Yaşamı', 2: 'Sınıf Yaşamı', 3: 'Kişisel Yaşam', 4: 'Aile Yaşamı', 5: 'Çiftlik Yaşamı', 6: 'Yemek ve Restoran' }, sets: ['SORUBANKASI_DATA_3'], intro: 'Resimli, kısa sorular. Yanlış şıkta durmaz, doğruyu bulana kadar denersin.' },
+    g4: { id: 'g4', grade: 4, suffix: '_4', small: true, names: { 1: 'Sınıf Kuralları', 2: 'Ülkeler ve Milliyetler', 3: 'Çizgi Film Karakterleri', 4: 'Boş Zaman', 5: 'Günüm', 6: 'Bilimle Eğlence', 7: 'Meslekler', 8: 'Giysilerim', 9: 'Arkadaşlarım', 10: 'Yiyecek ve İçecekler' }, sets: ['SORUBANKASI_DATA_4'], intro: 'Resimli, kısa sorular. Yanlış şıkta durmaz, doğruyu bulana kadar denersin.' }
   };
   const sbBank = () => SB_BANKS['g' + getActiveGrade()] || SB_BANKS.main;
   const _sbEngines = {};
@@ -7598,7 +7599,7 @@
         </section>` : tab === 'unit' ? topicPicks('sb-unit-h', 'Ünite seç', t => t.group === 'unit')
           : headings.map((g, i) => topicPicks('sb-topic-h' + i, g, t => t.group === g)).join('')}
         ${_sb.topic == null ? `<section class="fields" aria-label="Soru seçenekleri">
-          ${filter('type', 'Soru türü', [['', 'Karışık'], ...Object.entries(types)])}
+          ${filter('type', 'Soru türü', [['', 'Karışık'], ...Object.entries(types).filter(([k]) => !small || engine.count({ theme: _sb.theme, type: k }))])}
           ${small ? '' : filter('level', 'Zorluk', [[0, 'Karışık'], [1, 'Kolay'], [2, 'Orta'], [3, 'Zor']])}
         </section>` : ''}
         <form class="sb-go" novalidate onsubmit="event.preventDefault(); window.APP.sbStart()">
@@ -7745,7 +7746,11 @@
     renderSoruBankasiView();
   }
   function sbSetFilter(key, value) { _sb[key] = key === 'level' ? Number(value) : value; _sb.focus = '#sb-' + key; renderSoruBankasiView(); }
-  function sbSetTheme(t) { _sb.theme = t; _sb.topic = null; renderSoruBankasiView(); }
+  function sbSetTheme(t) {
+    _sb.theme = t; _sb.topic = null;
+    if (sbBank().small && !sbEngine().count(_sb)) _sb.type = ''; // seçili tür bu temada yoksa Karışık'a döner
+    renderSoruBankasiView();
+  }
   function sbSetTopic(i) { const t = sbEngine().topics()[i]; if (t) { _sb.topic = t.id; _sb.theme = null; } renderSoruBankasiView(); }
   function sbBegin() {
     // Devam edilen soruda daha önce denenen şıklar (ve çözüldüyse doğrusu) motordan alınır.

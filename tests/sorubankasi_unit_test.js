@@ -320,26 +320,27 @@ test('rapor özgün soruyu oturumdaki sırasıyla adlandırır', () => {
   assert.ok(r.body.includes('Soru 1 | 1 sn') && r.csv.split('\n')[1].startsWith('Soru 1,'));
 });
 
-// 2. ve 3. sınıf: Türkçe, resimli, 3 şıklı
-const primary = { 2: load('sorubankasi-data-2.js', 'SORUBANKASI_DATA_2'), 3: load('sorubankasi-data-3.js', 'SORUBANKASI_DATA_3') }, grade2 = primary[2];
-for (const grade of [2, 3]) {
-const bank = primary[grade];
-test(grade + '. sınıf: üreticinin çıktısı; 6 temada 50 soru, 3 farklı şık, dinleme yok, dengeli cevaplar', () => {
+// 2, 3 ve 4. sınıf: Türkçe, resimli, 3 şıklı
+const primary = Object.fromEntries([2, 3, 4].map(g => [g, load(`sorubankasi-data-${g}.js`, `SORUBANKASI_DATA_${g}`)])), grade2 = primary[2];
+const curriculum = (() => { const window = {}; new Function('window', fs.readFileSync(path.join(__dirname, '..', 'curriculum-data.js'), 'utf8'))(window); return window.CURRICULUM_DATA; })();
+for (const grade of [2, 3, 4]) {
+const bank = primary[grade], units = curriculum[grade].units, perUnit = { 2: 50, 3: 50, 4: 40 }[grade];
+test(grade + '. sınıf: üreticinin çıktısı; her temada eşit soru, 3 farklı şık, dinleme yok, dengeli cevaplar', () => {
   assert.deepEqual(bank, JSON.parse(JSON.stringify(require('../scripts/soru_uretici/build.js')['buildGrade' + grade]())));
   const qs = bank.questions, e = createEngine({ questions: qs, store: mkStore() });
-  assert.deepEqual(e.themes().map(t => [t.id, t.count]), [1, 2, 3, 4, 5, 6].map(id => [id, 50]));
+  assert.deepEqual(e.themes().map(t => [t.id, t.count]), units.map(u => [u.unitNum, perUnit]));
   assert.ok(qs.every(q => q.source === 'maarif' + grade && q.lang === 'tr' && q.level === 1 && q.explain && q.options.length === 3 && new Set(q.options.map(o => o.text)).size === 3));
   assert.ok(Object.values(bank.types).every(t => !/dinle/i.test(t)));
-  for (let theme = 1; theme <= 6; theme++) Object.keys(bank.types).forEach(type => assert.ok(e.count({ theme, type }) > 0, theme + type));
+  Object.keys(bank.types).forEach(type => assert.ok(e.count({ type }) > 0, type));
   assert.equal(new Set(qs.map(q => JSON.stringify([q.visual, q.stem, q.options.map(o => o.text).sort()]))).size, qs.length);
-  const all = [...primary[2].questions, ...primary[3].questions, ...shipped.questions, ...grammar.questions].map(q => q.id);
+  const all = [...Object.values(primary).flatMap(b => b.questions), ...shipped.questions, ...grammar.questions].map(q => q.id);
   assert.equal(new Set(all).size, all.length);
   const n = [0, 1, 2].map(a => qs.filter(q => q.answer === a).length);
   assert.ok(Math.max(...n) - Math.min(...n) <= 2, String(n));
 });
 test(grade + '. sınıf: her temada soruların en az %70’i resimli; her resim çizilir, Türkçe adı vardır ve kaçırılır', () => {
-  const pic = q => !!q.visual || q.options.some(o => o.art);
-  for (let t = 1; t <= 6; t++) { const qs = bank.questions.filter(q => q.theme === t); assert.ok(qs.filter(pic).length >= 35, t + ': ' + qs.filter(pic).length); }
+  const pic = q => (q.visual && (q.visual.kind !== 'picture' || q.visual.items.length > 0)) || q.options.some(o => o.art);
+  units.forEach(u => { const n = bank.questions.filter(q => q.theme === u.unitNum && pic(q)).length; assert.ok(n >= perUnit * 0.7, u.unitNum + ': ' + n); });
   bank.questions.forEach(q => {
     if (q.visual) assert.doesNotMatch(SB.visualHtml(q.visual, () => ''), /undefined|NaN/, q.id);
     q.options.filter(o => o.art).forEach(o => assert.ok(SB.artHtml(o.art) && o.text));
@@ -351,14 +352,24 @@ test(grade + '. sınıf: her temada soruların en az %70’i resimli; her resim 
   assert.doesNotMatch(SB.artHtml('<img src=x>'), /<img/);
 });
 test(grade + '. sınıf: tema kelimeleri plandan gelir', () => {
-  const window = {}; new Function('window', fs.readFileSync(path.join(__dirname, '..', 'curriculum-data.js'), 'utf8'))(window);
-  window.CURRICULUM_DATA[grade].units.filter(u => u.vocabSource === 'plan').forEach(u => {
+  units.filter(u => u.vocabSource === 'plan').forEach(u => {
     const text = JSON.stringify(bank.questions.filter(q => q.theme === u.unitNum)).toLowerCase().replace(/’/g, "'");
     const used = u.targetVocab.filter(w => text.includes(w.replace(/ies$/, '').replace(/oes$/, 'o').replace(/s$/, '')));
     assert.ok(used.length >= u.targetVocab.length * 0.7, `${u.unitNum}: ${u.targetVocab.filter(w => !used.includes(w))}`);
   });
 });
 }
+test('4. sınıf: her soru plandaki bir kazanıma bağlıdır; 47 kazanımın her birinde en az 4 soru var', () => {
+  const codes = curriculum[4].units.flatMap(u => u.outcomesList.map(o => o.code)), n = {};
+  assert.equal(codes.length, 47);
+  primary[4].questions.forEach(q => { assert.ok(codes.includes(q.outcome) && q.outcome.split('.')[1] === String(q.theme), q.id + ' ' + q.outcome); n[q.outcome] = (n[q.outcome] || 0) + 1; });
+  codes.forEach(c => assert.ok(n[c] >= 4, `${c}: ${n[c] || 0}`));
+});
+test('4. sınıf: konuşmadaki boşluk çizgi olur, metin ve resim birlikte çizilir', () => {
+  const h = SB.visualHtml({ kind: 'picture', items: [{ art: '12', alt: 'on iki' }], turns: [{ speaker: 'A', side: 'left', text: 'Hi! ----' }] }, () => '');
+  assert.match(h, /art-num">12</); assert.match(h, /<div lang="en">.*sbv-blank/);
+  assert.doesNotMatch(SB.visualHtml({ kind: 'picture', items: [], text: 'It is hot.' }, () => ''), /sbv-pics/);
+});
 test('current() dil ve resimli şık verir; vurgulu kelime İngilizce işaretlenir', () => {
   const e = createEngine({ questions: grade2.questions.filter(q => q.type === 'find'), store: mkStore(), rng: lcg(4) });
   e.start({ theme: 5, count: 3 });

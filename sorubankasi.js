@@ -230,6 +230,28 @@
     return line('M12 26q38-22 76 2', ' stroke-width="9" stroke="' + brow + '"') + '<path fill="#fff" d="M10 62q40-40 80 0-40 36-80 0z"/>' + dot(50, 60, 15, '#7a4a24') + dot(50, 60, 6, '#1b2747') +
       line('M18 52l-8-10M32 44l-5-12M50 41V28M68 44l5-12M82 52l8-10', ' stroke-width="5" stroke="' + lash + '"');
   }
+  // Bayrak: kendi oranında çizilir, çizgi yalnız çerçevededir.
+  function flag(w, h, inner) {
+    var H = 96 * h / w, y = (100 - H) / 2;
+    return '<svg x="2" y="' + y + '" width="96" height="' + H + '" viewBox="0 0 ' + w + ' ' + h + '" stroke="none">' + inner + '</svg><rect x="2" y="' + y + '" width="96" height="' + H + '" fill="none" stroke-width="2"/>';
+  }
+  function star(cx, cy, r) {
+    for (var p = [], i = 0; i < 10; i++) { var a = Math.PI * (i / 5 - 0.5), q = i % 2 ? r * 0.382 : r; p.push((cx + q * Math.cos(a)).toFixed(2) + ',' + (cy + q * Math.sin(a)).toFixed(2)); }
+    return '<polygon points="' + p.join(' ') + '" fill="#fff"/>';
+  }
+  function usFlag() {
+    for (var s = box(0, 0, 190, 100, '#fff'), i = 0; i < 13; i += 2) s += box(0, i * 100 / 13, 190, 100 / 13, '#b22234');
+    s += box(0, 0, 76, 700 / 13, '#3c3b6e');
+    for (var r = 0; r < 9; r++) for (var c = 0; c < (r % 2 ? 5 : 6); c++) s += star(76 / 12 * (2 * c + (r % 2 ? 2 : 1)), 700 / 130 * (r + 1), 3.1);
+    return s;
+  }
+  // Pusula: sorulan yön kırmızı.
+  function compass(turn) {
+    function hand(a, fill) { return '<path fill="' + fill + '" transform="rotate(' + a + ' 50 50)" d="M50 6l13 22h-8v14h-10V28h-8z"/>'; }
+    return [0, 90, 180, 270].map(function (a) { return hand(a, a === turn ? RED : '#dcdfe7'); }).join('') + dot(50, 50, 7, '#ffd21f');
+  }
+  function table(x) { return box(x, 42, 56, 8, WOOD, 2) + line('M' + (x + 6) + ' 50v42M' + (x + 50) + ' 50v42'); }
+  function crate(y) { return box(26, y, 48, 90 - y, WOOD, 2) + line('M26 ' + (y + 12) + 'h48'); }
   var pair = person(30, 22, '#1f6fd6') + person(72, 54, '#2e9e4f');
   var catFace = '<path fill="#f0a04b" d="M22 14l18 12h20l18-12 4 40a32 32 0 0 1-64 0z"/>' + dot(38, 46, 3.5, '#1b2747') + dot(62, 46, 3.5, '#1b2747') + '<path fill="#ff8fc4" d="M45 57h10l-5 6z"/>';
   var ART = {
@@ -280,9 +302,25 @@
     barn: '<path fill="#d62839" d="M14 90V46l12-20 24-14 24 14 12 20v44z"/>' + box(34, 54, 32, 36, '#fff') + line('M34 54l32 36M66 54L34 90') + box(43, 28, 14, 12, '#fff', 2) + line('M8 90h84'),
     olive: '<ellipse cx="38" cy="58" rx="17" ry="22" fill="#6b8e23"/><ellipse cx="68" cy="66" rx="15" ry="20" fill="#4b3b5c"/>' + dot(38, 74, 4, '#d62839') + line('M38 36q4-16 22-22M68 46q0-20-8-32') + '<path fill="#2e9e4f" d="M60 14q14-10 28 2-14 10-28-2z"/>',
     waiter: person(38, 14, '#fff') + '<path fill="' + RED + '" d="M31 38l7 4-7 4zM45 38l-7 4 7 4z"/>' + line('M50 44l18-4v-6') + '<path fill="#d9d9e3" d="M52 34h38v-5H52z"/><path fill="#ffd21f" d="M60 29a11 11 0 0 1 22 0z"/>',
+    tr: flag(90000, 60000, '<path fill="#e30a17" d="M0 0h90000v60000H0z"/><path fill="#fff" d="m41750 30000 13568-4408-8386 11541V22867l8386 11541zm925 8021a15000 15000 0 1 1 0-16042 12000 12000 0 1 0 0 16042z"/>'),
+    gb: flag(60, 30, '<path fill="#012169" d="M0 0h60v30H0z"/><path stroke="#fff" stroke-width="6" d="M0 0l60 30M60 0L0 30"/><path fill="#c8102e" d="M0 0l20 10h4.500L4.500 0zM60 30L40 20h-4.500l20 10zM60 0h-4.500L35.500 10H40zM0 30h4.500l20-10H20z"/><path stroke="#fff" stroke-width="10" d="M30 0v30M0 15h60"/><path stroke="#c8102e" stroke-width="6" d="M30 0v30M0 15h60"/>'),
+    us: flag(190, 100, usFlag()),
+    de: flag(5, 3, box(0, 0, 5, 1, '#000') + box(0, 1, 5, 1, '#d00') + box(0, 2, 5, 1, '#ffce00')),
+    jp: flag(3, 2, box(0, 0, 3, 2, '#fff') + dot(1.5, 1, 0.6, '#bc002d')),
+    ru: flag(9, 6, box(0, 0, 9, 2, '#fff') + box(0, 2, 9, 2, '#0039a6') + box(0, 4, 9, 2, '#d52b1e')),
+    north: compass(0), east: compass(90), south: compass(180), west: compass(270),
+    marbles: dot(30, 66, 20, '#1f6fd6') + dot(70, 70, 17, '#2e9e4f') + dot(54, 32, 15, '#d62839') + line('M20 60q10-10 18 2M62 64q8-6 14 4M48 26q6-4 11 3', ' stroke="#fff"'),
+    wash: face('#7a4a24', false) + [[14, 60], [86, 60], [22, 82], [78, 82], [50, 92]].map(function (c) { return '<path fill="#5fb4ff" d="M' + c[0] + ' ' + (c[1] - 10) + 'q8 10 0 15-8-5 0-15z"/>'; }).join(''),
+    fold: '<path fill="#fff" d="M18 12h44l20 20v58H18z"/><path fill="#bfe3ff" d="M62 12v20h20z"/>' + line('M18 56h64', ' stroke-dasharray="7 6"') + line('M92 74q10-20-8-34M84 40l1 9M84 40l8 3', ' stroke="' + RED + '" stroke-width="4"'),
+    melt: dot(80, 18, 11, '#ffd21f') + line('M62 18h-5M80 38v5M66 32l-4 4') + '<path fill="#bfe3ff" d="M28 40l24-10 20 10v32H28z"/>' + line('M28 40l22 8 22-10M50 48v24') + '<path fill="#5fb4ff" d="M10 78q10-10 40-8 34-2 40 8 0 12-40 12T10 78z"/>',
+    shake: '<g transform="rotate(18 50 50)"><path fill="#bfe3ff" d="M42 14h16v16l8 12v44H34V42l8-12z"/><path fill="#1f6fd6" d="M34 56h32v30H34z"/>' + box(40, 8, 20, 9, '#d62839', 2) + '</g>' + line('M16 34q-8 14 0 28M8 40q-4 8 0 16M88 38q8 14 0 28M96 44q4 8 0 16', ' stroke="' + RED + '" stroke-width="4"'),
+    poson: table(22) + dot(50, 30, 12, RED), posunder: table(22) + dot(50, 80, 12, RED), posnext: table(6) + dot(82, 80, 12, RED),
+    posin: '<path fill="#8a5a2b" d="M26 50h48l-6-10H32z"/>' + dot(50, 42, 13, RED) + crate(50), posbehind: dot(66, 32, 14, RED) + crate(38), posfront: crate(30) + dot(40, 80, 13, RED),
+    moustache: face('#7a4a24', false) + '<path fill="#2b1a12" d="M50 58q-6-5-12 0-4 4-9 2 6 9 21 3 15 6 21-3-5 2-9-2-6-5-12 0z"/>',
     beak: '<path fill="#1f6fd6" d="M14 90V46a28 28 0 0 1 56 0c0 18-14 22-14 44z"/>' + dot(50, 40, 5, '#fff') + dot(51, 40, 2.5, '#1b2747') + '<path fill="#ffd21f" d="M68 38l22 9-22 8z"/>' + ring(78, 47, 17)
   };
   function artHtml(art) {
+    if (/^\d+$/.test(art)) return '<span class="art art-num">' + art + '</span>';
     if (art.charAt(0) === '#') return '<span class="art art-color" style="background:' + esc(art) + '"></span>';
     if (art.charAt(0) === '@') {
       if (!Object.prototype.hasOwnProperty.call(ART, art.slice(1))) throw new Error('Bilinmeyen çizim: ' + art);
@@ -323,9 +361,9 @@
     function title(t) { return t ? '<p class="sbv-title">' + esc(t) + '</p>' : ''; }
     function ul(items, cls) { return '<ul' + (cls ? ' class="' + cls + '"' : '') + '>' + items.map(function (x) { return '<li>' + x + '</li>'; }).join('') + '</ul>'; }
     switch (v.kind) {
-      case 'picture': return '<div class="sbv-pics">' + v.items.map(function (p) {
+      case 'picture': return (!v.items.length ? '' : '<div class="sbv-pics">' + v.items.map(function (p) {
         return '<figure><span class="art-tile" role="img" aria-label="' + esc(p.alt) + '">' + artHtml(p.art) + '</span>' + (p.label ? '<figcaption>' + esc(p.label) + '</figcaption>' : '') + '</figure>';
-      }).join('') + '</div>';
+      }).join('') + '</div>') + (v.turns || v.text ? '<div lang="en">' + visualHtml(v.turns ? { kind: 'bubbles', turns: v.turns } : { kind: 'passage', text: v.text }, icon) + '</div>' : '');
       case 'bubbles': return '<div class="sbv-talk">' + v.turns.map(function (t) { return say(t.speaker, t.text, t.side); }).join('') + '</div>';
       case 'speakers4': return four(v.items);
       case 'situation': return '<div class="sbv-box"><p>' + txt(v.text) + '</p></div>';

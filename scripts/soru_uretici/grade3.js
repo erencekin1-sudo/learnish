@@ -476,4 +476,4 @@ c|:fast food|I like fast food.|I like salad.|I like soup.|“Fast food” hazır
 };
 
 const buildGrade3 = () => buildBank({ grade: 3, lexicons: [BASE, LEX], themes: THEMES });
-module.exports = { buildGrade3 };
+module.exports = { buildGrade3, LEX };

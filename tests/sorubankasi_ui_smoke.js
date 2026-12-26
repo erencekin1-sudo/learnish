@@ -47,9 +47,9 @@ t('soru anahtarları modal açıkken yok sayılır', () => {
 t('sorubankasi dışına geçince sayaç durur', () => {
   assert.match(app, /viewName !== 'sorubankasi'\) \{ clearInterval\(_sb\.timer\); _sb\.timer = null; \}/);
 });
-t('2. ve 3. sınıf bankası: index, SW, tek dosya; ayrı kayıt anahtarı', () => {
+t('2, 3 ve 4. sınıf bankası: index, SW, tek dosya; ayrı kayıt anahtarı', () => {
   const i = n => html.indexOf('<script src="' + n);
-  for (const g of [2, 3]) {
+  for (const g of [2, 3, 4]) {
     const f = `sorubankasi-data-${g}.js`;
     assert.ok(i(f) > 0 && i('sorubankasi.js') > i(f)); assert.ok(sw.includes(`'./${f}'`) && build.includes(`'${f}'`));
     assert.match(app, new RegExp(`g${g}: \\{ id: 'g${g}', grade: ${g}, suffix: '_${g}', small: true`));
