@@ -95,9 +95,9 @@
       if (!S || S.idx >= S.total) return null;
       var it = S.items[S.idx], q = byId[it.qid];
       return {
-        id: q.id, stem: q.stem, stemImage: q.stemImage, visual: q.visual || null, explain: q.explain || '', position: S.idx + 1, total: S.total,
+        id: q.id, lang: q.lang || 'en', stem: q.stem, stemImage: q.stemImage, visual: q.visual || null, explain: q.explain || '', position: S.idx + 1, total: S.total,
         picks: it.picks.map(function (o) { return it.order.indexOf(o); }), done: it.done,
-        options: it.order.map(function (o, i) { return { text: q.options[o].text, image: q.options[o].image, pick: i }; })
+        options: it.order.map(function (o, i) { return { text: q.options[o].text, image: q.options[o].image, art: q.options[o].art, named: q.options[o].named, pick: i }; })
       };
     }
 
@@ -161,7 +161,7 @@
   var took = function (it) { return it.correct ? sec(it.ms) + ' sn' : 'çözülmedi'; };
   // m5-t3-k9x2, m5-g-k9x2 -> "Soru 4" (oturumdaki sıra); hiz5-t3-q7 -> "Test 3 · Soru 7"; gc5-p20-B1 / gc5-t1-C3 -> "<konu> · s. 20 · Soru B1"; tanımsız id aynen.
   var label = function (id, topic, i) {
-    if (/^m5-/.test(id)) return 'Soru ' + (i + 1);
+    if (/^m\d+-/.test(id)) return 'Soru ' + (i + 1);
     var m = /^hiz\d+-t(\d+)-q(\d+)$/.exec(id), g = /^gc\d+-(?:p(\d+)|t(\d+))-([A-Z]\d+)$/.exec(id);
     if (m) return 'Test ' + m[1] + ' · Soru ' + m[2];
     if (g) return (topic ? topic + ' · ' : '') + (g[1] ? 's. ' + g[1] : 'Test ' + g[2]) + ' · Soru ' + g[3];
@@ -205,7 +205,65 @@
   function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
   // "----" boşluğu çizgiyle gösterilir; ekran okuyucu "blank" der.
   function txt(s) { return esc(s).replace(/-{4}/g, '<span class="sbv-blank"><span class="sr-only">blank</span></span>'); }
-  function stemHtml(s) { return txt(s).replace(/\b(NOT|CANNOT|NO|BAD|ODD)\b/g, '<strong>$1</strong>'); }
+  function stemHtml(s) { return txt(s).replace(/\b(NOT|CANNOT|NO|BAD|ODD)\b/g, '<strong>$1</strong>').replace(/\*\*(.+?)\*\*/g, '<b class="sb-en" lang="en">$1</b>'); }
+
+  // ---- 2. sınıf resimleri: emoji, "#renk" kutusu ya da "@ad" çizimi. Emojisi olmayan eşyalar burada çizilir. ----
+  var RED = '#ca0013', SKIN = '#ffd9b3', WOOD = '#c98a4b';
+  function box(x, y, w, h, fill, r) { return '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" rx="' + (r || 0) + '" fill="' + fill + '"/>'; }
+  function line(d, extra) { return '<path fill="none" d="' + d + '"' + (extra || '') + '/>'; }
+  function dot(x, y, r, fill) { return '<circle cx="' + x + '" cy="' + y + '" r="' + r + '" fill="' + fill + '"/>'; }
+  function ring(x, y, r) { return '<circle cx="' + x + '" cy="' + y + '" r="' + r + '" fill="none" stroke="' + RED + '" stroke-width="5"/>'; }
+  function board(fill, inner) { return box(8, 16, 84, 54, WOOD, 4) + box(14, 22, 72, 42, fill) + (inner || '') + box(30, 72, 40, 6, WOOD, 2); }
+  // Yüz: uzun ya da kısa saç, verilen renkte.
+  function face(hair, long) {
+    return (long ? '<path fill="' + hair + '" d="M20 92V44a30 30 0 0 1 60 0v48z"/>' : '<path fill="' + hair + '" d="M20 54V44a30 30 0 0 1 60 0v10z"/>') + dot(50, 50, 23, SKIN) +
+      '<path fill="' + hair + '" d="M27 46c4-22 42-22 46 0-14-2-22-6-27-11-4 6-10 10-19 11z"/>' + dot(42, 52, 2.5, '#1b2747') + dot(58, 52, 2.5, '#1b2747') + line('M42 62q8 7 16 0');
+  }
+  function person(x, top, fill) {
+    var s = (92 - top) / 76;
+    return dot(x, top + 11 * s, 11 * s, SKIN) + '<path fill="' + fill + '" d="M' + (x - 12 * s) + ' ' + (top + 24 * s) + 'h' + 24 * s + 'v' + 28 * s + 'h' + -24 * s + 'z"/>' + line('M' + (x - 6 * s) + ' ' + (top + 52 * s) + 'V92M' + (x + 6 * s) + ' ' + (top + 52 * s) + 'V92');
+  }
+  function arrow(x, y) { return '<path stroke="none" fill="' + RED + '" d="M' + (x - 4) + ' ' + (y - 18) + 'h8v9h6l-10 11-10-11h6z"/>'; }
+  var pair = person(30, 22, '#1f6fd6') + person(72, 54, '#2e9e4f');
+  var catFace = '<path fill="#f0a04b" d="M22 14l18 12h20l18-12 4 40a32 32 0 0 1-64 0z"/>' + dot(38, 46, 3.5, '#1b2747') + dot(62, 46, 3.5, '#1b2747') + '<path fill="#ff8fc4" d="M45 57h10l-5 6z"/>';
+  var ART = {
+    desk: box(10, 34, 80, 10, WOOD, 3) + box(18, 44, 64, 16, '#e3b27c') + line('M18 60v30M82 60v30'),
+    table: '<ellipse cx="50" cy="38" rx="42" ry="11" fill="' + WOOD + '"/>' + line('M22 47l-6 43M78 47l6 43M42 49v34M58 49v34'),
+    coffeetable: '<ellipse cx="50" cy="56" rx="42" ry="10" fill="' + WOOD + '"/>' + line('M24 64l-4 18M76 64l4 18') + box(42, 40, 14, 14, '#fff', 3) + line('M56 44q8 3 0 7'),
+    blackboard: board('#1d3b2f', line('M24 36h30M24 48h20', ' stroke="#fff"')),
+    whiteboard: board('#ffffff', line('M24 36h30M24 48h20', ' stroke="#1f6fd6"')),
+    bookcase: box(18, 8, 64, 84, WOOD, 3) + box(24, 14, 52, 20, '#fff3e0') + box(24, 40, 52, 20, '#fff3e0') + box(24, 66, 52, 20, '#fff3e0') +
+      box(27, 17, 7, 17, '#d62839') + box(35, 17, 7, 17, '#1f6fd6') + box(43, 17, 7, 17, '#ffd21f') + box(54, 43, 7, 17, '#2e9e4f') + box(62, 43, 7, 17, '#d62839') + box(28, 69, 7, 17, '#7a3fc0') + box(36, 69, 7, 17, '#2e9e4f'),
+    window: box(14, 10, 72, 76, WOOD, 3) + box(22, 18, 26, 27, '#bfe3ff') + box(52, 18, 26, 27, '#bfe3ff') + box(22, 50, 26, 28, '#bfe3ff') + box(52, 50, 26, 28, '#bfe3ff') + box(8, 86, 84, 6, WOOD, 2),
+    rubber: '<path fill="#ff8fc4" d="M14 58l40-30 32 12-40 32z"/><path fill="#fff" d="M40 38l14-10 32 12-14 11z"/><path fill="#e56ba6" d="M14 58l32 14v14L14 71z"/><path fill="#d9d9e3" d="M46 72l40-32v13L46 86z"/>',
+    pencilcase: '<path fill="#d62839" d="M36 38l5-22 6 0 1 22z"/><path fill="#ffd21f" d="M54 38l4-26 6 1-2 25z"/>' + box(10, 36, 80, 44, '#1f6fd6', 12) + line('M16 50h62', ' stroke="#fff"') + dot(80, 50, 4, '#ffd21f'),
+    sharpener: '<path fill="#ffd21f" d="M52 44l40-9v22l-40-3z"/>' + box(14, 24, 44, 50, '#d62839', 6) + '<path fill="#d9d9e3" d="M22 34l28 6v18l-28 8z"/>' + dot(36, 50, 4, '#1b2747') + line('M20 82q8-7 16 0t16 0', ' stroke="' + WOOD + '"'),
+    chalk: '<path fill="#ffffff" d="M20 66l44-38 10 11-44 39z"/><path fill="#ff8fc4" d="M34 84l44-30 8 11-44 30z"/>' + line('M10 46q8-10 16-2t16-6'),
+    glue: box(34, 30, 32, 62, '#fff', 5) + box(34, 48, 32, 26, '#1f6fd6') + '<path fill="#ff8a1f" d="M38 30l6-14h12l6 14z"/>' + box(46, 8, 8, 9, '#ff8a1f', 2),
+    classroom: box(6, 10, 88, 50, '#fff3e0') + box(26, 16, 48, 26, '#1d3b2f', 2) + line('M34 26h18M34 33h12', ' stroke="#fff"') + box(12, 58, 32, 8, WOOD, 2) + box(56, 58, 32, 8, WOOD, 2) + line('M17 66v22M39 66v22M61 66v22M83 66v22'),
+    playground: line('M10 92h80') + line('M24 92V26M42 92V26M24 42h18M24 58h18M24 74h18') + '<path fill="#ffd21f" d="M40 26c26 4 16 52 50 56v8C46 88 56 40 40 36z"/>' + '<path fill="#d62839" d="M18 26l15-16 15 16z"/>',
+    canteen: box(14, 44, 72, 46, '#fff3e0') + box(10, 60, 80, 9, WOOD, 2) + '<path fill="#d62839" d="M8 20h84l-6 24H14z"/><path fill="#fff" d="M25 20h17l-2 24H27zM58 20h17l-2 24H60z"/>' + box(24, 48, 10, 12, '#1f6fd6', 2) + '<path fill="#ffd21f" d="M46 60l9-12 9 12z"/>' + dot(76, 55, 5, '#d62839'),
+    kitchen: box(8, 12, 30, 78, '#dbe9f7', 3) + line('M8 40h30M32 22v10M32 48v12') + box(46, 50, 46, 40, '#f4f4f7', 3) + box(53, 62, 32, 20, '#1b2747', 2) + line('M46 50h46') + box(56, 34, 26, 15, '#d62839', 3) + line('M52 38h4M82 38h4M63 28q3-5 0-9M74 28q3-5 0-9'),
+    dining: box(24, 44, 52, 9, WOOD, 2) + line('M32 53v37M68 53v37') + line('M8 30v60M8 62h13v28M92 30v60M92 62H79v28') + '<ellipse cx="50" cy="40" rx="13" ry="4" fill="#fff"/>' + '<path fill="#ffd21f" d="M46 8h8l8 13H38z"/>',
+    balcony: box(12, 6, 76, 52, '#fff3e0') + box(34, 12, 32, 46, '#bfe3ff', 2) + line('M50 12v46') + box(6, 56, 88, 6, '#8a94ab', 2) + line('M12 62v26M26 62v26M40 62v26M54 62v26M68 62v26M82 62v26') + line('M6 88h88') + '<path fill="#2e9e4f" d="M70 56q-2-14 8-16 8 4 6 16z"/>',
+    doorbell: box(32, 10, 36, 58, '#f4f4f7', 8) + dot(50, 46, 10, RED) + line('M42 22h16M42 29h16') + '<path fill="' + SKIN + '" d="M46 92V60a5 5 0 0 1 10 0v14h10q6 1 6 8v10z"/>',
+    head: person(50, 12, '#1f6fd6') + ring(50, 22, 17),
+    hair: face('#7a4a24', true) + arrow(50, 20),
+    longhair: face('#7a4a24', true), shorthair: face('#7a4a24', false),
+    blond: face('#ffd21f', true) + arrow(50, 20), dark: face('#2b1a12', true) + arrow(50, 20),
+    tall: pair + arrow(30, 20), short: pair + arrow(72, 52),
+    tail: '<ellipse cx="42" cy="66" rx="25" ry="17" fill="#f0a04b"/><path fill="#f0a04b" d="M8 32l7 6h10l7-6 2 20a13 13 0 0 1-28 0z"/>' + dot(16, 48, 2, '#1b2747') + dot(25, 48, 2, '#1b2747') + line('M28 82v10M54 82v10') + line('M66 66q18 0 14-22-3-12 6-14', ' stroke="#f0a04b" stroke-width="8"') + ring(79, 45, 19),
+    whiskers: catFace + line('M36 60L10 54M36 65L10 67M64 60l26-6M64 65l26 2', ' stroke="' + RED + '" stroke-width="4"'),
+    beak: '<path fill="#1f6fd6" d="M14 90V46a28 28 0 0 1 56 0c0 18-14 22-14 44z"/>' + dot(50, 40, 5, '#fff') + dot(51, 40, 2.5, '#1b2747') + '<path fill="#ffd21f" d="M68 38l22 9-22 8z"/>' + ring(78, 47, 17)
+  };
+  function artHtml(art) {
+    if (art.charAt(0) === '#') return '<span class="art art-color" style="background:' + esc(art) + '"></span>';
+    if (art.charAt(0) === '@') {
+      if (!Object.prototype.hasOwnProperty.call(ART, art.slice(1))) throw new Error('Bilinmeyen çizim: ' + art);
+      return '<svg class="art" viewBox="0 0 100 100" aria-hidden="true" focusable="false">' + ART[art.slice(1)] + '</svg>';
+    }
+    return '<span class="art art-emoji" aria-hidden="true">' + esc(art) + '</span>';
+  }
 
   function clockHtml(v) {
     var s = '', a, k;
@@ -239,6 +297,9 @@
     function title(t) { return t ? '<p class="sbv-title">' + esc(t) + '</p>' : ''; }
     function ul(items, cls) { return '<ul' + (cls ? ' class="' + cls + '"' : '') + '>' + items.map(function (x) { return '<li>' + x + '</li>'; }).join('') + '</ul>'; }
     switch (v.kind) {
+      case 'picture': return '<div class="sbv-pics">' + v.items.map(function (p) {
+        return '<figure><span class="art-tile" role="img" aria-label="' + esc(p.alt) + '">' + artHtml(p.art) + '</span>' + (p.label ? '<figcaption>' + esc(p.label) + '</figcaption>' : '') + '</figure>';
+      }).join('') + '</div>';
       case 'bubbles': return '<div class="sbv-talk">' + v.turns.map(function (t) { return say(t.speaker, t.text, t.side); }).join('') + '</div>';
       case 'speakers4': return four(v.items);
       case 'situation': return '<div class="sbv-box"><p>' + txt(v.text) + '</p></div>';
@@ -265,5 +326,5 @@
     throw new Error('Bilinmeyen soru görseli: ' + v.kind);
   }
 
-  return { visualHtml: visualHtml, stemHtml: stemHtml, txt: txt, createEngine: createEngine, buildReport: buildReport, buildMailto: buildMailto, isValidEmail: isValidEmail };
+  return { artHtml: artHtml, visualHtml: visualHtml, stemHtml: stemHtml, txt: txt, createEngine: createEngine, buildReport: buildReport, buildMailto: buildMailto, isValidEmail: isValidEmail };
 });

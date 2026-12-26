@@ -8,6 +8,7 @@ const G = require('./js/generator-engine.js');
 const { auditQuestion } = require('./tests/audit.js');
 const { buildGrammar } = require('./grammar.js');
 const { buildUnits, buildThemeExtras } = require('./units.js');
+const { buildGrade2 } = require('./grade2.js');
 const PER_THEME = 320, SEED = 2026;
 
 function build() {
@@ -38,7 +39,7 @@ function build() {
 }
 // Konu başlıklı sorular tek dosyada: dilbilgisi başlıkları (group: başlık öbeği), ardından üniteler (group: 'unit').
 const buildTopics = () => ({ questions: buildGrammar().questions.concat(buildUnits().questions) });
-module.exports = { build, buildTopics };
+module.exports = { build, buildTopics, buildGrade2 };
 
 if (require.main === module) {
   const write = (file, name, data) => {
@@ -48,4 +49,5 @@ if (require.main === module) {
   };
   write('sorubankasi-data.js', 'SORUBANKASI_DATA', build());
   write('sorubankasi-data-grammar.js', 'SORUBANKASI_DATA_GRAMMAR', buildTopics());
+  write('sorubankasi-data-2.js', 'SORUBANKASI_DATA_2', buildGrade2());
 }
